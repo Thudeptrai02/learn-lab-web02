@@ -1,0 +1,249 @@
+2026-07-08 00:45:08 | INFO     | root | backend_dsa\src\logging_config.py:188 | 日志系统初始化完成，日志目录: logs
+2026-07-08 00:45:08 | INFO     | root | backend_dsa\src\logging_config.py:189 | 常规日志: logs\stock_analysis_20260708.log
+2026-07-08 00:45:08 | INFO     | root | backend_dsa\src\logging_config.py:190 | 调试日志: logs\stock_analysis_debug_20260708.log
+2026-07-08 00:45:08 | INFO     | __main__ | backend_dsa\main.py:1269 | ============================================================
+2026-07-08 00:45:08 | INFO     | __main__ | backend_dsa\main.py:1270 | A股自选股智能分析系统 启动
+2026-07-08 00:45:08 | INFO     | __main__ | backend_dsa\main.py:1271 | 运行时间: 2026-07-08 00:45:08
+2026-07-08 00:45:08 | INFO     | __main__ | backend_dsa\main.py:1272 | ============================================================
+2026-07-08 00:45:08 | WARNING  | __main__ | backend_dsa\main.py:1277 | 未配置 Tushare Token，将使用其他数据源
+2026-07-08 00:45:08 | WARNING  | __main__ | backend_dsa\main.py:1277 | 未配置通知渠道，将不发送推送通知
+2026-07-08 00:45:09 | WARNING  | __main__ | backend_dsa\main.py:1277 | 仅配置 FEISHU_APP_ID / FEISHU_APP_SECRET 不会开启飞书静态通知。 请选择以下方式之一：配置 FEISHU_CHAT_ID 开启 App Bot 主动推送；开启 FEISHU_STREAM_ENABLED 使用应用机器人事件订阅；配置 FEISHU_WEBHOOK_URL 使用自定义机器人 Webhook 推送。
+2026-07-08 00:45:09 | INFO     | __main__ | backend_dsa\main.py:1297 | 使用命令行指定的股票列表: ['POW.VN']
+2026-07-08 00:45:30 | DEBUG    | asyncio | C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\proactor_events.py:633 | Using proactor: IocpProactor
+2026-07-08 00:45:34 | INFO     | root | backend_dsa\src\logging_config.py:188 | 日志系统初始化完成，日志目录: logs
+2026-07-08 00:45:34 | INFO     | root | backend_dsa\src\logging_config.py:189 | 常规日志: logs\stock_analysis_20260708.log
+2026-07-08 00:45:34 | INFO     | root | backend_dsa\src\logging_config.py:190 | 调试日志: logs\stock_analysis_debug_20260708.log
+2026-07-08 00:45:34 | INFO     | __main__ | backend_dsa\main.py:1269 | ============================================================
+2026-07-08 00:45:34 | INFO     | __main__ | backend_dsa\main.py:1270 | A股自选股智能分析系统 启动
+2026-07-08 00:45:34 | INFO     | __main__ | backend_dsa\main.py:1271 | 运行时间: 2026-07-08 00:45:34
+2026-07-08 00:45:34 | INFO     | __main__ | backend_dsa\main.py:1272 | ============================================================
+2026-07-08 00:45:34 | WARNING  | __main__ | backend_dsa\main.py:1277 | 未配置 Tushare Token，将使用其他数据源
+2026-07-08 00:45:34 | WARNING  | __main__ | backend_dsa\main.py:1277 | 未配置通知渠道，将不发送推送通知
+2026-07-08 00:45:34 | WARNING  | __main__ | backend_dsa\main.py:1277 | 仅配置 FEISHU_APP_ID / FEISHU_APP_SECRET 不会开启飞书静态通知。 请选择以下方式之一：配置 FEISHU_CHAT_ID 开启 App Bot 主动推送；开启 FEISHU_STREAM_ENABLED 使用应用机器人事件订阅；配置 FEISHU_WEBHOOK_URL 使用自定义机器人 Webhook 推送。
+2026-07-08 00:45:34 | INFO     | __main__ | backend_dsa\main.py:1297 | 使用命令行指定的股票列表: ['POW.VN']
+2026-07-08 00:45:46 | INFO     | root | backend_dsa\src\logging_config.py:188 | 日志系统初始化完成，日志目录: logs
+2026-07-08 00:45:46 | INFO     | root | backend_dsa\src\logging_config.py:189 | 常规日志: logs\stock_analysis_20260708.log
+2026-07-08 00:45:46 | INFO     | root | backend_dsa\src\logging_config.py:190 | 调试日志: logs\stock_analysis_debug_20260708.log
+2026-07-08 00:45:46 | INFO     | __main__ | backend_dsa\main.py:1269 | ============================================================
+2026-07-08 00:45:46 | INFO     | __main__ | backend_dsa\main.py:1270 | A股自选股智能分析系统 启动
+2026-07-08 00:45:46 | INFO     | __main__ | backend_dsa\main.py:1271 | 运行时间: 2026-07-08 00:45:46
+2026-07-08 00:45:46 | INFO     | __main__ | backend_dsa\main.py:1272 | ============================================================
+2026-07-08 00:45:46 | WARNING  | __main__ | backend_dsa\main.py:1277 | 未配置 Tushare Token，将使用其他数据源
+2026-07-08 00:45:46 | WARNING  | __main__ | backend_dsa\main.py:1277 | 未配置通知渠道，将不发送推送通知
+2026-07-08 00:45:46 | WARNING  | __main__ | backend_dsa\main.py:1277 | 仅配置 FEISHU_APP_ID / FEISHU_APP_SECRET 不会开启飞书静态通知。 请选择以下方式之一：配置 FEISHU_CHAT_ID 开启 App Bot 主动推送；开启 FEISHU_STREAM_ENABLED 使用应用机器人事件订阅；配置 FEISHU_WEBHOOK_URL 使用自定义机器人 Webhook 推送。
+2026-07-08 00:45:46 | INFO     | __main__ | backend_dsa\main.py:1297 | 使用命令行指定的股票列表: ['POW.VN']
+2026-07-08 00:45:51 | DEBUG    | asyncio | C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\proactor_events.py:633 | Using proactor: IocpProactor
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: bottom_volume (bottom_volume.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: box_oscillation (box_oscillation.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: bottom_volume (bottom_volume.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: box_oscillation (box_oscillation.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: bull_trend (bull_trend.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: bull_trend (bull_trend.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: chan_theory (chan_theory.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: chan_theory (chan_theory.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: dragon_head (dragon_head.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: dragon_head (dragon_head.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: emotion_cycle (emotion_cycle.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: emotion_cycle (emotion_cycle.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: event_driven (event_driven.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: event_driven (event_driven.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: expectation_repricing (expectation_repricing.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: expectation_repricing (expectation_repricing.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: growth_quality (growth_quality.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: hot_theme (hot_theme.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: hot_theme (hot_theme.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: ma_golden_cross (ma_golden_cross.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: ma_golden_cross (ma_golden_cross.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: one_yang_three_yin (one_yang_three_yin.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: one_yang_three_yin (one_yang_three_yin.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: shrink_pullback (shrink_pullback.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: shrink_pullback (shrink_pullback.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: volume_breakout (volume_breakout.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: volume_breakout (volume_breakout.yaml)
+2026-07-08 00:46:01 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: wave_theory (wave_theory.yaml)
+2026-07-08 00:46:03 | DEBUG    | asyncio | C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\proactor_events.py:633 | Using proactor: IocpProactor
+2026-07-08 00:46:12 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: bottom_volume (bottom_volume.yaml)
+2026-07-08 00:46:12 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: box_oscillation (box_oscillation.yaml)
+2026-07-08 00:46:12 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: bull_trend (bull_trend.yaml)
+2026-07-08 00:46:12 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: chan_theory (chan_theory.yaml)
+2026-07-08 00:46:12 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: dragon_head (dragon_head.yaml)
+2026-07-08 00:46:12 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: emotion_cycle (emotion_cycle.yaml)
+2026-07-08 00:46:12 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: event_driven (event_driven.yaml)
+2026-07-08 00:46:12 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: expectation_repricing (expectation_repricing.yaml)
+2026-07-08 00:46:12 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: growth_quality (growth_quality.yaml)
+2026-07-08 00:46:12 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: hot_theme (hot_theme.yaml)
+2026-07-08 00:46:12 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: ma_golden_cross (ma_golden_cross.yaml)
+2026-07-08 00:46:12 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: one_yang_three_yin (one_yang_three_yin.yaml)
+2026-07-08 00:46:12 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: shrink_pullback (shrink_pullback.yaml)
+2026-07-08 00:46:12 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: volume_breakout (volume_breakout.yaml)
+2026-07-08 00:46:12 | DEBUG    | src.agent.skills.base | backend_dsa\src\agent\skills\base.py:300 | Loaded skill from YAML: wave_theory (wave_theory.yaml)
+2026-07-08 00:46:19 | INFO     | src.services.stock_index_remote_service | backend_dsa\src\services\stock_index_remote_service.py:246 | [stock-index] remote index refreshed: C:\Users\egree\Learn-lab-web\backend_dsa\data\cache\stocks.index.json
+2026-07-08 00:46:19 | INFO     | __main__ | backend_dsa\main.py:516 | [stock-index] 分析前已刷新股票索引缓存: C:\Users\egree\Learn-lab-web\backend_dsa\data\cache\stocks.index.json
+2026-07-08 00:46:22 | INFO     | src.services.stock_index_remote_service | backend_dsa\src\services\stock_index_remote_service.py:246 | [stock-index] remote index refreshed: C:\Users\egree\Learn-lab-web\backend_dsa\data\cache\stocks.index.json
+2026-07-08 00:46:22 | INFO     | __main__ | backend_dsa\main.py:516 | [stock-index] 分析前已刷新股票索引缓存: C:\Users\egree\Learn-lab-web\backend_dsa\data\cache\stocks.index.json
+2026-07-08 00:46:27 | INFO     | src.services.stock_index_remote_service | backend_dsa\src\services\stock_index_remote_service.py:246 | [stock-index] remote index refreshed: C:\Users\egree\Learn-lab-web\backend_dsa\data\cache\stocks.index.json
+2026-07-08 00:46:27 | INFO     | __main__ | backend_dsa\main.py:516 | [stock-index] 分析前已刷新股票索引缓存: C:\Users\egree\Learn-lab-web\backend_dsa\data\cache\stocks.index.json
+2026-07-08 00:46:37 | INFO     | __main__ | backend_dsa\main.py:695 | 今日休市股票已跳过: {'POW.VN'}
+2026-07-08 00:46:37 | INFO     | src.storage | backend_dsa\src\storage.py:1189 | 数据库初始化完成: sqlite:///C:\Users\egree\Learn-lab-web\data\stock_analysis.db
+2026-07-08 00:46:38 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1181 | [数据源初始化] 跳过未配置的 TushareFetcher
+2026-07-08 00:46:38 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1195 | [data source init] skip TickFlowFetcher because TICKFLOW_API_KEY is not configured
+2026-07-08 00:46:38 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1200 | [数据源初始化] 跳过未配置的 LongbridgeFetcher
+2026-07-08 00:46:38 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1207 | [数据源初始化] 跳过未配置的 FinnhubFetcher
+2026-07-08 00:46:38 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1214 | [数据源初始化] 跳过未配置的 AlphaVantageFetcher
+2026-07-08 00:46:38 | INFO     | data_provider.base | backend_dsa\data_provider\base.py:1236 | 已初始化 7 个数据源（按优先级）: EfinanceFetcher(P0), TencentFetcher(P0), AkshareFetcher(P1), VNFetcher(P1), PytdxFetcher(P2), BaostockFetcher(P3), YfinanceFetcher(P4)
+2026-07-08 00:46:38 | INFO     | src.analyzer | backend_dsa\src\analyzer.py:2506 | Analyzer LLM: Router initialized from channels/YAML — 3 deployment(s), models: ['gemini/gemini-3-flash-preview', 'gemini/gemini-3.0-flash', 'gemini/gemini-2.5-flash']
+2026-07-08 00:46:38 | WARNING  | src.notification | backend_dsa\src\notification.py:259 | 未配置有效的通知渠道，将不发送推送通知
+2026-07-08 00:46:38 | INFO     | src.search_service | backend_dsa\src\search_service.py:2339 | 已启用 SearXNG 公共实例自动发现模式
+2026-07-08 00:46:38 | INFO     | src.search_service | backend_dsa\src\search_service.py:2355 | 新闻时效策略已启用: profile=short, profile_days=3, NEWS_MAX_AGE_DAYS=3, effective_window=3
+2026-07-08 00:46:38 | INFO     | src.core.pipeline | backend_dsa\src\core\pipeline.py:248 | 调度器初始化完成，最大并发数: 3
+2026-07-08 00:46:38 | INFO     | src.core.pipeline | backend_dsa\src\core\pipeline.py:249 | 已启用技术分析引擎（均线/趋势/量价指标）
+2026-07-08 00:46:38 | INFO     | src.core.pipeline | backend_dsa\src\core\pipeline.py:252 | 实时行情已启用 (优先级: tencent,akshare_sina,efinance,akshare_em)
+2026-07-08 00:46:38 | INFO     | src.core.pipeline | backend_dsa\src\core\pipeline.py:256 | 筹码分布分析已启用
+2026-07-08 00:46:38 | INFO     | src.core.pipeline | backend_dsa\src\core\pipeline.py:262 | 搜索服务已启用
+2026-07-08 00:46:38 | ERROR    | src.core.pipeline | backend_dsa\src\core\pipeline.py:2883 | 未配置自选股列表，请在 .env 文件中设置 STOCK_LIST
+2026-07-08 00:46:38 | INFO     | src.core.market_review | backend_dsa\src\core\market_review.py:217 | [MarketReview] component=market_review action=start trigger_source=cli query_id=cd8d4506f9524f599af9f84a6a0343ee region=cn
+2026-07-08 00:46:38 | INFO     | src.core.market_review | backend_dsa\src\core\market_review.py:271 | [MarketReview] component=market_review action=build_report trigger_source=cli query_id=cd8d4506f9524f599af9f84a6a0343ee region=cn label=A 股
+2026-07-08 00:46:38 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1181 | [数据源初始化] 跳过未配置的 TushareFetcher
+2026-07-08 00:46:38 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1195 | [data source init] skip TickFlowFetcher because TICKFLOW_API_KEY is not configured
+2026-07-08 00:46:38 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1200 | [数据源初始化] 跳过未配置的 LongbridgeFetcher
+2026-07-08 00:46:38 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1207 | [数据源初始化] 跳过未配置的 FinnhubFetcher
+2026-07-08 00:46:38 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1214 | [数据源初始化] 跳过未配置的 AlphaVantageFetcher
+2026-07-08 00:46:38 | INFO     | data_provider.base | backend_dsa\data_provider\base.py:1236 | 已初始化 7 个数据源（按优先级）: EfinanceFetcher(P0), TencentFetcher(P0), AkshareFetcher(P1), VNFetcher(P1), PytdxFetcher(P2), BaostockFetcher(P3), YfinanceFetcher(P4)
+2026-07-08 00:46:38 | INFO     | src.market_analyzer | backend_dsa\src\market_analyzer.py:1782 | ========== 开始大盘复盘分析 ==========
+2026-07-08 00:46:38 | INFO     | src.market_analyzer | backend_dsa\src\market_analyzer.py:457 | [大盘] component=market_review region=cn action=get_main_indices status=start
+2026-07-08 00:46:39 | DEBUG    | data_provider.efinance_fetcher | backend_dsa\data_provider\efinance_fetcher.py:326 | 设置 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0...
+2026-07-08 00:46:39 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:596 | 随机休眠 1.59 秒...
+2026-07-08 00:46:40 | INFO     | __main__ | backend_dsa\main.py:695 | 今日休市股票已跳过: {'POW.VN'}
+2026-07-08 00:46:41 | INFO     | src.storage | backend_dsa\src\storage.py:1189 | 数据库初始化完成: sqlite:///C:\Users\egree\Learn-lab-web\data\stock_analysis.db
+2026-07-08 00:46:41 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1181 | [数据源初始化] 跳过未配置的 TushareFetcher
+2026-07-08 00:46:41 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1195 | [data source init] skip TickFlowFetcher because TICKFLOW_API_KEY is not configured
+2026-07-08 00:46:41 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1200 | [数据源初始化] 跳过未配置的 LongbridgeFetcher
+2026-07-08 00:46:41 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1207 | [数据源初始化] 跳过未配置的 FinnhubFetcher
+2026-07-08 00:46:41 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1214 | [数据源初始化] 跳过未配置的 AlphaVantageFetcher
+2026-07-08 00:46:41 | INFO     | data_provider.base | backend_dsa\data_provider\base.py:1236 | 已初始化 7 个数据源（按优先级）: EfinanceFetcher(P0), TencentFetcher(P0), AkshareFetcher(P1), VNFetcher(P1), PytdxFetcher(P2), BaostockFetcher(P3), YfinanceFetcher(P4)
+2026-07-08 00:46:41 | INFO     | src.analyzer | backend_dsa\src\analyzer.py:2506 | Analyzer LLM: Router initialized from channels/YAML — 3 deployment(s), models: ['gemini/gemini-3-flash-preview', 'gemini/gemini-3.0-flash', 'gemini/gemini-2.5-flash']
+2026-07-08 00:46:41 | WARNING  | src.notification | backend_dsa\src\notification.py:259 | 未配置有效的通知渠道，将不发送推送通知
+2026-07-08 00:46:41 | INFO     | src.search_service | backend_dsa\src\search_service.py:2339 | 已启用 SearXNG 公共实例自动发现模式
+2026-07-08 00:46:41 | INFO     | src.search_service | backend_dsa\src\search_service.py:2355 | 新闻时效策略已启用: profile=short, profile_days=3, NEWS_MAX_AGE_DAYS=3, effective_window=3
+2026-07-08 00:46:41 | INFO     | src.core.pipeline | backend_dsa\src\core\pipeline.py:248 | 调度器初始化完成，最大并发数: 3
+2026-07-08 00:46:41 | INFO     | src.core.pipeline | backend_dsa\src\core\pipeline.py:249 | 已启用技术分析引擎（均线/趋势/量价指标）
+2026-07-08 00:46:41 | INFO     | src.core.pipeline | backend_dsa\src\core\pipeline.py:252 | 实时行情已启用 (优先级: tencent,akshare_sina,efinance,akshare_em)
+2026-07-08 00:46:41 | INFO     | src.core.pipeline | backend_dsa\src\core\pipeline.py:256 | 筹码分布分析已启用
+2026-07-08 00:46:41 | INFO     | src.core.pipeline | backend_dsa\src\core\pipeline.py:262 | 搜索服务已启用
+2026-07-08 00:46:41 | ERROR    | src.core.pipeline | backend_dsa\src\core\pipeline.py:2883 | 未配置自选股列表，请在 .env 文件中设置 STOCK_LIST
+2026-07-08 00:46:41 | WARNING  | __main__ | backend_dsa\main.py:485 | 大盘复盘正在执行中，跳过本次大盘复盘
+2026-07-08 00:46:41 | INFO     | __main__ | backend_dsa\main.py:926 | 
+任务执行完成
+2026-07-08 00:46:41 | INFO     | __main__ | backend_dsa\main.py:975 | 开始自动回测...
+2026-07-08 00:46:41 | INFO     | __main__ | backend_dsa\main.py:983 | 自动回测完成: processed=0 saved=0 completed=0 insufficient=0 errors=0
+2026-07-08 00:46:41 | INFO     | __main__ | backend_dsa\main.py:1514 | 
+程序执行完成
+2026-07-08 00:46:41 | DEBUG    | src.storage | backend_dsa\src\storage.py:1441 | 数据库引擎已清理
+2026-07-08 00:46:41 | INFO     | data_provider.efinance_fetcher | backend_dsa\data_provider\efinance_fetcher.py:857 | [API调用] ef.stock.get_realtime_quotes(['沪深系列指数']) 获取指数行情...
+2026-07-08 00:46:43 | ERROR    | data_provider.efinance_fetcher | backend_dsa\data_provider\efinance_fetcher.py:918 | [efinance] 获取指数行情失败: Expecting value: line 1 column 1 (char 0)
+2026-07-08 00:46:44 | DEBUG    | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:418 | 设置 User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Ap...
+2026-07-08 00:46:44 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:596 | 随机休眠 4.41 秒...
+2026-07-08 00:46:45 | INFO     | __main__ | backend_dsa\main.py:695 | 今日休市股票已跳过: {'POW.VN'}
+2026-07-08 00:46:45 | INFO     | src.storage | backend_dsa\src\storage.py:1189 | 数据库初始化完成: sqlite:///C:\Users\egree\Learn-lab-web\data\stock_analysis.db
+2026-07-08 00:46:45 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1181 | [数据源初始化] 跳过未配置的 TushareFetcher
+2026-07-08 00:46:45 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1195 | [data source init] skip TickFlowFetcher because TICKFLOW_API_KEY is not configured
+2026-07-08 00:46:45 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1200 | [数据源初始化] 跳过未配置的 LongbridgeFetcher
+2026-07-08 00:46:45 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1207 | [数据源初始化] 跳过未配置的 FinnhubFetcher
+2026-07-08 00:46:45 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:1214 | [数据源初始化] 跳过未配置的 AlphaVantageFetcher
+2026-07-08 00:46:45 | INFO     | data_provider.base | backend_dsa\data_provider\base.py:1236 | 已初始化 7 个数据源（按优先级）: EfinanceFetcher(P0), TencentFetcher(P0), AkshareFetcher(P1), VNFetcher(P1), PytdxFetcher(P2), BaostockFetcher(P3), YfinanceFetcher(P4)
+2026-07-08 00:46:45 | INFO     | src.analyzer | backend_dsa\src\analyzer.py:2506 | Analyzer LLM: Router initialized from channels/YAML — 3 deployment(s), models: ['gemini/gemini-3-flash-preview', 'gemini/gemini-3.0-flash', 'gemini/gemini-2.5-flash']
+2026-07-08 00:46:45 | WARNING  | src.notification | backend_dsa\src\notification.py:259 | 未配置有效的通知渠道，将不发送推送通知
+2026-07-08 00:46:45 | INFO     | src.search_service | backend_dsa\src\search_service.py:2339 | 已启用 SearXNG 公共实例自动发现模式
+2026-07-08 00:46:45 | INFO     | src.search_service | backend_dsa\src\search_service.py:2355 | 新闻时效策略已启用: profile=short, profile_days=3, NEWS_MAX_AGE_DAYS=3, effective_window=3
+2026-07-08 00:46:45 | INFO     | src.core.pipeline | backend_dsa\src\core\pipeline.py:248 | 调度器初始化完成，最大并发数: 3
+2026-07-08 00:46:45 | INFO     | src.core.pipeline | backend_dsa\src\core\pipeline.py:249 | 已启用技术分析引擎（均线/趋势/量价指标）
+2026-07-08 00:46:45 | INFO     | src.core.pipeline | backend_dsa\src\core\pipeline.py:252 | 实时行情已启用 (优先级: tencent,akshare_sina,efinance,akshare_em)
+2026-07-08 00:46:45 | INFO     | src.core.pipeline | backend_dsa\src\core\pipeline.py:256 | 筹码分布分析已启用
+2026-07-08 00:46:45 | INFO     | src.core.pipeline | backend_dsa\src\core\pipeline.py:262 | 搜索服务已启用
+2026-07-08 00:46:45 | ERROR    | src.core.pipeline | backend_dsa\src\core\pipeline.py:2883 | 未配置自选股列表，请在 .env 文件中设置 STOCK_LIST
+2026-07-08 00:46:45 | WARNING  | __main__ | backend_dsa\main.py:485 | 大盘复盘正在执行中，跳过本次大盘复盘
+2026-07-08 00:46:45 | INFO     | __main__ | backend_dsa\main.py:926 | 
+任务执行完成
+2026-07-08 00:46:45 | INFO     | __main__ | backend_dsa\main.py:975 | 开始自动回测...
+2026-07-08 00:46:45 | INFO     | __main__ | backend_dsa\main.py:983 | 自动回测完成: processed=0 saved=0 completed=0 insufficient=0 errors=0
+2026-07-08 00:46:45 | INFO     | __main__ | backend_dsa\main.py:1514 | 
+程序执行完成
+2026-07-08 00:46:45 | DEBUG    | src.storage | backend_dsa\src\storage.py:1441 | 数据库引擎已清理
+2026-07-08 00:47:05 | INFO     | data_provider.base | backend_dsa\data_provider\base.py:2482 | [AkshareFetcher] 获取指数行情成功
+2026-07-08 00:47:05 | INFO     | src.market_analyzer | backend_dsa\src\market_analyzer.py:483 | [大盘] component=market_review region=cn action=get_main_indices status=success count=6
+2026-07-08 00:47:05 | INFO     | src.market_analyzer | backend_dsa\src\market_analyzer.py:497 | [大盘] component=market_review region=cn action=get_market_stats status=start
+2026-07-08 00:47:05 | INFO     | data_provider.base | backend_dsa\data_provider\base.py:2491 | [MarketStats] component=market_stats action=start purpose=market_review:cn
+2026-07-08 00:47:05 | DEBUG    | data_provider.efinance_fetcher | backend_dsa\data_provider\efinance_fetcher.py:326 | 设置 User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Ap...
+2026-07-08 00:47:05 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:596 | 随机休眠 2.53 秒...
+2026-07-08 00:47:08 | INFO     | data_provider.efinance_fetcher | backend_dsa\data_provider\efinance_fetcher.py:944 | [MarketStats] component=market_stats provider=EfinanceFetcher api=ef.stock.get_realtime_quotes action=request_start
+2026-07-08 00:47:08 | ERROR    | data_provider.efinance_fetcher | backend_dsa\data_provider\efinance_fetcher.py:967 | [MarketStats] component=market_stats provider=EfinanceFetcher api=ef.stock.get_realtime_quotes action=failed error=Expecting value: line 1 column 1 (char 0)
+2026-07-08 00:47:08 | INFO     | data_provider.base | backend_dsa\data_provider\base.py:2538 | [MarketStats] component=market_stats action=provider_empty purpose=market_review:cn provider=EfinanceFetcher elapsed=2.93s
+2026-07-08 00:47:08 | INFO     | data_provider.base | backend_dsa\data_provider\base.py:2538 | [MarketStats] component=market_stats action=provider_empty purpose=market_review:cn provider=TencentFetcher elapsed=0.00s
+2026-07-08 00:47:08 | DEBUG    | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:418 | 设置 User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36...
+2026-07-08 00:47:08 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:596 | 随机休眠 3.08 秒...
+2026-07-08 00:47:11 | INFO     | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:1768 | [MarketStats] component=market_stats provider=AkshareFetcher api=ak.stock_zh_a_spot_em action=request_start
+2026-07-08 00:47:37 | WARNING  | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:1786 | [MarketStats] component=market_stats provider=AkshareFetcher api=ak.stock_zh_a_spot_em action=failed error=('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')) fallback=ak.stock_zh_a_spot
+2026-07-08 00:47:37 | DEBUG    | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:418 | 设置 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0...
+2026-07-08 00:47:37 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:596 | 随机休眠 4.31 秒...
+2026-07-08 00:47:42 | INFO     | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:1798 | [MarketStats] component=market_stats provider=AkshareFetcher api=ak.stock_zh_a_spot action=request_start
+2026-07-08 00:49:37 | INFO     | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:1804 | [MarketStats] component=market_stats provider=AkshareFetcher api=ak.stock_zh_a_spot action=request_complete elapsed=115.13s
+2026-07-08 00:49:37 | INFO     | data_provider.base | backend_dsa\data_provider\base.py:2530 | [MarketStats] component=market_stats action=provider_success purpose=market_review:cn provider=AkshareFetcher elapsed=149.31s
+2026-07-08 00:49:37 | INFO     | src.market_analyzer | backend_dsa\src\market_analyzer.py:509 | [大盘] component=market_review region=cn action=get_market_stats status=success up=693 down=4796 flat=27 limit_up=34 limit_down=38 amount=25981亿
+2026-07-08 00:49:37 | INFO     | src.market_analyzer | backend_dsa\src\market_analyzer.py:529 | [大盘] component=market_review region=cn action=get_sector_rankings status=start
+2026-07-08 00:49:37 | DEBUG    | data_provider.efinance_fetcher | backend_dsa\data_provider\efinance_fetcher.py:326 | 设置 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0...
+2026-07-08 00:49:37 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:596 | 随机休眠 2.39 秒...
+2026-07-08 00:49:40 | INFO     | data_provider.efinance_fetcher | backend_dsa\data_provider\efinance_fetcher.py:1073 | [API调用] ef.stock.get_realtime_quotes(['行业板块']) 获取板块行情...
+2026-07-08 00:49:40 | ERROR    | data_provider.efinance_fetcher | backend_dsa\data_provider\efinance_fetcher.py:1099 | [efinance] 获取板块排行失败: Expecting value: line 1 column 1 (char 0)
+2026-07-08 00:49:40 | DEBUG    | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:418 | 设置 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWeb...
+2026-07-08 00:49:40 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:596 | 随机休眠 2.65 秒...
+2026-07-08 00:49:43 | INFO     | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:1946 | [API调用] ak.stock_board_industry_name_em() 获取板块排行...
+2026-07-08 00:49:59 | WARNING  | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:1954 | [Akshare] 东财接口获取行业板块排行失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))，尝试新浪接口
+2026-07-08 00:49:59 | DEBUG    | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:418 | 设置 User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36...
+2026-07-08 00:49:59 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:596 | 随机休眠 2.34 秒...
+2026-07-08 00:50:02 | INFO     | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:1961 | [API调用] ak.stock_sector_spot() 获取行业板块排行(新浪)...
+2026-07-08 00:50:03 | INFO     | data_provider.base | backend_dsa\data_provider\base.py:3616 | [AkshareFetcher] 获取板块排行成功
+2026-07-08 00:50:03 | INFO     | src.market_analyzer | backend_dsa\src\market_analyzer.py:537 | [大盘] component=market_review region=cn action=get_sector_rankings status=success top=['水利管理业', '装卸搬运和运输代理业', '社会工作', '计算机、通信和其他电子设备制造业', '货币金融服务'] bottom=['卫生', '医药制造业', '建筑装饰和其他建筑业', '化学纤维制造业', '林业']
+2026-07-08 00:50:03 | INFO     | src.market_analyzer | backend_dsa\src\market_analyzer.py:552 | [大盘] component=market_review region=cn action=get_concept_rankings status=start
+2026-07-08 00:50:03 | DEBUG    | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:418 | 设置 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0...
+2026-07-08 00:50:03 | DEBUG    | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:436 | 补充休眠 0.72 秒
+2026-07-08 00:50:04 | DEBUG    | data_provider.base | backend_dsa\data_provider\base.py:596 | 随机休眠 2.87 秒...
+2026-07-08 00:50:07 | INFO     | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:1981 | [API调用] ak.stock_board_concept_name_em() 获取概念排行...
+2026-07-08 00:50:16 | WARNING  | data_provider.akshare_fetcher | backend_dsa\data_provider\akshare_fetcher.py:2007 | [Akshare] 获取概念排行失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-07-08 00:50:16 | WARNING  | data_provider.base | backend_dsa\data_provider\base.py:3697 | [概念排行] 所有数据源均失败，最终错误: YfinanceFetcher返回空结果
+2026-07-08 00:50:16 | WARNING  | src.market_analyzer | backend_dsa\src\market_analyzer.py:567 | [大盘] component=market_review region=cn action=get_concept_rankings status=empty
+2026-07-08 00:50:16 | INFO     | src.market_analyzer | backend_dsa\src\market_analyzer.py:621 | [大盘] component=market_review region=cn action=search_market_news status=start
+2026-07-08 00:50:16 | INFO     | src.search_service | backend_dsa\src\search_service.py:3619 | 搜索股票新闻: 大盘(market), query='A股 大盘 复盘', 时间范围: 近3天 (profile=short, NEWS_MAX_AGE_DAYS=3, prefer_chinese=True), 目标条数=3, provider请求条数=6
+2026-07-08 00:50:18 | INFO     | src.search_service | backend_dsa\src\search_service.py:1853 | [SearXNG] 已刷新公共实例池，共 20 个候选实例
+2026-07-08 00:50:20 | WARNING  | src.search_service | backend_dsa\src\search_service.py:2084 | [SearXNG] 实例 https://search.rhscz.eu 搜索失败: Too Many Requests
+2026-07-08 00:50:21 | WARNING  | src.search_service | backend_dsa\src\search_service.py:2084 | [SearXNG] 实例 https://searx.tiekoetter.com 搜索失败: Too Many Requests
+2026-07-08 00:50:22 | WARNING  | src.search_service | backend_dsa\src\search_service.py:2084 | [SearXNG] 实例 https://searx.linxx.net 搜索失败: Too Many Requests
+2026-07-08 00:50:22 | WARNING  | src.search_service | backend_dsa\src\search_service.py:3842 | SearXNG 搜索失败: https://search.rhscz.eu: Too Many Requests；https://searx.tiekoetter.com: Too Many Requests；https://searx.linxx.net: Too Many Requests，尝试下一个引擎
+2026-07-08 00:50:22 | INFO     | src.search_service | backend_dsa\src\search_service.py:3619 | 搜索股票新闻: 大盘(market), query='股市 行情 分析', 时间范围: 近3天 (profile=short, NEWS_MAX_AGE_DAYS=3, prefer_chinese=True), 目标条数=3, provider请求条数=6
+2026-07-08 00:50:22 | WARNING  | src.search_service | backend_dsa\src\search_service.py:2084 | [SearXNG] 实例 https://searx.tiekoetter.com 搜索失败: Too Many Requests
+2026-07-08 00:50:22 | WARNING  | src.search_service | backend_dsa\src\search_service.py:2084 | [SearXNG] 实例 https://searx.linxx.net 搜索失败: Too Many Requests
+2026-07-08 00:50:24 | WARNING  | src.search_service | backend_dsa\src\search_service.py:2084 | [SearXNG] 实例 https://searx.rhscz.eu 搜索失败: Too Many Requests
+2026-07-08 00:50:24 | WARNING  | src.search_service | backend_dsa\src\search_service.py:3842 | SearXNG 搜索失败: https://searx.tiekoetter.com: Too Many Requests；https://searx.linxx.net: Too Many Requests；https://searx.rhscz.eu: Too Many Requests，尝试下一个引擎
+2026-07-08 00:50:24 | INFO     | src.search_service | backend_dsa\src\search_service.py:3619 | 搜索股票新闻: 大盘(market), query='A股 市场 热点 板块', 时间范围: 近3天 (profile=short, NEWS_MAX_AGE_DAYS=3, prefer_chinese=True), 目标条数=3, provider请求条数=6
+2026-07-08 00:50:25 | WARNING  | src.search_service | backend_dsa\src\search_service.py:2084 | [SearXNG] 实例 https://searx.linxx.net 搜索失败: Too Many Requests
+2026-07-08 00:50:25 | WARNING  | src.search_service | backend_dsa\src\search_service.py:2084 | [SearXNG] 实例 https://searx.rhscz.eu 搜索失败: Too Many Requests
+2026-07-08 00:50:30 | WARNING  | src.search_service | backend_dsa\src\search_service.py:2084 | [SearXNG] 实例 https://search.bladerunn.in 搜索失败: Too Many Requests
+2026-07-08 00:50:30 | WARNING  | src.search_service | backend_dsa\src\search_service.py:3842 | SearXNG 搜索失败: https://searx.linxx.net: Too Many Requests；https://searx.rhscz.eu: Too Many Requests；https://search.bladerunn.in: Too Many Requests，尝试下一个引擎
+2026-07-08 00:50:30 | INFO     | src.market_analyzer | backend_dsa\src\market_analyzer.py:640 | [大盘] component=market_review region=cn action=search_market_news status=success count=0
+2026-07-08 00:50:30 | INFO     | src.market_analyzer | backend_dsa\src\market_analyzer.py:690 | [大盘] component=market_review region=cn action=generate_review status=start
+2026-07-08 00:50:34 | WARNING  | src.analyzer | backend_dsa\src\analyzer.py:3305 | [LiteLLM] gemini/gemini-3-flash-preview failed: Importing google.generativeai failed, please run 'pip install -q google-generativeai
+2026-07-08 00:50:36 | WARNING  | src.analyzer | backend_dsa\src\analyzer.py:3305 | [LiteLLM] gemini/gemini-3.0-flash failed: Importing google.generativeai failed, please run 'pip install -q google-generativeai
+2026-07-08 00:50:38 | WARNING  | src.analyzer | backend_dsa\src\analyzer.py:3305 | [LiteLLM] gemini/gemini-2.5-flash failed: Importing google.generativeai failed, please run 'pip install -q google-generativeai
+2026-07-08 00:50:38 | ERROR    | src.analyzer | backend_dsa\src\analyzer.py:3350 | [generate_text] LLM call failed: All LLM models failed (tried 3 model(s)). Last error: APIConnectionError: Importing google.generativeai failed, please run 'pip install -q google-generativeai
+2026-07-08 00:50:38 | WARNING  | src.market_analyzer | backend_dsa\src\market_analyzer.py:731 | [大盘] component=market_review region=cn action=generate_review status=fallback_template reason=empty_llm_response
+2026-07-08 00:50:38 | INFO     | src.market_analyzer | backend_dsa\src\market_analyzer.py:1801 | ========== 大盘复盘分析完成 ==========
+2026-07-08 00:50:38 | INFO     | src.notification | backend_dsa\src\notification.py:2724 | 日报已保存到: C:\Users\egree\Learn-lab-web\backend_dsa\reports\market_review_20260708.md
+2026-07-08 00:50:38 | INFO     | src.core.market_review | backend_dsa\src\core\market_review.py:325 | [MarketReview] component=market_review action=save_report trigger_source=cli query_id=cd8d4506f9524f599af9f84a6a0343ee region=cn path=C:\Users\egree\Learn-lab-web\backend_dsa\reports\market_review_20260708.md
+2026-07-08 00:50:38 | INFO     | src.core.market_review | backend_dsa\src\core\market_review.py:854 | 大盘复盘历史记录已保存: query_id=cd8d4506f9524f599af9f84a6a0343ee
+2026-07-08 00:50:38 | INFO     | src.core.market_review | backend_dsa\src\core\market_review.py:407 | [MarketReview] component=market_review action=skip_notification reason=not_configured trigger_source=cli query_id=cd8d4506f9524f599af9f84a6a0343ee region=cn
+2026-07-08 00:50:38 | INFO     | __main__ | backend_dsa\main.py:926 | 
+任务执行完成
+2026-07-08 00:50:38 | INFO     | __main__ | backend_dsa\main.py:975 | 开始自动回测...
+2026-07-08 00:50:38 | INFO     | __main__ | backend_dsa\main.py:983 | 自动回测完成: processed=0 saved=0 completed=0 insufficient=0 errors=0
+2026-07-08 00:50:38 | INFO     | __main__ | backend_dsa\main.py:1514 | 
+程序执行完成
+2026-07-08 00:50:38 | DEBUG    | src.storage | backend_dsa\src\storage.py:1441 | 数据库引擎已清理

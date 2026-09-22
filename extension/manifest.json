@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Google Drive Video Batch Downloader Pro",
+  "version": "1.0",
+  "description": "Tiện ích tải hàng loạt toàn bộ video trong thư mục Google Drive theo đúng tên và thứ tự.",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://drive.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://drive.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tải Video Google Drive"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

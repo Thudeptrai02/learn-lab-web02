@@ -1,0 +1,170 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+const levels = [
+  {
+    id: 'elementary',
+    title: 'Market Leader Elementary',
+    badge: 'Level A1 - A2',
+    color: 'from-teal-500/20 via-emerald-500/10 to-transparent',
+    borderColor: 'border-teal-500/30',
+    tagColor: 'bg-teal-500/10 text-teal-400 border-teal-500/20',
+    desc: 'Dành cho người mới bắt đầu học Tiếng Anh Thương mại. Tập trung vào giao tiếp cơ bản, giới thiệu bản thân, công ty, công việc và sản phẩm.',
+    unitsCount: 12,
+    audioCount: 50,
+    active: true,
+    link: '/english-lab/market-leader/elementary'
+  },
+  {
+    id: 'pre-intermediate',
+    title: 'Market Leader Pre-Intermediate',
+    badge: 'Level A2 - B1',
+    color: 'from-cyan-500/20 via-blue-500/10 to-transparent',
+    borderColor: 'border-cyan-500/30',
+    tagColor: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
+    desc: 'Củng cố nền tảng tiếng Anh doanh nghiệp, đàm phán ngắn, viết email công việc, gọi điện thoại và họp hành cơ bản.',
+    unitsCount: 12,
+    audioCount: 55,
+    active: false,
+    link: '#'
+  },
+  {
+    id: 'intermediate',
+    title: 'Market Leader Intermediate',
+    badge: 'Level B1 - B2',
+    color: 'from-blue-500/20 via-indigo-500/10 to-transparent',
+    borderColor: 'border-blue-500/30',
+    tagColor: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+    desc: 'Phát triển kỹ năng đàm phán, thuyết trình dự án, xử lý khủng hoảng truyền thông, thương lượng và quản lý mối quan hệ đối tác.',
+    unitsCount: 12,
+    audioCount: 60,
+    active: false,
+    link: '#'
+  },
+  {
+    id: 'upper-intermediate',
+    title: 'Market Leader Upper-Intermediate',
+    badge: 'Level B2 - C1',
+    color: 'from-purple-500/20 via-pink-500/10 to-transparent',
+    borderColor: 'border-purple-500/30',
+    tagColor: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
+    desc: 'Mở rộng chiến lược kinh doanh quốc tế, sáp nhập & mua lại (M&A), quản trị nhân sự cao cấp và phân tích thị trường tài chính.',
+    unitsCount: 12,
+    audioCount: 65,
+    active: false,
+    link: '#'
+  },
+  {
+    id: 'advanced',
+    title: 'Market Leader Advanced',
+    badge: 'Level C1 - C2',
+    color: 'from-amber-500/20 via-orange-500/10 to-transparent',
+    borderColor: 'border-amber-500/30',
+    tagColor: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+    desc: 'Cấp độ lãnh đạo cao cấp (Executive). Tối ưu năng lực lãnh đạo, đàm phán chiến lược toàn cầu và điều hành tập đoàn đa quốc gia.',
+    unitsCount: 12,
+    audioCount: 70,
+    active: false,
+    link: '#'
+  }
+];
+---
+
+<Layout title="Market Leader Digital | Tiếng Anh Thương Mại Tương Tác">
+  <main class="w-full min-h-screen bg-neutral-950 text-slate-100 pt-28 pb-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-8">
+        <a href="/english-lab" class="hover:text-teal-300 transition-colors">English Lab</a>
+        <span>/</span>
+        <span class="text-teal-400">Market Leader Digital Courseware</span>
+      </nav>
+
+      <!-- Header Section -->
+      <div class="relative rounded-3xl border border-teal-500/20 bg-gradient-to-r from-teal-950/40 via-neutral-900/80 to-neutral-950 p-8 md:p-12 overflow-hidden mb-16 shadow-2xl">
+        <div class="absolute -right-20 -top-20 w-96 h-96 rounded-full bg-teal-500/10 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-400 text-xs font-bold uppercase tracking-widest mb-6">
+            <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
+            Hệ thống Số hóa Giáo trình Số 1 về Business English
+          </div>
+          <h1 class="text-3xl md:text-5xl font-black text-white tracking-tight leading-tight mb-6">
+            Market Leader <span class="bg-gradient-to-r from-teal-300 to-emerald-400 bg-clip-text text-transparent">Digital Courseware</span>
+          </h1>
+          <p class="text-slate-300 text-base md:text-lg leading-relaxed mb-8">
+            Số hóa toàn bộ sách PDF và File nghe Audio của bộ giáo trình <strong>Market Leader (New Edition)</strong> thành bài học & bài tập tương tác 100% trên Web: tự động chấm điểm, trình phát audio thông minh, lời thoại (transcript) & giải thích chi tiết.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-6 text-sm text-slate-400 border-t border-white/10 pt-6">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
+              <span>50+ Tệp Audio HD</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Bài tập tương tác tự động chấm điểm</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              <span>Trích xuất từ Sách Market Leader Official</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Cards Grid -->
+      <div class="mb-8">
+        <h2 class="text-2xl font-bold text-white mb-2">Chọn cấp độ bài học Market Leader</h2>
+        <p class="text-slate-400 text-sm mb-8">Bắt đầu học với cấp độ Elementary được tích hợp hoàn tất bài tập nghe tương tác.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {levels.map((lvl) => (
+            <div class={`group relative rounded-3xl border ${lvl.borderColor} bg-neutral-900/60 p-6 flex flex-col justify-between transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl ${lvl.active ? 'shadow-[0_0_30px_rgba(13,222,180,0.15)]' : 'opacity-85'}`}>
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-4">
+                  <span class={`px-3 py-1 rounded-full text-xs font-bold border ${lvl.tagColor}`}>
+                    {lvl.badge}
+                  </span>
+                  {lvl.active ? (
+                    <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30 flex items-center gap-1">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                      Sẵn sàng học
+                    </span>
+                  ) : (
+                    <span class="text-xs text-slate-500 font-medium">Đang cập nhật</span>
+                  )}
+                </div>
+
+                <h3 class="text-xl font-bold text-white group-hover:text-teal-300 transition-colors mb-3">
+                  {lvl.title}
+                </h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                  {lvl.desc}
+                </p>
+              </div>
+
+              <div class="border-t border-white/5 pt-4">
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-5">
+                  <span>{lvl.unitsCount} Units học tập</span>
+                  <span>{lvl.audioCount} Tệp Audio nghe</span>
+                </div>
+
+                {lvl.active ? (
+                  <a href={lvl.link} class="w-full py-3 px-4 rounded-xl bg-teal-400 text-neutral-950 font-bold text-center block hover:bg-teal-300 transition-all duration-300 shadow-lg shadow-teal-500/20">
+                    Vào học Cấp độ Elementary →
+                  </a>
+                ) : (
+                  <button disabled class="w-full py-3 px-4 rounded-xl bg-neutral-800 text-slate-500 font-bold text-center cursor-not-allowed">
+                    Sắp ra mắt
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </main>
+</Layout>

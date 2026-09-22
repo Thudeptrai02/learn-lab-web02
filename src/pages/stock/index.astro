@@ -1,0 +1,312 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import fs from 'fs';
+import path from 'path';
+
+let results = null;
+try {
+  const dataPath = path.resolve('./src/data/stock_screener_results.json');
+  const fileContent = fs.readFileSync(dataPath, 'utf-8');
+  results = JSON.parse(fileContent);
+} catch(e) {
+  console.log("No stock data found or error reading JSON:", e.message);
+}
+
+let macroData = null;
+try {
+  const macroPath = path.resolve('./backend_dsa/data/macro_report.json');
+  const macroContent = fs.readFileSync(macroPath, 'utf-8');
+  macroData = JSON.parse(macroContent);
+} catch(e) {
+  console.log("No macro data found:", e.message);
+}
+---
+
+<Layout title="Stock Screener | Minervini Trend Template & RRG">
+  <main class="w-full min-h-screen overflow-hidden bg-neutral-950 pb-20">
+    <section class="pt-32 pb-12">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <h1 class="text-4xl font-black tracking-tight text-white sm:text-5xl">
+          Minervini SEPA <span class="bg-gradient-to-r from-teal-300 to-emerald-400 bg-clip-text text-transparent">Screener</span>
+        </h1>
+        <p class="mt-4 text-slate-400 max-w-2xl mx-auto">
+          Công cụ lọc cổ phiếu tự động dựa trên tiêu chí Trend Template của Mark Minervini và biểu đồ Sức mạnh Tương đối RRG.
+          {results && results.total_scanned && (
+            <span class="block mt-2 text-teal-400 text-sm font-bold bg-teal-500/10 px-3 py-1 rounded-full inline-block border border-teal-500/20">
+              ⚡ Đã quét tổng cộng {results.total_scanned} mã trên toàn thị trường
+            </span>
+          )}
+        </p>
+      </div>
+    </section>
+
+    {macroData && macroData.analysis && (
+      <section class="max-w-7xl mx-auto px-6 mb-8">
+        <div class={`rounded-3xl border ${macroData.analysis.regime === 'Easing' ? 'border-emerald-500/30 bg-emerald-900/20' : 'border-rose-500/30 bg-rose-900/20'} p-6 shadow-2xl relative`}>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+              🌍 Phân Tích Vĩ Mô (Macro Timing)
+            </h2>
+            <span class="text-xs text-slate-400">Cập nhật: {new Date(macroData.updated_at).toLocaleString('vi-VN')}</span>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="bg-neutral-950/50 p-4 rounded-xl border border-white/5">
+              <p class="text-slate-400 text-sm mb-1">DXY (Đô la Index)</p>
+              <p class="text-2xl font-bold text-white">{macroData.data.DXY.current}</p>
+              <p class={`text-xs mt-1 ${macroData.data.DXY.current > macroData.data.DXY.ma200 ? 'text-rose-400' : 'text-emerald-400'}`}>
+                MA200: {macroData.data.DXY.ma200}
+              </p>
+            </div>
+            <div class="bg-neutral-950/50 p-4 rounded-xl border border-white/5">
+              <p class="text-slate-400 text-sm mb-1">Lợi suất Mỹ 10Y</p>
+              <p class="text-2xl font-bold text-white">{macroData.data.US10Y.current}%</p>
+              <p class={`text-xs mt-1 ${macroData.data.US10Y.current > macroData.data.US10Y.ma200 ? 'text-rose-400' : 'text-emerald-400'}`}>
+                MA200: {macroData.data.US10Y.ma200}%
+              </p>
+            </div>
+            <div class="bg-neutral-950/50 p-4 rounded-xl border border-white/5">
+              <p class="text-slate-400 text-sm mb-1">Tỷ giá USD/VND</p>
+              <p class="text-2xl font-bold text-white">{macroData.data.USDVND.current}</p>
+              <p class={`text-xs mt-1 ${macroData.data.USDVND.current > macroData.data.USDVND.ma200 ? 'text-rose-400' : 'text-emerald-400'}`}>
+                MA200: {macroData.data.USDVND.ma200}
+              </p>
+            </div>
+            <div class="bg-neutral-950/50 p-4 rounded-xl border border-white/5 flex flex-col justify-center">
+              <p class="text-slate-400 text-sm mb-1">Chu Kỳ Cổ Phiếu</p>
+              <p class="text-xl font-bold text-amber-400">{macroData.analysis.cycle_phase}</p>
+              <p class={`text-sm font-bold mt-1 ${macroData.analysis.regime === 'Easing' ? 'text-emerald-400' : 'text-rose-400'}`}>
+                {macroData.analysis.regime === 'Easing' ? 'Môi trường: TIỀN RẺ' : 'Môi trường: TIỀN ĐẮT'}
+              </p>
+            </div>
+          </div>
+          
+          <div class="bg-neutral-950/50 p-4 rounded-xl border border-white/5 text-slate-300 text-sm italic">
+            " {macroData.analysis.reasoning} "
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="max-w-7xl mx-auto px-6 mb-12">
+      <div class="rounded-3xl border border-white/10 bg-neutral-900/50 p-6 overflow-hidden shadow-2xl relative">
+        <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">
+          Biểu đồ RRG (Relative Rotation Graph)
+        </h2>
+        <div class="w-full bg-white rounded-xl overflow-hidden aspect-[4/3] md:aspect-video relative">
+          <iframe src="/rrg_chart.html" class="absolute top-0 left-0 w-full h-full border-0"></iframe>
+        </div>
+        <p class="mt-4 text-xs text-slate-500 text-center">Biểu đồ RRG được cập nhật offline qua script Python. Phóng to trình duyệt để xem rõ hơn.</p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6 mb-20" id="watchlist-section">
+      <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+        <h2 class="text-2xl font-bold text-white">Kết quả bộ lọc (Watchlist)</h2>
+        
+        <div class="flex gap-4 w-full md:w-auto">
+          <label class="flex items-center cursor-pointer bg-neutral-900 border border-white/10 rounded-lg px-4 py-2 hover:bg-neutral-800 transition-colors group">
+            <div class="relative">
+              <input type="checkbox" id="strict-filter" class="sr-only">
+              <div class="block bg-slate-800 w-10 h-6 rounded-full transition-colors group-hover:bg-slate-700"></div>
+              <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform duration-200"></div>
+            </div>
+            <div class="ml-3 text-sm font-bold text-white flex items-center gap-2">
+              <span class="text-amber-400">🔥 Siêu Cổ</span>
+              <span class="text-xs text-slate-400 font-normal hidden lg:inline">(VCP Nén + RRG Cải Thiện)</span>
+            </div>
+          </label>
+        
+          <select id="exchange-filter" class="flex-1 bg-neutral-900 border border-white/10 text-white rounded-lg px-4 py-2 focus:ring-2 focus:ring-teal-500 outline-none cursor-pointer">
+            <option value="ALL">Tất cả các sàn</option>
+            <option value="HOSE">HOSE</option>
+            <option value="HNX">HNX</option>
+            <option value="UPCOM">UPCOM</option>
+          </select>
+
+          <select id="status-filter" class="flex-1 bg-neutral-900 border border-white/10 text-white rounded-lg px-4 py-2 focus:ring-2 focus:ring-teal-500 outline-none cursor-pointer">
+            <option value="PASSED">Chỉ hiện mã ĐẠT</option>
+            <option value="ALL">Hiện tất cả (có Data)</option>
+            <option value="FAILED">Chỉ hiện mã TRƯỢT</option>
+          </select>
+        </div>
+      </div>
+      
+      <style>
+        input:checked ~ .dot {
+          transform: translateX(100%);
+          background-color: #fbbf24; /* amber-400 */
+        }
+        input:checked ~ .block {
+          background-color: #78350f; /* amber-900 */
+        }
+      </style>
+
+      {results ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="cards-container">
+          {results.details.map((details: any) => {
+            // Xác định sàn (Mock data tạm thời vì vnstock api chưa trả về exchange)
+            let exchange = "UNKNOWN";
+            if (['FPT', 'HPG', 'SSI', 'VCB', 'VNM', 'VIC', 'VHM'].includes(details.symbol)) exchange = "HOSE";
+            else if (['SHS', 'PVS', 'CEO', 'IDC'].includes(details.symbol)) exchange = "HNX";
+            else if (['BSR', 'VEA', 'QNS', 'MCH'].includes(details.symbol)) exchange = "UPCOM";
+
+            return (
+              <div 
+                class={`stock-card rounded-2xl border p-6 flex flex-col justify-between transition-colors hidden ${details.passed ? 'border-emerald-500/30 bg-emerald-950/20 hover:border-emerald-500/50' : 'border-white/5 bg-neutral-900/30 hover:border-white/10'}`}
+                data-symbol={details.symbol}
+                data-exchange={exchange}
+                data-status={details.passed ? 'PASSED' : 'FAILED'}
+                data-reason={details.reason}
+                data-ideal-vcp={details.is_ideal_vcp ? 'true' : 'false'}
+                data-rrg-quadrant={details.rrg_quadrant || 'UNKNOWN'}
+              >
+                <div class="flex justify-between items-start mb-4">
+                  <div class="flex items-center gap-3">
+                    <h3 class={`text-3xl font-black ${details.passed ? 'text-emerald-400' : 'text-slate-300'}`}>{details.symbol}</h3>
+                    {exchange !== "UNKNOWN" && (
+                      <span class="px-2 py-1 bg-blue-900/30 text-blue-400 border border-blue-800/50 rounded text-[10px] font-bold">
+                        {exchange}
+                      </span>
+                    )}
+                  </div>
+                  <div class="flex flex-col items-end gap-2">
+                    <span class={`px-3 py-1 text-xs font-bold rounded-full border ${details.passed ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-slate-800 text-slate-400 border-slate-700'}`}>
+                      {details.passed ? 'PASSED' : 'FAILED'}
+                    </span>
+                    {details.rrg_quadrant && details.rrg_quadrant !== 'UNKNOWN' && (
+                      <span class={`px-2 py-0.5 text-[10px] font-bold rounded border ${details.rrg_quadrant === 'LEADING' ? 'bg-emerald-900/40 text-emerald-400 border-emerald-700' : details.rrg_quadrant === 'IMPROVING' ? 'bg-blue-900/40 text-blue-400 border-blue-700' : details.rrg_quadrant === 'WEAKENING' ? 'bg-amber-900/40 text-amber-400 border-amber-700' : 'bg-red-900/40 text-red-400 border-red-700'}`} title={`Momentum: ${details.rs_momentum}`}>
+                        RRG: {details.rrg_quadrant}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                
+                <p class="text-slate-300 text-sm leading-relaxed mb-4">{details.reason}</p>
+                
+                {details.fundamental && (
+                  <div class={`mt-4 border-t pt-3 mb-1 ${details.passed ? 'border-emerald-500/20' : 'border-white/10'}`}>
+                    <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold mb-2 block flex justify-between items-center">
+                      Tăng trưởng Cơ bản (CANSLIM)
+                      <span class="text-[9px] bg-slate-800 px-1.5 py-0.5 rounded text-slate-400">{details.fundamental.recent_quarter}</span>
+                    </span>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                      <div class="bg-black/20 p-2 rounded border border-white/5">
+                        <div class="text-slate-500 mb-1">Doanh thu YoY</div>
+                        <div class={`font-bold text-sm ${details.fundamental.rev_growth >= 20 ? 'text-emerald-400' : (details.fundamental.rev_growth > 0 ? 'text-blue-400' : 'text-red-400')}`}>
+                          {details.fundamental.rev_growth !== null ? `${details.fundamental.rev_growth > 0 ? '+' : ''}${details.fundamental.rev_growth}%` : 'N/A'}
+                        </div>
+                      </div>
+                      <div class="bg-black/20 p-2 rounded border border-white/5">
+                        <div class="text-slate-500 mb-1">Lợi nhuận YoY</div>
+                        <div class={`font-bold text-sm ${details.fundamental.profit_growth >= 20 ? 'text-emerald-400' : (details.fundamental.profit_growth > 0 ? 'text-blue-400' : 'text-red-400')}`}>
+                          {details.fundamental.profit_growth !== null ? `${details.fundamental.profit_growth > 0 ? '+' : ''}${details.fundamental.profit_growth}%` : 'N/A'}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                
+                {details.vcp_contractions && details.vcp_contractions.length > 0 && (
+
+                  <div class={`mt-auto border-t pt-4 ${details.passed ? 'border-emerald-500/20' : 'border-white/10'}`}>
+                    <span class="text-[10px] text-slate-500 uppercase tracking-widest font-bold mb-2 block">VCP Contractions</span>
+                    <div class="flex flex-wrap gap-2">
+                      {details.vcp_contractions.map((c: number) => {
+                        let colorClass = "bg-slate-800 text-slate-300 border-slate-700";
+                        if (c <= -20) colorClass = "bg-red-950/30 text-red-400 border-red-900/50";
+                        else if (c <= -10) colorClass = "bg-orange-950/30 text-orange-400 border-orange-900/50";
+                        else if (c < 0) colorClass = "bg-emerald-950/30 text-emerald-400 border-emerald-900/50";
+                        return <span class={`px-2 py-1 text-xs font-bold rounded border ${colorClass}`}>{c}%</span>;
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="p-8 text-center rounded-2xl border border-white/10 bg-neutral-900/50">
+          <p class="text-slate-400">Chưa có dữ liệu. Vui lòng chạy script cập nhật.</p>
+        </div>
+      )}
+
+      <div id="empty-state" class="hidden mt-8 p-12 text-center rounded-2xl border border-white/10 bg-neutral-900/50">
+        <div class="text-5xl mb-4">🔍</div>
+        <h3 class="text-xl font-bold text-white mb-2">Không tìm thấy cổ phiếu nào</h3>
+        <p class="text-slate-400">Không có mã cổ phiếu nào đạt tiêu chí bộ lọc bạn vừa chọn.</p>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const exchangeFilter = document.getElementById('exchange-filter');
+      const statusFilter = document.getElementById('status-filter');
+      const strictFilter = document.getElementById('strict-filter');
+      const cards = document.querySelectorAll('.stock-card');
+      const emptyState = document.getElementById('empty-state');
+
+      function filterCards() {
+        const exchange = exchangeFilter.value;
+        const status = statusFilter.value;
+        const isStrict = strictFilter ? strictFilter.checked : false;
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+          const cardExchange = card.dataset.exchange;
+          const cardStatus = card.dataset.status;
+          const cardReason = card.dataset.reason || '';
+          const isIdealVcp = card.dataset.idealVcp === 'true';
+          const rrgQuadrant = card.dataset.rrgQuadrant;
+          const isNoData = cardReason.includes("Không đủ dữ liệu");
+
+          let show = true;
+          
+          if (status === 'PASSED' && cardStatus !== 'PASSED') show = false;
+          if (status === 'FAILED' && cardStatus !== 'FAILED') show = false;
+          
+          // Bộ lọc khắt khe kép: Yêu cầu VCP chuẩn và RRG Improving/Leading
+          if (isStrict) {
+            if (!isIdealVcp || (rrgQuadrant !== 'IMPROVING' && rrgQuadrant !== 'LEADING')) {
+              show = false;
+            }
+          }
+          
+          // Theo yêu cầu: không hiển thị tất cả rác "Không có dữ liệu" gây loãng UI
+          // Chỉ hiện khi user CỐ Ý chọn "Hiện tất cả" (tùy chọn này cũng đã filter ẩn NoData)
+          if (status === 'ALL' && isNoData) show = false;
+          if (status === 'PASSED' && isNoData) show = false;
+
+          // Lọc theo sàn
+          if (exchange !== 'ALL') {
+            if (cardExchange !== exchange) {
+              show = false;
+            }
+          }
+
+          if (show) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        if (visibleCount === 0 && cards.length > 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+        }
+      }
+
+      if (exchangeFilter && statusFilter) {
+        exchangeFilter.addEventListener('change', filterCards);
+        statusFilter.addEventListener('change', filterCards);
+        if (strictFilter) strictFilter.addEventListener('change', filterCards);
+        filterCards(); // Chạy bộ lọc ban đầu
+      }
+    });
+  </script>
+</Layout>

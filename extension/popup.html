@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      width: 380px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #334155;
+    }
+    .header-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .header-title h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+    .header-title p {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .btn-download {
+      width: 100%;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+    }
+    .btn-download:hover {
+      background: linear-gradient(135deg, #4338ca, #6d28d9);
+      transform: translateY(-1px);
+    }
+    .btn-download:disabled {
+      background: #475569;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+    .progress-section {
+      margin-top: 16px;
+      display: none;
+    }
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+    .log-box {
+      margin-top: 14px;
+      height: 120px;
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 11px;
+      color: #38bdf8;
+      overflow-y: auto;
+      border: 1px solid #334155;
+    }
+    .log-item {
+      margin-bottom: 4px;
+      word-break: break-all;
+    }
+    .log-success { color: #4ade80; }
+    .log-error { color: #f87171; }
+    .log-warn { color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-icon">🎬</div>
+    <div class="header-title">
+      <h2>Drive Batch Downloader Pro</h2>
+      <p>Tải toàn bộ Video theo đúng tên & thứ tự</p>
+    </div>
+  </div>
+
+  <button id="startBtn" class="btn-download">
+    <span>🚀</span> TẢI TẤT CẢ VIDEO TRONG THƯ MỤC NÀY
+  </button>
+
+  <div id="progressSection" class="progress-section">
+    <div class="progress-info">
+      <span id="statusText">Đang quét danh sách video...</span>
+      <span id="percentText">0%</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div id="progressBar" class="progress-bar-fill"></div>
+    </div>
+    <div id="logBox" class="log-box"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
