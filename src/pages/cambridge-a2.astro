@@ -1,0 +1,584 @@
+---
+// src/pages/cambridge-a2.astro
+import Layout from '../layouts/Layout.astro';
+import ketListeningData from '../data/exams/listening/ket_listening_test_01.json';
+import ketReadingData from '../data/exams/reading/ket_reading_test_01.json';
+
+// Pre-filter sample questions from KET Test 1
+const listeningQuestions = ketListeningData.filter(q => q.Part === 1).slice(0, 5);
+const readingQuestions = ketReadingData.filter(q => q.Part === 1).slice(0, 6);
+---
+
+<Layout 
+  title="Luyện thi Cambridge A2 Key (KET) · Listening & Reading | Learn Lab"
+  description="Phòng luyện thi trực tuyến chuyên sâu Cambridge English A2 Key (KET) chuẩn CEFR A2. Giao diện làm bài thi tinh giản, âm thanh chuẩn bản xứ, hình ảnh đề thi và giải thích chi tiết.">
+
+  <!-- Top Progress Bar -->
+  <div class="sticky top-0 z-40 w-full bg-slate-200/80 h-1.5 overflow-hidden">
+    <div id="exam-progress-bar" class="bg-blue-600 h-full transition-all duration-300 w-[20%]"></div>
+  </div>
+
+  <section class="py-6 md:py-10 max-w-7xl mx-auto px-6">
+    
+    <!-- EXAM COMMAND BAR -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-200">
+      
+      <!-- Left: Breadcrumb & Title -->
+      <div class="flex items-center gap-3">
+        <a href="/" class="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-600 hover:text-slate-900 transition-colors" title="Trở về trang chủ">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200/70">Cambridge Assessment</span>
+            <span class="text-xs font-semibold text-slate-400">· A2 Key (KET) Paper 1</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-0.5">
+            Luyện Thi Cambridge English A2 Key
+          </h1>
+        </div>
+      </div>
+
+      <!-- Right: Timer, Skills & Controls -->
+      <div class="flex items-center gap-3">
+        
+        <!-- Skill Tabs -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80" id="skill-switcher">
+          <button class="skill-tab active px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-sm" data-skill="listening">
+            🎧 Nghe hiểu (Listening)
+          </button>
+          <button class="skill-tab px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900" data-skill="reading">
+            📖 Đọc hiểu (Reading)
+          </button>
+        </div>
+
+        <!-- Timer -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm font-mono text-xs font-bold text-slate-700">
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="exam-timer">00:00</span>
+        </div>
+
+        <!-- Question Counter & Score -->
+        <div class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-xs font-bold font-mono text-slate-900">
+          <span id="score-counter" class="text-blue-600">0</span> / <span id="total-answered">0</span> Đúng
+        </div>
+
+        <!-- Reset Button -->
+        <button id="reset-exam-btn" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 transition-colors shadow-sm cursor-pointer" title="Làm lại đề thi">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- MAIN TWO-COLUMN WORKSPACE -->
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- LEFT COLUMN: EXAM MATERIAL / AUDIO / READING PASSAGE (6 cols) -->
+      <div class="lg:col-span-6 space-y-6">
+        
+        <!-- AUDIO PLAYER CARD (Listening Mode) -->
+        <div id="audio-console-card" class="editorial-card p-6 md:p-7 bg-white border border-slate-200/90 shadow-sm">
+          
+          <div class="flex items-center justify-between mb-5 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-800">Băng Ghi Âm Khảo Thí Cambridge</span>
+            </div>
+            
+            <!-- Speed controls -->
+            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs font-mono">
+              <button class="speed-btn px-2 py-0.5 rounded text-[11px] text-slate-500 hover:text-slate-900 cursor-pointer" data-speed="0.85">0.85x</button>
+              <button class="speed-btn active px-2 py-0.5 rounded text-[11px] bg-white font-bold text-slate-900 shadow-sm cursor-pointer" data-speed="1.0">1.0x</button>
+              <button class="speed-btn px-2 py-0.5 rounded text-[11px] text-slate-500 hover:text-slate-900 cursor-pointer" data-speed="1.15">1.15x</button>
+            </div>
+          </div>
+
+          <!-- Main Player Controls -->
+          <div class="flex items-center gap-4">
+            <button id="main-play-btn" class="w-14 h-14 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center shrink-0 shadow-lg shadow-slate-900/10 transition-transform active:scale-95 cursor-pointer">
+              <svg id="play-icon" class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="pause-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+
+            <div class="flex-1">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-500 mb-2">
+                <span id="player-track-name" class="font-bold text-slate-800 truncate">Track 01 · Short Dialogue</span>
+                <span id="player-time-display" class="font-bold text-blue-600">00:00 / 00:00</span>
+              </div>
+
+              <!-- Interactive Timeline Slider -->
+              <input 
+                type="range" 
+                id="audio-scrubber" 
+                min="0" 
+                max="100" 
+                value="0" 
+                class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+              />
+            </div>
+          </div>
+
+          <audio id="audio-engine" preload="auto"></audio>
+
+          <!-- Script Expander Toggle -->
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <button id="toggle-transcript-btn" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>Xem kịch bản thoại (Transcript song ngữ)</span>
+            </button>
+            <span class="text-[11px] text-slate-400 font-mono">Cambridge A2 Audio</span>
+          </div>
+
+          <!-- Transcript Drawer -->
+          <div id="transcript-drawer" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed font-mono">
+            <div class="font-bold text-slate-900 mb-1 uppercase tracking-wider text-[11px]">Kịch bản nghe đối chiếu:</div>
+            <p id="transcript-content" class="whitespace-pre-line"></p>
+          </div>
+
+        </div>
+
+        <!-- IMAGE ILLUSTRATION CARD (Listening & Visual Tasks) -->
+        <div id="image-material-card" class="editorial-card overflow-hidden bg-white border border-slate-200/90 shadow-sm">
+          <div class="p-3.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Tranh Minh Họa Đề Thi</span>
+            <span class="text-[11px] text-slate-400 font-mono">KET Official Artwork</span>
+          </div>
+          <div class="p-6 bg-slate-50/50 flex items-center justify-center min-h-[220px]">
+            <img id="exam-visual-img" src="" alt="Exam Illustration" class="max-h-64 object-contain mx-auto rounded-lg" />
+          </div>
+        </div>
+
+        <!-- READING PASSAGE CARD (Reading Mode) -->
+        <div id="reading-passage-card" class="hidden editorial-card p-6 md:p-8 bg-white border border-slate-200/90 shadow-sm">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200/60" id="passage-style-tag">
+              Thông Báo (Notice)
+            </span>
+            <span class="text-xs font-mono text-slate-400">KET Reading Part 1</span>
+          </div>
+
+          <!-- The authentic notice document styling -->
+          <div class="p-6 rounded-2xl bg-amber-50/20 border-2 border-dashed border-amber-200/80 my-2">
+            <p id="passage-body-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed whitespace-pre-line font-serif"></p>
+          </div>
+
+          <p class="text-xs text-slate-500 mt-4 italic">
+            Đọc kỹ văn bản trên để chọn câu trả lời chính xác nhất cho câu hỏi bên cạnh.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: QUESTION & CHOICES (6 cols) -->
+      <div class="lg:col-span-6 space-y-6">
+        
+        <div class="editorial-card p-6 md:p-8 bg-white border border-slate-200/90 shadow-sm">
+          
+          <!-- Question Header & Tag -->
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400" id="q-index-tag">
+              CÂU HỎI 1 / 5
+            </span>
+            <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200/60" id="part-title-tag">
+              Part 1 · Hội thoại ngắn
+            </span>
+          </div>
+
+          <!-- Guideline -->
+          <p id="q-guideline-text" class="text-xs font-semibold text-slate-500 mb-3">
+            For each question, choose the correct answer.
+          </p>
+
+          <!-- Main Question Prompt -->
+          <h2 id="q-prompt-heading" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug mb-6">
+            Where's the girl going this afternoon?
+          </h2>
+
+          <!-- Interactive Choice Cards Container -->
+          <div class="space-y-3.5 mb-6" id="choices-container">
+            <!-- Dynamically populated choices -->
+          </div>
+
+          <!-- Feedback & Detailed Explanation Box -->
+          <div id="explanation-drawer" class="hidden mt-6 p-5 rounded-2xl border text-sm leading-relaxed transition-all">
+            <div class="flex items-center gap-2 font-bold mb-2 text-sm" id="exp-status-heading">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white" id="exp-status-icon">✓</span>
+              <span id="exp-status-title">Chính xác</span>
+            </div>
+            <div id="exp-body-content" class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2"></div>
+          </div>
+
+          <!-- Question Navigation Controls -->
+          <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between">
+            <button id="prev-question-btn" class="btn-editorial-secondary px-4 py-2.5 text-xs font-bold rounded-xl cursor-pointer flex items-center gap-1.5">
+              <span>&larr;</span>
+              <span>Câu trước</span>
+            </button>
+
+            <!-- Question Palette Dropdown / Indicator -->
+            <div class="flex items-center gap-1.5" id="nav-dots-container">
+              <!-- Dot indicators -->
+            </div>
+
+            <button id="next-question-btn" class="btn-editorial-primary px-5 py-2.5 text-xs font-bold rounded-xl cursor-pointer flex items-center gap-1.5 shadow-md">
+              <span>Câu tiếp</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Exam Strategy Card -->
+        <div class="editorial-card p-5 bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-3">
+          <div class="w-7 h-7 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 font-bold text-sm">💡</div>
+          <div>
+            <strong class="text-slate-900 block font-semibold mb-0.5">Mẹo làm bài Cambridge A2 KET:</strong>
+            <p>Ở phần Nghe Part 1, người nói thường nhắc đến cả 3 lựa chọn (A, B, C) nhưng chỉ có một lựa chọn đúng theo hoàn cảnh câu hỏi. Hãy nghe kỹ từ nối phủ định như <em>"but", "instead", "prefer"</em> để tránh bẫy.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</Layout>
+
+<script define:vars={{ listeningQuestions, readingQuestions }}>
+  const dataBank = {
+    listening: listeningQuestions,
+    reading: readingQuestions
+  };
+
+  let currentSkill = 'listening';
+  let currentIndex = 0;
+  let userAnswers = {}; // key: `skill-index` -> { chosen, isCorrect }
+  let timerSeconds = 0;
+  let timerInterval = null;
+
+  // Audio elements
+  const audio = document.getElementById('audio-engine');
+  const playBtn = document.getElementById('main-play-btn');
+  const playIcon = document.getElementById('play-icon');
+  const pauseIcon = document.getElementById('pause-icon');
+  const scrubber = document.getElementById('audio-scrubber');
+  const timeDisplay = document.getElementById('player-time-display');
+  const trackName = document.getElementById('player-track-name');
+
+  // Timer
+  timerInterval = setInterval(() => {
+    timerSeconds++;
+    const m = Math.floor(timerSeconds / 60);
+    const s = timerSeconds % 60;
+    const format = (n) => (n < 10 ? '0' : '') + n;
+    const timerEl = document.getElementById('exam-timer');
+    if (timerEl) timerEl.textContent = `${format(m)}:${format(s)}`;
+  }, 1000);
+
+  function renderQuestion() {
+    const list = dataBank[currentSkill] || [];
+    const q = list[currentIndex];
+    if (!q) return;
+
+    // Update Progress Bar
+    const percent = Math.round(((currentIndex + 1) / list.length) * 100);
+    document.getElementById('exam-progress-bar').style.width = `${percent}%`;
+
+    // Reset Audio
+    audio.pause();
+    updatePlayState(false);
+
+    // Toggle Left Cards based on skill
+    const audioCard = document.getElementById('audio-console-card');
+    const imageCard = document.getElementById('image-material-card');
+    const readingCard = document.getElementById('reading-passage-card');
+
+    if (currentSkill === 'listening') {
+      audioCard.classList.remove('hidden');
+      readingCard.classList.add('hidden');
+
+      if (q.Audio_Link) {
+        audio.src = q.Audio_Link;
+        trackName.textContent = `Question ${currentIndex + 1} · ${q.Question || 'Audio Track'}`;
+        timeDisplay.textContent = '00:00 / 00:00';
+      }
+
+      if (q.Image_URL) {
+        imageCard.classList.remove('hidden');
+        document.getElementById('exam-visual-img').src = q.Image_URL;
+      } else {
+        imageCard.classList.add('hidden');
+      }
+
+      // Transcript
+      document.getElementById('transcript-content').innerHTML = q.Explanation ? q.Explanation.replace(/<br\/>/g, '\n') : "Không có kịch bản thoại.";
+      document.getElementById('transcript-drawer').classList.add('hidden');
+
+    } else {
+      audioCard.classList.add('hidden');
+      imageCard.classList.add('hidden');
+      readingCard.classList.remove('hidden');
+
+      document.getElementById('passage-style-tag').textContent = q.Style ? `Thể loại: ${q.Style.toUpperCase()}` : "Thông báo / Văn bản ngắn";
+      document.getElementById('passage-body-text').textContent = q.Passage || "Chưa có nội dung văn bản";
+    }
+
+    // Right Column Info
+    document.getElementById('q-index-tag').textContent = `CÂU HỎI ${currentIndex + 1} / ${list.length}`;
+    document.getElementById('part-title-tag').textContent = currentSkill === 'listening' ? 'Part 1 · Hội thoại ngắn' : 'Part 1 · Thông báo & Tin nhắn';
+    document.getElementById('q-guideline-text').textContent = q.Passage || q.Part_Guideline || "For each question, choose the correct answer.";
+    document.getElementById('q-prompt-heading').textContent = q.Question;
+
+    // Render Choices
+    const choicesContainer = document.getElementById('choices-container');
+    choicesContainer.innerHTML = '';
+    const record = userAnswers[`${currentSkill}-${currentIndex}`];
+
+    const choices = [
+      { key: 'A', text: q.Opt_A || "Lựa chọn A" },
+      { key: 'B', text: q.Opt_B || "Lựa chọn B" },
+      { key: 'C', text: q.Opt_C || "Lựa chọn C" }
+    ];
+
+    choices.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = "w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between group cursor-pointer bg-white ";
+
+      let letterStyle = "w-9 h-9 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 transition-colors ";
+      let badgeHtml = '';
+
+      if (record) {
+        if (c.key === q.Answer) {
+          btn.className += "border-emerald-500 bg-emerald-50/60 shadow-sm";
+          letterStyle += "bg-emerald-600 text-white";
+          badgeHtml = '<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-600 text-white">CHÍNH XÁC ✓</span>';
+        } else if (c.key === record.chosen) {
+          btn.className += "border-rose-400 bg-rose-50/50 shadow-sm";
+          letterStyle += "bg-rose-600 text-white";
+          badgeHtml = '<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-600 text-white">CHƯA ĐÚNG ✕</span>';
+        } else {
+          btn.className += "border-slate-200 opacity-60";
+          letterStyle += "bg-slate-100 text-slate-600";
+        }
+      } else {
+        btn.className += "border-slate-200 hover:border-blue-500 hover:bg-blue-50/20";
+        letterStyle += "bg-slate-100 text-slate-700 group-hover:bg-slate-900 group-hover:text-white";
+      }
+
+      btn.innerHTML = `
+        <div class="flex items-center gap-3.5 flex-1 pr-2">
+          <span class="${letterStyle}">${c.key}</span>
+          <span class="font-bold text-slate-900 text-sm md:text-base leading-snug">${c.text}</span>
+        </div>
+        ${badgeHtml}
+      `;
+
+      btn.addEventListener('click', () => {
+        if (!userAnswers[`${currentSkill}-${currentIndex}`]) {
+          const isCorrect = (c.key === q.Answer);
+          userAnswers[`${currentSkill}-${currentIndex}`] = { chosen: c.key, isCorrect };
+          updateScore();
+          renderQuestion();
+        }
+      });
+
+      choicesContainer.appendChild(btn);
+    });
+
+    // Explanation Box
+    const expDrawer = document.getElementById('explanation-drawer');
+    const expHeading = document.getElementById('exp-status-heading');
+    const expIcon = document.getElementById('exp-status-icon');
+    const expTitle = document.getElementById('exp-status-title');
+    const expContent = document.getElementById('exp-body-content');
+
+    if (record) {
+      expDrawer.classList.remove('hidden');
+      if (record.isCorrect) {
+        expDrawer.className = "mt-6 p-5 rounded-2xl border bg-emerald-50/80 border-emerald-200 text-emerald-950 text-sm leading-relaxed";
+        expIcon.className = "w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold";
+        expIcon.textContent = "✓";
+        expTitle.textContent = "Đáp án hoàn toàn chính xác!";
+      } else {
+        expDrawer.className = "mt-6 p-5 rounded-2xl border bg-rose-50/80 border-rose-200 text-rose-950 text-sm leading-relaxed";
+        expIcon.className = "w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs font-bold";
+        expIcon.textContent = "✕";
+        expTitle.textContent = `Chưa đúng! Đáp án đúng là (${q.Answer})`;
+      }
+      expContent.innerHTML = q.Explanation ? q.Explanation.replace(/<br\/>/g, '<br/>') : `Đáp án đúng là ${q.Answer}.`;
+    } else {
+      expDrawer.classList.add('hidden');
+    }
+
+    renderNavDots();
+  }
+
+  function renderNavDots() {
+    const list = dataBank[currentSkill] || [];
+    const container = document.getElementById('nav-dots-container');
+    container.innerHTML = '';
+
+    list.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = "w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center cursor-pointer ";
+      const record = userAnswers[`${currentSkill}-${idx}`];
+
+      if (idx === currentIndex) {
+        dot.className += "bg-slate-900 text-white ring-2 ring-slate-900 ring-offset-1";
+      } else if (record) {
+        dot.className += record.isCorrect ? "bg-emerald-500 text-white" : "bg-rose-500 text-white";
+      } else {
+        dot.className += "bg-slate-100 text-slate-600 hover:bg-slate-200";
+      }
+
+      dot.textContent = (idx + 1).toString();
+      dot.addEventListener('click', () => {
+        currentIndex = idx;
+        renderQuestion();
+      });
+
+      container.appendChild(dot);
+    });
+  }
+
+  function updateScore() {
+    let correct = 0;
+    let total = 0;
+    const list = dataBank[currentSkill] || [];
+    list.forEach((_, idx) => {
+      const r = userAnswers[`${currentSkill}-${idx}`];
+      if (r) {
+        total++;
+        if (r.isCorrect) correct++;
+      }
+    });
+
+    document.getElementById('score-counter').textContent = correct.toString();
+    document.getElementById('total-answered').textContent = total.toString();
+  }
+
+  function updatePlayState(playing) {
+    if (playing) {
+      playIcon?.classList.add('hidden');
+      pauseIcon?.classList.remove('hidden');
+    } else {
+      playIcon?.classList.remove('hidden');
+      pauseIcon?.classList.add('hidden');
+    }
+  }
+
+  // Audio Play Trigger
+  playBtn?.addEventListener('click', () => {
+    if (!audio.src) return;
+    if (audio.paused) {
+      audio.play().then(() => updatePlayState(true)).catch(() => updatePlayState(true));
+    } else {
+      audio.pause();
+      updatePlayState(false);
+    }
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    const cur = Math.floor(audio.currentTime);
+    const dur = Math.floor(audio.duration) || 0;
+    const format = (s) => `00:${s < 10 ? '0' : ''}${s}`;
+    timeDisplay.textContent = `${format(cur)} / ${format(dur)}`;
+    if (dur > 0) {
+      scrubber.value = Math.floor((cur / dur) * 100).toString();
+    }
+  });
+
+  audio.addEventListener('ended', () => {
+    updatePlayState(false);
+    scrubber.value = "100";
+  });
+
+  scrubber?.addEventListener('input', () => {
+    if (audio.duration) {
+      audio.currentTime = (parseInt(scrubber.value) / 100) * audio.duration;
+    }
+  });
+
+  // Speed controls
+  document.querySelectorAll('.speed-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.speed-btn').forEach(b => {
+        b.classList.remove('bg-white', 'font-bold', 'text-slate-900', 'shadow-sm');
+        b.classList.add('text-slate-500');
+      });
+      btn.classList.add('bg-white', 'font-bold', 'text-slate-900', 'shadow-sm');
+      btn.classList.remove('text-slate-500');
+      const speed = parseFloat(btn.getAttribute('data-speed') || '1.0');
+      audio.playbackRate = speed;
+    });
+  });
+
+  // Transcript Toggle
+  document.getElementById('toggle-transcript-btn')?.addEventListener('click', () => {
+    const drawer = document.getElementById('transcript-drawer');
+    drawer.classList.toggle('hidden');
+  });
+
+  // Skill Switcher
+  document.querySelectorAll('.skill-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.skill-tab').forEach(t => {
+        t.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        t.classList.add('text-slate-600');
+      });
+      tab.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+      tab.classList.remove('text-slate-600');
+
+      currentSkill = tab.getAttribute('data-skill') || 'listening';
+      currentIndex = 0;
+      updateScore();
+      renderQuestion();
+    });
+  });
+
+  // Next / Prev Questions
+  document.getElementById('prev-question-btn')?.addEventListener('click', () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('next-question-btn')?.addEventListener('click', () => {
+    const list = dataBank[currentSkill] || [];
+    if (currentIndex < list.length - 1) {
+      currentIndex++;
+      renderQuestion();
+    }
+  });
+
+  // Reset Button
+  document.getElementById('reset-exam-btn')?.addEventListener('click', () => {
+    if (confirm('Làm lại bài thi Cambridge A2 từ đầu?')) {
+      userAnswers = {};
+      currentIndex = 0;
+      timerSeconds = 0;
+      updateScore();
+      renderQuestion();
+    }
+  });
+
+  // Keyboard shortcut listener (Press A, B, C for quick choice)
+  document.addEventListener('keydown', (e) => {
+    const key = e.key.toUpperCase();
+    if (['A', 'B', 'C'].includes(key)) {
+      const btns = document.querySelectorAll('#choices-container button');
+      if (key === 'A' && btns[0]) btns[0].click();
+      if (key === 'B' && btns[1]) btns[1].click();
+      if (key === 'C' && btns[2]) btns[2].click();
+    }
+    if (e.key === 'ArrowRight') document.getElementById('next-question-btn')?.click();
+    if (e.key === 'ArrowLeft') document.getElementById('prev-question-btn')?.click();
+  });
+
+  // Init
+  renderQuestion();
+</script>

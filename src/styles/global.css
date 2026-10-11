@@ -1,107 +1,89 @@
 @import "tailwindcss";
 
 @theme {
-  /* Thương hiệu Learn Lab — single accent (Teal phát sáng nhẹ nhàng) */
-  --color-learnlab-50: #e6fffa;
-  --color-learnlab-100: #b2f5ea;
-  --color-learnlab-500: #0ddeb4;
-  --color-learnlab-600: #0bbd99;
-  --color-learnlab-700: #089c7d;
-  --color-learnlab-900: #044d3e;
-
-  /* Nền tối sâu và chữ sáng */
-  --color-surface: #040407;
-  --color-text-main: #f8fafc;
-  --color-text-muted: #94a3b8;
-
-  /* Bóng đổ mờ phát sáng dịu nhẹ */
-  --shadow-soft: 0 4px 24px -2px rgba(0, 0, 0, 0.6);
-  --shadow-float: 0 10px 40px -4px rgba(13, 222, 180, 0.05);
-
-  --font-sans: 'Outfit', system-ui, sans-serif;
+  --color-brand-primary: #0F172A;
+  --color-brand-accent: #2563EB;
+  --color-brand-emerald: #059669;
+  
+  --color-paper: #FAFAFA;
+  --color-card: #FFFFFF;
+  --color-border-subtle: #E2E8F0;
+  
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 @layer base {
   body {
-    background-color: var(--color-surface);
-    color: var(--color-text-main);
+    background-color: #FAFAFA;
+    color: #0F172A;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4 {
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
   p {
     text-wrap: pretty;
   }
-
-  ::selection {
-    background-color: rgba(13, 222, 180, 0.3);
-    color: #ffffff;
-  }
 }
 
 @layer components {
-  /* Double Bezel (Doppelrand) cho khung giao diện cao cấp */
-  .double-bezel {
-    position: relative;
-    padding: 6px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.04);
-    border-radius: 24px;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.02);
-    transition: all 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+  /* Crisp Editorial Card */
+  .editorial-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.03);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .double-bezel-inner {
-    background: rgba(12, 12, 18, 0.7);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.02);
-    border-radius: 18px;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  .editorial-card:hover {
+    border-color: rgba(203, 213, 225, 1);
+    box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.04), 0 16px 32px -6px rgba(15, 23, 42, 0.06);
+    transform: translateY(-2px);
   }
 
-  /* Glassmorphism card */
-  .glass-card {
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.02), 0 8px 32px 0 rgba(0, 0, 0, 0.4);
-    transition: all 0.7s cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
-  /* Button Premium */
-  .btn-premium {
+  /* Tactile Pill Button */
+  .btn-editorial-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    border-radius: 9999px;
-    font-weight: 700;
-    transition: all 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+    background: #0F172A;
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   }
-  
-  .btn-premium:active {
-    scale: 0.97;
-  }
-}
 
-@layer utilities {
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+  .btn-editorial-primary:hover {
+    background: #1E293B;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
   }
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
+
+  .btn-editorial-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    color: #0F172A;
+    font-weight: 600;
+    border: 1px solid #E2E8F0;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-  }
-  .custom-scrollbar:hover::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
+
+  .btn-editorial-secondary:hover {
+    background: #F8FAFC;
+    border-color: #CBD5E1;
+    transform: translateY(-1px);
   }
 }

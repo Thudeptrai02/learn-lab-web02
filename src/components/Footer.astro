@@ -1,38 +1,57 @@
-<footer class="border-t border-slate-200 bg-white">
-  <div class="mx-auto grid max-w-6xl gap-10 px-6 py-16 sm:px-6 lg:grid-cols-4 lg:px-8">
-    <div class="lg:col-span-2">
-      <a href="/" class="text-2xl font-black tracking-tight text-slate-900">
-        Learn<span class="text-teal-600">Lab</span>
-      </a>
-      <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-500">
-        Khong gian hoc tieng Anh gon gang, thuc te va de quay lai moi ngay voi flashcard, dictation va tai lieu co chon loc.
-      </p>
+---
+// src/components/Footer.astro
+---
+<footer class="border-t border-slate-200/80 bg-white text-slate-600 mt-20">
+  <div class="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+      
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-7 h-7 rounded-md bg-slate-900 text-white flex items-center justify-center font-black text-xs">
+            L
+          </div>
+          <span class="text-xl font-bold tracking-tight text-slate-900">LearnLab<span class="text-blue-600">.</span></span>
+        </div>
+        <p class="max-w-md text-sm leading-relaxed text-slate-500">
+          Nền tảng công nghệ khảo thí ngôn ngữ và số hóa âm thanh đề thi chuẩn quốc tế. Tối ưu hóa việc luyện nghe và sản xuất bài thi cho học viên, giáo viên và các trung tâm đào tạo xuất khẩu lao động &amp; du học.
+        </p>
+        <div class="mt-6 flex items-center gap-3 text-xs text-slate-400 font-mono">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-sans font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            Acoustic AI Engine Active
+          </span>
+          <span>v2.4 Editorial Edition</span>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4">Chứng chỉ tiếng Anh</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="/toeic" class="hover:text-slate-950 transition-colors">TOEIC Listening &amp; Reading (ETS)</a></li>
+          <li><a href="/cambridge-a2" class="hover:text-slate-950 transition-colors">Cambridge A2 Key / KET (Schools)</a></li>
+          <li><a href="/#exam-terminal" class="hover:text-slate-950 transition-colors">Phòng thi trắc nghiệm tương tác</a></li>
+          <li><a href="/#exam-catalog" class="hover:text-slate-950 transition-colors">Kho đề &amp; Bản in chuẩn hóa</a></li>
+          <li><span class="text-slate-400 text-xs italic">Speaking &amp; Writing (Sắp ra mắt)</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4">Học tập &amp; Hợp tác</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="/toeic" class="hover:text-slate-950 transition-colors">Luyện đề TOEIC trọn gói</a></li>
+          <li><a href="/cambridge-a2" class="hover:text-slate-950 transition-colors">Luyện đề Cambridge A2</a></li>
+          <li><a href="/zen-mode" class="hover:text-slate-950 transition-colors">Chế độ tập trung Zen Mode</a></li>
+          <li><a href="/#b2b-solution" class="hover:text-slate-950 transition-colors">Dành cho Trung tâm Anh ngữ</a></li>
+        </ul>
+      </div>
+
     </div>
 
-    <div>
-      <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Kham pha</h3>
-      <ul class="mt-5 space-y-3 text-sm text-slate-600">
-        <li><a href="/" class="transition hover:text-teal-600">Trang chu</a></li>
-        <li><a href="/english-lab" class="transition hover:text-teal-600">English Lab</a></li>
-        <li><a href="/blog" class="transition hover:text-teal-600">Blog</a></li>
-      </ul>
-    </div>
-
-    <div>
-      <h3 class="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Tai nguyen</h3>
-      <ul class="mt-5 space-y-3 text-sm text-slate-600">
-        <li><a href="/free-resources" class="transition hover:text-teal-600">Tai lieu free</a></li>
-        <li><a href="/courses" class="transition hover:text-teal-600">Khoa hoc</a></li>
-        <li><a href="/english-lab/toeic" class="transition hover:text-teal-600">TOEIC</a></li>
-        <li><a href="/english-lab/ielts" class="transition hover:text-teal-600">IELTS</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="border-t border-slate-100">
-    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-5 text-sm text-slate-400 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-      <p>&copy; 2026 Learn Lab. All rights reserved.</p>
-      <p>Built with Astro &amp; Tailwind CSS.</p>
+    <div class="mt-12 pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+      <p>&copy; 2026 Learn Lab English Assessment. Bản quyền thuộc về Learn Lab.</p>
+      <div class="flex items-center gap-6">
+        <span>Tiêu chuẩn khảo thí quốc tế: ETS TOEIC &amp; Cambridge Assessment English</span>
+      </div>
     </div>
   </div>
 </footer>

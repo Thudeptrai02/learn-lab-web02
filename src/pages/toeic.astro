@@ -1,0 +1,584 @@
+---
+// src/pages/toeic.astro
+import Layout from '../layouts/Layout.astro';
+import toeicData from '../data/Toeic_Test_Super_Clean_200.json';
+
+// Pre-filter sample questions from each core part
+const part1Questions = toeicData.filter(q => q.part === 1).slice(0, 6);
+const part2Questions = toeicData.filter(q => q.part === 2).slice(0, 8);
+const part5Questions = toeicData.filter(q => q.part === 5).slice(0, 10);
+---
+
+<Layout 
+  title="Luyện thi TOEIC (Listening & Reading) | Learn Lab"
+  description="Phòng luyện thi trực tuyến chuyên sâu ETS TOEIC định dạng Listening (Part 1, 2) và Reading (Part 5). Tích hợp audio chuẩn bản xứ, hình ảnh đề thi và giải thích ngữ pháp chi tiết.">
+
+  <!-- Top Progress Bar -->
+  <div class="sticky top-0 z-40 w-full bg-slate-200/80 h-1.5 overflow-hidden">
+    <div id="toeic-progress-bar" class="bg-blue-600 h-full transition-all duration-300 w-[15%]"></div>
+  </div>
+
+  <section class="py-6 md:py-10 max-w-7xl mx-auto px-6">
+    
+    <!-- EXAM COMMAND BAR -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-200">
+      
+      <!-- Left: Breadcrumb & Title -->
+      <div class="flex items-center gap-3">
+        <a href="/" class="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-600 hover:text-slate-900 transition-colors" title="Trở về trang chủ">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200/70">ETS Official Exam</span>
+            <span class="text-xs font-semibold text-slate-400">· YBM Test 1</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-0.5">
+            Luyện Thi ETS TOEIC Listening &amp; Reading
+          </h1>
+        </div>
+      </div>
+
+      <!-- Right: Part Selector, Timer & Score -->
+      <div class="flex items-center gap-3">
+        
+        <!-- Part Tabs -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80" id="toeic-part-tabs">
+          <button class="toeic-part-btn active px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-sm" data-part="1">
+            Part 1 · Tranh
+          </button>
+          <button class="toeic-part-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900" data-part="2">
+            Part 2 · Hỏi đáp
+          </button>
+          <button class="toeic-part-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900" data-part="5">
+            Part 5 · Điền câu
+          </button>
+        </div>
+
+        <!-- Timer -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm font-mono text-xs font-bold text-slate-700">
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="toeic-timer">00:00</span>
+        </div>
+
+        <!-- Score Counter -->
+        <div class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-xs font-bold font-mono text-slate-900">
+          <span id="t-score-counter" class="text-blue-600">0</span> / <span id="t-total-answered">0</span> Đúng
+        </div>
+
+        <!-- Reset Button -->
+        <button id="reset-toeic-btn" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 transition-colors shadow-sm cursor-pointer" title="Làm lại bài">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- MAIN TWO-COLUMN WORKSPACE -->
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- LEFT COLUMN: AUDIO / PHOTO / PASSAGE (6 cols) -->
+      <div class="lg:col-span-6 space-y-6">
+        
+        <!-- AUDIO PLAYER CARD (Listening Parts) -->
+        <div id="toeic-audio-card" class="editorial-card p-6 md:p-7 bg-white border border-slate-200/90 shadow-sm">
+          
+          <div class="flex items-center justify-between mb-5 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-800">Âm Thanh Băng Ghi Âm ETS</span>
+            </div>
+            
+            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs font-mono">
+              <button class="t-speed px-2 py-0.5 rounded text-[11px] text-slate-500 hover:text-slate-900 cursor-pointer" data-speed="0.85">0.85x</button>
+              <button class="t-speed active px-2 py-0.5 rounded text-[11px] bg-white font-bold text-slate-900 shadow-sm cursor-pointer" data-speed="1.0">1.0x</button>
+              <button class="t-speed px-2 py-0.5 rounded text-[11px] text-slate-500 hover:text-slate-900 cursor-pointer" data-speed="1.15">1.15x</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <button id="toeic-play-btn" class="w-14 h-14 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shrink-0 shadow-lg shadow-blue-600/20 transition-transform active:scale-95 cursor-pointer">
+              <svg id="t-play-icon" class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="t-pause-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+
+            <div class="flex-1">
+              <div class="flex items-center justify-between text-xs font-mono text-slate-500 mb-2">
+                <span id="t-track-label" class="font-bold text-slate-800 truncate">Question 01 · Photograph</span>
+                <span id="t-time-display" class="font-bold text-blue-600">00:00 / 00:00</span>
+              </div>
+
+              <input 
+                type="range" 
+                id="t-scrubber" 
+                min="0" 
+                max="100" 
+                value="0" 
+                class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+              />
+            </div>
+          </div>
+
+          <audio id="t-audio-engine" preload="auto"></audio>
+
+          <!-- Transcript Drawer Toggle -->
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <button id="toggle-t-script-btn" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>Xem kịch bản nghe (Transcript &amp; Dịch nghĩa)</span>
+            </button>
+            <span class="text-[11px] text-slate-400 font-mono">TOEIC Master LC</span>
+          </div>
+
+          <div id="t-transcript-drawer" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed font-mono">
+            <div class="font-bold text-slate-900 mb-1 uppercase tracking-wider text-[11px]">Kịch bản thoại đối chiếu:</div>
+            <p id="t-transcript-body" class="whitespace-pre-line"></p>
+          </div>
+
+        </div>
+
+        <!-- PART 1 PHOTOGRAPH CARD -->
+        <div id="toeic-photo-card" class="editorial-card overflow-hidden bg-white border border-slate-200/90 shadow-sm">
+          <div class="p-3.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Hình Ảnh Đề Thi Part 1</span>
+            <span class="text-[11px] text-slate-400 font-mono">YBM ETS Official</span>
+          </div>
+          <div class="p-6 bg-slate-50/50 flex items-center justify-center min-h-[240px]">
+            <img id="toeic-photo-img" src="" alt="TOEIC Question Illustration" class="max-h-64 object-contain mx-auto rounded-lg" />
+          </div>
+        </div>
+
+        <!-- PART 5 GRAMMAR REFERENCE CARD -->
+        <div id="toeic-grammar-card" class="hidden editorial-card p-6 md:p-8 bg-white border border-slate-200/90 shadow-sm">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200/60">
+              Chuyên Đề Part 5
+            </span>
+            <span class="text-xs font-mono text-slate-400">Incomplete Sentences</span>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-blue-50/30 border border-blue-100 my-2">
+            <h3 class="text-sm font-bold text-slate-900 mb-2">Quy tắc trọng tâm Part 5:</h3>
+            <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>Xác định thành phần còn thiếu trong câu: Chủ ngữ (S), Động từ chính (V), Tân ngữ (O) hay Bổ ngữ (C).</li>
+              <li>Sau giới từ (of, in, at, with, about...) luôn là Danh từ (Noun) hoặc V-ing.</li>
+              <li>Phân biệt từ loại (Danh từ, Động từ, Tính từ, Trạng từ) dựa vào các đuôi đặc trưng (-tion, -ly, -ive, -able).</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: QUESTION & OPTIONS (6 cols) -->
+      <div class="lg:col-span-6 space-y-6">
+        
+        <div class="editorial-card p-6 md:p-8 bg-white border border-slate-200/90 shadow-sm">
+          
+          <!-- Header Tag -->
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400" id="t-q-index-tag">
+              CÂU HỎI 1 / 6
+            </span>
+            <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200/60" id="t-part-badge">
+              Part 1 · Miêu tả tranh
+            </span>
+          </div>
+
+          <!-- Prompt Heading -->
+          <div class="mb-6">
+            <p id="t-q-sub" class="text-xs font-semibold text-slate-500 mb-2">
+              Look at the picture and choose the statement that best describes what you see.
+            </p>
+            <h2 id="t-q-heading" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
+              Question Prompt
+            </h2>
+          </div>
+
+          <!-- Choices Container -->
+          <div class="space-y-3.5 mb-6" id="toeic-choices-container">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Explanation Box -->
+          <div id="toeic-exp-drawer" class="hidden mt-6 p-5 rounded-2xl border text-sm leading-relaxed transition-all">
+            <div class="flex items-center gap-2 font-bold mb-2 text-sm" id="t-exp-header">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white" id="t-exp-icon">✓</span>
+              <span id="t-exp-title">Chính xác</span>
+            </div>
+            <div id="t-exp-body" class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2"></div>
+          </div>
+
+          <!-- Navigation Footer -->
+          <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between">
+            <button id="t-prev-btn" class="btn-editorial-secondary px-4 py-2.5 text-xs font-bold rounded-xl cursor-pointer flex items-center gap-1.5">
+              <span>&larr;</span>
+              <span>Câu trước</span>
+            </button>
+
+            <!-- Dot Indicators -->
+            <div class="flex items-center gap-1.5 flex-wrap" id="t-dots-container">
+              <!-- Dots -->
+            </div>
+
+            <button id="t-next-btn" class="btn-editorial-primary px-5 py-2.5 text-xs font-bold rounded-xl cursor-pointer flex items-center gap-1.5 shadow-md">
+              <span>Câu tiếp</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Quick Advice -->
+        <div class="editorial-card p-5 bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-3">
+          <div class="w-7 h-7 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 font-bold text-sm">🎯</div>
+          <div>
+            <strong class="text-slate-900 block font-semibold mb-0.5">Kinh nghiệm phân bổ thời gian TOEIC:</strong>
+            <p>Ở phần Reading, hãy dành tối đa <strong>30 giây</strong> cho mỗi câu Part 5 để giữ lại ít nhất 50 phút cho các bài đọc dài Part 7.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</Layout>
+
+<script define:vars={{ part1Questions, part2Questions, part5Questions }}>
+  const dataBank = {
+    1: part1Questions,
+    2: part2Questions,
+    5: part5Questions
+  };
+
+  let currentPart = 1;
+  let currentIndex = 0;
+  let userAnswers = {};
+  let timerSeconds = 0;
+  let timerInterval = null;
+
+  // Audio elements
+  const audio = document.getElementById('t-audio-engine');
+  const playBtn = document.getElementById('toeic-play-btn');
+  const playIcon = document.getElementById('t-play-icon');
+  const pauseIcon = document.getElementById('t-pause-icon');
+  const scrubber = document.getElementById('t-scrubber');
+  const timeDisplay = document.getElementById('t-time-display');
+  const trackLabel = document.getElementById('t-track-label');
+
+  // Timer
+  timerInterval = setInterval(() => {
+    timerSeconds++;
+    const m = Math.floor(timerSeconds / 60);
+    const s = timerSeconds % 60;
+    const format = (n) => (n < 10 ? '0' : '') + n;
+    const timerEl = document.getElementById('toeic-timer');
+    if (timerEl) timerEl.textContent = `${format(m)}:${format(s)}`;
+  }, 1000);
+
+  function renderQuestion() {
+    const list = dataBank[currentPart] || [];
+    const q = list[currentIndex];
+    if (!q) return;
+
+    // Progress Bar
+    const percent = Math.round(((currentIndex + 1) / list.length) * 100);
+    document.getElementById('toeic-progress-bar').style.width = `${percent}%`;
+
+    // Reset Audio
+    audio.pause();
+    updatePlayState(false);
+
+    // Toggle Left Panels
+    const audioCard = document.getElementById('toeic-audio-card');
+    const photoCard = document.getElementById('toeic-photo-card');
+    const grammarCard = document.getElementById('toeic-grammar-card');
+
+    if (currentPart === 1 || currentPart === 2) {
+      audioCard.classList.remove('hidden');
+      grammarCard.classList.add('hidden');
+
+      if (q.audio) {
+        audio.src = q.audio;
+        trackLabel.textContent = `Part ${currentPart} · Question ${currentIndex + 1}`;
+        timeDisplay.textContent = '00:00 / 00:00';
+      }
+
+      if (currentPart === 1 && q.image) {
+        photoCard.classList.remove('hidden');
+        document.getElementById('toeic-photo-img').src = q.image;
+      } else {
+        photoCard.classList.add('hidden');
+      }
+
+      // Transcript
+      document.getElementById('t-transcript-body').textContent = q.transcript || "Không có kịch bản thoại.";
+      document.getElementById('t-transcript-drawer').classList.add('hidden');
+
+    } else {
+      audioCard.classList.add('hidden');
+      photoCard.classList.add('hidden');
+      grammarCard.classList.remove('hidden');
+    }
+
+    // Right Column Information
+    document.getElementById('t-q-index-tag').textContent = `CÂU HỎI ${currentIndex + 1} / ${list.length}`;
+    document.getElementById('t-part-badge').textContent = currentPart === 1 ? 'Part 1 · Miêu tả tranh' : (currentPart === 2 ? 'Part 2 · Hỏi & Đáp' : 'Part 5 · Điền câu');
+
+    if (currentPart === 1) {
+      document.getElementById('t-q-sub').textContent = "Look at the picture and choose the statement that best describes what you see.";
+      document.getElementById('t-q-heading').textContent = "Nghe 4 phương án miêu tả và chọn câu trả lời đúng nhất:";
+    } else if (currentPart === 2) {
+      document.getElementById('t-q-sub').textContent = "Listen to the question and choose the best response.";
+      document.getElementById('t-q-heading').textContent = "Nghe câu hỏi và chọn câu phản hồi phù hợp nhất:";
+    } else {
+      document.getElementById('t-q-sub').textContent = "Choose the word or phrase that best completes the sentence.";
+      document.getElementById('t-q-heading').textContent = q.question;
+    }
+
+    // Render Choices
+    const choicesContainer = document.getElementById('toeic-choices-container');
+    choicesContainer.innerHTML = '';
+    const record = userAnswers[`${currentPart}-${currentIndex}`];
+
+    Object.keys(q.options).forEach(key => {
+      const optVal = q.options[key];
+      if (!optVal) return;
+
+      const btn = document.createElement('button');
+      btn.className = "w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between group cursor-pointer bg-white ";
+
+      let letterStyle = "w-9 h-9 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 transition-colors ";
+      let badgeHtml = '';
+
+      if (record) {
+        if (key === q.correctAnswer) {
+          btn.className += "border-emerald-500 bg-emerald-50/60 shadow-sm";
+          letterStyle += "bg-emerald-600 text-white";
+          badgeHtml = '<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-600 text-white">CHÍNH XÁC ✓</span>';
+        } else if (key === record.chosen) {
+          btn.className += "border-rose-400 bg-rose-50/50 shadow-sm";
+          letterStyle += "bg-rose-600 text-white";
+          badgeHtml = '<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-600 text-white">CHƯA ĐÚNG ✕</span>';
+        } else {
+          btn.className += "border-slate-200 opacity-60";
+          letterStyle += "bg-slate-100 text-slate-600";
+        }
+      } else {
+        btn.className += "border-slate-200 hover:border-blue-500 hover:bg-blue-50/20";
+        letterStyle += "bg-slate-100 text-slate-700 group-hover:bg-slate-900 group-hover:text-white";
+      }
+
+      btn.innerHTML = `
+        <div class="flex items-center gap-3.5 flex-1 pr-2">
+          <span class="${letterStyle}">${key}</span>
+          <span class="font-bold text-slate-900 text-sm md:text-base leading-snug">${optVal}</span>
+        </div>
+        ${badgeHtml}
+      `;
+
+      btn.addEventListener('click', () => {
+        if (!userAnswers[`${currentPart}-${currentIndex}`]) {
+          const isCorrect = (key === q.correctAnswer);
+          userAnswers[`${currentPart}-${currentIndex}`] = { chosen: key, isCorrect };
+          updateScore();
+          renderQuestion();
+        }
+      });
+
+      choicesContainer.appendChild(btn);
+    });
+
+    // Explanation Box
+    const expDrawer = document.getElementById('toeic-exp-drawer');
+    const expIcon = document.getElementById('t-exp-icon');
+    const expTitle = document.getElementById('t-exp-title');
+    const expContent = document.getElementById('t-exp-body');
+
+    if (record) {
+      expDrawer.classList.remove('hidden');
+      if (record.isCorrect) {
+        expDrawer.className = "mt-6 p-5 rounded-2xl border bg-emerald-50/80 border-emerald-200 text-emerald-950 text-sm leading-relaxed";
+        expIcon.className = "w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold";
+        expIcon.textContent = "✓";
+        expTitle.textContent = "Đáp án hoàn toàn chính xác!";
+      } else {
+        expDrawer.className = "mt-6 p-5 rounded-2xl border bg-rose-50/80 border-rose-200 text-rose-950 text-sm leading-relaxed";
+        expIcon.className = "w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs font-bold";
+        expIcon.textContent = "✕";
+        expTitle.textContent = `Chưa đúng! Đáp án đúng là (${q.correctAnswer})`;
+      }
+      expContent.innerHTML = q.explanationHtml || `Đáp án đúng là ${q.correctAnswer}.`;
+    } else {
+      expDrawer.classList.add('hidden');
+    }
+
+    renderNavDots();
+  }
+
+  function renderNavDots() {
+    const list = dataBank[currentPart] || [];
+    const container = document.getElementById('t-dots-container');
+    container.innerHTML = '';
+
+    list.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = "w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center cursor-pointer ";
+      const record = userAnswers[`${currentPart}-${idx}`];
+
+      if (idx === currentIndex) {
+        dot.className += "bg-slate-900 text-white ring-2 ring-slate-900 ring-offset-1";
+      } else if (record) {
+        dot.className += record.isCorrect ? "bg-emerald-500 text-white" : "bg-rose-500 text-white";
+      } else {
+        dot.className += "bg-slate-100 text-slate-600 hover:bg-slate-200";
+      }
+
+      dot.textContent = (idx + 1).toString();
+      dot.addEventListener('click', () => {
+        currentIndex = idx;
+        renderQuestion();
+      });
+
+      container.appendChild(dot);
+    });
+  }
+
+  function updateScore() {
+    let correct = 0;
+    let total = 0;
+    const list = dataBank[currentPart] || [];
+    list.forEach((_, idx) => {
+      const r = userAnswers[`${currentPart}-${idx}`];
+      if (r) {
+        total++;
+        if (r.isCorrect) correct++;
+      }
+    });
+
+    document.getElementById('t-score-counter').textContent = correct.toString();
+    document.getElementById('t-total-answered').textContent = total.toString();
+  }
+
+  function updatePlayState(playing) {
+    if (playing) {
+      playIcon?.classList.add('hidden');
+      pauseIcon?.classList.remove('hidden');
+    } else {
+      playIcon?.classList.remove('hidden');
+      pauseIcon?.classList.add('hidden');
+    }
+  }
+
+  playBtn?.addEventListener('click', () => {
+    if (!audio.src) return;
+    if (audio.paused) {
+      audio.play().then(() => updatePlayState(true)).catch(() => updatePlayState(true));
+    } else {
+      audio.pause();
+      updatePlayState(false);
+    }
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    const cur = Math.floor(audio.currentTime);
+    const dur = Math.floor(audio.duration) || 0;
+    const format = (s) => `00:${s < 10 ? '0' : ''}${s}`;
+    timeDisplay.textContent = `${format(cur)} / ${format(dur)}`;
+    if (dur > 0) {
+      scrubber.value = Math.floor((cur / dur) * 100).toString();
+    }
+  });
+
+  audio.addEventListener('ended', () => {
+    updatePlayState(false);
+    scrubber.value = "100";
+  });
+
+  scrubber?.addEventListener('input', () => {
+    if (audio.duration) {
+      audio.currentTime = (parseInt(scrubber.value) / 100) * audio.duration;
+    }
+  });
+
+  // Speed controls
+  document.querySelectorAll('.t-speed').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.t-speed').forEach(b => {
+        b.classList.remove('bg-white', 'font-bold', 'text-slate-900', 'shadow-sm');
+        b.classList.add('text-slate-500');
+      });
+      btn.classList.add('bg-white', 'font-bold', 'text-slate-900', 'shadow-sm');
+      btn.classList.remove('text-slate-500');
+      const speed = parseFloat(btn.getAttribute('data-speed') || '1.0');
+      audio.playbackRate = speed;
+    });
+  });
+
+  // Script Toggle
+  document.getElementById('toggle-t-script-btn')?.addEventListener('click', () => {
+    const drawer = document.getElementById('t-transcript-drawer');
+    drawer.classList.toggle('hidden');
+  });
+
+  // Part Switcher
+  document.querySelectorAll('.toeic-part-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.toeic-part-btn').forEach(b => {
+        b.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        b.classList.add('text-slate-600');
+      });
+      btn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+      btn.classList.remove('text-slate-600');
+
+      currentPart = parseInt(btn.getAttribute('data-part') || '1');
+      currentIndex = 0;
+      updateScore();
+      renderQuestion();
+    });
+  });
+
+  // Next / Prev Questions
+  document.getElementById('t-prev-btn')?.addEventListener('click', () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('t-next-btn')?.addEventListener('click', () => {
+    const list = dataBank[currentPart] || [];
+    if (currentIndex < list.length - 1) {
+      currentIndex++;
+      renderQuestion();
+    }
+  });
+
+  // Reset
+  document.getElementById('reset-toeic-btn')?.addEventListener('click', () => {
+    if (confirm('Làm lại phần thi TOEIC hiện tại?')) {
+      userAnswers = {};
+      currentIndex = 0;
+      timerSeconds = 0;
+      updateScore();
+      renderQuestion();
+    }
+  });
+
+  // Keyboard shortcut listener
+  document.addEventListener('keydown', (e) => {
+    const key = e.key.toUpperCase();
+    if (['A', 'B', 'C', 'D'].includes(key)) {
+      const btns = document.querySelectorAll('#toeic-choices-container button');
+      const idx = ['A', 'B', 'C', 'D'].indexOf(key);
+      if (btns[idx]) btns[idx].click();
+    }
+    if (e.key === 'ArrowRight') document.getElementById('t-next-btn')?.click();
+    if (e.key === 'ArrowLeft') document.getElementById('t-prev-btn')?.click();
+  });
+
+  // Init
+  renderQuestion();
+</script>
