@@ -94,5 +94,44 @@
     "keysReady": 50,
     "category": "official",
     "categoryLabel": "Đề chính thức BGD&ĐT"
+  },
+  {
+    "year": 2025,
+    "id": "thptqg_mock_2025_01",
+    "title": "Đề thi thử THPT Quốc gia 2025 - Đề số 1",
+    "examCode": "Format mới #1",
+    "durationMinutes": 50,
+    "format": "Format mới (40 câu)",
+    "totalQuestions": 40,
+    "keysReady": 40,
+    "category": "mock",
+    "categoryLabel": "Đề khảo sát & Minh họa",
+    "published": true
+  },
+  {
+    "year": 2025,
+    "id": "thptqg_mock_2025_02",
+    "title": "Đề thi thử THPT Quốc gia 2025 - Đề số 2",
+    "examCode": "Format mới #2",
+    "durationMinutes": 50,
+    "format": "Format mới (40 câu)",
+    "totalQuestions": 40,
+    "keysReady": 40,
+    "category": "mock",
+    "categoryLabel": "Đề khảo sát & Minh họa",
+    "published": true
+  },
+  {
+    "year": 2025,
+    "id": "thptqg_mock_2025_03",
+    "title": "Đề thi thử THPT Quốc gia 2025 - Đề số 3",
+    "examCode": "Format mới #3",
+    "durationMinutes": 50,
+    "format": "Format mới (40 câu)",
+    "totalQuestions": 40,
+    "keysReady": 40,
+    "category": "mock",
+    "categoryLabel": "Đề khảo sát & Minh họa",
+    "published": true
   }
 ]

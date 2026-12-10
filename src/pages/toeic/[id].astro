@@ -1,0 +1,33 @@
+---
+import fs from 'fs';
+import path from 'path';
+import ToeicApp from '../../components/ToeicApp.astro';
+
+export const prerender = false;
+
+const { id } = Astro.params;
+const catalogPath = path.join(process.cwd(), 'src', 'data', 'toeic_exams', 'catalog.json');
+
+let item = null;
+if (fs.existsSync(catalogPath)) {
+  try {
+    const list = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    if (Array.isArray(list)) {
+      item = list.find((e) => e && e.exam_id === id) || null;
+    }
+  } catch {
+    item = null;
+  }
+}
+
+if (!item) {
+  return new Response('Không tìm thấy đề thi TOEIC này', { status: 404 });
+}
+---
+
+<ToeicApp
+  initialExamId={item.exam_id}
+  pageTitle={`Thi thử ${item.exam_title} (200 câu chuẩn ETS) | Learn Lab`}
+  pageDescription={`Luyện tập và thi thử ${item.exam_title} miễn phí chuẩn phòng thi ETS, âm thanh đa giọng và quy đổi điểm 990 chính xác.`}
+  canonicalUrl={`https://learnlab.vn/toeic/${encodeURIComponent(item.exam_id)}`}
+/>

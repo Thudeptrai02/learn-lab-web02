@@ -1,0 +1,693 @@
+{
+  "id": "thptqg_mock_2025_02",
+  "year": 2025,
+  "title": "Đề thi thử THPT Quốc gia 2025 - Đề số 2",
+  "examCode": "Format mới #2",
+  "durationMinutes": 50,
+  "format": "Format mới (40 câu)",
+  "category": "mock",
+  "categoryLabel": "Đề khảo sát & Minh họa",
+  "totalQuestions": 40,
+  "questions": [
+    {
+      "questionNumber": 1,
+      "section": "Read the following advertisement and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.",
+      "passage": "TRAVEL SMARTER THIS SUMMER\nSummer holidays are approaching, and many people are planning their next getaway. Are you tired of spending hours looking for the best flight deals and hotel options? It’s time to (1) ______ your travel experience!\nOur new app, TravelMate, helps you find the most affordable flights, (2) ______ hotels, and top-rated local tours all in one place. The app compares hundreds of websites to ensure you get the best prices.\nSimply enter your destination and travel dates, and let TravelMate do the rest. You can also set price alerts and get notified when prices (3) ______. What’s more, the app offers reviews and tips from seasoned travelers to help you plan your trip better.\n(4) ______ planning your holiday is now faster, cheaper, and more enjoyable than ever before!\nDownload TravelMate today and get ready to (5) ______ new adventures!\nRemember: The earlier you plan, the better deals you (6) ______ find.",
+      "question": "",
+      "options": {
+        "A": "improve",
+        "B": "change",
+        "C": "upgrade",
+        "D": "boost"
+      },
+      "correctAnswer": "C",
+      "explanation": "C. upgrade → “Upgrade your travel experience” = nâng cấp trải nghiệm du lịch – dùng phổ biến trong quảng cáo ứng dụng.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 2,
+      "section": "Read the following advertisement and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.",
+      "passage": "TRAVEL SMARTER THIS SUMMER\nSummer holidays are approaching, and many people are planning their next getaway. Are you tired of spending hours looking for the best flight deals and hotel options? It’s time to (1) ______ your travel experience!\nOur new app, TravelMate, helps you find the most affordable flights, (2) ______ hotels, and top-rated local tours all in one place. The app compares hundreds of websites to ensure you get the best prices.\nSimply enter your destination and travel dates, and let TravelMate do the rest. You can also set price alerts and get notified when prices (3) ______. What’s more, the app offers reviews and tips from seasoned travelers to help you plan your trip better.\n(4) ______ planning your holiday is now faster, cheaper, and more enjoyable than ever before!\nDownload TravelMate today and get ready to (5) ______ new adventures!\nRemember: The earlier you plan, the better deals you (6) ______ find.",
+      "question": "",
+      "options": {
+        "A": "convenience",
+        "B": "conveniently",
+        "C": "convenient",
+        "D": "convenience’s"
+      },
+      "correctAnswer": "C",
+      "explanation": "C. convenient → Cần tính từ để bổ nghĩa cho “hotels” → “convenient hotels” (khách sạn tiện lợi).",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 3,
+      "section": "Read the following advertisement and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.",
+      "passage": "TRAVEL SMARTER THIS SUMMER\nSummer holidays are approaching, and many people are planning their next getaway. Are you tired of spending hours looking for the best flight deals and hotel options? It’s time to (1) ______ your travel experience!\nOur new app, TravelMate, helps you find the most affordable flights, (2) ______ hotels, and top-rated local tours all in one place. The app compares hundreds of websites to ensure you get the best prices.\nSimply enter your destination and travel dates, and let TravelMate do the rest. You can also set price alerts and get notified when prices (3) ______. What’s more, the app offers reviews and tips from seasoned travelers to help you plan your trip better.\n(4) ______ planning your holiday is now faster, cheaper, and more enjoyable than ever before!\nDownload TravelMate today and get ready to (5) ______ new adventures!\nRemember: The earlier you plan, the better deals you (6) ______ find.",
+      "question": "",
+      "options": {
+        "A": "reduce",
+        "B": "lower",
+        "C": "fall",
+        "D": "drop"
+      },
+      "correctAnswer": "D",
+      "explanation": "D. drop → “Prices drop” = giá giảm (cụm dùng phổ biến trong bối cảnh cảnh báo giá cả).",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 4,
+      "section": "Read the following advertisement and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.",
+      "passage": "TRAVEL SMARTER THIS SUMMER\nSummer holidays are approaching, and many people are planning their next getaway. Are you tired of spending hours looking for the best flight deals and hotel options? It’s time to (1) ______ your travel experience!\nOur new app, TravelMate, helps you find the most affordable flights, (2) ______ hotels, and top-rated local tours all in one place. The app compares hundreds of websites to ensure you get the best prices.\nSimply enter your destination and travel dates, and let TravelMate do the rest. You can also set price alerts and get notified when prices (3) ______. What’s more, the app offers reviews and tips from seasoned travelers to help you plan your trip better.\n(4) ______ planning your holiday is now faster, cheaper, and more enjoyable than ever before!\nDownload TravelMate today and get ready to (5) ______ new adventures!\nRemember: The earlier you plan, the better deals you (6) ______ find.",
+      "question": "",
+      "options": {
+        "A": "Because",
+        "B": "So",
+        "C": "Therefore",
+        "D": "With"
+      },
+      "correctAnswer": "D",
+      "explanation": "D. With → “With planning your holiday...” → dùng “With” để bắt đầu một cụm giới thiệu điều kiện thuận lợi.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 5,
+      "section": "Read the following advertisement and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.",
+      "passage": "TRAVEL SMARTER THIS SUMMER\nSummer holidays are approaching, and many people are planning their next getaway. Are you tired of spending hours looking for the best flight deals and hotel options? It’s time to (1) ______ your travel experience!\nOur new app, TravelMate, helps you find the most affordable flights, (2) ______ hotels, and top-rated local tours all in one place. The app compares hundreds of websites to ensure you get the best prices.\nSimply enter your destination and travel dates, and let TravelMate do the rest. You can also set price alerts and get notified when prices (3) ______. What’s more, the app offers reviews and tips from seasoned travelers to help you plan your trip better.\n(4) ______ planning your holiday is now faster, cheaper, and more enjoyable than ever before!\nDownload TravelMate today and get ready to (5) ______ new adventures!\nRemember: The earlier you plan, the better deals you (6) ______ find.",
+      "question": "",
+      "options": {
+        "A": "take",
+        "B": "discover",
+        "C": "explore",
+        "D": "see"
+      },
+      "correctAnswer": "C",
+      "explanation": "C. explore → “Explore new adventures” = khám phá những cuộc phiêu lưu mới – phù hợp ngữ cảnh du lịch.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 6,
+      "section": "Read the following advertisement and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.",
+      "passage": "TRAVEL SMARTER THIS SUMMER\nSummer holidays are approaching, and many people are planning their next getaway. Are you tired of spending hours looking for the best flight deals and hotel options? It’s time to (1) ______ your travel experience!\nOur new app, TravelMate, helps you find the most affordable flights, (2) ______ hotels, and top-rated local tours all in one place. The app compares hundreds of websites to ensure you get the best prices.\nSimply enter your destination and travel dates, and let TravelMate do the rest. You can also set price alerts and get notified when prices (3) ______. What’s more, the app offers reviews and tips from seasoned travelers to help you plan your trip better.\n(4) ______ planning your holiday is now faster, cheaper, and more enjoyable than ever before!\nDownload TravelMate today and get ready to (5) ______ new adventures!\nRemember: The earlier you plan, the better deals you (6) ______ find.",
+      "question": "",
+      "options": {
+        "A": "will",
+        "B": "are",
+        "C": "must",
+        "D": "can"
+      },
+      "correctAnswer": "D",
+      "explanation": "D. can → “The earlier you plan, the better deals you can find” → diễn đạt khả năng.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 7,
+      "section": "Read the following leaflet and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12.",
+      "passage": "Small Actions, Big Impact: Living a Greener Life\nLiving a more sustainable life is easier than you think! By making small changes in your daily habits, you can help protect the planet. Here’s how:\n• Use reusable bags, bottles, and containers instead of (7) ______ items.\n• Turn off lights and electronics when not in use to save (8) ______.\n• Buy local and seasonal produce to reduce (9) ______ emissions from transportation.\n• Recycle paper, plastic, glass, and metal properly to (10) ______ waste.\n• Try composting food scraps to create natural fertilizer and reduce (11) ______ going to landfill.\n• Educate yourself and others about sustainable living and inspire (12) ______ to take action.",
+      "question": "",
+      "options": {
+        "A": "one-use",
+        "B": "used",
+        "C": "disposable",
+        "D": "thrown"
+      },
+      "correctAnswer": "C",
+      "explanation": "C. disposable → “Disposable items” = đồ dùng một lần – đúng ngữ cảnh “thay thế bằng đồ dùng tái sử dụng”.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 8,
+      "section": "Read the following leaflet and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12.",
+      "passage": "Small Actions, Big Impact: Living a Greener Life\nLiving a more sustainable life is easier than you think! By making small changes in your daily habits, you can help protect the planet. Here’s how:\n• Use reusable bags, bottles, and containers instead of (7) ______ items.\n• Turn off lights and electronics when not in use to save (8) ______.\n• Buy local and seasonal produce to reduce (9) ______ emissions from transportation.\n• Recycle paper, plastic, glass, and metal properly to (10) ______ waste.\n• Try composting food scraps to create natural fertilizer and reduce (11) ______ going to landfill.\n• Educate yourself and others about sustainable living and inspire (12) ______ to take action.",
+      "question": "",
+      "options": {
+        "A": "energy",
+        "B": "power",
+        "C": "fuel",
+        "D": "heat"
+      },
+      "correctAnswer": "A",
+      "explanation": "A. energy → “Save energy” là cụm thông dụng – năng lượng điện từ thiết bị.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 9,
+      "section": "Read the following leaflet and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12.",
+      "passage": "Small Actions, Big Impact: Living a Greener Life\nLiving a more sustainable life is easier than you think! By making small changes in your daily habits, you can help protect the planet. Here’s how:\n• Use reusable bags, bottles, and containers instead of (7) ______ items.\n• Turn off lights and electronics when not in use to save (8) ______.\n• Buy local and seasonal produce to reduce (9) ______ emissions from transportation.\n• Recycle paper, plastic, glass, and metal properly to (10) ______ waste.\n• Try composting food scraps to create natural fertilizer and reduce (11) ______ going to landfill.\n• Educate yourself and others about sustainable living and inspire (12) ______ to take action.",
+      "question": "",
+      "options": {
+        "A": "gas",
+        "B": "smoke",
+        "C": "fuel",
+        "D": "carbon"
+      },
+      "correctAnswer": "D",
+      "explanation": "D. carbon → “Reduce carbon emissions” = giảm lượng khí thải CO₂ – chuẩn trong chủ đề môi trường.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 10,
+      "section": "Read the following leaflet and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12.",
+      "passage": "Small Actions, Big Impact: Living a Greener Life\nLiving a more sustainable life is easier than you think! By making small changes in your daily habits, you can help protect the planet. Here’s how:\n• Use reusable bags, bottles, and containers instead of (7) ______ items.\n• Turn off lights and electronics when not in use to save (8) ______.\n• Buy local and seasonal produce to reduce (9) ______ emissions from transportation.\n• Recycle paper, plastic, glass, and metal properly to (10) ______ waste.\n• Try composting food scraps to create natural fertilizer and reduce (11) ______ going to landfill.\n• Educate yourself and others about sustainable living and inspire (12) ______ to take action.",
+      "question": "",
+      "options": {
+        "A": "produce",
+        "B": "control",
+        "C": "reduce",
+        "D": "decrease"
+      },
+      "correctAnswer": "C",
+      "explanation": "C. reduce → “Reduce waste” = giảm lượng rác thải – cách nói phổ biến.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 11,
+      "section": "Read the following leaflet and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12.",
+      "passage": "Small Actions, Big Impact: Living a Greener Life\nLiving a more sustainable life is easier than you think! By making small changes in your daily habits, you can help protect the planet. Here’s how:\n• Use reusable bags, bottles, and containers instead of (7) ______ items.\n• Turn off lights and electronics when not in use to save (8) ______.\n• Buy local and seasonal produce to reduce (9) ______ emissions from transportation.\n• Recycle paper, plastic, glass, and metal properly to (10) ______ waste.\n• Try composting food scraps to create natural fertilizer and reduce (11) ______ going to landfill.\n• Educate yourself and others about sustainable living and inspire (12) ______ to take action.",
+      "question": "",
+      "options": {
+        "A": "items",
+        "B": "rubbish",
+        "C": "garbage",
+        "D": "waste"
+      },
+      "correctAnswer": "D",
+      "explanation": "D. waste → “Reduce waste going to landfill” – \"waste\" bao hàm cả thực phẩm, rác hữu cơ.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 12,
+      "section": "Read the following leaflet and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12.",
+      "passage": "Small Actions, Big Impact: Living a Greener Life\nLiving a more sustainable life is easier than you think! By making small changes in your daily habits, you can help protect the planet. Here’s how:\n• Use reusable bags, bottles, and containers instead of (7) ______ items.\n• Turn off lights and electronics when not in use to save (8) ______.\n• Buy local and seasonal produce to reduce (9) ______ emissions from transportation.\n• Recycle paper, plastic, glass, and metal properly to (10) ______ waste.\n• Try composting food scraps to create natural fertilizer and reduce (11) ______ going to landfill.\n• Educate yourself and others about sustainable living and inspire (12) ______ to take action.",
+      "question": "",
+      "options": {
+        "A": "everyone",
+        "B": "another",
+        "C": "someone",
+        "D": "others"
+      },
+      "correctAnswer": "D",
+      "explanation": "D. others → “Inspire others to take action” = truyền cảm hứng cho người khác – đúng ngữ pháp và ngữ nghĩa.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 13,
+      "section": "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+      "passage": "",
+      "question": "a. I’ve been busy with my new project. How about you?\nb. Hi Jack! I haven’t seen you for a long time!\nc. I’ve just come back from a vacation Malaysia.\nd. That sounds great! Where did you go?",
+      "options": {
+        "A": "a – b – d – c",
+        "B": "a – c – b – d",
+        "C": "b – a – d – c",
+        "D": "a – b – c – d"
+      },
+      "correctAnswer": "C",
+      "explanation": "C. b – a – d – c\nb: mở đầu cuộc trò chuyện → “Hi Jack!...”\na: trả lời câu chào hỏi → “I’ve been busy...”\nd: phản ứng với thông tin nghe được → “That sounds great!”\nc: chia sẻ thêm → “I’ve just come back from...”",
+      "patternId": "new_arrangement",
+      "patternName": "Sắp xếp hội thoại / Thư / Đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 14,
+      "section": "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+      "passage": "",
+      "question": "a. Why are you taking an online photography course?\nb. I’ve always loved photography and want to improve my skills.\nc. You definitely should! It’s flexible and fun.\nd. That’s a great idea! I should try it too.",
+      "options": {
+        "A": "a – b – c – d",
+        "B": "a – c – d – b",
+        "C": "b – a – c – d",
+        "D": "a – b – d – c"
+      },
+      "correctAnswer": "D",
+      "explanation": "D. a – b – d – c\na: hỏi lý do học → “Why are you taking...?”\nb: nói lý do học → “I’ve always loved photography...”\nd: người kia cũng muốn thử → “That’s a great idea! I should try...”\nc: người kia phản hồi tích cực → “You definitely should!”",
+      "patternId": "new_arrangement",
+      "patternName": "Sắp xếp hội thoại / Thư / Đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 15,
+      "section": "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+      "passage": "",
+      "question": "a. Did you finish reading that new novel?\nb. I’ve heard good reviews. I’ll read it next.\nc. Yes, it was fantastic! I couldn’t put it down.\nd. Let me know what you think after you finish it.",
+      "options": {
+        "A": "a – b – c – d",
+        "B": "b – a – c – d",
+        "C": "a – c – b – d",
+        "D": "a – b – d – c"
+      },
+      "correctAnswer": "C",
+      "explanation": "C. a – c – b – d\na: hỏi về việc đọc sách\nc: trả lời và đánh giá sách rất hay\nb: người kia muốn đọc tiếp theo\nd: đề nghị phản hồi sau khi đọc xong",
+      "patternId": "new_arrangement",
+      "patternName": "Sắp xếp hội thoại / Thư / Đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 16,
+      "section": "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+      "passage": "",
+      "question": "a. Yes, I’ve already bought tickets. Have you bought it too?\nb. Are you going to the charity concert this weekend?\nc. Not yet, but I’m planning to.\nd. Great! Let’s go together.",
+      "options": {
+        "A": "a – b – c – d",
+        "B": "a – c – b – d",
+        "C": "b – a – c – d",
+        "D": "a – b – d – c"
+      },
+      "correctAnswer": "C",
+      "explanation": "C. b – a – c – d\nb: “Yes, I’ve already bought tickets...” hỏi gốc về concert → phù hợp với ngữ cảnh hồi tưởng\na: “Yes, I’ve already bought tickets...” → trả lời câu hỏi\nc: “Not yet, but I’m planning to.”\nd: kết thúc bằng đề nghị cùng đi",
+      "patternId": "new_arrangement",
+      "patternName": "Sắp xếp hội thoại / Thư / Đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 17,
+      "section": "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+      "passage": "",
+      "question": "a. How do you usually study for exams?\nb. That’s very effective!\nc. I make summaries and review them every day.\nd.Yes, it helps me remember things better.",
+      "options": {
+        "A": "a – b – c – d",
+        "B": "a – c – d – b",
+        "C": "b – a – c – d",
+        "D": "a – b – d – c"
+      },
+      "correctAnswer": "B",
+      "explanation": "B. a – c – d – b\na: hỏi cách học\nc: trả lời và đưa ra hiệu quả\nd: nhận xét tích cực\nb: mô tả phương pháp cụ thể",
+      "patternId": "new_arrangement",
+      "patternName": "Sắp xếp hội thoại / Thư / Đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 18,
+      "section": "Read the following passage about",
+      "passage": "The Importance of Critical Thinking\nand mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 18 to 22.\nTHE IMPORTANCE OF CRITICAL THINKING\nIn today’s information-rich world, critical thinking is an essential skill. The ability to analyze information objectively and make reasoned judgments is crucial in both personal and professional life. (18) _______________.\nOne key aspect of critical thinking is questioning assumptions. Rather than accepting information at face value, critical thinkers evaluate the evidence, consider alternative viewpoints, and assess the reliability of sources. (19) _______________. This process helps individuals make more informed decisions and avoid being misled by false or biased information.\nCritical thinking is also important in problem-solving. It enables people to break complex issues into smaller parts, identify patterns, and develop creative solutions. (20) _______________. In the workplace, employees with strong critical thinking skills are better equipped to handle challenges and adapt to change.\nDespite its importance, critical thinking is not always taught explicitly in schools. Many educational systems focus more on memorization than on developing analytical skills. (21) _______________. Educators and employers alike are increasingly calling for more emphasis on teaching students how to think critically.\nAs technology continues to evolve and information becomes more accessible, the need for critical thinking will only grow. (22) _______________. By fostering this skill, we can better navigate the complexities of the modern world.",
+      "question": "",
+      "options": {
+        "A": "Many people still prefer to rely on intuition rather than analysis",
+        "B": "It helps individuals navigate complex information and make sound decisions",
+        "C": "Critical thinking is mainly used in scientific research",
+        "D": "Most people are naturally skilled at critical thinking"
+      },
+      "correctAnswer": "B",
+      "explanation": "B. It helps individuals navigate complex information and make sound decisions → Câu này tổng kết vai trò chính của critical thinking trong đoạn mở đầu.",
+      "patternId": "new_text_completion",
+      "patternName": "Hoàn thành đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 19,
+      "section": "Read the following passage about",
+      "passage": "The Importance of Critical Thinking\nand mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 18 to 22.\nTHE IMPORTANCE OF CRITICAL THINKING\nIn today’s information-rich world, critical thinking is an essential skill. The ability to analyze information objectively and make reasoned judgments is crucial in both personal and professional life. (18) _______________.\nOne key aspect of critical thinking is questioning assumptions. Rather than accepting information at face value, critical thinkers evaluate the evidence, consider alternative viewpoints, and assess the reliability of sources. (19) _______________. This process helps individuals make more informed decisions and avoid being misled by false or biased information.\nCritical thinking is also important in problem-solving. It enables people to break complex issues into smaller parts, identify patterns, and develop creative solutions. (20) _______________. In the workplace, employees with strong critical thinking skills are better equipped to handle challenges and adapt to change.\nDespite its importance, critical thinking is not always taught explicitly in schools. Many educational systems focus more on memorization than on developing analytical skills. (21) _______________. Educators and employers alike are increasingly calling for more emphasis on teaching students how to think critically.\nAs technology continues to evolve and information becomes more accessible, the need for critical thinking will only grow. (22) _______________. By fostering this skill, we can better navigate the complexities of the modern world.",
+      "question": "",
+      "options": {
+        "A": "Critical thinkers rarely question their own beliefs",
+        "B": "This approach often leads to less confident decision-making",
+        "C": "This habit encourages deeper understanding and stronger conclusions",
+        "D": "Accepting information without questioning saves time and effort"
+      },
+      "correctAnswer": "C",
+      "explanation": "C. This habit encourages deeper understanding and stronger conclusions → Nối tiếp nội dung về việc questioning assumptions → thói quen này dẫn đến hiểu biết sâu hơn.",
+      "patternId": "new_text_completion",
+      "patternName": "Hoàn thành đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 20,
+      "section": "Read the following passage about",
+      "passage": "The Importance of Critical Thinking\nand mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 18 to 22.\nTHE IMPORTANCE OF CRITICAL THINKING\nIn today’s information-rich world, critical thinking is an essential skill. The ability to analyze information objectively and make reasoned judgments is crucial in both personal and professional life. (18) _______________.\nOne key aspect of critical thinking is questioning assumptions. Rather than accepting information at face value, critical thinkers evaluate the evidence, consider alternative viewpoints, and assess the reliability of sources. (19) _______________. This process helps individuals make more informed decisions and avoid being misled by false or biased information.\nCritical thinking is also important in problem-solving. It enables people to break complex issues into smaller parts, identify patterns, and develop creative solutions. (20) _______________. In the workplace, employees with strong critical thinking skills are better equipped to handle challenges and adapt to change.\nDespite its importance, critical thinking is not always taught explicitly in schools. Many educational systems focus more on memorization than on developing analytical skills. (21) _______________. Educators and employers alike are increasingly calling for more emphasis on teaching students how to think critically.\nAs technology continues to evolve and information becomes more accessible, the need for critical thinking will only grow. (22) _______________. By fostering this skill, we can better navigate the complexities of the modern world.",
+      "question": "",
+      "options": {
+        "A": "This makes critical thinking irrelevant in creative fields",
+        "B": "Problem-solving becomes less structured with critical thinking",
+        "C": "Employees with weak critical thinking skills perform better under pressure",
+        "D": "This ability is highly valued across industries and professions"
+      },
+      "correctAnswer": "D",
+      "explanation": "D. This ability is highly valued across industries and professions → Sau khi nói đến giải quyết vấn đề và sáng tạo, câu D là tóm kết đúng ý toàn đoạn.",
+      "patternId": "new_text_completion",
+      "patternName": "Hoàn thành đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 21,
+      "section": "Read the following passage about",
+      "passage": "The Importance of Critical Thinking\nand mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 18 to 22.\nTHE IMPORTANCE OF CRITICAL THINKING\nIn today’s information-rich world, critical thinking is an essential skill. The ability to analyze information objectively and make reasoned judgments is crucial in both personal and professional life. (18) _______________.\nOne key aspect of critical thinking is questioning assumptions. Rather than accepting information at face value, critical thinkers evaluate the evidence, consider alternative viewpoints, and assess the reliability of sources. (19) _______________. This process helps individuals make more informed decisions and avoid being misled by false or biased information.\nCritical thinking is also important in problem-solving. It enables people to break complex issues into smaller parts, identify patterns, and develop creative solutions. (20) _______________. In the workplace, employees with strong critical thinking skills are better equipped to handle challenges and adapt to change.\nDespite its importance, critical thinking is not always taught explicitly in schools. Many educational systems focus more on memorization than on developing analytical skills. (21) _______________. Educators and employers alike are increasingly calling for more emphasis on teaching students how to think critically.\nAs technology continues to evolve and information becomes more accessible, the need for critical thinking will only grow. (22) _______________. By fostering this skill, we can better navigate the complexities of the modern world.",
+      "question": "",
+      "options": {
+        "A": "As a result, students may graduate without strong critical thinking abilities",
+        "B": "Therefore, memorization is the best way to prepare students for modern careers",
+        "C": "Many students find critical thinking exercises too easy",
+        "D": "Employers generally discourage critical thinking in the workplace"
+      },
+      "correctAnswer": "A",
+      "explanation": "A. As a result, students may graduate without strong critical thinking abilities → Đoạn nêu rõ việc thiếu dạy kỹ năng này khiến học sinh thiếu khả năng tư duy → A đúng.",
+      "patternId": "new_text_completion",
+      "patternName": "Hoàn thành đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 22,
+      "section": "Read the following passage about",
+      "passage": "The Importance of Critical Thinking\nand mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 18 to 22.\nTHE IMPORTANCE OF CRITICAL THINKING\nIn today’s information-rich world, critical thinking is an essential skill. The ability to analyze information objectively and make reasoned judgments is crucial in both personal and professional life. (18) _______________.\nOne key aspect of critical thinking is questioning assumptions. Rather than accepting information at face value, critical thinkers evaluate the evidence, consider alternative viewpoints, and assess the reliability of sources. (19) _______________. This process helps individuals make more informed decisions and avoid being misled by false or biased information.\nCritical thinking is also important in problem-solving. It enables people to break complex issues into smaller parts, identify patterns, and develop creative solutions. (20) _______________. In the workplace, employees with strong critical thinking skills are better equipped to handle challenges and adapt to change.\nDespite its importance, critical thinking is not always taught explicitly in schools. Many educational systems focus more on memorization than on developing analytical skills. (21) _______________. Educators and employers alike are increasingly calling for more emphasis on teaching students how to think critically.\nAs technology continues to evolve and information becomes more accessible, the need for critical thinking will only grow. (22) _______________. By fostering this skill, we can better navigate the complexities of the modern world.",
+      "question": "",
+      "options": {
+        "A": "Thus, critical thinking will become less important in the future",
+        "B": "This trend will make it easier to trust all information online",
+        "C": "Developing critical thinking will help individuals thrive in the digital age",
+        "D": "The internet has eliminated the need for critical thinking skills"
+      },
+      "correctAnswer": "C",
+      "explanation": "C. Developing critical thinking will help individuals thrive in the digital age → Ý toàn đoạn: nhu cầu tư duy phản biện ngày càng tăng → C phù hợp nhất.",
+      "patternId": "new_text_completion",
+      "patternName": "Hoàn thành đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 23,
+      "section": "Read the following passage about",
+      "passage": "Remote Work Trends\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.\nRemote Work: A New Normal\nThe way we work has changed dramatically in recent years. The COVID-19 pandemic accelerated the shift toward remote work, and many companies have now adopted flexible work policies. For millions of employees worldwide, working from home has become the new normal.\nOne key advantage of remote work is\nflexibility\n. Employees can often choose their working hours and avoid time-consuming commutes. This flexibility allows for better work-life balance and can lead to higher job satisfaction.\nHowever, remote work also presents challenges. Many employees report feelings of isolation and lack of connection with their colleagues. Without regular face-to-face interaction, collaboration and creativity can sometimes suffer. In addition, not everyone has an ideal home office setup, which can affect productivity.\nDespite these challenges, studies suggest that remote work is\nhere to stay\n. Many organizations are adopting hybrid models, allowing employees to split their time between home and the office. As technology continues to improve, virtual collaboration tools will make remote work even more seamless and efficient.\nMoving forward, both companies and employees must adapt to this new work environment. With the right support and communication strategies, remote work can offer great potential for productivity and employee well-being.",
+      "question": "What is the main topic of the passage?",
+      "options": {
+        "A": "The advantages of working in an office",
+        "B": "The role of technology in modern business",
+        "C": "The future of remote work",
+        "D": "How to set up a home office"
+      },
+      "correctAnswer": "C",
+      "explanation": "C → Cả bài nói về xu hướng remote work (làm việc từ xa), những lợi ích, khó khăn và tương lai của nó → C là chủ đề bao quát nhất.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 24,
+      "section": "Read the following passage about",
+      "passage": "Remote Work Trends\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.\nRemote Work: A New Normal\nThe way we work has changed dramatically in recent years. The COVID-19 pandemic accelerated the shift toward remote work, and many companies have now adopted flexible work policies. For millions of employees worldwide, working from home has become the new normal.\nOne key advantage of remote work is\nflexibility\n. Employees can often choose their working hours and avoid time-consuming commutes. This flexibility allows for better work-life balance and can lead to higher job satisfaction.\nHowever, remote work also presents challenges. Many employees report feelings of isolation and lack of connection with their colleagues. Without regular face-to-face interaction, collaboration and creativity can sometimes suffer. In addition, not everyone has an ideal home office setup, which can affect productivity.\nDespite these challenges, studies suggest that remote work is\nhere to stay\n. Many organizations are adopting hybrid models, allowing employees to split their time between home and the office. As technology continues to improve, virtual collaboration tools will make remote work even more seamless and efficient.\nMoving forward, both companies and employees must adapt to this new work environment. With the right support and communication strategies, remote work can offer great potential for productivity and employee well-being.",
+      "question": "According to the passage, one advantage of remote work is:",
+      "options": {
+        "A": "higher salaries",
+        "B": "more vacation time",
+        "C": "flexibility in working hours",
+        "D": "greater job security"
+      },
+      "correctAnswer": "C",
+      "explanation": "C → Đoạn 2: “Employees can often choose their working hours...” → đây là sự linh hoạt về giờ làm việc → C đúng.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 25,
+      "section": "Read the following passage about",
+      "passage": "Remote Work Trends\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.\nRemote Work: A New Normal\nThe way we work has changed dramatically in recent years. The COVID-19 pandemic accelerated the shift toward remote work, and many companies have now adopted flexible work policies. For millions of employees worldwide, working from home has become the new normal.\nOne key advantage of remote work is\nflexibility\n. Employees can often choose their working hours and avoid time-consuming commutes. This flexibility allows for better work-life balance and can lead to higher job satisfaction.\nHowever, remote work also presents challenges. Many employees report feelings of isolation and lack of connection with their colleagues. Without regular face-to-face interaction, collaboration and creativity can sometimes suffer. In addition, not everyone has an ideal home office setup, which can affect productivity.\nDespite these challenges, studies suggest that remote work is\nhere to stay\n. Many organizations are adopting hybrid models, allowing employees to split their time between home and the office. As technology continues to improve, virtual collaboration tools will make remote work even more seamless and efficient.\nMoving forward, both companies and employees must adapt to this new work environment. With the right support and communication strategies, remote work can offer great potential for productivity and employee well-being.",
+      "question": "The word\nflexibility\nin paragraph 2 is closest in meaning to:",
+      "options": {
+        "A": "adaptability",
+        "B": "responsibility",
+        "C": "reliability",
+        "D": "accountability"
+      },
+      "correctAnswer": "A",
+      "explanation": "A → \"Flexibility\" = khả năng thay đổi dễ dàng → gần nghĩa nhất là adaptability (tính thích nghi).",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 26,
+      "section": "Read the following passage about",
+      "passage": "Remote Work Trends\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.\nRemote Work: A New Normal\nThe way we work has changed dramatically in recent years. The COVID-19 pandemic accelerated the shift toward remote work, and many companies have now adopted flexible work policies. For millions of employees worldwide, working from home has become the new normal.\nOne key advantage of remote work is\nflexibility\n. Employees can often choose their working hours and avoid time-consuming commutes. This flexibility allows for better work-life balance and can lead to higher job satisfaction.\nHowever, remote work also presents challenges. Many employees report feelings of isolation and lack of connection with their colleagues. Without regular face-to-face interaction, collaboration and creativity can sometimes suffer. In addition, not everyone has an ideal home office setup, which can affect productivity.\nDespite these challenges, studies suggest that remote work is\nhere to stay\n. Many organizations are adopting hybrid models, allowing employees to split their time between home and the office. As technology continues to improve, virtual collaboration tools will make remote work even more seamless and efficient.\nMoving forward, both companies and employees must adapt to this new work environment. With the right support and communication strategies, remote work can offer great potential for productivity and employee well-being.",
+      "question": "Which of the following is NOT mentioned as a challenge of remote work?",
+      "options": {
+        "A": "Lack of connection with colleagues",
+        "B": "Poor home office setups",
+        "C": "Difficulty in focusing on tasks",
+        "D": "Reduced collaboration and creativity"
+      },
+      "correctAnswer": "C",
+      "explanation": "C → Đoạn 3: các thách thức được nêu là: cô lập, thiếu tương tác, giảm sáng tạo, không gian làm việc không phù hợp. → Không nhắc đến “ difficulty in focusing on tasks ” → C đúng.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 27,
+      "section": "Read the following passage about",
+      "passage": "Remote Work Trends\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.\nRemote Work: A New Normal\nThe way we work has changed dramatically in recent years. The COVID-19 pandemic accelerated the shift toward remote work, and many companies have now adopted flexible work policies. For millions of employees worldwide, working from home has become the new normal.\nOne key advantage of remote work is\nflexibility\n. Employees can often choose their working hours and avoid time-consuming commutes. This flexibility allows for better work-life balance and can lead to higher job satisfaction.\nHowever, remote work also presents challenges. Many employees report feelings of isolation and lack of connection with their colleagues. Without regular face-to-face interaction, collaboration and creativity can sometimes suffer. In addition, not everyone has an ideal home office setup, which can affect productivity.\nDespite these challenges, studies suggest that remote work is\nhere to stay\n. Many organizations are adopting hybrid models, allowing employees to split their time between home and the office. As technology continues to improve, virtual collaboration tools will make remote work even more seamless and efficient.\nMoving forward, both companies and employees must adapt to this new work environment. With the right support and communication strategies, remote work can offer great potential for productivity and employee well-being.",
+      "question": "The phrase\nhere to stay\nin paragraph 4 implies that remote work:",
+      "options": {
+        "A": "is a temporary trend",
+        "B": "will likely continue in the future",
+        "C": "is losing popularity",
+        "D": "is causing problems for companies"
+      },
+      "correctAnswer": "B",
+      "explanation": "B → “Here to stay” = sẽ tiếp tục tồn tại, không phải xu hướng tạm thời → B đúng.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 28,
+      "section": "Read the following passage about",
+      "passage": "Remote Work Trends\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.\nRemote Work: A New Normal\nThe way we work has changed dramatically in recent years. The COVID-19 pandemic accelerated the shift toward remote work, and many companies have now adopted flexible work policies. For millions of employees worldwide, working from home has become the new normal.\nOne key advantage of remote work is\nflexibility\n. Employees can often choose their working hours and avoid time-consuming commutes. This flexibility allows for better work-life balance and can lead to higher job satisfaction.\nHowever, remote work also presents challenges. Many employees report feelings of isolation and lack of connection with their colleagues. Without regular face-to-face interaction, collaboration and creativity can sometimes suffer. In addition, not everyone has an ideal home office setup, which can affect productivity.\nDespite these challenges, studies suggest that remote work is\nhere to stay\n. Many organizations are adopting hybrid models, allowing employees to split their time between home and the office. As technology continues to improve, virtual collaboration tools will make remote work even more seamless and efficient.\nMoving forward, both companies and employees must adapt to this new work environment. With the right support and communication strategies, remote work can offer great potential for productivity and employee well-being.",
+      "question": "According to the passage, hybrid models allow employees to:",
+      "options": {
+        "A": "work part-time",
+        "B": "work only from home",
+        "C": "alternate between home and office",
+        "D": "choose a new career path"
+      },
+      "correctAnswer": "C",
+      "explanation": "C → Đoạn 4: “...hybrid models, allowing employees to split their time between home and the office.” → đúng nghĩa C .",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 29,
+      "section": "Read the following passage about",
+      "passage": "Remote Work Trends\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.\nRemote Work: A New Normal\nThe way we work has changed dramatically in recent years. The COVID-19 pandemic accelerated the shift toward remote work, and many companies have now adopted flexible work policies. For millions of employees worldwide, working from home has become the new normal.\nOne key advantage of remote work is\nflexibility\n. Employees can often choose their working hours and avoid time-consuming commutes. This flexibility allows for better work-life balance and can lead to higher job satisfaction.\nHowever, remote work also presents challenges. Many employees report feelings of isolation and lack of connection with their colleagues. Without regular face-to-face interaction, collaboration and creativity can sometimes suffer. In addition, not everyone has an ideal home office setup, which can affect productivity.\nDespite these challenges, studies suggest that remote work is\nhere to stay\n. Many organizations are adopting hybrid models, allowing employees to split their time between home and the office. As technology continues to improve, virtual collaboration tools will make remote work even more seamless and efficient.\nMoving forward, both companies and employees must adapt to this new work environment. With the right support and communication strategies, remote work can offer great potential for productivity and employee well-being.",
+      "question": "What can be inferred from the passage?",
+      "options": {
+        "A": "Remote work will completely replace traditional office work.",
+        "B": "Companies will eliminate all in-person meetings.",
+        "C": "Employees prefer working from home over going to the office every day.",
+        "D": "The success of remote work depends on technology and communication."
+      },
+      "correctAnswer": "D",
+      "explanation": "D → Dòng cuối: “With the right support and communication strategies...” → hiệu quả của làm việc từ xa phụ thuộc vào công nghệ và giao tiếp → D là suy luận hợp lý.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 30,
+      "section": "Read the following passage about",
+      "passage": "Remote Work Trends\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.\nRemote Work: A New Normal\nThe way we work has changed dramatically in recent years. The COVID-19 pandemic accelerated the shift toward remote work, and many companies have now adopted flexible work policies. For millions of employees worldwide, working from home has become the new normal.\nOne key advantage of remote work is\nflexibility\n. Employees can often choose their working hours and avoid time-consuming commutes. This flexibility allows for better work-life balance and can lead to higher job satisfaction.\nHowever, remote work also presents challenges. Many employees report feelings of isolation and lack of connection with their colleagues. Without regular face-to-face interaction, collaboration and creativity can sometimes suffer. In addition, not everyone has an ideal home office setup, which can affect productivity.\nDespite these challenges, studies suggest that remote work is\nhere to stay\n. Many organizations are adopting hybrid models, allowing employees to split their time between home and the office. As technology continues to improve, virtual collaboration tools will make remote work even more seamless and efficient.\nMoving forward, both companies and employees must adapt to this new work environment. With the right support and communication strategies, remote work can offer great potential for productivity and employee well-being.",
+      "question": "Which of the following best summarizes paragraph 5?",
+      "options": {
+        "A": "Companies are returning to pre-pandemic work styles.",
+        "B": "Both employers and employees must adapt to the remote work trend.",
+        "C": "Remote work is becoming less popular due to challenges.",
+        "D": "Hybrid work models will disappear in the future."
+      },
+      "correctAnswer": "B",
+      "explanation": "B → Câu mở đầu đoạn 5: “...must adapt to this new work environment.” → cả công ty và nhân viên cần thích nghi → B là tóm tắt chuẩn nhất.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 31,
+      "section": "Read the following passage about",
+      "passage": "Artificial Intelligence and the Job Market\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.\nAI and the Future of Work\nArtificial intelligence (AI) is\ntransforming\nindustries across the globe. In the workplace, AI is automating repetitive tasks, analyzing large amounts of data, and supporting decision-making. While this brings opportunities for innovation and efficiency, it also raises concerns about the future of jobs.\nMany experts predict that AI will replace some jobs, particularly those involving routine and predictable work. However, AI will also create new jobs — especially in fields that require creativity, problem-solving, and emotional intelligence. In fact, many companies are now looking for employees who can work alongside AI tools to achieve better outcomes.\nTo thrive in this changing job market, workers need to develop new skills. Critical thinking, adaptability, and digital literacy are becoming increasingly valuable.\nLifelong learning\nwill be essential as technology continues to evolve rapidly.\nGovernments and educational institutions also play a key role. They must provide training and support to help workers transition into new roles. By fostering a culture of continuous learning, societies can ensure that the workforce remains\nresilient\nand prepared for the future.\nIn short, AI is reshaping the world of work. The challenge — and opportunity — lies in adapting to these changes and building a future where humans and machines collaborate effectively.",
+      "question": "What is the passage mainly about?",
+      "options": {
+        "A": "How AI will replace all human jobs",
+        "B": "The impact of AI on the future of work",
+        "C": "The dangers of artificial intelligence",
+        "D": "The development of new AI technologies"
+      },
+      "correctAnswer": "B",
+      "explanation": "B → Cả bài nói về tác động của AI đối với công việc hiện tại và tương lai, cách thích nghi → B đúng.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 32,
+      "section": "Read the following passage about",
+      "passage": "Artificial Intelligence and the Job Market\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.\nAI and the Future of Work\nArtificial intelligence (AI) is\ntransforming\nindustries across the globe. In the workplace, AI is automating repetitive tasks, analyzing large amounts of data, and supporting decision-making. While this brings opportunities for innovation and efficiency, it also raises concerns about the future of jobs.\nMany experts predict that AI will replace some jobs, particularly those involving routine and predictable work. However, AI will also create new jobs — especially in fields that require creativity, problem-solving, and emotional intelligence. In fact, many companies are now looking for employees who can work alongside AI tools to achieve better outcomes.\nTo thrive in this changing job market, workers need to develop new skills. Critical thinking, adaptability, and digital literacy are becoming increasingly valuable.\nLifelong learning\nwill be essential as technology continues to evolve rapidly.\nGovernments and educational institutions also play a key role. They must provide training and support to help workers transition into new roles. By fostering a culture of continuous learning, societies can ensure that the workforce remains\nresilient\nand prepared for the future.\nIn short, AI is reshaping the world of work. The challenge — and opportunity — lies in adapting to these changes and building a future where humans and machines collaborate effectively.",
+      "question": "According to the passage, AI is currently being used to:",
+      "options": {
+        "A": "teach students in schools",
+        "B": "perform routine and repetitive tasks",
+        "C": "write novels and poetry",
+        "D": "manage government policies"
+      },
+      "correctAnswer": "B",
+      "explanation": "B → Đoạn 1: “AI is automating repetitive tasks...” → tức là AI đang thực hiện công việc lặp đi lặp lại , nên B là đúng.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 33,
+      "section": "Read the following passage about",
+      "passage": "Artificial Intelligence and the Job Market\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.\nAI and the Future of Work\nArtificial intelligence (AI) is\ntransforming\nindustries across the globe. In the workplace, AI is automating repetitive tasks, analyzing large amounts of data, and supporting decision-making. While this brings opportunities for innovation and efficiency, it also raises concerns about the future of jobs.\nMany experts predict that AI will replace some jobs, particularly those involving routine and predictable work. However, AI will also create new jobs — especially in fields that require creativity, problem-solving, and emotional intelligence. In fact, many companies are now looking for employees who can work alongside AI tools to achieve better outcomes.\nTo thrive in this changing job market, workers need to develop new skills. Critical thinking, adaptability, and digital literacy are becoming increasingly valuable.\nLifelong learning\nwill be essential as technology continues to evolve rapidly.\nGovernments and educational institutions also play a key role. They must provide training and support to help workers transition into new roles. By fostering a culture of continuous learning, societies can ensure that the workforce remains\nresilient\nand prepared for the future.\nIn short, AI is reshaping the world of work. The challenge — and opportunity — lies in adapting to these changes and building a future where humans and machines collaborate effectively.",
+      "question": "The word\ntransforming\nin paragraph 1 is closest in meaning to:",
+      "options": {
+        "A": "repairing",
+        "B": "improving",
+        "C": "changing",
+        "D": "controlling"
+      },
+      "correctAnswer": "C",
+      "explanation": "C → “Transforming” = thay đổi hoàn toàn, làm biến đổi → changing là đồng nghĩa gần nhất.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 34,
+      "section": "Read the following passage about",
+      "passage": "Artificial Intelligence and the Job Market\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.\nAI and the Future of Work\nArtificial intelligence (AI) is\ntransforming\nindustries across the globe. In the workplace, AI is automating repetitive tasks, analyzing large amounts of data, and supporting decision-making. While this brings opportunities for innovation and efficiency, it also raises concerns about the future of jobs.\nMany experts predict that AI will replace some jobs, particularly those involving routine and predictable work. However, AI will also create new jobs — especially in fields that require creativity, problem-solving, and emotional intelligence. In fact, many companies are now looking for employees who can work alongside AI tools to achieve better outcomes.\nTo thrive in this changing job market, workers need to develop new skills. Critical thinking, adaptability, and digital literacy are becoming increasingly valuable.\nLifelong learning\nwill be essential as technology continues to evolve rapidly.\nGovernments and educational institutions also play a key role. They must provide training and support to help workers transition into new roles. By fostering a culture of continuous learning, societies can ensure that the workforce remains\nresilient\nand prepared for the future.\nIn short, AI is reshaping the world of work. The challenge — and opportunity — lies in adapting to these changes and building a future where humans and machines collaborate effectively.",
+      "question": "Which type of jobs are less likely to be replaced by AI?",
+      "options": {
+        "A": "Jobs involving creativity and emotional intelligence",
+        "B": "Jobs involving routine physical labor",
+        "C": "Jobs in data entry and processing",
+        "D": "Jobs that require memorization of facts"
+      },
+      "correctAnswer": "A",
+      "explanation": "A → Đoạn 2: AI sẽ thay thế các công việc đơn điệu, nhưng sáng tạo, giải quyết vấn đề, trí tuệ cảm xúc thì khó thay thế → A đúng.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 35,
+      "section": "Read the following passage about",
+      "passage": "Artificial Intelligence and the Job Market\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.\nAI and the Future of Work\nArtificial intelligence (AI) is\ntransforming\nindustries across the globe. In the workplace, AI is automating repetitive tasks, analyzing large amounts of data, and supporting decision-making. While this brings opportunities for innovation and efficiency, it also raises concerns about the future of jobs.\nMany experts predict that AI will replace some jobs, particularly those involving routine and predictable work. However, AI will also create new jobs — especially in fields that require creativity, problem-solving, and emotional intelligence. In fact, many companies are now looking for employees who can work alongside AI tools to achieve better outcomes.\nTo thrive in this changing job market, workers need to develop new skills. Critical thinking, adaptability, and digital literacy are becoming increasingly valuable.\nLifelong learning\nwill be essential as technology continues to evolve rapidly.\nGovernments and educational institutions also play a key role. They must provide training and support to help workers transition into new roles. By fostering a culture of continuous learning, societies can ensure that the workforce remains\nresilient\nand prepared for the future.\nIn short, AI is reshaping the world of work. The challenge — and opportunity — lies in adapting to these changes and building a future where humans and machines collaborate effectively.",
+      "question": "What does the passage suggest workers should do to adapt to AI?",
+      "options": {
+        "A": "Change careers frequently",
+        "B": "Learn more about AI programming",
+        "C": "Develop critical thinking and adaptability",
+        "D": "Avoid using digital tools"
+      },
+      "correctAnswer": "C",
+      "explanation": "C → Đoạn 3: để thích nghi, cần phát triển kỹ năng tư duy phản biện, thích nghi, hiểu biết kỹ thuật số → C đúng.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 36,
+      "section": "Read the following passage about",
+      "passage": "Artificial Intelligence and the Job Market\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.\nAI and the Future of Work\nArtificial intelligence (AI) is\ntransforming\nindustries across the globe. In the workplace, AI is automating repetitive tasks, analyzing large amounts of data, and supporting decision-making. While this brings opportunities for innovation and efficiency, it also raises concerns about the future of jobs.\nMany experts predict that AI will replace some jobs, particularly those involving routine and predictable work. However, AI will also create new jobs — especially in fields that require creativity, problem-solving, and emotional intelligence. In fact, many companies are now looking for employees who can work alongside AI tools to achieve better outcomes.\nTo thrive in this changing job market, workers need to develop new skills. Critical thinking, adaptability, and digital literacy are becoming increasingly valuable.\nLifelong learning\nwill be essential as technology continues to evolve rapidly.\nGovernments and educational institutions also play a key role. They must provide training and support to help workers transition into new roles. By fostering a culture of continuous learning, societies can ensure that the workforce remains\nresilient\nand prepared for the future.\nIn short, AI is reshaping the world of work. The challenge — and opportunity — lies in adapting to these changes and building a future where humans and machines collaborate effectively.",
+      "question": "The phrase\nlifelong learning\nin paragraph 3 refers to:",
+      "options": {
+        "A": "studying throughout one’s entire life",
+        "B": "taking a gap year",
+        "C": "attending only university courses",
+        "D": "switching to a new industry"
+      },
+      "correctAnswer": "A",
+      "explanation": "A → “Lifelong learning” = học suốt đời → nghĩa là học tập trong suốt cuộc đời → A đúng.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 37,
+      "section": "Read the following passage about",
+      "passage": "Artificial Intelligence and the Job Market\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.\nAI and the Future of Work\nArtificial intelligence (AI) is\ntransforming\nindustries across the globe. In the workplace, AI is automating repetitive tasks, analyzing large amounts of data, and supporting decision-making. While this brings opportunities for innovation and efficiency, it also raises concerns about the future of jobs.\nMany experts predict that AI will replace some jobs, particularly those involving routine and predictable work. However, AI will also create new jobs — especially in fields that require creativity, problem-solving, and emotional intelligence. In fact, many companies are now looking for employees who can work alongside AI tools to achieve better outcomes.\nTo thrive in this changing job market, workers need to develop new skills. Critical thinking, adaptability, and digital literacy are becoming increasingly valuable.\nLifelong learning\nwill be essential as technology continues to evolve rapidly.\nGovernments and educational institutions also play a key role. They must provide training and support to help workers transition into new roles. By fostering a culture of continuous learning, societies can ensure that the workforce remains\nresilient\nand prepared for the future.\nIn short, AI is reshaping the world of work. The challenge — and opportunity — lies in adapting to these changes and building a future where humans and machines collaborate effectively.",
+      "question": "What role do governments and educational institutions play?",
+      "options": {
+        "A": "Replacing workers with AI systems",
+        "B": "Offering training and support for workforce adaptation",
+        "C": "Encouraging companies to reduce AI use",
+        "D": "Promoting traditional industries only"
+      },
+      "correctAnswer": "B",
+      "explanation": "B → Đoạn 4: chính phủ và giáo dục cần hỗ trợ người lao động chuyển đổi công việc mới , tức là cung cấp đào tạo và hỗ trợ → B đúng.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 38,
+      "section": "Read the following passage about",
+      "passage": "Artificial Intelligence and the Job Market\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.\nAI and the Future of Work\nArtificial intelligence (AI) is\ntransforming\nindustries across the globe. In the workplace, AI is automating repetitive tasks, analyzing large amounts of data, and supporting decision-making. While this brings opportunities for innovation and efficiency, it also raises concerns about the future of jobs.\nMany experts predict that AI will replace some jobs, particularly those involving routine and predictable work. However, AI will also create new jobs — especially in fields that require creativity, problem-solving, and emotional intelligence. In fact, many companies are now looking for employees who can work alongside AI tools to achieve better outcomes.\nTo thrive in this changing job market, workers need to develop new skills. Critical thinking, adaptability, and digital literacy are becoming increasingly valuable.\nLifelong learning\nwill be essential as technology continues to evolve rapidly.\nGovernments and educational institutions also play a key role. They must provide training and support to help workers transition into new roles. By fostering a culture of continuous learning, societies can ensure that the workforce remains\nresilient\nand prepared for the future.\nIn short, AI is reshaping the world of work. The challenge — and opportunity — lies in adapting to these changes and building a future where humans and machines collaborate effectively.",
+      "question": "The word\nresilient\nin paragraph 4 is closest in meaning to:",
+      "options": {
+        "A": "innovative",
+        "B": "adaptable",
+        "C": "creative",
+        "D": "successful"
+      },
+      "correctAnswer": "B",
+      "explanation": "B → “Resilient” = có khả năng phục hồi, thích nghi với thay đổi → đồng nghĩa với adaptable .",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 39,
+      "section": "Read the following passage about",
+      "passage": "Artificial Intelligence and the Job Market\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.\nAI and the Future of Work\nArtificial intelligence (AI) is\ntransforming\nindustries across the globe. In the workplace, AI is automating repetitive tasks, analyzing large amounts of data, and supporting decision-making. While this brings opportunities for innovation and efficiency, it also raises concerns about the future of jobs.\nMany experts predict that AI will replace some jobs, particularly those involving routine and predictable work. However, AI will also create new jobs — especially in fields that require creativity, problem-solving, and emotional intelligence. In fact, many companies are now looking for employees who can work alongside AI tools to achieve better outcomes.\nTo thrive in this changing job market, workers need to develop new skills. Critical thinking, adaptability, and digital literacy are becoming increasingly valuable.\nLifelong learning\nwill be essential as technology continues to evolve rapidly.\nGovernments and educational institutions also play a key role. They must provide training and support to help workers transition into new roles. By fostering a culture of continuous learning, societies can ensure that the workforce remains\nresilient\nand prepared for the future.\nIn short, AI is reshaping the world of work. The challenge — and opportunity — lies in adapting to these changes and building a future where humans and machines collaborate effectively.",
+      "question": "What can be inferred from the passage?",
+      "options": {
+        "A": "All industries will adopt AI at the same rate.",
+        "B": "AI will reduce the importance of human collaboration.",
+        "C": "Workers must continuously update their skills to stay competitive.",
+        "D": "Governments will stop funding education in the future."
+      },
+      "correctAnswer": "C",
+      "explanation": "C → Từ nội dung bài: công nghệ thay đổi nhanh → người lao động cần liên tục cập nhật kỹ năng → C là suy luận hợp lý.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 40,
+      "section": "Read the following passage about",
+      "passage": "Artificial Intelligence and the Job Market\nand mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.\nAI and the Future of Work\nArtificial intelligence (AI) is\ntransforming\nindustries across the globe. In the workplace, AI is automating repetitive tasks, analyzing large amounts of data, and supporting decision-making. While this brings opportunities for innovation and efficiency, it also raises concerns about the future of jobs.\nMany experts predict that AI will replace some jobs, particularly those involving routine and predictable work. However, AI will also create new jobs — especially in fields that require creativity, problem-solving, and emotional intelligence. In fact, many companies are now looking for employees who can work alongside AI tools to achieve better outcomes.\nTo thrive in this changing job market, workers need to develop new skills. Critical thinking, adaptability, and digital literacy are becoming increasingly valuable.\nLifelong learning\nwill be essential as technology continues to evolve rapidly.\nGovernments and educational institutions also play a key role. They must provide training and support to help workers transition into new roles. By fostering a culture of continuous learning, societies can ensure that the workforce remains\nresilient\nand prepared for the future.\nIn short, AI is reshaping the world of work. The challenge — and opportunity — lies in adapting to these changes and building a future where humans and machines collaborate effectively.",
+      "question": "Which of the following best summarizes the passage?",
+      "options": {
+        "A": "AI will make human jobs unnecessary in the future.",
+        "B": "The workforce must embrace change and collaborate with AI.",
+        "C": "Only tech professionals will succeed in the AI era.",
+        "D": "Companies should avoid adopting AI to protect jobs."
+      },
+      "correctAnswer": "B",
+      "explanation": "B → Tóm gọn nội dung chính: AI sẽ thay đổi công việc, con người cần thích nghi và hợp tác cùng AI → B là đúng nhất.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+---
+import fs from 'fs';
+import path from 'path';
+import ThptqgWorkspace from '../../components/ThptqgWorkspace.astro';
+
+export const prerender = false;
+
+const { id } = Astro.params;
+const catalogPath = path.join(process.cwd(), 'src', 'data', 'thptqg_exams', 'catalog.json');
+
+let exam = null;
+if (fs.existsSync(catalogPath)) {
+  try {
+    const list = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    if (Array.isArray(list)) {
+      exam = list.find((e) => e && e.id === id && e.published !== false) || null;
+    }
+  } catch {
+    exam = null;
+  }
+}
+
+if (!exam) {
+  return new Response('Không tìm thấy đề thi THPT Quốc gia này', { status: 404 });
+}
+---
+
+<ThptqgWorkspace
+  initialExamId={exam.id}
+  pageTitle={`${exam.title} Có Đáp Án & Giải Thích | Learn Lab`}
+  pageDescription={`Làm bài ${exam.title} (${exam.totalQuestions} câu · ${exam.durationMinutes} phút) chuẩn phòng thi kèm đáp án, giải thích chi tiết và đối chiếu cấu trúc câu các năm.`}
+/>

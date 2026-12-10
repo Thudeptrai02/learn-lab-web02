@@ -23,6 +23,8 @@ const {
 } = Astro.props;
 
 const siteOrigin = 'https://learnlab.vn';
+const gaId = import.meta.env.PUBLIC_GA_ID || process.env.PUBLIC_GA_ID || '';
+const isProd = import.meta.env.PROD;
 const canonicalUrl = new URL(Astro.url?.pathname || '/', siteOrigin).toString();
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, siteOrigin).toString();
 const structuredData = JSON.stringify({
@@ -81,6 +83,19 @@ const structuredData = JSON.stringify({
 
     <!-- Google Site Name Structured Data -->
     <script type="application/ld+json" set:html={structuredData}></script>
+
+    {isProd && <script defer src="/_vercel/insights/script.js"></script>}
+    {gaId && (
+      <Fragment>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+        <script is:inline define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', gaId);
+        </script>
+      </Fragment>
+    )}
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

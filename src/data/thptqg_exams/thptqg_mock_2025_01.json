@@ -1,0 +1,693 @@
+{
+  "id": "thptqg_mock_2025_01",
+  "year": 2025,
+  "title": "Đề thi thử THPT Quốc gia 2025 - Đề số 1",
+  "examCode": "Format mới #1",
+  "durationMinutes": 50,
+  "format": "Format mới (40 câu)",
+  "category": "mock",
+  "categoryLabel": "Đề khảo sát & Minh họa",
+  "totalQuestions": 40,
+  "questions": [
+    {
+      "questionNumber": 1,
+      "section": "Read the following advertisement and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.",
+      "passage": "CONNECTING CULTURES THROUGH CUISINE\nDo you enjoy trying new foods? Are you fascinated by how food reflects culture? If so, you will love the new global cooking workshops! The workshops (1) _______ chefs and food lovers from around the world to share recipes and stories.\nEach session focuses on a different country and features its most popular dishes. Participants will learn cooking techniques, kitchen tips, and the (2) _______ history of each dish.\nSessions are held online, making it possible for anyone to join, no matter where they live. The workshops are designed (3) _______ both beginners and experienced cooks.\nBy the end of the program, you will not only improve your cooking skills but also gain a deeper understanding of different cultures. So why not (4) _______ and start your culinary adventure today?\nVisit our website for more details and (5) _______ your spot. Spaces are limited! Don’t miss out on this opportunity to connect with people worldwide (6) _______ a shared love of food.\n(Adapted from Global Flavors Magazine)",
+      "question": "",
+      "options": {
+        "A": "gathers",
+        "B": "gather",
+        "C": "gathering",
+        "D": "gathered"
+      },
+      "correctAnswer": "B",
+      "explanation": "Câu có dạng rút gọn mệnh đề quan hệ: \"The workshops (that) gather chefs...\" . Dùng động từ nguyên mẫu \"gather\" với chủ ngữ số nhiều \"workshops\".",
+      "patternId": "grammar_reduced_rel",
+      "patternName": "Rút gọn mệnh đề quan hệ",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 2,
+      "section": "Read the following advertisement and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.",
+      "passage": "CONNECTING CULTURES THROUGH CUISINE\nDo you enjoy trying new foods? Are you fascinated by how food reflects culture? If so, you will love the new global cooking workshops! The workshops (1) _______ chefs and food lovers from around the world to share recipes and stories.\nEach session focuses on a different country and features its most popular dishes. Participants will learn cooking techniques, kitchen tips, and the (2) _______ history of each dish.\nSessions are held online, making it possible for anyone to join, no matter where they live. The workshops are designed (3) _______ both beginners and experienced cooks.\nBy the end of the program, you will not only improve your cooking skills but also gain a deeper understanding of different cultures. So why not (4) _______ and start your culinary adventure today?\nVisit our website for more details and (5) _______ your spot. Spaces are limited! Don’t miss out on this opportunity to connect with people worldwide (6) _______ a shared love of food.\n(Adapted from Global Flavors Magazine)",
+      "question": "",
+      "options": {
+        "A": "colorful",
+        "B": "brief",
+        "C": "difficult",
+        "D": "boring"
+      },
+      "correctAnswer": "A",
+      "explanation": "“colorful history” là cụm cố định, nghĩa là “lịch sử phong phú, thú vị” của món ăn.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 3,
+      "section": "Read the following advertisement and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.",
+      "passage": "CONNECTING CULTURES THROUGH CUISINE\nDo you enjoy trying new foods? Are you fascinated by how food reflects culture? If so, you will love the new global cooking workshops! The workshops (1) _______ chefs and food lovers from around the world to share recipes and stories.\nEach session focuses on a different country and features its most popular dishes. Participants will learn cooking techniques, kitchen tips, and the (2) _______ history of each dish.\nSessions are held online, making it possible for anyone to join, no matter where they live. The workshops are designed (3) _______ both beginners and experienced cooks.\nBy the end of the program, you will not only improve your cooking skills but also gain a deeper understanding of different cultures. So why not (4) _______ and start your culinary adventure today?\nVisit our website for more details and (5) _______ your spot. Spaces are limited! Don’t miss out on this opportunity to connect with people worldwide (6) _______ a shared love of food.\n(Adapted from Global Flavors Magazine)",
+      "question": "",
+      "options": {
+        "A": "to suit",
+        "B": "suit",
+        "C": "suits",
+        "D": "to suits"
+      },
+      "correctAnswer": "A",
+      "explanation": "Cấu trúc đúng: \"designed to + V\" . → “designed to suit both beginners and experienced cooks”.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 4,
+      "section": "Read the following advertisement and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.",
+      "passage": "CONNECTING CULTURES THROUGH CUISINE\nDo you enjoy trying new foods? Are you fascinated by how food reflects culture? If so, you will love the new global cooking workshops! The workshops (1) _______ chefs and food lovers from around the world to share recipes and stories.\nEach session focuses on a different country and features its most popular dishes. Participants will learn cooking techniques, kitchen tips, and the (2) _______ history of each dish.\nSessions are held online, making it possible for anyone to join, no matter where they live. The workshops are designed (3) _______ both beginners and experienced cooks.\nBy the end of the program, you will not only improve your cooking skills but also gain a deeper understanding of different cultures. So why not (4) _______ and start your culinary adventure today?\nVisit our website for more details and (5) _______ your spot. Spaces are limited! Don’t miss out on this opportunity to connect with people worldwide (6) _______ a shared love of food.\n(Adapted from Global Flavors Magazine)",
+      "question": "",
+      "options": {
+        "A": "sign",
+        "B": "signing",
+        "C": "signed",
+        "D": "sign up"
+      },
+      "correctAnswer": "D",
+      "explanation": "Sign up” = đăng ký. Cụm \"Why not sign up...\" là lời kêu gọi hành động quen thuộc.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 5,
+      "section": "Read the following advertisement and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.",
+      "passage": "CONNECTING CULTURES THROUGH CUISINE\nDo you enjoy trying new foods? Are you fascinated by how food reflects culture? If so, you will love the new global cooking workshops! The workshops (1) _______ chefs and food lovers from around the world to share recipes and stories.\nEach session focuses on a different country and features its most popular dishes. Participants will learn cooking techniques, kitchen tips, and the (2) _______ history of each dish.\nSessions are held online, making it possible for anyone to join, no matter where they live. The workshops are designed (3) _______ both beginners and experienced cooks.\nBy the end of the program, you will not only improve your cooking skills but also gain a deeper understanding of different cultures. So why not (4) _______ and start your culinary adventure today?\nVisit our website for more details and (5) _______ your spot. Spaces are limited! Don’t miss out on this opportunity to connect with people worldwide (6) _______ a shared love of food.\n(Adapted from Global Flavors Magazine)",
+      "question": "",
+      "options": {
+        "A": "book",
+        "B": "reserve",
+        "C": "keep",
+        "D": "hold"
+      },
+      "correctAnswer": "B",
+      "explanation": "“Reserve your spot” là cụm thông dụng để nói “giữ chỗ”, phù hợp ngữ cảnh hội thảo, lớp học.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 6,
+      "section": "Read the following advertisement and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.",
+      "passage": "CONNECTING CULTURES THROUGH CUISINE\nDo you enjoy trying new foods? Are you fascinated by how food reflects culture? If so, you will love the new global cooking workshops! The workshops (1) _______ chefs and food lovers from around the world to share recipes and stories.\nEach session focuses on a different country and features its most popular dishes. Participants will learn cooking techniques, kitchen tips, and the (2) _______ history of each dish.\nSessions are held online, making it possible for anyone to join, no matter where they live. The workshops are designed (3) _______ both beginners and experienced cooks.\nBy the end of the program, you will not only improve your cooking skills but also gain a deeper understanding of different cultures. So why not (4) _______ and start your culinary adventure today?\nVisit our website for more details and (5) _______ your spot. Spaces are limited! Don’t miss out on this opportunity to connect with people worldwide (6) _______ a shared love of food.\n(Adapted from Global Flavors Magazine)",
+      "question": "",
+      "options": {
+        "A": "for",
+        "B": "through",
+        "C": "by",
+        "D": "on"
+      },
+      "correctAnswer": "B",
+      "explanation": "“connect... through a shared love of food” = kết nối thông qua tình yêu ẩm thực. “Through” thể hiện phương tiện.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 7,
+      "section": "Read the following leaflet and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12.",
+      "passage": "BE A SMART SHOPPER — GO GREEN!\nEvery small choice we make as consumers can (7) _______ a difference to the environment. One major way is to reduce plastic waste. When shopping, (8) _______ your own reusable bags and containers instead of using plastic ones.\nAnother tip is to choose products with minimal or eco-friendly packaging. This can greatly help cut down the amount of waste we generate.\nAlso, buy products made locally, as they usually have a smaller (9) _______ footprint compared to imported goods.\nDon’t forget about second-hand shopping! Buying pre-loved items reduces the demand for new ones, which (10) _______ energy and resources.\nFinally, always recycle materials like paper, glass, and metal whenever possible. Together, we can all take small steps towards a more sustainable future!",
+      "question": "",
+      "options": {
+        "A": "do",
+        "B": "take",
+        "C": "make",
+        "D": "bring"
+      },
+      "correctAnswer": "C",
+      "explanation": "“Make a difference” là collocation (cụm từ cố định) nghĩa là “tạo ra sự khác biệt”.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 8,
+      "section": "Read the following leaflet and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12.",
+      "passage": "BE A SMART SHOPPER — GO GREEN!\nEvery small choice we make as consumers can (7) _______ a difference to the environment. One major way is to reduce plastic waste. When shopping, (8) _______ your own reusable bags and containers instead of using plastic ones.\nAnother tip is to choose products with minimal or eco-friendly packaging. This can greatly help cut down the amount of waste we generate.\nAlso, buy products made locally, as they usually have a smaller (9) _______ footprint compared to imported goods.\nDon’t forget about second-hand shopping! Buying pre-loved items reduces the demand for new ones, which (10) _______ energy and resources.\nFinally, always recycle materials like paper, glass, and metal whenever possible. Together, we can all take small steps towards a more sustainable future!",
+      "question": "",
+      "options": {
+        "A": "take",
+        "B": "bring",
+        "C": "carry",
+        "D": "hold"
+      },
+      "correctAnswer": "B",
+      "explanation": "\"Bring your own bags\" là cách nói tự nhiên: mang theo cái gì đó đến nơi mua sắm.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 9,
+      "section": "Read the following leaflet and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12.",
+      "passage": "BE A SMART SHOPPER — GO GREEN!\nEvery small choice we make as consumers can (7) _______ a difference to the environment. One major way is to reduce plastic waste. When shopping, (8) _______ your own reusable bags and containers instead of using plastic ones.\nAnother tip is to choose products with minimal or eco-friendly packaging. This can greatly help cut down the amount of waste we generate.\nAlso, buy products made locally, as they usually have a smaller (9) _______ footprint compared to imported goods.\nDon’t forget about second-hand shopping! Buying pre-loved items reduces the demand for new ones, which (10) _______ energy and resources.\nFinally, always recycle materials like paper, glass, and metal whenever possible. Together, we can all take small steps towards a more sustainable future!",
+      "question": "",
+      "options": {
+        "A": "environment",
+        "B": "environmental",
+        "C": "environmentally",
+        "D": "environments"
+      },
+      "correctAnswer": "B",
+      "explanation": "“footprint” cần tính từ → “environmental footprint” = dấu chân sinh thái, ảnh hưởng đến môi trường.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 10,
+      "section": "Read the following leaflet and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12.",
+      "passage": "BE A SMART SHOPPER — GO GREEN!\nEvery small choice we make as consumers can (7) _______ a difference to the environment. One major way is to reduce plastic waste. When shopping, (8) _______ your own reusable bags and containers instead of using plastic ones.\nAnother tip is to choose products with minimal or eco-friendly packaging. This can greatly help cut down the amount of waste we generate.\nAlso, buy products made locally, as they usually have a smaller (9) _______ footprint compared to imported goods.\nDon’t forget about second-hand shopping! Buying pre-loved items reduces the demand for new ones, which (10) _______ energy and resources.\nFinally, always recycle materials like paper, glass, and metal whenever possible. Together, we can all take small steps towards a more sustainable future!",
+      "question": "",
+      "options": {
+        "A": "saves",
+        "B": "spend",
+        "C": "uses",
+        "D": "waste"
+      },
+      "correctAnswer": "A",
+      "explanation": "Chủ ngữ “Buying pre-loved items” là số ít, động từ “saves” chia đúng thì hiện tại đơn.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 11,
+      "section": "Read the following leaflet and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12.",
+      "passage": "BE A SMART SHOPPER — GO GREEN!\nEvery small choice we make as consumers can (7) _______ a difference to the environment. One major way is to reduce plastic waste. When shopping, (8) _______ your own reusable bags and containers instead of using plastic ones.\nAnother tip is to choose products with minimal or eco-friendly packaging. This can greatly help cut down the amount of waste we generate.\nAlso, buy products made locally, as they usually have a smaller (9) _______ footprint compared to imported goods.\nDon’t forget about second-hand shopping! Buying pre-loved items reduces the demand for new ones, which (10) _______ energy and resources.\nFinally, always recycle materials like paper, glass, and metal whenever possible. Together, we can all take small steps towards a more sustainable future!",
+      "question": "",
+      "options": {
+        "A": "less",
+        "B": "fewer",
+        "C": "more",
+        "D": "many"
+      },
+      "correctAnswer": "C",
+      "explanation": "“more small steps” (nhiều bước nhỏ hơn) → so sánh hoặc số lượng bổ sung.",
+      "patternId": "new_leaflet_ad",
+      "patternName": "Đọc điền Quảng cáo / Tờ rơi (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 12,
+      "section": "Read the following leaflet and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12.",
+      "passage": "BE A SMART SHOPPER — GO GREEN!\nEvery small choice we make as consumers can (7) _______ a difference to the environment. One major way is to reduce plastic waste. When shopping, (8) _______ your own reusable bags and containers instead of using plastic ones.\nAnother tip is to choose products with minimal or eco-friendly packaging. This can greatly help cut down the amount of waste we generate.\nAlso, buy products made locally, as they usually have a smaller (9) _______ footprint compared to imported goods.\nDon’t forget about second-hand shopping! Buying pre-loved items reduces the demand for new ones, which (10) _______ energy and resources.\nFinally, always recycle materials like paper, glass, and metal whenever possible. Together, we can all take small steps towards a more sustainable future!",
+      "question": "",
+      "options": {
+        "A": "on",
+        "B": "in",
+        "C": "with",
+        "D": "of"
+      },
+      "correctAnswer": "B",
+      "explanation": "“steps towards a more sustainable future” → đi kèm giới từ in : \"in a more sustainable future\".",
+      "patternId": "grammar_preposition",
+      "patternName": "Giới từ & Collocation giới từ",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 13,
+      "section": "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+      "passage": "",
+      "question": "a. David: It was great! I went hiking with some friends.\nb. Emma: Sounds fun! Where did you go\nc. Emma: Hi, David! How was your weekend?\nd. David: We explored a national park about an hour from here.",
+      "options": {
+        "A": "a – b – d – c",
+        "B": "a – c – b – d",
+        "C": "b – a – c – d",
+        "D": "c – a – b – d"
+      },
+      "correctAnswer": "D",
+      "explanation": "D. c – a – b – d\nc là lời chào và hỏi mở đầu: “Hi, David! How was your weekend?”\na là phản hồi tự nhiên: “Sounds fun! Where did you go?”\nb trả lời chung: “I went hiking with friends.”\nd bổ sung chi tiết: “We explored a national park...”",
+      "patternId": "new_arrangement",
+      "patternName": "Sắp xếp hội thoại / Thư / Đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 14,
+      "section": "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+      "passage": "",
+      "question": "a. Tom: Are you coming to the study group tomorrow?\nb. Tom: At 3 p.m. in the library.\nc. Anna: Yes, I am. What time does it start?\nd. Anna: Perfect! I’ll see you there.",
+      "options": {
+        "A": "a – b – c – d",
+        "B": "b – a – c – d",
+        "C": "c – a – b – d",
+        "D": "a – c – b – d"
+      },
+      "correctAnswer": "D",
+      "explanation": "D. a – c – b – d\na Tom hỏi về kế hoạch học nhóm.\nc Anna xác nhận và hỏi lại về thời gian.\nb Tom trả lời thời gian cụ thể.\nd Anna xác nhận sẽ đến.",
+      "patternId": "new_arrangement",
+      "patternName": "Sắp xếp hội thoại / Thư / Đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 15,
+      "section": "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+      "passage": "",
+      "question": "a. Sarah: Not yet. I’ve been really busy this week.\nb. Mike: Have you finished the project yet?\nc. Sarah: Mike: I understand. Let me know if you need any help.\nd. Sarah: Thanks, I appreciate that!",
+      "options": {
+        "A": "a – b – c – d",
+        "B": "b – a – c – d",
+        "C": "c – a – b – d",
+        "D": "a – c – b – d"
+      },
+      "correctAnswer": "B",
+      "explanation": "B. b – a – c – d\nb Mike hỏi đã xong dự án chưa.\na Mike thông cảm và đề nghị giúp.\nc Sarah giải thích chưa xong vì bận.\nd Sarah cảm ơn sự giúp đỡ.",
+      "patternId": "new_arrangement",
+      "patternName": "Sắp xếp hội thoại / Thư / Đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 16,
+      "section": "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+      "passage": "",
+      "question": "a. Lisa: Are you ready for the presentation tomorrow?\nb. Jack: Lisa: Good luck! I’m sure you’ll do great\nc. Jack: Almost! I’m just adding a few more slides.\nd. Lisa: Good luck! I’m sure you’ll do great.",
+      "options": {
+        "A": "a – b – c – d",
+        "B": "b – a – c – d",
+        "C": "c – a – b – d",
+        "D": "a – c – b – d"
+      },
+      "correctAnswer": "D",
+      "explanation": "D. a – c – b – d\na Lisa chúc Jack may mắn cho bài thuyết trình.\nc Jack nói chưa xong, còn chỉnh slide.\nb Jack cảm ơn.\nd Lisa hỏi lại về sự chuẩn bị – câu hỏi đến sau là hợp lý về mặt thời gian dù trật tự hơi đảo.",
+      "patternId": "new_arrangement",
+      "patternName": "Sắp xếp hội thoại / Thư / Đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 17,
+      "section": "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+      "passage": "",
+      "question": "a. Paul: I try to go to the gym three times a week.\nb. Jane: That’s great! Exercise is so important for health.\nc. Jane: How often do you exercise?\nd. Paul: Definitely. It helps me relax too.",
+      "options": {
+        "A": "a – b – c – d",
+        "B": "b – a – c – d",
+        "C": "c – a – b – d",
+        "D": "a – c – b – d USTAINABLE FASHION: A GROWING MOVEMENT In recent years, sustainability has become a major focus in the fashion industry. Consumers are increasingly aware of the environmental and ethical impact of their clothing choices. (18) _______________. One of the key concerns is the fast fashion model, which encourages frequent purchases of cheap, low-quality garments. This leads to enormous textile waste and significant carbon emissions. (19) _______________. For example, it takes thousands of liters of water to produce a single pair of jeans. In response, many brands are adopting more sustainable practices. Some use eco-friendly fabrics like organic cotton or recycled materials. (20) _______________. Others focus on ethical labor practices, ensuring that workers are paid fair wages and operate in safe conditions. Consumers also play a crucial role. By choosing higher-quality items, shopping second-hand, and caring for their clothes properly, they can extend the life of garments and reduce waste. (21) _______________. The shift toward sustainability requires both industry changes and conscious consumer behavior. Looking ahead, innovations such as biodegradable fabrics and circular fashion systems are gaining momentum. (22) _______________. With continued collaboration between designers, brands, and consumers, the fashion industry can move toward a more sustainable future."
+      },
+      "correctAnswer": "C",
+      "explanation": "C. c – a – b – d\nc Jane hỏi Paul tập thể dục bao nhiêu.\na Paul trả lời tần suất tập.\nb Jane khen thói quen tốt.\nd Paul đồng tình và thêm lợi ích.",
+      "patternId": "new_arrangement",
+      "patternName": "Sắp xếp hội thoại / Thư / Đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 18,
+      "section": "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "Many people are now choosing clothing brands that prioritize sustainability",
+        "B": "Clothing prices have been steadily decreasing in recent years",
+        "C": "Designers are focusing mainly on style rather than environmental impact",
+        "D": "Shoppers prefer online fashion over in-store purchases"
+      },
+      "correctAnswer": "A",
+      "explanation": "A → Phần này mở đầu bằng xu hướng người tiêu dùng. Câu A nói rõ “nhiều người đang chọn các thương hiệu bền vững” – phù hợp nhất.",
+      "patternId": "new_arrangement",
+      "patternName": "Sắp xếp hội thoại / Thư / Đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 19,
+      "section": "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "Textile waste can easily be recycled without any effort",
+        "B": "Many fast fashion items are made from biodegradable materials",
+        "C": "The production process of clothing also contributes to environmental harm",
+        "D": "Customers are generally unaware of how clothes are manufactured"
+      },
+      "correctAnswer": "C",
+      "explanation": "C → Nói tiếp mối lo môi trường, C phù hợp: quá trình sản xuất cũng gây hại – nối tiếp ý về khí thải và chất thải.",
+      "patternId": "new_arrangement",
+      "patternName": "Sắp xếp hội thoại / Thư / Đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 20,
+      "section": "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "These garments are often more harmful to the environment",
+        "B": "The use of eco-friendly materials increases product costs",
+        "C": "This helps reduce the environmental footprint of clothing production",
+        "D": "Such materials are rarely available to major fashion brands"
+      },
+      "correctAnswer": "C",
+      "explanation": "C → \"This helps reduce the environmental footprint\" giải thích lý do vì sao dùng vải thân thiện là có lợi – đúng logic.",
+      "patternId": "new_arrangement",
+      "patternName": "Sắp xếp hội thoại / Thư / Đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 21,
+      "section": "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "Government policies are the only way to ensure sustainability",
+        "B": "Consumer choices alone cannot influence the fashion industry",
+        "C": "Individual actions are just as important as corporate responsibility",
+        "D": "Only luxury brands can afford to implement sustainable practices"
+      },
+      "correctAnswer": "C",
+      "explanation": "C → Nhấn mạnh vai trò người tiêu dùng → C là lựa chọn phù hợp: \"Hành động cá nhân cũng quan trọng như trách nhiệm của doanh nghiệp\".",
+      "patternId": "new_arrangement",
+      "patternName": "Sắp xếp hội thoại / Thư / Đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 22,
+      "section": "Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "These innovations will likely have minimal impact on the industry",
+        "B": "Such advancements may make sustainable fashion more affordable and accessible",
+        "C": "Sustainable fashion is unlikely to attract mainstream consumers",
+        "D": "Circular fashion models discourage innovation in design"
+      },
+      "correctAnswer": "B",
+      "explanation": "B → Câu trước nói về các đổi mới (biodegradable, circular fashion). B phù hợp nhất: giúp bền vững tiếp cận dễ và rẻ hơn.",
+      "patternId": "new_arrangement",
+      "patternName": "Sắp xếp hội thoại / Thư / Đoạn văn (Format 2025+)",
+      "patternGroup": "Format mới 2025–2026"
+    },
+    {
+      "questionNumber": 23,
+      "section": "Read the following passage about endangered languages and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.",
+      "passage": "There are around 7,000 languages in the world today. However, most people speak the largest languages: Chinese, Spanish, English, Hindi, Russian, Arabic, and others. So what about the smaller languages? According to the UNESCO Atlas of the World’s Languages in Danger, around one-third of the world’s languages now have fewer than 1,000 speakers. We may soon lose those languages completely. In fact, 230 languages became\nextinct\nbetween 1950 and 2010.\nUnfortunately, when we lose a language, we also lose its culture and knowledge. That’s because people in different places have different ways of living and thinking. One example of this is the Tuvan language of southern Siberia. Tuvan people depend on animals for food and other basic needs.\nTheir\nlanguage shows this close connection between people and animals. The Tuvan word\nezenggileer\n, for example, means “to sing with the rhythms of riding a horse.” And the word\nak byzaa\nis “a white calf less than one year old.”\nIn some places, people are working to save traditional languages. Many schools in New Zealand now teach the Maori language. This helps connect native New Zealanders to their Maori culture. And Welsh is spoken by around 500,000 people in Wales. The Welsh government is working to increase that number to one million by 2050.\nTechnology offers a possible alternative to saving endangered languages.\nNational Geographic’s Enduring Voices project has created “Talking Dictionaries”—the recorded voices of people communicating with each other. All of them are fluent speakers of endangered languages. And because these dictionaries are\naccessible\nto anyone on the Internet, people now and in the future can learn some of the vocabulary, greetings, and grammar rules of past languages.\n(Adapted from\nExplore New Worlds\n)",
+      "question": "Which of the following is NOT mentioned as one of the largest languages?",
+      "options": {
+        "A": "Arabic",
+        "B": "Hindi",
+        "C": "Spanish",
+        "D": "Maori"
+      },
+      "correctAnswer": "D",
+      "explanation": "D → Các ngôn ngữ được liệt kê trong đoạn 1 là: Chinese, Spanish, English, Hindi, Russian, Arabic. Maori không được nhắc tới ở đây. → Chọn D là đúng.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 24,
+      "section": "Read the following passage about endangered languages and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.",
+      "passage": "There are around 7,000 languages in the world today. However, most people speak the largest languages: Chinese, Spanish, English, Hindi, Russian, Arabic, and others. So what about the smaller languages? According to the UNESCO Atlas of the World’s Languages in Danger, around one-third of the world’s languages now have fewer than 1,000 speakers. We may soon lose those languages completely. In fact, 230 languages became\nextinct\nbetween 1950 and 2010.\nUnfortunately, when we lose a language, we also lose its culture and knowledge. That’s because people in different places have different ways of living and thinking. One example of this is the Tuvan language of southern Siberia. Tuvan people depend on animals for food and other basic needs.\nTheir\nlanguage shows this close connection between people and animals. The Tuvan word\nezenggileer\n, for example, means “to sing with the rhythms of riding a horse.” And the word\nak byzaa\nis “a white calf less than one year old.”\nIn some places, people are working to save traditional languages. Many schools in New Zealand now teach the Maori language. This helps connect native New Zealanders to their Maori culture. And Welsh is spoken by around 500,000 people in Wales. The Welsh government is working to increase that number to one million by 2050.\nTechnology offers a possible alternative to saving endangered languages.\nNational Geographic’s Enduring Voices project has created “Talking Dictionaries”—the recorded voices of people communicating with each other. All of them are fluent speakers of endangered languages. And because these dictionaries are\naccessible\nto anyone on the Internet, people now and in the future can learn some of the vocabulary, greetings, and grammar rules of past languages.\n(Adapted from\nExplore New Worlds\n)",
+      "question": "The word\nextinct\nin paragraph 1 is OPPOSITE in meaning to ______.",
+      "options": {
+        "A": "existent",
+        "B": "native",
+        "C": "official",
+        "D": "ancient"
+      },
+      "correctAnswer": "A",
+      "explanation": "A → “Extinct” nghĩa là tuyệt chủng, biến mất hoàn toàn. Trái nghĩa là existent – còn tồn tại. → Chọn A .",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 25,
+      "section": "Read the following passage about endangered languages and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.",
+      "passage": "There are around 7,000 languages in the world today. However, most people speak the largest languages: Chinese, Spanish, English, Hindi, Russian, Arabic, and others. So what about the smaller languages? According to the UNESCO Atlas of the World’s Languages in Danger, around one-third of the world’s languages now have fewer than 1,000 speakers. We may soon lose those languages completely. In fact, 230 languages became\nextinct\nbetween 1950 and 2010.\nUnfortunately, when we lose a language, we also lose its culture and knowledge. That’s because people in different places have different ways of living and thinking. One example of this is the Tuvan language of southern Siberia. Tuvan people depend on animals for food and other basic needs.\nTheir\nlanguage shows this close connection between people and animals. The Tuvan word\nezenggileer\n, for example, means “to sing with the rhythms of riding a horse.” And the word\nak byzaa\nis “a white calf less than one year old.”\nIn some places, people are working to save traditional languages. Many schools in New Zealand now teach the Maori language. This helps connect native New Zealanders to their Maori culture. And Welsh is spoken by around 500,000 people in Wales. The Welsh government is working to increase that number to one million by 2050.\nTechnology offers a possible alternative to saving endangered languages.\nNational Geographic’s Enduring Voices project has created “Talking Dictionaries”—the recorded voices of people communicating with each other. All of them are fluent speakers of endangered languages. And because these dictionaries are\naccessible\nto anyone on the Internet, people now and in the future can learn some of the vocabulary, greetings, and grammar rules of past languages.\n(Adapted from\nExplore New Worlds\n)",
+      "question": "The word\nTheir\nin paragraph 2 refers to ______.",
+      "options": {
+        "A": "basic needs",
+        "B": "Tuvan people",
+        "C": "different ways",
+        "D": "different places"
+      },
+      "correctAnswer": "B",
+      "explanation": "B → Câu: \"Their language shows this close connection between people and animals.\" → “Their” ở đây chỉ Tuvan people – chủ thể của câu trước đó. → Chọn B .",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 26,
+      "section": "Read the following passage about endangered languages and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.",
+      "passage": "There are around 7,000 languages in the world today. However, most people speak the largest languages: Chinese, Spanish, English, Hindi, Russian, Arabic, and others. So what about the smaller languages? According to the UNESCO Atlas of the World’s Languages in Danger, around one-third of the world’s languages now have fewer than 1,000 speakers. We may soon lose those languages completely. In fact, 230 languages became\nextinct\nbetween 1950 and 2010.\nUnfortunately, when we lose a language, we also lose its culture and knowledge. That’s because people in different places have different ways of living and thinking. One example of this is the Tuvan language of southern Siberia. Tuvan people depend on animals for food and other basic needs.\nTheir\nlanguage shows this close connection between people and animals. The Tuvan word\nezenggileer\n, for example, means “to sing with the rhythms of riding a horse.” And the word\nak byzaa\nis “a white calf less than one year old.”\nIn some places, people are working to save traditional languages. Many schools in New Zealand now teach the Maori language. This helps connect native New Zealanders to their Maori culture. And Welsh is spoken by around 500,000 people in Wales. The Welsh government is working to increase that number to one million by 2050.\nTechnology offers a possible alternative to saving endangered languages.\nNational Geographic’s Enduring Voices project has created “Talking Dictionaries”—the recorded voices of people communicating with each other. All of them are fluent speakers of endangered languages. And because these dictionaries are\naccessible\nto anyone on the Internet, people now and in the future can learn some of the vocabulary, greetings, and grammar rules of past languages.\n(Adapted from\nExplore New Worlds\n)",
+      "question": "The word\naccessible\nin paragraph 4 could be best replaced by ______.",
+      "options": {
+        "A": "available",
+        "B": "dependable",
+        "C": "visible",
+        "D": "audible"
+      },
+      "correctAnswer": "A",
+      "explanation": "A → “Accessible” có nghĩa là có thể truy cập, tiếp cận được → đồng nghĩa với available . → Chọn A .",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 27,
+      "section": "Read the following passage about endangered languages and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.",
+      "passage": "There are around 7,000 languages in the world today. However, most people speak the largest languages: Chinese, Spanish, English, Hindi, Russian, Arabic, and others. So what about the smaller languages? According to the UNESCO Atlas of the World’s Languages in Danger, around one-third of the world’s languages now have fewer than 1,000 speakers. We may soon lose those languages completely. In fact, 230 languages became\nextinct\nbetween 1950 and 2010.\nUnfortunately, when we lose a language, we also lose its culture and knowledge. That’s because people in different places have different ways of living and thinking. One example of this is the Tuvan language of southern Siberia. Tuvan people depend on animals for food and other basic needs.\nTheir\nlanguage shows this close connection between people and animals. The Tuvan word\nezenggileer\n, for example, means “to sing with the rhythms of riding a horse.” And the word\nak byzaa\nis “a white calf less than one year old.”\nIn some places, people are working to save traditional languages. Many schools in New Zealand now teach the Maori language. This helps connect native New Zealanders to their Maori culture. And Welsh is spoken by around 500,000 people in Wales. The Welsh government is working to increase that number to one million by 2050.\nTechnology offers a possible alternative to saving endangered languages.\nNational Geographic’s Enduring Voices project has created “Talking Dictionaries”—the recorded voices of people communicating with each other. All of them are fluent speakers of endangered languages. And because these dictionaries are\naccessible\nto anyone on the Internet, people now and in the future can learn some of the vocabulary, greetings, and grammar rules of past languages.\n(Adapted from\nExplore New Worlds\n)",
+      "question": "Which of the following best paraphrases the underlined sentence in paragraph 4?",
+      "options": {
+        "A": "Endangered languages could only be saved by technology.",
+        "B": "There is no other way to save endangered languages but technology.",
+        "C": "Technology could be another way to save endangered languages.",
+        "D": "Technology should be regarded as the last resort to save endangered languages."
+      },
+      "correctAnswer": "C",
+      "explanation": "C → Câu gốc: \"Technology offers a possible alternative to saving endangered languages.\" → Technology could be another way , không phải duy nhất hay cuối cùng → C là diễn đạt lại đúng. → Chọn C .",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 28,
+      "section": "Read the following passage about endangered languages and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.",
+      "passage": "There are around 7,000 languages in the world today. However, most people speak the largest languages: Chinese, Spanish, English, Hindi, Russian, Arabic, and others. So what about the smaller languages? According to the UNESCO Atlas of the World’s Languages in Danger, around one-third of the world’s languages now have fewer than 1,000 speakers. We may soon lose those languages completely. In fact, 230 languages became\nextinct\nbetween 1950 and 2010.\nUnfortunately, when we lose a language, we also lose its culture and knowledge. That’s because people in different places have different ways of living and thinking. One example of this is the Tuvan language of southern Siberia. Tuvan people depend on animals for food and other basic needs.\nTheir\nlanguage shows this close connection between people and animals. The Tuvan word\nezenggileer\n, for example, means “to sing with the rhythms of riding a horse.” And the word\nak byzaa\nis “a white calf less than one year old.”\nIn some places, people are working to save traditional languages. Many schools in New Zealand now teach the Maori language. This helps connect native New Zealanders to their Maori culture. And Welsh is spoken by around 500,000 people in Wales. The Welsh government is working to increase that number to one million by 2050.\nTechnology offers a possible alternative to saving endangered languages.\nNational Geographic’s Enduring Voices project has created “Talking Dictionaries”—the recorded voices of people communicating with each other. All of them are fluent speakers of endangered languages. And because these dictionaries are\naccessible\nto anyone on the Internet, people now and in the future can learn some of the vocabulary, greetings, and grammar rules of past languages.\n(Adapted from\nExplore New Worlds\n)",
+      "question": "Which of the following is TRUE according to the passage?",
+      "options": {
+        "A": "The number of Welsh speakers will increase by one million by 2050.",
+        "B": "Only by creating “Talking Dictionaries” can endangered languages be saved.",
+        "C": "Less than 200 languages were no longer in existence between 1950 and 2010.",
+        "D": "The Welsh government is trying to double the number of Welsh speakers by 2050."
+      },
+      "correctAnswer": "D",
+      "explanation": "D → Câu gốc: “The Welsh government is working to increase that number to one million by 2050.” → từ 500,000 → 1 triệu → tăng gấp đôi. → Chọn D là đúng.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 29,
+      "section": "Read the following passage about endangered languages and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.",
+      "passage": "There are around 7,000 languages in the world today. However, most people speak the largest languages: Chinese, Spanish, English, Hindi, Russian, Arabic, and others. So what about the smaller languages? According to the UNESCO Atlas of the World’s Languages in Danger, around one-third of the world’s languages now have fewer than 1,000 speakers. We may soon lose those languages completely. In fact, 230 languages became\nextinct\nbetween 1950 and 2010.\nUnfortunately, when we lose a language, we also lose its culture and knowledge. That’s because people in different places have different ways of living and thinking. One example of this is the Tuvan language of southern Siberia. Tuvan people depend on animals for food and other basic needs.\nTheir\nlanguage shows this close connection between people and animals. The Tuvan word\nezenggileer\n, for example, means “to sing with the rhythms of riding a horse.” And the word\nak byzaa\nis “a white calf less than one year old.”\nIn some places, people are working to save traditional languages. Many schools in New Zealand now teach the Maori language. This helps connect native New Zealanders to their Maori culture. And Welsh is spoken by around 500,000 people in Wales. The Welsh government is working to increase that number to one million by 2050.\nTechnology offers a possible alternative to saving endangered languages.\nNational Geographic’s Enduring Voices project has created “Talking Dictionaries”—the recorded voices of people communicating with each other. All of them are fluent speakers of endangered languages. And because these dictionaries are\naccessible\nto anyone on the Internet, people now and in the future can learn some of the vocabulary, greetings, and grammar rules of past languages.\n(Adapted from\nExplore New Worlds\n)",
+      "question": "In which paragraph does the writer mention a present casual relationship?",
+      "options": {
+        "A": "Paragraph 1",
+        "B": "Paragraph 2",
+        "C": "Paragraph 3",
+        "D": "Paragraph 4"
+      },
+      "correctAnswer": "B",
+      "explanation": "B → Câu: “Unfortunately, when we lose a language, we also lose its culture and knowledge.” → Đây là mối quan hệ nguyên nhân – kết quả hiện tại. → Chọn B .",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 30,
+      "section": "Read the following passage about endangered languages and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.",
+      "passage": "There are around 7,000 languages in the world today. However, most people speak the largest languages: Chinese, Spanish, English, Hindi, Russian, Arabic, and others. So what about the smaller languages? According to the UNESCO Atlas of the World’s Languages in Danger, around one-third of the world’s languages now have fewer than 1,000 speakers. We may soon lose those languages completely. In fact, 230 languages became\nextinct\nbetween 1950 and 2010.\nUnfortunately, when we lose a language, we also lose its culture and knowledge. That’s because people in different places have different ways of living and thinking. One example of this is the Tuvan language of southern Siberia. Tuvan people depend on animals for food and other basic needs.\nTheir\nlanguage shows this close connection between people and animals. The Tuvan word\nezenggileer\n, for example, means “to sing with the rhythms of riding a horse.” And the word\nak byzaa\nis “a white calf less than one year old.”\nIn some places, people are working to save traditional languages. Many schools in New Zealand now teach the Maori language. This helps connect native New Zealanders to their Maori culture. And Welsh is spoken by around 500,000 people in Wales. The Welsh government is working to increase that number to one million by 2050.\nTechnology offers a possible alternative to saving endangered languages.\nNational Geographic’s Enduring Voices project has created “Talking Dictionaries”—the recorded voices of people communicating with each other. All of them are fluent speakers of endangered languages. And because these dictionaries are\naccessible\nto anyone on the Internet, people now and in the future can learn some of the vocabulary, greetings, and grammar rules of past languages.\n(Adapted from\nExplore New Worlds\n)",
+      "question": "In which paragraph does the writer explore modern methods for maintaining endangered languages?",
+      "options": {
+        "A": "Paragraph 1",
+        "B": "Paragraph 2",
+        "C": "Paragraph 3",
+        "D": "Paragraph 4"
+      },
+      "correctAnswer": "D",
+      "explanation": "D → Đoạn 4 nói đến việc dùng công nghệ và Talking Dictionaries để lưu giữ ngôn ngữ → đó là phương pháp hiện đại. → Chọn D .",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 31,
+      "section": "Read the following passage about the urban shift and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.",
+      "passage": "[I] Global urbanisation has increased significantly in recent decades, and one of the main drivers of this growth has been rural migration. [II] Half of the world’s population already resides in cities, and by 2050, experts predict that number to reach as high as two-thirds. [III] Many factors contribute to this global phenomenon, which then\ngives rise to\nvarious issues.\nThere are many push factors which force people away from rural life. For example, rural residents have fewer employment options because there are not many large companies nearby. What’s more, rural jobs are mainly related to agriculture, so crop failures due to natural disasters can make it difficult to earn a good living. By contrast, there are pull factors that attract people to urban life. Urban areas have more industries, so people can easily get good jobs and achieve a higher standard of living.\nThey\nalso offer entertainment alternatives, such as theme parks, sporting and musical events, allowing urban citizens to access leisure activities easily.\nIn the process of urbanisation, rural migration causes various\nfar-reaching\nimpacts on the environment and urban life. First, deforestation occurs when city governments have forests cut down to build accommodation for new residents, which harms the environment and reduces air quality. As growing populations bring about more deforestation and pollution, the air quality worsens, which can lead to health issues for residents. Second, due to population expansion, cities are struggling to offer adequate public facilities for urban people. As a result, some low-income people are unable to obtain the necessary affordable housing and end up living in slums, where the quality of life is very poor.\nRural migration is a complicated process, of which the causes and the effects should be fully comprehended.\nBy carefully planning city development and suitable social policies, we can provide urban citizens with good public services, exciting job opportunities and a high quality of life without harming the environment.\n(Adapted from Bright)",
+      "question": "Where in paragraph 1 does the following sentence best fit?\nMore and more people are moving to the city from the countryside each year.",
+      "options": {
+        "A": "[I]",
+        "B": "[II]",
+        "C": "[III]",
+        "D": "[IV]"
+      },
+      "correctAnswer": "A",
+      "explanation": "A → Câu \"More and more people are moving to the city from the countryside each year\" là dẫn nhập về xu hướng chính – phù hợp với vị trí [I] để mở đầu đoạn.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 32,
+      "section": "Read the following passage about the urban shift and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.",
+      "passage": "[I] Global urbanisation has increased significantly in recent decades, and one of the main drivers of this growth has been rural migration. [II] Half of the world’s population already resides in cities, and by 2050, experts predict that number to reach as high as two-thirds. [III] Many factors contribute to this global phenomenon, which then\ngives rise to\nvarious issues.\nThere are many push factors which force people away from rural life. For example, rural residents have fewer employment options because there are not many large companies nearby. What’s more, rural jobs are mainly related to agriculture, so crop failures due to natural disasters can make it difficult to earn a good living. By contrast, there are pull factors that attract people to urban life. Urban areas have more industries, so people can easily get good jobs and achieve a higher standard of living.\nThey\nalso offer entertainment alternatives, such as theme parks, sporting and musical events, allowing urban citizens to access leisure activities easily.\nIn the process of urbanisation, rural migration causes various\nfar-reaching\nimpacts on the environment and urban life. First, deforestation occurs when city governments have forests cut down to build accommodation for new residents, which harms the environment and reduces air quality. As growing populations bring about more deforestation and pollution, the air quality worsens, which can lead to health issues for residents. Second, due to population expansion, cities are struggling to offer adequate public facilities for urban people. As a result, some low-income people are unable to obtain the necessary affordable housing and end up living in slums, where the quality of life is very poor.\nRural migration is a complicated process, of which the causes and the effects should be fully comprehended.\nBy carefully planning city development and suitable social policies, we can provide urban citizens with good public services, exciting job opportunities and a high quality of life without harming the environment.\n(Adapted from Bright)",
+      "question": "The phrase\ngives rise to\nin paragraph 1 could be best replaced by _______.",
+      "options": {
+        "A": "originates from",
+        "B": "results in",
+        "C": "brings up",
+        "D": "carries out"
+      },
+      "correctAnswer": "B",
+      "explanation": "B → “Gives rise to” = results in (dẫn đến, gây ra). Các lựa chọn khác không đồng nghĩa chính xác.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 33,
+      "section": "Read the following passage about the urban shift and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.",
+      "passage": "[I] Global urbanisation has increased significantly in recent decades, and one of the main drivers of this growth has been rural migration. [II] Half of the world’s population already resides in cities, and by 2050, experts predict that number to reach as high as two-thirds. [III] Many factors contribute to this global phenomenon, which then\ngives rise to\nvarious issues.\nThere are many push factors which force people away from rural life. For example, rural residents have fewer employment options because there are not many large companies nearby. What’s more, rural jobs are mainly related to agriculture, so crop failures due to natural disasters can make it difficult to earn a good living. By contrast, there are pull factors that attract people to urban life. Urban areas have more industries, so people can easily get good jobs and achieve a higher standard of living.\nThey\nalso offer entertainment alternatives, such as theme parks, sporting and musical events, allowing urban citizens to access leisure activities easily.\nIn the process of urbanisation, rural migration causes various\nfar-reaching\nimpacts on the environment and urban life. First, deforestation occurs when city governments have forests cut down to build accommodation for new residents, which harms the environment and reduces air quality. As growing populations bring about more deforestation and pollution, the air quality worsens, which can lead to health issues for residents. Second, due to population expansion, cities are struggling to offer adequate public facilities for urban people. As a result, some low-income people are unable to obtain the necessary affordable housing and end up living in slums, where the quality of life is very poor.\nRural migration is a complicated process, of which the causes and the effects should be fully comprehended.\nBy carefully planning city development and suitable social policies, we can provide urban citizens with good public services, exciting job opportunities and a high quality of life without harming the environment.\n(Adapted from Bright)",
+      "question": "The word\nThey\nin paragraph 2 refers to _______.",
+      "options": {
+        "A": "industries",
+        "B": "good jobs",
+        "C": "urban areas",
+        "D": "people"
+      },
+      "correctAnswer": "D",
+      "explanation": "D → “They also offer entertainment alternatives...” → Chủ ngữ “they” ở đây là people (được nhắc trước: “so people can easily get good jobs... They also offer...” – sai logic nếu gán cho “urban areas”).",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 34,
+      "section": "Read the following passage about the urban shift and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.",
+      "passage": "[I] Global urbanisation has increased significantly in recent decades, and one of the main drivers of this growth has been rural migration. [II] Half of the world’s population already resides in cities, and by 2050, experts predict that number to reach as high as two-thirds. [III] Many factors contribute to this global phenomenon, which then\ngives rise to\nvarious issues.\nThere are many push factors which force people away from rural life. For example, rural residents have fewer employment options because there are not many large companies nearby. What’s more, rural jobs are mainly related to agriculture, so crop failures due to natural disasters can make it difficult to earn a good living. By contrast, there are pull factors that attract people to urban life. Urban areas have more industries, so people can easily get good jobs and achieve a higher standard of living.\nThey\nalso offer entertainment alternatives, such as theme parks, sporting and musical events, allowing urban citizens to access leisure activities easily.\nIn the process of urbanisation, rural migration causes various\nfar-reaching\nimpacts on the environment and urban life. First, deforestation occurs when city governments have forests cut down to build accommodation for new residents, which harms the environment and reduces air quality. As growing populations bring about more deforestation and pollution, the air quality worsens, which can lead to health issues for residents. Second, due to population expansion, cities are struggling to offer adequate public facilities for urban people. As a result, some low-income people are unable to obtain the necessary affordable housing and end up living in slums, where the quality of life is very poor.\nRural migration is a complicated process, of which the causes and the effects should be fully comprehended.\nBy carefully planning city development and suitable social policies, we can provide urban citizens with good public services, exciting job opportunities and a high quality of life without harming the environment.\n(Adapted from Bright)",
+      "question": "According to paragraph 2, which of the following is NOT a push factor?",
+      "options": {
+        "A": "fewer job opportunities",
+        "B": "a higher living standard",
+        "C": "crop failures",
+        "D": "a low income"
+      },
+      "correctAnswer": "B",
+      "explanation": "B → “A higher living standard” là pull factor (yếu tố hút), không phải yếu tố “push” (đuổi). Các yếu tố còn lại đều là lý do khiến người ta rời quê.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 35,
+      "section": "Read the following passage about the urban shift and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.",
+      "passage": "[I] Global urbanisation has increased significantly in recent decades, and one of the main drivers of this growth has been rural migration. [II] Half of the world’s population already resides in cities, and by 2050, experts predict that number to reach as high as two-thirds. [III] Many factors contribute to this global phenomenon, which then\ngives rise to\nvarious issues.\nThere are many push factors which force people away from rural life. For example, rural residents have fewer employment options because there are not many large companies nearby. What’s more, rural jobs are mainly related to agriculture, so crop failures due to natural disasters can make it difficult to earn a good living. By contrast, there are pull factors that attract people to urban life. Urban areas have more industries, so people can easily get good jobs and achieve a higher standard of living.\nThey\nalso offer entertainment alternatives, such as theme parks, sporting and musical events, allowing urban citizens to access leisure activities easily.\nIn the process of urbanisation, rural migration causes various\nfar-reaching\nimpacts on the environment and urban life. First, deforestation occurs when city governments have forests cut down to build accommodation for new residents, which harms the environment and reduces air quality. As growing populations bring about more deforestation and pollution, the air quality worsens, which can lead to health issues for residents. Second, due to population expansion, cities are struggling to offer adequate public facilities for urban people. As a result, some low-income people are unable to obtain the necessary affordable housing and end up living in slums, where the quality of life is very poor.\nRural migration is a complicated process, of which the causes and the effects should be fully comprehended.\nBy carefully planning city development and suitable social policies, we can provide urban citizens with good public services, exciting job opportunities and a high quality of life without harming the environment.\n(Adapted from Bright)",
+      "question": "Which of the following best summarises paragraph 3?",
+      "options": {
+        "A": "Urbanisation improves the living standards of all urbanites to the detriment of the environment.",
+        "B": "Urban citizens suffer serious health problems and housing shortages as a result of migration to the city.",
+        "C": "Rural migration is detrimental to not only the environment but also urbanites’ health and life quality.",
+        "D": "Low-income urban citizens lack access to public amenities, leading to their poor standards of living."
+      },
+      "correctAnswer": "C",
+      "explanation": "C → Đoạn 3 mô tả tác động tiêu cực của di dân nông thôn: ô nhiễm, suy giảm chất lượng không khí, nhà ở thiếu thốn → tóm tắt đúng là C .",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 36,
+      "section": "Read the following passage about the urban shift and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.",
+      "passage": "[I] Global urbanisation has increased significantly in recent decades, and one of the main drivers of this growth has been rural migration. [II] Half of the world’s population already resides in cities, and by 2050, experts predict that number to reach as high as two-thirds. [III] Many factors contribute to this global phenomenon, which then\ngives rise to\nvarious issues.\nThere are many push factors which force people away from rural life. For example, rural residents have fewer employment options because there are not many large companies nearby. What’s more, rural jobs are mainly related to agriculture, so crop failures due to natural disasters can make it difficult to earn a good living. By contrast, there are pull factors that attract people to urban life. Urban areas have more industries, so people can easily get good jobs and achieve a higher standard of living.\nThey\nalso offer entertainment alternatives, such as theme parks, sporting and musical events, allowing urban citizens to access leisure activities easily.\nIn the process of urbanisation, rural migration causes various\nfar-reaching\nimpacts on the environment and urban life. First, deforestation occurs when city governments have forests cut down to build accommodation for new residents, which harms the environment and reduces air quality. As growing populations bring about more deforestation and pollution, the air quality worsens, which can lead to health issues for residents. Second, due to population expansion, cities are struggling to offer adequate public facilities for urban people. As a result, some low-income people are unable to obtain the necessary affordable housing and end up living in slums, where the quality of life is very poor.\nRural migration is a complicated process, of which the causes and the effects should be fully comprehended.\nBy carefully planning city development and suitable social policies, we can provide urban citizens with good public services, exciting job opportunities and a high quality of life without harming the environment.\n(Adapted from Bright)",
+      "question": "The word\nfar-reaching\nin paragraph 3 is OPPOSITE in meaning to _______.",
+      "options": {
+        "A": "expanded",
+        "B": "limited",
+        "C": "negative",
+        "D": "severe"
+      },
+      "correctAnswer": "B",
+      "explanation": "B → “Far-reaching” = có ảnh hưởng sâu rộng , đối nghĩa với limited (hạn chế).",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 37,
+      "section": "Read the following passage about the urban shift and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.",
+      "passage": "[I] Global urbanisation has increased significantly in recent decades, and one of the main drivers of this growth has been rural migration. [II] Half of the world’s population already resides in cities, and by 2050, experts predict that number to reach as high as two-thirds. [III] Many factors contribute to this global phenomenon, which then\ngives rise to\nvarious issues.\nThere are many push factors which force people away from rural life. For example, rural residents have fewer employment options because there are not many large companies nearby. What’s more, rural jobs are mainly related to agriculture, so crop failures due to natural disasters can make it difficult to earn a good living. By contrast, there are pull factors that attract people to urban life. Urban areas have more industries, so people can easily get good jobs and achieve a higher standard of living.\nThey\nalso offer entertainment alternatives, such as theme parks, sporting and musical events, allowing urban citizens to access leisure activities easily.\nIn the process of urbanisation, rural migration causes various\nfar-reaching\nimpacts on the environment and urban life. First, deforestation occurs when city governments have forests cut down to build accommodation for new residents, which harms the environment and reduces air quality. As growing populations bring about more deforestation and pollution, the air quality worsens, which can lead to health issues for residents. Second, due to population expansion, cities are struggling to offer adequate public facilities for urban people. As a result, some low-income people are unable to obtain the necessary affordable housing and end up living in slums, where the quality of life is very poor.\nRural migration is a complicated process, of which the causes and the effects should be fully comprehended.\nBy carefully planning city development and suitable social policies, we can provide urban citizens with good public services, exciting job opportunities and a high quality of life without harming the environment.\n(Adapted from Bright)",
+      "question": "Which of the following is TRUE according to the passage?",
+      "options": {
+        "A": "Both push factors and pull factors contribute to the increase in rural migration on a global scale.",
+        "B": "Rural migration is the most important driving force behind the phenomenon of urbanisation worldwide.",
+        "C": "Adequate public facilities are getting easily accessible to city residents thanks to governments’ effort.",
+        "D": "City residents’ health issues are caused by poor living conditions in the slums, not reduced air quality."
+      },
+      "correctAnswer": "A",
+      "explanation": "A → Đoạn 1 nêu rõ cả push (thiếu cơ hội, thiên tai...) và pull (việc làm, giải trí...) cùng góp phần vào di cư → A đúng. Các lựa chọn khác sai thông tin chi tiết.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 38,
+      "section": "Read the following passage about the urban shift and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.",
+      "passage": "[I] Global urbanisation has increased significantly in recent decades, and one of the main drivers of this growth has been rural migration. [II] Half of the world’s population already resides in cities, and by 2050, experts predict that number to reach as high as two-thirds. [III] Many factors contribute to this global phenomenon, which then\ngives rise to\nvarious issues.\nThere are many push factors which force people away from rural life. For example, rural residents have fewer employment options because there are not many large companies nearby. What’s more, rural jobs are mainly related to agriculture, so crop failures due to natural disasters can make it difficult to earn a good living. By contrast, there are pull factors that attract people to urban life. Urban areas have more industries, so people can easily get good jobs and achieve a higher standard of living.\nThey\nalso offer entertainment alternatives, such as theme parks, sporting and musical events, allowing urban citizens to access leisure activities easily.\nIn the process of urbanisation, rural migration causes various\nfar-reaching\nimpacts on the environment and urban life. First, deforestation occurs when city governments have forests cut down to build accommodation for new residents, which harms the environment and reduces air quality. As growing populations bring about more deforestation and pollution, the air quality worsens, which can lead to health issues for residents. Second, due to population expansion, cities are struggling to offer adequate public facilities for urban people. As a result, some low-income people are unable to obtain the necessary affordable housing and end up living in slums, where the quality of life is very poor.\nRural migration is a complicated process, of which the causes and the effects should be fully comprehended.\nBy carefully planning city development and suitable social policies, we can provide urban citizens with good public services, exciting job opportunities and a high quality of life without harming the environment.\n(Adapted from Bright)",
+      "question": "Which of the following best paraphrases the underlined sentence in paragraph 4?",
+      "options": {
+        "A": "Despite the complexity of rural migration, a complete understanding of its causes and effects could be achieved.",
+        "B": "Were the process of rural migration more straightforward, a thorough understanding of its causes and effects could be gained.",
+        "C": "Not until a full comprehension of the causes and effects of rural migration is achieved does it become a straightforward process.",
+        "D": "It is crucial to gain a comprehensive understanding of the causes and effects of such a complicated phenomenon as rural migration."
+      },
+      "correctAnswer": "D",
+      "explanation": "D → Câu gốc: “...should be fully comprehended.” → diễn đạt lại thành D là chuẩn nhất: nhấn mạnh tầm quan trọng của hiểu biết đầy đủ về nguyên nhân và hậu quả.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 39,
+      "section": "Read the following passage about the urban shift and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.",
+      "passage": "[I] Global urbanisation has increased significantly in recent decades, and one of the main drivers of this growth has been rural migration. [II] Half of the world’s population already resides in cities, and by 2050, experts predict that number to reach as high as two-thirds. [III] Many factors contribute to this global phenomenon, which then\ngives rise to\nvarious issues.\nThere are many push factors which force people away from rural life. For example, rural residents have fewer employment options because there are not many large companies nearby. What’s more, rural jobs are mainly related to agriculture, so crop failures due to natural disasters can make it difficult to earn a good living. By contrast, there are pull factors that attract people to urban life. Urban areas have more industries, so people can easily get good jobs and achieve a higher standard of living.\nThey\nalso offer entertainment alternatives, such as theme parks, sporting and musical events, allowing urban citizens to access leisure activities easily.\nIn the process of urbanisation, rural migration causes various\nfar-reaching\nimpacts on the environment and urban life. First, deforestation occurs when city governments have forests cut down to build accommodation for new residents, which harms the environment and reduces air quality. As growing populations bring about more deforestation and pollution, the air quality worsens, which can lead to health issues for residents. Second, due to population expansion, cities are struggling to offer adequate public facilities for urban people. As a result, some low-income people are unable to obtain the necessary affordable housing and end up living in slums, where the quality of life is very poor.\nRural migration is a complicated process, of which the causes and the effects should be fully comprehended.\nBy carefully planning city development and suitable social policies, we can provide urban citizens with good public services, exciting job opportunities and a high quality of life without harming the environment.\n(Adapted from Bright)",
+      "question": "Which of the following can be inferred from the passage?",
+      "options": {
+        "A": "The push factors play a more significant role than the pull factors in encouraging rural migration.",
+        "B": "Rural migration has more profound impacts on the environment than on city dwellers’ well-being.",
+        "C": "Without proper planning, urban expansion may come at the expense of the environment and city dwellers’ well-being.",
+        "D": "By 2050, about 70% of urban population is predicted to be living in slums due to their inability to afford proper housing."
+      },
+      "correctAnswer": "C",
+      "explanation": "C → Toàn bài chỉ ra: nếu không quy hoạch tốt → chặt rừng, ô nhiễm, thiếu cơ sở hạ tầng → C là suy luận hợp lý.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 40,
+      "section": "Read the following passage about the urban shift and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.",
+      "passage": "[I] Global urbanisation has increased significantly in recent decades, and one of the main drivers of this growth has been rural migration. [II] Half of the world’s population already resides in cities, and by 2050, experts predict that number to reach as high as two-thirds. [III] Many factors contribute to this global phenomenon, which then\ngives rise to\nvarious issues.\nThere are many push factors which force people away from rural life. For example, rural residents have fewer employment options because there are not many large companies nearby. What’s more, rural jobs are mainly related to agriculture, so crop failures due to natural disasters can make it difficult to earn a good living. By contrast, there are pull factors that attract people to urban life. Urban areas have more industries, so people can easily get good jobs and achieve a higher standard of living.\nThey\nalso offer entertainment alternatives, such as theme parks, sporting and musical events, allowing urban citizens to access leisure activities easily.\nIn the process of urbanisation, rural migration causes various\nfar-reaching\nimpacts on the environment and urban life. First, deforestation occurs when city governments have forests cut down to build accommodation for new residents, which harms the environment and reduces air quality. As growing populations bring about more deforestation and pollution, the air quality worsens, which can lead to health issues for residents. Second, due to population expansion, cities are struggling to offer adequate public facilities for urban people. As a result, some low-income people are unable to obtain the necessary affordable housing and end up living in slums, where the quality of life is very poor.\nRural migration is a complicated process, of which the causes and the effects should be fully comprehended.\nBy carefully planning city development and suitable social policies, we can provide urban citizens with good public services, exciting job opportunities and a high quality of life without harming the environment.\n(Adapted from Bright)",
+      "question": "Which of the following best summarises the passage?",
+      "options": {
+        "A": "Driven by limited rural prospects and the appeal of urban opportunities, rural migration fuels rapid urbanisation, impacting the environment and urban resources, thus requiring careful planning for sustainable development.",
+        "B": "Lack of rural opportunities and the attraction of city life cause increased rural migration, significantly expanding urban populations and creating insoluble social and environmental issues.",
+        "C": "Global urbanisation accelerates as people relocate from rural areas to cities seeking improved employment and living standards, but this migration leads to pressing issues like deforestation and inadequate public services.",
+        "D": "Limited opportunities in rural areas and the promise of better employment and recreation draw people to cities, but rapid urban growth damages the environment, highlighting the need for careful planning."
+      },
+      "correctAnswer": "A",
+      "explanation": "A → Tóm tắt toàn văn: di cư nông thôn → đô thị hóa nhanh → gây áp lực môi trường, hạ tầng → cần quy hoạch cẩn trọng → A đầy đủ, khái quát tốt nhất.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    }
+  ]
+}

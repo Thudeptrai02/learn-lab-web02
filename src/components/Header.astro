@@ -51,38 +51,11 @@
         </div>
       </nav>
 
-      <!-- AUTH ACTIONS -->
+      <!-- PRIMARY HEADER CTA -->
       <div class="flex items-center gap-3">
-        <div id="auth-out" class="flex items-center gap-3">
-          <a href="/login" class="px-3.5 py-2 text-sm font-semibold text-white/90 hover:text-white transition-colors">
-            Đăng nhập
-          </a>
-          <a href="/register" class="rounded-lg bg-[#FDE047] hover:bg-[#FACC15] px-5 py-2 text-sm font-bold text-slate-900 shadow-sm transition-all">
-            Đăng ký
-          </a>
-        </div>
-
-        <div id="auth-in" class="hidden relative">
-          <button id="avatar-btn" class="flex h-9 w-9 items-center justify-center rounded-full bg-[#99F6E4] font-bold text-[#0F766E] shadow-sm ring-2 ring-white/30 transition-transform hover:scale-105 active:scale-95 cursor-pointer">
-            <span id="user-initial">U</span>
-          </button>
-          
-          <!-- Dropdown User Menu -->
-          <div id="user-dropdown" class="hidden absolute right-0 mt-3 w-60 bg-white rounded-2xl shadow-xl border border-slate-200/80 py-2 origin-top-right z-50">
-            <div class="px-4 py-3 border-b border-slate-100 mb-1">
-              <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Tài khoản</p>
-              <p id="user-name" class="text-sm font-bold text-slate-900 truncate">Học viên</p>
-              <p id="user-email" class="text-xs text-slate-500 truncate">email@example.com</p>
-            </div>
-            <a href="/profile" class="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 font-medium transition-colors">
-              Hồ sơ cá nhân
-            </a>
-            <hr class="my-1 border-slate-100">
-            <button id="logout-btn" class="w-full text-left px-4 py-2 text-sm text-rose-600 hover:bg-rose-50 font-medium transition-colors cursor-pointer">
-              Đăng xuất
-            </button>
-          </div>
-        </div>
+        <a href="/#muc-tieu" class="rounded-lg bg-[#FDE047] hover:bg-[#FACC15] px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold text-slate-900 shadow-sm transition-all whitespace-nowrap">
+          Vào thi miễn phí &rarr;
+        </a>
       </div>
 
     </div>
@@ -112,42 +85,7 @@
 </style>
 
 <script>
-  import { supabase } from '../lib/supabase';
-  const els = {
-    out: document.getElementById('auth-out'),
-    in: document.getElementById('auth-in'),
-    name: document.getElementById('user-name'),
-    email: document.getElementById('user-email'),
-    initial: document.getElementById('user-initial'),
-    avatarBtn: document.getElementById('avatar-btn'),
-    dropdown: document.getElementById('user-dropdown'),
-    logoutBtn: document.getElementById('logout-btn')
-  };
-
-  function updateUI(session) {
-    if (session) {
-      els.out?.classList.add('hidden');
-      els.in?.classList.remove('hidden');
-      const fullName = session.user.user_metadata?.fullname || session.user.email?.split('@')[0];
-      if(els.name) els.name.textContent = fullName;
-      if(els.initial) els.initial.textContent = fullName.charAt(0).toUpperCase();
-      if(els.email) els.email.textContent = session.user.email;
-    } else {
-      els.out?.classList.remove('hidden');
-      els.in?.classList.add('hidden');
-    }
-  }
-
-  supabase.auth.getSession().then(({ data: { session } }) => updateUI(session));
-  supabase.auth.onAuthStateChange((_event, session) => updateUI(session));
-
-  els.avatarBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    els.dropdown?.classList.toggle('hidden');
-  });
-
   document.addEventListener('click', () => {
-    els.dropdown?.classList.add('hidden');
     document.getElementById('vn-menu-wrap')?.classList.remove('vn-open');
   });
 
@@ -157,10 +95,5 @@
     e.stopPropagation();
     const isOpen = vnWrap?.classList.toggle('vn-open');
     vnBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  });
-
-  els.logoutBtn?.addEventListener('click', async () => {
-    await supabase.auth.signOut();
-    window.location.reload(); 
   });
 </script>
