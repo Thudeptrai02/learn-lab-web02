@@ -50,7 +50,7 @@ export const POST = async ({ request }) => {
         href: String(c?.href || '#muc-tieu').trim(),
         status: ['live', 'coming_soon', 'hidden'].includes(c?.status) ? c.status : 'coming_soon',
         comingSoonMessage: String(c?.comingSoonMessage || '').trim(),
-        theme: ['dark', 'mint', 'yellow'].includes(c?.theme) ? c.theme : 'mint',
+        theme: ['dark', 'mint', 'light'].includes(c?.theme) ? c.theme : 'light',
       }));
     }
 

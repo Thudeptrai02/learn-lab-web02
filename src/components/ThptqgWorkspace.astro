@@ -37,8 +37,8 @@ const {
           <span id="exam-meta-badge" class="hidden xl:inline-block text-[11px] font-semibold text-[#99F6E4] bg-white/10 px-2.5 py-1 rounded-full">
             Đang tải...
           </span>
-          <span id="exam-history-badge" class="hidden text-[11px] font-bold text-[#FDE047] bg-teal-950/60 border border-[#FDE047]/35 px-2.5 py-1 rounded-full"></span>
-          <span id="retry-mode-badge" class="hidden text-[11px] font-bold text-amber-950 bg-amber-300 px-2.5 py-1 rounded-full"></span>
+          <span id="exam-history-badge" class="hidden text-[11px] font-bold text-[#99F6E4] bg-teal-950/60 border border-teal-400/30 px-2.5 py-1 rounded-full"></span>
+          <span id="retry-mode-badge" class="hidden text-[11px] font-bold text-[#0F766E] bg-[#CCFBF1] px-2.5 py-1 rounded-full"></span>
         </div>
 
         <div class="flex items-center gap-2">
@@ -47,7 +47,7 @@ const {
           </button>
           <!-- Mode Switcher -->
           <div class="inline-flex p-0.5 rounded-lg bg-teal-900/70 border border-white/15">
-            <button id="tab-exam-btn" class="px-3 py-1.5 rounded-md text-xs font-bold bg-[#FDE047] text-slate-900 transition-all cursor-pointer">
+            <button id="tab-exam-btn" class="px-3 py-1.5 rounded-md text-xs font-bold bg-white text-[#0F766E] shadow-xs transition-all cursor-pointer">
               Phòng thi
             </button>
             <button id="tab-matrix-btn" class="px-3 py-1.5 rounded-md text-xs font-bold text-teal-100 hover:text-white transition-all cursor-pointer">
@@ -57,7 +57,7 @@ const {
 
           <div id="exam-controls" class="flex items-center gap-2">
             <span id="timer-display" class="font-mono text-sm font-extrabold bg-teal-950/60 px-2.5 py-1 rounded-lg border border-white/15">50:00</span>
-            <button id="submit-exam-btn" class="px-3.5 py-1.5 rounded-lg bg-[#FDE047] hover:bg-[#FACC15] text-slate-900 font-bold text-xs transition-colors cursor-pointer">
+            <button id="submit-exam-btn" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-teal-50 text-[#0F766E] font-extrabold text-xs shadow-xs transition-colors cursor-pointer">
               Nộp bài
             </button>
             <button id="reset-exam-btn" class="hidden px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition-colors cursor-pointer">
@@ -81,7 +81,7 @@ const {
             <button id="btn-thpt-share" type="button" class="px-3 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold transition-colors cursor-pointer">
               Tải ảnh bảng điểm
             </button>
-            <button id="btn-thpt-retry-wrong" type="button" class="hidden px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors cursor-pointer">
+            <button id="btn-thpt-retry-wrong" type="button" class="hidden px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors cursor-pointer">
               Làm lại câu sai
             </button>
             <button id="btn-thpt-next-exam" type="button" class="px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold transition-colors cursor-pointer">
@@ -527,7 +527,7 @@ const {
                   <div class="font-bold ${isCorrect ? 'text-emerald-700' : isWrong ? 'text-rose-600' : 'text-amber-700'}">
                     Đáp án đúng: ${q.correctAnswer} ${isCorrect ? '✓ Chính xác' : isWrong ? '✕ Chưa đúng' : '· Chưa chọn'}
                   </div>
-                  <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-semibold">
+                  <span class="px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[#0F766E] text-[11px] font-semibold">
                     📌 ${esc(priorText)}
                   </span>
                 </div>
@@ -583,7 +583,7 @@ const {
         } else if (sel) {
           cls = 'bg-[#0F766E] text-white border-[#0F766E]';
         }
-        const ring = isActive ? 'ring-2 ring-[#FDE047] ring-offset-1' : '';
+        const ring = isActive ? 'ring-2 ring-[#0F766E] ring-offset-1' : '';
         return `<button type="button" data-jump-qn="${qn}" class="jump-btn shrink-0 min-w-[30px] h-7 px-1.5 rounded-md text-[11px] font-bold border cursor-pointer ${cls} ${ring}">${qn}</button>`;
       })
       .join('');
@@ -740,7 +740,7 @@ const {
     el('view-exam')?.classList.remove('hidden');
     el('view-matrix')?.classList.add('hidden');
     el('exam-controls')?.classList.remove('hidden');
-    el('tab-exam-btn').className = 'px-3 py-1.5 rounded-md text-xs font-bold bg-[#FDE047] text-slate-900 transition-all cursor-pointer';
+    el('tab-exam-btn').className = 'px-3 py-1.5 rounded-md text-xs font-bold bg-white text-[#0F766E] shadow-xs transition-all cursor-pointer';
     el('tab-matrix-btn').className = 'px-3 py-1.5 rounded-md text-xs font-bold text-teal-100 hover:text-white transition-all cursor-pointer';
   });
 
@@ -748,7 +748,7 @@ const {
     el('view-matrix')?.classList.remove('hidden');
     el('view-exam')?.classList.add('hidden');
     el('exam-controls')?.classList.add('hidden');
-    el('tab-matrix-btn').className = 'px-3 py-1.5 rounded-md text-xs font-bold bg-[#FDE047] text-slate-900 transition-all cursor-pointer';
+    el('tab-matrix-btn').className = 'px-3 py-1.5 rounded-md text-xs font-bold bg-white text-[#0F766E] shadow-xs transition-all cursor-pointer';
     el('tab-exam-btn').className = 'px-3 py-1.5 rounded-md text-xs font-bold text-teal-100 hover:text-white transition-all cursor-pointer';
   });
 

@@ -499,9 +499,9 @@ if (fs.existsSync(siteConfigPath)) {
                   <div class="sm:col-span-2">
                     <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Màu thẻ</label>
                     <select data-c-idx="${idx}" data-c-field="theme" class="sc-inp w-full px-2 py-1 rounded border border-slate-200 bg-white text-xs font-semibold">
+                      <option value="light" ${c.theme !== 'dark' && c.theme !== 'mint' ? 'selected' : ''}>Trắng chuẩn học thuật</option>
+                      <option value="mint" ${c.theme === 'mint' ? 'selected' : ''}>Xanh mint nhẹ</option>
                       <option value="dark" ${c.theme === 'dark' ? 'selected' : ''}>Xanh ngọc đậm</option>
-                      <option value="mint" ${c.theme === 'mint' ? 'selected' : ''}>Xanh mint</option>
-                      <option value="yellow" ${c.theme === 'yellow' ? 'selected' : ''}>Vàng sáng</option>
                     </select>
                   </div>
                 </div>

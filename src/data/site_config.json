@@ -24,7 +24,7 @@
       "href": "/ielts",
       "status": "coming_soon",
       "comingSoonMessage": "Kho đề IELTS đang được biên soạn và sẽ sớm ra mắt.",
-      "theme": "dark"
+      "theme": "light"
     },
     {
       "id": "toeic",
@@ -35,7 +35,7 @@
       "href": "/toeic",
       "status": "live",
       "comingSoonMessage": "",
-      "theme": "mint"
+      "theme": "light"
     },
     {
       "id": "cambridge",
@@ -46,7 +46,7 @@
       "href": "/cambridge-a2",
       "status": "live",
       "comingSoonMessage": "",
-      "theme": "yellow"
+      "theme": "light"
     },
     {
       "id": "vstep",
@@ -57,18 +57,18 @@
       "href": "/vstep",
       "status": "coming_soon",
       "comingSoonMessage": "Kho đề VSTEP (Bậc 1–6) đang được hoàn thiện và sẽ sớm ra mắt.",
-      "theme": "mint"
+      "theme": "light"
     },
     {
       "id": "thptqg",
       "code": "THPT QUỐC GIA",
-      "badge": "8 năm · BGD&ĐT",
+      "badge": "11 đề · 2018–2026",
       "title": "Tốt nghiệp THPT Quốc gia",
       "desc": "Bộ đề chính thức 2018–2026 kèm đáp án, giải thích và đối chiếu cấu trúc qua các năm.",
       "href": "/thptqg",
       "status": "live",
       "comingSoonMessage": "",
-      "theme": "yellow"
+      "theme": "light"
     },
     {
       "id": "chuyencap",
@@ -79,7 +79,7 @@
       "href": "/chuyen-cap",
       "status": "coming_soon",
       "comingSoonMessage": "Kho đề Tiếng Anh Chuyển cấp (Vào 6 & Vào 10) sẽ sớm ra mắt.",
-      "theme": "dark"
+      "theme": "light"
     }
   ],
   "examSettings": {

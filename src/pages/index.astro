@@ -54,15 +54,15 @@ const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : 
   <div class="min-h-[calc(100dvh-64px)] bg-white flex flex-col justify-between overflow-x-hidden">
 
     {siteConfig.examSettings?.maintenanceMode && (
-      <div class="bg-amber-400 text-slate-950 px-4 py-2 text-center text-xs sm:text-sm font-bold border-b border-amber-500">
+      <div class="bg-slate-900 text-teal-100 px-4 py-2 text-center text-xs sm:text-sm font-semibold border-b border-slate-800">
         {siteConfig.examSettings.maintenanceMessage || 'Hệ thống đang bảo trì nâng cấp.'}
       </div>
     )}
 
     {siteConfig.announcement?.enabled && siteConfig.announcement?.text && (
-      <div class="bg-[#115E59] text-white px-4 py-2 text-center text-xs sm:text-sm border-b border-teal-800/50 flex flex-wrap items-center justify-center gap-2">
+      <div class="bg-[#0B4F4A] text-white px-4 py-2 text-center text-xs sm:text-sm border-b border-teal-800/50 flex flex-wrap items-center justify-center gap-2">
         {siteConfig.announcement.badge && (
-          <span class="px-2 py-0.5 rounded bg-[#FDE047] text-slate-900 text-[10px] font-extrabold uppercase">
+          <span class="px-2 py-0.5 rounded bg-white text-[#0F766E] text-[10px] font-extrabold uppercase">
             {siteConfig.announcement.badge}
           </span>
         )}
@@ -75,8 +75,8 @@ const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : 
       </div>
     )}
 
-    <!-- ==================== 1. SPLIT EDITORIAL HERO WITH FEATHERED GRADUATION BACKDROP ==================== -->
-    <section class="relative bg-gradient-to-r from-[#0F766E] via-[#0D9488] to-[#115E59] text-white overflow-hidden">
+    <!-- ==================== 1. US/UK ACADEMIC EDITORIAL HERO WITH FEATHERED BACKDROP ==================== -->
+    <section class="relative bg-gradient-to-r from-[#0B4F4A] via-[#0F766E] to-[#115E59] text-white overflow-hidden">
 
       <!-- Left Editorial Copy Column -->
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-11 lg:py-12 relative z-10">
@@ -88,17 +88,17 @@ const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : 
           <h1 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.012em] leading-[1.22] text-white">
             <span class="text-white">{siteConfig.hero.line1Prefix} {siteConfig.hero.line1Rest}</span>
             <br />
-            <span class="text-[#FDE047] font-extrabold">{siteConfig.hero.line2Highlight}</span>
+            <span class="text-[#99F6E4] font-extrabold">{siteConfig.hero.line2Highlight}</span>
           </h1>
 
-          <p class="mt-3.5 text-sm sm:text-[15px] text-teal-50/95 leading-[1.65] font-normal max-w-[44ch]">
+          <p class="mt-3.5 text-sm sm:text-[15px] text-teal-50/90 leading-[1.65] font-normal max-w-[44ch]">
             {siteConfig.hero.subtitle}
           </p>
 
           <div class="mt-6 flex flex-wrap items-center gap-3.5">
             <a
               href="#muc-tieu"
-              class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#FDE047] hover:bg-[#FACC15] text-slate-900 font-bold text-sm shadow-md shadow-teal-950/20 hover:-translate-y-0.5 transition-all">
+              class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-teal-50 text-[#0F766E] font-bold text-sm shadow-md shadow-teal-950/15 hover:-translate-y-0.5 transition-all">
               <span>{siteConfig.hero.ctaText}</span>
               <span aria-hidden="true">→</span>
             </a>
@@ -117,51 +117,58 @@ const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : 
           <img src="/images/hero/grad_us_stanford.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_20%]" />
           <img src="/images/hero/grad_us_nyc.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_22%]" />
         </div>
-        <div class="hidden lg:block absolute inset-y-0 left-0 w-24 z-10 bg-gradient-to-r from-[#0D9488] via-[#0D9488]/40 to-transparent"></div>
-        <div class="lg:hidden absolute inset-x-0 top-0 h-14 z-10 bg-gradient-to-b from-[#0D9488] to-transparent"></div>
+        <div class="hidden lg:block absolute inset-y-0 left-0 w-24 z-10 bg-gradient-to-r from-[#0F766E] via-[#0F766E]/45 to-transparent"></div>
+        <div class="lg:hidden absolute inset-x-0 top-0 h-14 z-10 bg-gradient-to-b from-[#0F766E] to-transparent"></div>
       </div>
     </section>
 
-    <!-- ==================== 2. DYNAMIC EXAM GOAL SELECTOR ==================== -->
-    <section id="muc-tieu" class="flex-1 flex items-center bg-white py-5 sm:py-6">
+    <!-- ==================== 2. DYNAMIC US/UK EDITORIAL EXAM GOAL SELECTOR ==================== -->
+    <section id="muc-tieu" class="flex-1 flex items-center bg-[#F8FAFC] py-6 sm:py-7 border-t border-slate-200/70">
       <div class="max-w-6xl w-full mx-auto px-5 sm:px-8">
-        <h2 class="text-center font-display text-lg sm:text-2xl font-extrabold text-[#0F766E] tracking-tight mb-4 sm:mb-5">
+        <h2 class="text-center font-display text-lg sm:text-2xl font-extrabold text-slate-900 tracking-[-0.012em] mb-4 sm:mb-6">
           {siteConfig.sectionTitle}
         </h2>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {examGoals.map((g) => {
+            const isLive = g.status === 'live';
             const cardCls =
               g.theme === 'dark'
-                ? 'bg-[#0F766E] text-white'
+                ? 'bg-[#0F766E] text-white border border-[#0F766E]'
                 : g.theme === 'mint'
-                ? 'bg-[#CCFBF1] text-slate-900'
-                : 'bg-[#FEF08A] text-slate-900';
+                ? 'bg-[#F0FDFA] text-slate-900 border border-teal-200/80 hover:border-[#0F766E]'
+                : isLive
+                ? 'bg-white text-slate-900 border border-slate-200/90 border-t-[3px] border-t-[#0F766E] hover:border-teal-400'
+                : 'bg-white/95 text-slate-900 border border-slate-200/80 hover:border-slate-300';
             const tagCls =
               g.theme === 'dark'
                 ? 'text-[#99F6E4]'
-                : g.theme === 'mint'
+                : g.theme === 'mint' || isLive
                 ? 'text-[#0F766E]'
-                : 'text-amber-900';
+                : 'text-slate-500';
             const badgeCls =
               g.theme === 'dark'
                 ? 'bg-white/15 text-white'
-                : 'bg-white/85 text-[#0F766E]';
-            const titleCls = g.theme === 'mint' ? 'text-[#0F766E]' : '';
+                : g.theme === 'mint'
+                ? 'bg-white text-[#0F766E] border border-teal-200/80'
+                : isLive
+                ? 'bg-teal-50 text-[#0F766E] border border-teal-200/70'
+                : 'bg-slate-100 text-slate-500';
+            const titleCls = g.theme === 'dark' ? 'text-white' : isLive || g.theme === 'mint' ? 'text-slate-900' : 'text-slate-800';
             const descCls =
-              g.theme === 'dark' ? 'text-teal-50/90' : 'text-slate-700';
+              g.theme === 'dark' ? 'text-teal-50/90' : isLive || g.theme === 'mint' ? 'text-slate-600' : 'text-slate-500';
             const ctaCls =
               g.theme === 'dark'
-                ? 'bg-[#99F6E4] group-hover:bg-white text-[#0F766E]'
-                : g.theme === 'mint'
+                ? 'bg-white group-hover:bg-teal-50 text-[#0F766E]'
+                : g.theme === 'mint' || isLive
                 ? 'bg-[#0F766E] group-hover:bg-[#115E59] text-white'
-                : 'bg-[#0F766E] group-hover:bg-[#115E59] text-[#FEF08A]';
+                : 'bg-slate-100 group-hover:bg-slate-200 text-slate-700';
 
             return (
               <a
                 href={g.href}
                 data-coming-soon={g.comingSoon || ''}
-                class={`goal-card group rounded-[18px] p-4 sm:p-5 flex flex-col justify-between shadow-sm ${cardCls}`}>
+                class={`goal-card group rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-xs ${cardCls}`}>
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <span class={`text-[11px] font-bold uppercase tracking-wider ${tagCls}`}>{g.code}</span>

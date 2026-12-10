@@ -66,7 +66,7 @@
     ctx.beginPath();
     ctx.arc(920, 140, 260, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = 'rgba(253, 224, 71, 0.07)';
+    ctx.fillStyle = 'rgba(153, 246, 228, 0.06)';
     ctx.beginPath();
     ctx.arc(140, 940, 240, 0, Math.PI * 2);
     ctx.fill();
@@ -105,7 +105,7 @@
     ctx.fillStyle = '#FFFFFF';
     ctx.fillText('Lab', 168 + lw + 3, 129);
     const l2w = ctx.measureText('Lab').width;
-    ctx.fillStyle = '#FDE047';
+    ctx.fillStyle = '#99F6E4';
     ctx.beginPath();
     ctx.arc(168 + lw + 3 + l2w + 9, 125, 6, 0, Math.PI * 2);
     ctx.fill();
@@ -162,9 +162,9 @@
     const lvlStr = String(levelLabel || '');
     const lwPill = Math.min(ctx.measureText(lvlStr).width + 52, W - 240);
     drawRoundRect(ctx, (W - lwPill) / 2, cardTop + 240, lwPill, 52, 26);
-    ctx.fillStyle = '#FDE047';
+    ctx.fillStyle = '#CCFBF1';
     ctx.fill();
-    ctx.fillStyle = '#0F172A';
+    ctx.fillStyle = '#0F766E';
     ctx.fillText(lvlStr, W / 2, cardTop + 275);
 
     // 3-Column Metrics Strip
