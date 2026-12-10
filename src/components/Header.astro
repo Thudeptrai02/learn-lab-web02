@@ -64,20 +64,31 @@ const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
           </a>
         </div>
 
-        <div id="auth-in" class="hidden relative">
-          <button id="avatar-btn" type="button" class="flex items-center gap-2 rounded-full pl-1 pr-3 py-1 bg-teal-50 border border-teal-200/80 hover:bg-teal-100/70 transition-colors cursor-pointer">
-            <span class="relative inline-flex items-center justify-center w-7 h-7 shrink-0">
-              <!-- Premium Crown (shown for Pro & Admin) -->
-              <svg id="user-crown" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="hidden absolute -top-2.5 left-1/2 -translate-x-1/2 w-4 h-4 drop-shadow-xs pointer-events-none" aria-hidden="true">
-                <path fill="#0F766E" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" d="M3 17h18l-1.5-9-4.5 4-3-6-3 6-4.5-4L3 17zm1 2.5h16a.5.5 0 010 1H4a.5.5 0 010-1z"/>
-              </svg>
-              <img id="user-avatar-img" src="" alt="Avatar" class="hidden w-7 h-7 rounded-full object-cover border border-teal-200 bg-white" />
-              <span id="user-initial" class="w-7 h-7 rounded-full bg-[#0F766E] text-white text-xs font-extrabold flex items-center justify-center">U</span>
-            </span>
-            <span id="user-short-name" class="hidden sm:inline text-xs font-bold text-[#0F766E] max-w-[110px] truncate">Học viên</span>
+        <div id="auth-in" class="hidden relative items-center gap-3">
+          <div id="user-greeting" class="hidden sm:flex items-center gap-1 text-xs text-slate-500 font-medium whitespace-nowrap">
+            <span id="greeting-prefix">Chào buổi sáng</span>,
+            <span id="user-short-name" class="font-bold text-slate-900 max-w-[140px] truncate">Học viên</span>
+          </div>
+
+          <button id="avatar-btn" type="button" aria-label="Menu tài khoản" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-teal-50 border border-teal-200/80 hover:ring-2 hover:ring-[#0D9488]/25 transition-all cursor-pointer shrink-0">
+            <!-- Premier League Trophy Crown (shown for Pro & Admin) -->
+            <svg id="user-crown" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 22" class="hidden absolute -top-3 left-1/2 -translate-x-1/2 w-5 h-4 pointer-events-none pro-crown-glint" aria-hidden="true">
+              <defs>
+                <linearGradient id="plCrownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#CCFBF1" />
+                  <stop offset="45%" stop-color="#0D9488" />
+                  <stop offset="100%" stop-color="#0F766E" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#plCrownGrad)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round" d="M4 16L2 7l5.5 3.5L11 4l3 5.5L17 4l3.5 6.5L26 7l-2 9H4z"/>
+              <rect x="4" y="17.5" width="20" height="2.4" rx="1.2" fill="#0F766E" stroke="#FFFFFF" stroke-width="0.9"/>
+              <circle cx="14" cy="12" r="1.2" fill="#FFFFFF"/>
+            </svg>
+            <img id="user-avatar-img" src="" alt="Avatar" class="hidden w-9 h-9 rounded-full object-cover bg-white relative z-10" />
+            <span id="user-initial" class="w-9 h-9 rounded-full bg-[#0F766E] text-white text-sm font-extrabold flex items-center justify-center relative z-10">U</span>
           </button>
 
-          <div id="user-dropdown" class="hidden absolute right-0 mt-2.5 w-64 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50">
+          <div id="user-dropdown" class="hidden absolute top-full right-0 mt-2.5 w-64 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50">
             <div class="px-4 py-2.5 border-b border-slate-100 mb-1">
               <div class="flex items-center justify-between gap-2 mb-0.5">
                 <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tài khoản</p>
@@ -130,6 +141,21 @@ const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
   #vn-menu-wrap.vn-open .vn-arrow {
     transform: translateX(3px);
   }
+  @keyframes proAuraPulse {
+    0%, 100% {
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.35), 0 0 12px rgba(20, 184, 166, 0.45);
+    }
+    50% {
+      box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.55), 0 0 20px rgba(15, 118, 110, 0.65);
+    }
+  }
+  .pro-avatar-aura {
+    animation: proAuraPulse 2.6s ease-in-out infinite;
+    border-color: #0F766E !important;
+  }
+  .pro-crown-glint {
+    filter: drop-shadow(0 2px 4px rgba(15, 118, 110, 0.45));
+  }
 </style>
 
 <script>
@@ -138,6 +164,7 @@ const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
   const els = {
     out: document.getElementById('auth-out'),
     inBox: document.getElementById('auth-in'),
+    greetingPrefix: document.getElementById('greeting-prefix'),
     shortName: document.getElementById('user-short-name'),
     name: document.getElementById('user-name'),
     email: document.getElementById('user-email'),
@@ -160,10 +187,19 @@ const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
     return meta.picture || meta.avatar_url || '';
   }
 
+  function getGreetingByHour() {
+    const h = new Date().getHours();
+    if (h < 12) return 'Chào buổi sáng';
+    if (h < 19) return 'Chào buổi chiều';
+    return 'Chào buổi tối';
+  }
+
   async function updateAuthUI(session: any) {
     if (session?.user) {
       els.out?.classList.add('hidden');
       els.inBox?.classList.remove('hidden');
+      els.inBox?.classList.add('flex');
+      if (els.greetingPrefix) els.greetingPrefix.textContent = getGreetingByHour();
       const fullName =
         session.user.user_metadata?.full_name ||
         session.user.user_metadata?.fullname ||
@@ -199,11 +235,11 @@ const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
       const isProOrAdmin = role === 'pro' || role === 'admin';
       if (isProOrAdmin) {
         els.crown?.classList.remove('hidden');
-        els.avatarBtn?.classList.add('ring-1', 'ring-[#0D9488]/30', 'border-[#0F766E]');
+        els.avatarBtn?.classList.add('pro-avatar-aura');
         els.upgradeLink?.classList.add('hidden');
       } else {
         els.crown?.classList.add('hidden');
-        els.avatarBtn?.classList.remove('ring-1', 'ring-[#0D9488]/30', 'border-[#0F766E]');
+        els.avatarBtn?.classList.remove('pro-avatar-aura');
         els.upgradeLink?.classList.remove('hidden');
       }
 
@@ -230,6 +266,7 @@ const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
     } else {
       els.out?.classList.remove('hidden');
       els.inBox?.classList.add('hidden');
+      els.inBox?.classList.remove('flex');
     }
   }
 

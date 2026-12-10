@@ -15,9 +15,18 @@ const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
       <!-- Top Bar -->
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3.5">
-          <div class="relative inline-flex items-center justify-center w-14 h-14 shrink-0">
-            <svg id="prof-crown" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="hidden absolute -top-3.5 left-1/2 -translate-x-1/2 w-6 h-6 drop-shadow-xs pointer-events-none" aria-hidden="true">
-              <path fill="#0F766E" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" d="M3 17h18l-1.5-9-4.5 4-3-6-3 6-4.5-4L3 17zm1 2.5h16a.5.5 0 010 1H4a.5.5 0 010-1z"/>
+          <div id="prof-avatar-wrap" class="relative inline-flex items-center justify-center w-14 h-14 rounded-full shrink-0">
+            <svg id="prof-crown" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 22" class="hidden absolute -top-4 left-1/2 -translate-x-1/2 w-7 h-5 drop-shadow-sm pointer-events-none" aria-hidden="true">
+              <defs>
+                <linearGradient id="profPlCrown" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#CCFBF1" />
+                  <stop offset="45%" stop-color="#0D9488" />
+                  <stop offset="100%" stop-color="#0F766E" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#profPlCrown)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round" d="M4 16L2 7l5.5 3.5L11 4l3 5.5L17 4l3.5 6.5L26 7l-2 9H4z"/>
+              <rect x="4" y="17.5" width="20" height="2.4" rx="1.2" fill="#0F766E" stroke="#FFFFFF" stroke-width="0.9"/>
+              <circle cx="14" cy="12" r="1.2" fill="#FFFFFF"/>
             </svg>
             <img id="prof-avatar-img" src="" alt="Avatar" class="hidden w-14 h-14 rounded-full object-cover border-2 border-[#0F766E] bg-white shadow-xs" />
             <span id="prof-initial" class="w-14 h-14 rounded-full bg-[#0F766E] text-white text-xl font-extrabold flex items-center justify-center shadow-xs">U</span>
@@ -266,10 +275,12 @@ const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
     if (isProOrAdmin) {
       el('prof-crown')?.classList.remove('hidden');
       el('edit-crown')?.classList.remove('hidden');
+      el('prof-avatar-wrap')?.classList.add('pro-avatar-aura');
       el('prof-upgrade-zalo')?.classList.add('hidden');
     } else {
       el('prof-crown')?.classList.add('hidden');
       el('edit-crown')?.classList.add('hidden');
+      el('prof-avatar-wrap')?.classList.remove('pro-avatar-aura');
       el('prof-upgrade-zalo')?.classList.remove('hidden');
     }
     const tierBadge = el('prof-tier-badge');
@@ -509,3 +520,17 @@ const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
 
   initDashboard();
 </script>
+
+<style>
+  @keyframes profAuraPulse {
+    0%, 100% {
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.35), 0 0 14px rgba(20, 184, 166, 0.45);
+    }
+    50% {
+      box-shadow: 0 0 0 5px rgba(20, 184, 166, 0.55), 0 0 22px rgba(15, 118, 110, 0.65);
+    }
+  }
+  .pro-avatar-aura {
+    animation: profAuraPulse 2.6s ease-in-out infinite;
+  }
+</style>
