@@ -80,13 +80,15 @@ const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : 
 
       <!-- Translucent Sliding Asian Graduation Background Layer -->
       <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
-        <img src="/images/hero/grad_uk_bigben.webp" alt="" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-[50%_26%] opacity-65" />
-        <img src="/images/hero/grad_us_harvard.webp" alt="" loading="lazy" decoding="async" class="bg-slide bg-s2 w-full h-full object-cover object-[50%_22%]" />
-        <img src="/images/hero/grad_uk_oxford.webp" alt="" loading="lazy" decoding="async" class="bg-slide bg-s3 w-full h-full object-cover object-[50%_24%]" />
-        <img src="/images/hero/grad_au_sydney.webp" alt="" loading="lazy" decoding="async" class="bg-slide bg-s4 w-full h-full object-cover object-[50%_22%]" />
-        <img src="/images/hero/grad_us_stanford.webp" alt="" loading="lazy" decoding="async" class="bg-slide bg-s5 w-full h-full object-cover object-[50%_22%]" />
-        <img src="/images/hero/grad_us_nyc.webp" alt="" loading="lazy" decoding="async" class="bg-slide bg-s6 w-full h-full object-cover object-[50%_26%]" />
-        <div class="absolute inset-0 bg-gradient-to-b from-[#0F766E]/45 via-[#0D9488]/32 to-[#115E59]/52"></div>
+        <div id="hero-slides" class="absolute inset-0 opacity-65">
+          <img src="/images/hero/grad_uk_bigben.webp" alt="" fetchpriority="high" decoding="async" class="hero-slide is-active w-full h-full object-cover object-[50%_26%]" />
+          <img src="/images/hero/grad_us_harvard.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_22%]" />
+          <img src="/images/hero/grad_uk_oxford.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_24%]" />
+          <img src="/images/hero/grad_au_sydney.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_22%]" />
+          <img src="/images/hero/grad_us_stanford.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_22%]" />
+          <img src="/images/hero/grad_us_nyc.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_26%]" />
+        </div>
+        <div class="absolute inset-0 z-10 bg-gradient-to-b from-[#0F766E]/45 via-[#0D9488]/32 to-[#115E59]/52"></div>
       </div>
 
       <!-- Centered Headline & Primary Action -->
@@ -196,6 +198,34 @@ const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : 
       toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
     });
   });
+
+  // Clean non-overlapping hero slideshow (one active photo at a time, solid 1.0 under wrapper opacity-65)
+  const heroSlides = Array.from(document.querySelectorAll('#hero-slides .hero-slide'));
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (heroSlides.length > 1 && !prefersReduced) {
+    let slideIdx = 0;
+    let cleanupTimer;
+    setInterval(() => {
+      if (document.hidden) return;
+      const prevEl = heroSlides[slideIdx];
+      slideIdx = (slideIdx + 1) % heroSlides.length;
+      const nextEl = heroSlides[slideIdx];
+
+      clearTimeout(cleanupTimer);
+      heroSlides.forEach((s) => {
+        if (s !== prevEl && s !== nextEl) s.classList.remove('is-active', 'is-prev');
+      });
+
+      prevEl.classList.remove('is-active');
+      prevEl.classList.add('is-prev');
+      nextEl.classList.remove('is-prev');
+      nextEl.classList.add('is-active');
+
+      cleanupTimer = setTimeout(() => {
+        prevEl.classList.remove('is-prev');
+      }, 950);
+    }, 5500);
+  }
 </script>
 
 <style>
@@ -208,25 +238,25 @@ const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : 
     to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
 
-  .bg-slide {
+  .hero-slide {
     position: absolute;
     inset: 0;
     opacity: 0;
+    z-index: 0;
+    transform: scale(1.04) translate3d(10px, 0, 0);
+    transition: opacity 0.9s ease-in-out, transform 6s ease-out;
     will-change: opacity, transform;
-    animation: bgGlideOver 36s ease-in-out infinite;
   }
-  .bg-s2 { animation-delay: 5s; }
-  .bg-s3 { animation-delay: 11s; }
-  .bg-s4 { animation-delay: 17s; }
-  .bg-s5 { animation-delay: 23s; }
-  .bg-s6 { animation-delay: 29s; }
-
-  @keyframes bgGlideOver {
-    0%   { opacity: 0; transform: scale(1.03) translate3d(14px, 0, 0); }
-    4%   { opacity: 0.65; transform: scale(1.01) translate3d(5px, 0, 0); }
-    17%  { opacity: 0.65; transform: scale(1) translate3d(-5px, 0, 0); }
-    22%  { opacity: 0; transform: scale(1) translate3d(-14px, 0, 0); }
-    100% { opacity: 0; }
+  .hero-slide.is-prev {
+    opacity: 1;
+    z-index: 1;
+    transform: scale(1) translate3d(-4px, 0, 0);
+    transition: opacity 0.9s ease-in-out;
+  }
+  .hero-slide.is-active {
+    opacity: 1;
+    z-index: 2;
+    transform: scale(1) translate3d(0, 0, 0);
   }
 
   .goal-card {
@@ -238,10 +268,11 @@ const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : 
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .anim-center, .bg-slide {
+    .anim-center, .hero-slide {
       animation: none !important;
+      transition: none !important;
       transform: none !important;
     }
-    .bg-s1 { opacity: 0.6; }
+    .hero-slide.is-active { opacity: 1; }
   }
 </style>
