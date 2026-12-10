@@ -154,6 +154,9 @@ export const POST = async ({ request }) => {
           explanation: q.explanation || '',
           transcript: q.transcript || q.full_transcript || '',
           full_transcript: q.full_transcript || q.transcript || '',
+          transcript_vi: q.transcript_vi || '',
+          dialogue: Array.isArray(q.dialogue) ? q.dialogue : null,
+          talkText: q.talkText || '',
           free_tier: q.free_tier || null,
           premium_tier: q.premium_tier || null,
           forensic_tags: ft

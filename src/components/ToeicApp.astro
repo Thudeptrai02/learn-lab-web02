@@ -1,6 +1,7 @@
 ---
 import fs from 'fs';
 import path from 'path';
+import BrandLogo from './BrandLogo.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -619,9 +620,8 @@ const isProd = import.meta.env.PROD;
       <!-- Crisp White Header -->
       <header class="h-14 shrink-0 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <a href="/" class="flex items-center gap-2 group">
-            <span class="w-7 h-7 rounded bg-[#18181B] text-white font-black text-xs flex items-center justify-center">L</span>
-            <span class="text-base font-extrabold tracking-tight text-slate-900">LearnLab</span>
+          <a href="/" class="inline-flex items-center group">
+            <BrandLogo size="sm" />
           </a>
           <span class="h-4 w-px bg-slate-200"></span>
           <span class="text-xs sm:text-sm font-bold text-[#0D9488] tracking-tight">TOEIC&reg; Listening &amp; Reading</span>
@@ -2672,7 +2672,7 @@ const isProd = import.meta.env.PROD;
                 body: JSON.stringify({
                   exam_type: 'toeic',
                   exam_id: selectedExamId,
-                  question_number: Number(unit.questions[0].questionNumber),
+                  questionNumber: Number(unit.questions[0].questionNumber),
                   chosen: '',
                 }),
               });
@@ -2683,13 +2683,17 @@ const isProd = import.meta.env.PROD;
                   unit.transcript = tr;
                   unit.questions.forEach((uq) => { uq.transcript = tr; });
                 }
+                if (data.transcript_vi) unit.transcript_vi = data.transcript_vi;
+                if (Array.isArray(data.dialogue) && data.dialogue.length) unit.dialogue = data.dialogue;
+                if (data.talkText) unit.talkText = data.talkText;
               }
             } catch {}
             const freshDrawer = buildTranscriptCardHtml(unit);
             const tmp = document.createElement('div');
             tmp.innerHTML = freshDrawer;
-            const nextBody = tmp.querySelector('#pr-transcript-body');
-            if (bodyEl && nextBody) bodyEl.innerHTML = nextBody.innerHTML;
+            const nextCard = tmp.querySelector('.tr-drawer-inner');
+            const curCard = drawer?.querySelector('.tr-drawer-inner');
+            if (curCard && nextCard) curCard.innerHTML = nextCard.innerHTML;
           }
         });
 
@@ -2958,10 +2962,18 @@ const isProd = import.meta.env.PROD;
               q.explanation = data.explanation || '';
               if (data.transcript) q.transcript = data.transcript;
               if (data.full_transcript) q.full_transcript = data.full_transcript;
+              if (data.transcript_vi) q.transcript_vi = data.transcript_vi;
+              if (Array.isArray(data.dialogue)) q.dialogue = data.dialogue;
+              if (data.talkText) q.talkText = data.talkText;
               if (data.free_tier) q.free_tier = data.free_tier;
               if (data.premium_tier) q.premium_tier = data.premium_tier;
               if (data.forensic_tags) q.forensic_tags = data.forensic_tags;
-              if (unit && !unit.transcript && data.transcript) unit.transcript = data.transcript;
+              if (unit) {
+                if (!unit.transcript && data.transcript) unit.transcript = data.transcript;
+                if (!unit.transcript_vi && data.transcript_vi) unit.transcript_vi = data.transcript_vi;
+                if ((!Array.isArray(unit.dialogue) || !unit.dialogue.length) && Array.isArray(data.dialogue)) unit.dialogue = data.dialogue;
+                if (!unit.talkText && data.talkText) unit.talkText = data.talkText;
+              }
               answers[qn] = {
                 chosen: optKey,
                 isCorrect: Boolean(data.isCorrect),
@@ -3208,6 +3220,9 @@ const isProd = import.meta.env.PROD;
                 q.explanation = d.explanation || '';
                 if (d.transcript) q.transcript = d.transcript;
                 if (d.full_transcript) q.full_transcript = d.full_transcript;
+                if (d.transcript_vi) q.transcript_vi = d.transcript_vi;
+                if (Array.isArray(d.dialogue)) q.dialogue = d.dialogue;
+                if (d.talkText) q.talkText = d.talkText;
                 if (d.free_tier) q.free_tier = d.free_tier;
                 if (d.premium_tier) q.premium_tier = d.premium_tier;
                 if (d.forensic_tags) q.forensic_tags = d.forensic_tags;
@@ -3222,6 +3237,18 @@ const isProd = import.meta.env.PROD;
               if (!u.transcript) {
                 const qWithTr = (u.questions || []).find((x) => x.transcript);
                 if (qWithTr) u.transcript = qWithTr.transcript;
+              }
+              if (!u.transcript_vi) {
+                const qWithVi = (u.questions || []).find((x) => x.transcript_vi);
+                if (qWithVi) u.transcript_vi = qWithVi.transcript_vi;
+              }
+              if (!Array.isArray(u.dialogue) || !u.dialogue.length) {
+                const qWithDial = (u.questions || []).find((x) => Array.isArray(x.dialogue) && x.dialogue.length);
+                if (qWithDial) u.dialogue = qWithDial.dialogue;
+              }
+              if (!u.talkText) {
+                const qWithTalk = (u.questions || []).find((x) => x.talkText);
+                if (qWithTalk) u.talkText = qWithTalk.talkText;
               }
             });
             partStats = data.partStats || partStats;

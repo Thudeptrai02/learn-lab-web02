@@ -1,6 +1,7 @@
 ---
 import fs from 'fs';
 import path from 'path';
+import BrandLogo from '../components/BrandLogo.astro';
 import '../styles/global.css';
 
 export const prerender = false;
@@ -75,8 +76,9 @@ if (fs.existsSync(siteConfigPath)) {
     <header class="sticky top-0 z-40 border-b border-slate-200 bg-white px-4 sm:px-8">
       <div class="max-w-6xl mx-auto h-14 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <span class="px-2.5 py-0.5 rounded bg-[#0D9488] text-white text-[11px] font-bold uppercase tracking-wider shrink-0">Backend</span>
-          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Learn Lab Admin Center</h1>
+          <a href="/" class="inline-flex items-center">
+            <BrandLogo size="sm" subtitle="Admin Center" />
+          </a>
         </div>
 
         <div class="flex items-center gap-2 shrink-0 text-xs font-semibold">
@@ -133,9 +135,13 @@ if (fs.existsSync(siteConfigPath)) {
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
             <h3 class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Nội dung Hero Banner</h3>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Dòng nhãn phía trên tiêu đề (Eyebrow — để trống để ẩn)</label>
+              <input id="cfg-hero-eyebrow" type="text" placeholder="Nền tảng luyện thi chuẩn phòng thi" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-semibold" />
+            </div>
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Chữ nhấn xanh (Dòng 1)</label>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Chữ phần 1 (Dòng 1)</label>
                 <input id="cfg-hero-p1" type="text" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-semibold" />
               </div>
               <div>
@@ -145,12 +151,26 @@ if (fs.existsSync(siteConfigPath)) {
             </div>
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Chữ nhấn vàng (Dòng 2)</label>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Chữ nhấn nổi bật (Dòng 2)</label>
                 <input id="cfg-hero-l2" type="text" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-semibold" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Chữ nút CTA</label>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Chữ nút CTA chính</label>
                 <input id="cfg-hero-cta" type="text" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-semibold" />
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Link nút CTA chính</label>
+                <input id="cfg-hero-cta-href" type="text" placeholder="/toeic" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Chữ CTA phụ (tùy chọn)</label>
+                <input id="cfg-hero-cta2" type="text" placeholder="Để trống để ẩn" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Link CTA phụ</label>
+                <input id="cfg-hero-cta2-href" type="text" placeholder="/thptqg" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs" />
               </div>
             </div>
             <div>
@@ -160,6 +180,13 @@ if (fs.existsSync(siteConfigPath)) {
             <div>
               <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tiêu đề khối chọn mục tiêu</label>
               <input id="cfg-sec-title" type="text" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-semibold" />
+            </div>
+            <div class="pt-2 border-t border-slate-100 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-slate-600 uppercase tracking-wider">Điểm nhấn Hero (Highlights)</span>
+                <button id="btn-add-highlight" type="button" class="px-2.5 py-1 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-bold text-slate-700 cursor-pointer">+ Thêm điểm nhấn</button>
+              </div>
+              <div id="hero-highlights-list" class="space-y-1.5"></div>
             </div>
           </section>
 
@@ -192,16 +219,68 @@ if (fs.existsSync(siteConfigPath)) {
           </section>
         </div>
 
+        <!-- Hero Effects & Slide Manager -->
+        <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Hiệu ứng &amp; Ảnh Slide Trang chủ</h3>
+              <p class="text-[11px] text-slate-500">Chọn kiểu chuyển động ảnh Hero, tốc độ chuyển slide và quản lý danh sách ảnh nền.</p>
+            </div>
+            <button id="btn-add-slide" type="button" class="px-3 py-1.5 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer">
+              + Thêm ảnh slide
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Hiệu ứng chuyển Slide</label>
+              <select id="cfg-hero-effect" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-semibold bg-white">
+                <option value="kenburns">Zoom Ken Burns mượt</option>
+                <option value="fade">Mờ dần nhẹ nhàng (Fade)</option>
+                <option value="slide">Lướt ngang hiện đại (Slide)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Thời gian chuyển ảnh (ms)</label>
+              <input id="cfg-hero-interval" type="number" min="1500" max="20000" step="500" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-semibold" />
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer pb-1.5">
+              <input id="cfg-hero-glow" type="checkbox" class="accent-[#0D9488] w-4 h-4" />
+              <span>Bật hiệu ứng ánh sáng nền Hero</span>
+            </label>
+          </div>
+          <div id="hero-slides-list" class="space-y-2"></div>
+        </section>
+
+        <!-- Custom Sections Builder -->
+        <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Khối nội dung tùy chỉnh (Custom Sections)</h3>
+              <p class="text-[11px] text-slate-500">Thêm hoặc chỉnh sửa các khối giới thiệu, ưu đãi hoặc thông báo kèm hiệu ứng xuất hiện bên dưới Hero.</p>
+            </div>
+            <button id="btn-add-custom-section" type="button" class="px-3 py-1.5 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer">
+              + Thêm khối nội dung mới
+            </button>
+          </div>
+          <div id="custom-sections-list" class="space-y-3"></div>
+        </section>
+
         <!-- Exam Cards Publisher -->
         <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Các thẻ Kỳ thi trên Trang chủ</h3>
               <p class="text-[11px] text-slate-500">Chuyển đổi nhanh trạng thái: Công bố (Đang mở) ↔ Sắp ra mắt ↔ Ẩn hoàn toàn.</p>
             </div>
-            <button id="btn-add-card" type="button" class="px-3 py-1.5 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer">
-              + Thêm thẻ kỳ thi
-            </button>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">
+                <input id="cfg-show-exam-cards" type="checkbox" class="accent-[#0D9488] w-4 h-4" />
+                <span>Hiển thị lưới thẻ Kỳ thi dưới Hero</span>
+              </label>
+              <button id="btn-add-card" type="button" class="px-3 py-1.5 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer">
+                + Thêm thẻ kỳ thi
+              </button>
+            </div>
           </div>
           <div id="site-cards-list" class="space-y-3"></div>
         </section>
@@ -553,12 +632,20 @@ if (fs.existsSync(siteConfigPath)) {
         const h = siteCfg.hero || {};
         const a = siteCfg.announcement || {};
         const es = siteCfg.examSettings || {};
+        if (document.getElementById('cfg-hero-eyebrow')) document.getElementById('cfg-hero-eyebrow').value = h.eyebrow ?? '';
         document.getElementById('cfg-hero-p1').value = h.line1Prefix || '';
         document.getElementById('cfg-hero-r1').value = h.line1Rest || '';
         document.getElementById('cfg-hero-l2').value = h.line2Highlight || '';
         document.getElementById('cfg-hero-cta').value = h.ctaText || '';
+        if (document.getElementById('cfg-hero-cta-href')) document.getElementById('cfg-hero-cta-href').value = h.ctaHref || '/toeic';
+        if (document.getElementById('cfg-hero-cta2')) document.getElementById('cfg-hero-cta2').value = h.secondaryCtaText || '';
+        if (document.getElementById('cfg-hero-cta2-href')) document.getElementById('cfg-hero-cta2-href').value = h.secondaryCtaHref || '/thptqg';
         document.getElementById('cfg-hero-sub').value = h.subtitle || '';
         document.getElementById('cfg-sec-title').value = siteCfg.sectionTitle || '';
+        if (document.getElementById('cfg-hero-effect')) document.getElementById('cfg-hero-effect').value = h.effect || 'kenburns';
+        if (document.getElementById('cfg-hero-interval')) document.getElementById('cfg-hero-interval').value = String(h.slideIntervalMs || 5500);
+        if (document.getElementById('cfg-hero-glow')) document.getElementById('cfg-hero-glow').checked = h.enableGlow !== false;
+        if (document.getElementById('cfg-show-exam-cards')) document.getElementById('cfg-show-exam-cards').checked = Boolean(siteCfg.showExamCards);
 
         document.getElementById('cfg-ann-enabled').checked = Boolean(a.enabled);
         document.getElementById('cfg-ann-badge').value = a.badge || '';
@@ -572,19 +659,34 @@ if (fs.existsSync(siteConfigPath)) {
         if (document.getElementById('cfg-zalo-url')) document.getElementById('cfg-zalo-url').value = sup.zaloUrl || 'https://zalo.me/';
         if (document.getElementById('cfg-zalo-display')) document.getElementById('cfg-zalo-display').value = sup.zaloDisplay || 'Liên hệ Zalo hỗ trợ';
 
+        renderHeroHighlights();
+        renderHeroSlides();
+        renderCustomSections();
         renderSiteCards();
         updateStats();
       }
 
       function collectSiteInputs() {
+        const prevHero = siteCfg.hero || {};
         siteCfg.hero = {
+          ...prevHero,
+          eyebrow: (document.getElementById('cfg-hero-eyebrow')?.value ?? '').trim(),
           line1Prefix: document.getElementById('cfg-hero-p1').value.trim(),
           line1Rest: document.getElementById('cfg-hero-r1').value.trim(),
           line2Highlight: document.getElementById('cfg-hero-l2').value.trim(),
           ctaText: document.getElementById('cfg-hero-cta').value.trim(),
+          ctaHref: (document.getElementById('cfg-hero-cta-href')?.value || '/toeic').trim(),
+          secondaryCtaText: (document.getElementById('cfg-hero-cta2')?.value || '').trim(),
+          secondaryCtaHref: (document.getElementById('cfg-hero-cta2-href')?.value || '/thptqg').trim(),
           subtitle: document.getElementById('cfg-hero-sub').value.trim(),
+          effect: document.getElementById('cfg-hero-effect')?.value || 'kenburns',
+          slideIntervalMs: Number(document.getElementById('cfg-hero-interval')?.value || 5500),
+          enableGlow: document.getElementById('cfg-hero-glow') ? document.getElementById('cfg-hero-glow').checked : true,
+          highlights: Array.isArray(prevHero.highlights) ? prevHero.highlights : [],
+          slides: Array.isArray(prevHero.slides) ? prevHero.slides : [],
         };
         siteCfg.sectionTitle = document.getElementById('cfg-sec-title').value.trim();
+        siteCfg.showExamCards = Boolean(document.getElementById('cfg-show-exam-cards')?.checked);
         siteCfg.announcement = {
           enabled: document.getElementById('cfg-ann-enabled').checked,
           badge: document.getElementById('cfg-ann-badge').value.trim(),
@@ -604,6 +706,177 @@ if (fs.existsSync(siteConfigPath)) {
           zaloDisplay: (document.getElementById('cfg-zalo-display')?.value || 'Liên hệ Zalo hỗ trợ').trim(),
         };
       }
+
+      function renderHeroHighlights() {
+        const wrap = document.getElementById('hero-highlights-list');
+        if (!wrap) return;
+        siteCfg.hero = siteCfg.hero || {};
+        const items = Array.isArray(siteCfg.hero.highlights) ? siteCfg.hero.highlights : [];
+        if (!items.length) {
+          wrap.innerHTML = '<div class="text-[11px] text-slate-400">Chưa có điểm nhấn nào. Bấm "+ Thêm điểm nhấn" để chèn huy hiệu dưới nút CTA.</div>';
+          return;
+        }
+        wrap.innerHTML = items.map((txt, idx) => `
+          <div class="flex items-center gap-2">
+            <input data-hl-idx="${idx}" value="${escHtml(txt)}" placeholder="VD: Chấm điểm 990 tức thì" class="hl-inp flex-1 px-2.5 py-1 rounded border border-slate-200 text-xs" />
+            <button type="button" data-hl-del="${idx}" class="hl-del px-2 py-1 rounded border border-rose-200 bg-rose-50 text-rose-700 text-[11px] font-semibold cursor-pointer">Xóa</button>
+          </div>
+        `).join('');
+        wrap.querySelectorAll('.hl-inp').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            siteCfg.hero.highlights[Number(inp.dataset.hlIdx)] = inp.value;
+          });
+        });
+        wrap.querySelectorAll('.hl-del').forEach((b) => {
+          b.addEventListener('click', () => {
+            siteCfg.hero.highlights.splice(Number(b.dataset.hlDel), 1);
+            renderHeroHighlights();
+          });
+        });
+      }
+
+      document.getElementById('btn-add-highlight')?.addEventListener('click', () => {
+        siteCfg.hero = siteCfg.hero || {};
+        siteCfg.hero.highlights = Array.isArray(siteCfg.hero.highlights) ? siteCfg.hero.highlights : [];
+        siteCfg.hero.highlights.push('Chuẩn phòng thi ETS');
+        renderHeroHighlights();
+      });
+
+      function renderHeroSlides() {
+        const wrap = document.getElementById('hero-slides-list');
+        if (!wrap) return;
+        siteCfg.hero = siteCfg.hero || {};
+        const slides = Array.isArray(siteCfg.hero.slides) ? siteCfg.hero.slides : [];
+        if (!slides.length) {
+          wrap.innerHTML = '<div class="text-[11px] text-slate-400">Đang dùng 7 ảnh tốt nghiệp mặc định. Bấm "+ Thêm ảnh slide" để tùy chỉnh danh sách ảnh.</div>';
+          return;
+        }
+        wrap.innerHTML = slides.map((s, idx) => `
+          <div class="flex flex-wrap items-center gap-2 p-2 rounded border border-slate-200 bg-slate-50/50">
+            <span class="px-1.5 py-0.5 rounded bg-slate-200 text-[10px] font-bold">#${idx + 1}</span>
+            <input data-sl-idx="${idx}" data-sl-f="url" value="${escHtml(s.url)}" placeholder="/images/hero/... hoặc https://..." class="sl-inp flex-1 min-w-[200px] px-2 py-1 rounded border border-slate-200 bg-white text-xs" />
+            <input data-sl-idx="${idx}" data-sl-f="position" value="${escHtml(s.position || '50% 20%')}" placeholder="50% 20%" class="sl-inp w-24 px-2 py-1 rounded border border-slate-200 bg-white text-xs" title="Vị trí căn ảnh (object-position)" />
+            <button type="button" data-sl-mv="-1" data-sl-idx="${idx}" ${idx === 0 ? 'disabled' : ''} class="sl-mv px-2 py-1 rounded border border-slate-200 bg-white text-xs font-bold disabled:opacity-35 cursor-pointer">↑</button>
+            <button type="button" data-sl-mv="1" data-sl-idx="${idx}" ${idx === slides.length - 1 ? 'disabled' : ''} class="sl-mv px-2 py-1 rounded border border-slate-200 bg-white text-xs font-bold disabled:opacity-35 cursor-pointer">↓</button>
+            <button type="button" data-sl-del="${idx}" class="sl-del px-2 py-1 rounded border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold cursor-pointer">Xóa</button>
+          </div>
+        `).join('');
+        wrap.querySelectorAll('.sl-inp').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            siteCfg.hero.slides[Number(inp.dataset.slIdx)][inp.dataset.slF] = inp.value;
+          });
+        });
+        wrap.querySelectorAll('.sl-mv').forEach((b) => {
+          b.addEventListener('click', () => {
+            const i = Number(b.dataset.slIdx);
+            const j = i + Number(b.dataset.slMv);
+            if (j < 0 || j >= slides.length) return;
+            [slides[i], slides[j]] = [slides[j], slides[i]];
+            renderHeroSlides();
+          });
+        });
+        wrap.querySelectorAll('.sl-del').forEach((b) => {
+          b.addEventListener('click', () => {
+            slides.splice(Number(b.dataset.slDel), 1);
+            renderHeroSlides();
+          });
+        });
+      }
+
+      document.getElementById('btn-add-slide')?.addEventListener('click', () => {
+        siteCfg.hero = siteCfg.hero || {};
+        siteCfg.hero.slides = Array.isArray(siteCfg.hero.slides) ? siteCfg.hero.slides : [];
+        siteCfg.hero.slides.push({ url: '/images/hero/grad_uk_bigben.webp', position: '50% 20%' });
+        renderHeroSlides();
+      });
+
+      function renderCustomSections() {
+        const wrap = document.getElementById('custom-sections-list');
+        if (!wrap) return;
+        const list = Array.isArray(siteCfg.customSections) ? siteCfg.customSections : [];
+        if (!list.length) {
+          wrap.innerHTML = '<div class="text-xs text-slate-400">Chưa có khối tùy chỉnh nào (Trang chủ giữ nguyên gọn gàng chỉ có Hero Slide). Bấm "+ Thêm khối nội dung mới" nếu muốn thêm dải nội dung mới.</div>';
+          return;
+        }
+        wrap.innerHTML = list.map((sec, idx) => `
+          <div class="border border-slate-200 rounded-lg p-3.5 bg-slate-50/40 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800 text-[11px] font-bold">#${idx + 1}</span>
+                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
+                  <input type="checkbox" data-cs-idx="${idx}" data-cs-f="visible" class="cs-chk accent-[#0D9488]" ${sec.visible !== false ? 'checked' : ''} />
+                  <span>Hiển thị trên trang chủ</span>
+                </label>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-cs-mv="-1" data-cs-idx="${idx}" ${idx === 0 ? 'disabled' : ''} class="cs-mv px-2 py-1 rounded border border-slate-200 bg-white text-xs font-bold disabled:opacity-35 cursor-pointer">↑</button>
+                <button type="button" data-cs-mv="1" data-cs-idx="${idx}" ${idx === list.length - 1 ? 'disabled' : ''} class="cs-mv px-2 py-1 rounded border border-slate-200 bg-white text-xs font-bold disabled:opacity-35 cursor-pointer">↓</button>
+                <button type="button" data-cs-del="${idx}" class="cs-del px-2 py-1 rounded border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold cursor-pointer">Xóa</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <input data-cs-idx="${idx}" data-cs-f="badge" value="${escHtml(sec.badge)}" placeholder="Nhãn nhỏ (VD: MỚI)" class="cs-inp px-2 py-1 rounded border border-slate-200 bg-white text-xs font-semibold" />
+              <input data-cs-idx="${idx}" data-cs-f="title" value="${escHtml(sec.title)}" placeholder="Tiêu đề khối..." class="cs-inp sm:col-span-2 px-2 py-1 rounded border border-slate-200 bg-white text-xs font-bold" />
+              <select data-cs-idx="${idx}" data-cs-f="style" class="cs-inp px-2 py-1 rounded border border-slate-200 bg-white text-xs font-semibold">
+                <option value="light" ${sec.style === 'light' ? 'selected' : ''}>Nền Trắng</option>
+                <option value="mint" ${sec.style === 'mint' ? 'selected' : ''}>Nền Xanh Mint</option>
+                <option value="teal" ${sec.style === 'teal' ? 'selected' : ''}>Nền Xanh Ngọc Đậm</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <input data-cs-idx="${idx}" data-cs-f="subtitle" value="${escHtml(sec.subtitle)}" placeholder="Mô tả chi tiết..." class="cs-inp sm:col-span-5 px-2 py-1 rounded border border-slate-200 bg-white text-xs" />
+              <input data-cs-idx="${idx}" data-cs-f="ctaText" value="${escHtml(sec.ctaText)}" placeholder="Chữ nút bấm" class="cs-inp sm:col-span-3 px-2 py-1 rounded border border-slate-200 bg-white text-xs font-semibold" />
+              <input data-cs-idx="${idx}" data-cs-f="ctaHref" value="${escHtml(sec.ctaHref)}" placeholder="Link (/toeic...)" class="cs-inp sm:col-span-2 px-2 py-1 rounded border border-slate-200 bg-white text-xs" />
+              <select data-cs-idx="${idx}" data-cs-f="effect" class="cs-inp sm:col-span-2 px-2 py-1 rounded border border-slate-200 bg-white text-xs font-semibold">
+                <option value="fade-up" ${sec.effect === 'fade-up' ? 'selected' : ''}>Hiệu ứng Trượt lên</option>
+                <option value="slide-left" ${sec.effect === 'slide-left' ? 'selected' : ''}>Hiệu ứng Lướt trái</option>
+                <option value="zoom-in" ${sec.effect === 'zoom-in' ? 'selected' : ''}>Hiệu ứng Phóng mượt</option>
+              </select>
+            </div>
+          </div>
+        `).join('');
+        wrap.querySelectorAll('.cs-chk').forEach((chk) => {
+          chk.addEventListener('change', () => {
+            list[Number(chk.dataset.csIdx)].visible = chk.checked;
+          });
+        });
+        wrap.querySelectorAll('.cs-inp').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            list[Number(inp.dataset.csIdx)][inp.dataset.csF] = inp.value;
+          });
+        });
+        wrap.querySelectorAll('.cs-mv').forEach((b) => {
+          b.addEventListener('click', () => {
+            const i = Number(b.dataset.csIdx);
+            const j = i + Number(b.dataset.csMv);
+            if (j < 0 || j >= list.length) return;
+            [list[i], list[j]] = [list[j], list[i]];
+            renderCustomSections();
+          });
+        });
+        wrap.querySelectorAll('.cs-del').forEach((b) => {
+          b.addEventListener('click', () => {
+            list.splice(Number(b.dataset.csDel), 1);
+            renderCustomSections();
+          });
+        });
+      }
+
+      document.getElementById('btn-add-custom-section')?.addEventListener('click', () => {
+        siteCfg.customSections = Array.isArray(siteCfg.customSections) ? siteCfg.customSections : [];
+        siteCfg.customSections.push({
+          id: `sec_${Date.now()}`,
+          badge: 'MỚI',
+          title: 'Bộ đề TOEIC 2017–2026 chuẩn phòng thi',
+          subtitle: 'Đầy đủ 10 bộ đề mô phỏng có giải thích chi tiết và âm thanh bản ngữ đa giọng.',
+          ctaText: 'Khám phá ngay',
+          ctaHref: '/toeic',
+          style: 'mint',
+          effect: 'fade-up',
+          visible: true,
+        });
+        renderCustomSections();
+      });
 
       function renderSiteCards() {
         const wrap = document.getElementById('site-cards-list');

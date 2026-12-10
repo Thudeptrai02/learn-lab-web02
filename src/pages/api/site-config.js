@@ -76,6 +76,53 @@ export const POST = async ({ request }) => {
       });
     }
 
+    if (nextConfig.hero && typeof nextConfig.hero === 'object') {
+      const h = nextConfig.hero;
+      nextConfig.hero = {
+        eyebrow: String(h.eyebrow ?? '').trim(),
+        line1Prefix: String(h.line1Prefix ?? '').trim(),
+        line1Rest: String(h.line1Rest ?? '').trim(),
+        line2Highlight: String(h.line2Highlight ?? '').trim(),
+        ctaText: String(h.ctaText ?? '').trim(),
+        ctaHref: String(h.ctaHref || '/toeic').trim(),
+        secondaryCtaText: String(h.secondaryCtaText ?? '').trim(),
+        secondaryCtaHref: String(h.secondaryCtaHref || '/thptqg').trim(),
+        subtitle: String(h.subtitle ?? '').trim(),
+        highlights: Array.isArray(h.highlights)
+          ? h.highlights.map((x) => String(x || '').trim()).filter(Boolean)
+          : [],
+        effect: ['kenburns', 'fade', 'slide'].includes(h.effect) ? h.effect : 'kenburns',
+        slideIntervalMs: Math.min(20000, Math.max(1500, Number(h.slideIntervalMs || 5500))),
+        enableGlow: h.enableGlow !== false,
+        slides: Array.isArray(h.slides)
+          ? h.slides
+              .filter((s) => s && String(s.url || '').trim())
+              .map((s) => ({
+                url: String(s.url).trim(),
+                position: String(s.position || '50% 20%').trim(),
+              }))
+          : [],
+      };
+    }
+
+    nextConfig.showExamCards = Boolean(nextConfig.showExamCards);
+
+    if (Array.isArray(nextConfig.customSections)) {
+      nextConfig.customSections = nextConfig.customSections.map((sec, idx) => ({
+        id: String(sec?.id || `sec_${idx + 1}`).replace(/[^a-zA-Z0-9_-]/g, ''),
+        badge: String(sec?.badge || '').trim(),
+        title: String(sec?.title || '').trim(),
+        subtitle: String(sec?.subtitle || '').trim(),
+        ctaText: String(sec?.ctaText || '').trim(),
+        ctaHref: String(sec?.ctaHref || '/toeic').trim(),
+        style: ['light', 'mint', 'teal'].includes(sec?.style) ? sec.style : 'light',
+        effect: ['fade-up', 'slide-left', 'zoom-in'].includes(sec?.effect) ? sec.effect : 'fade-up',
+        visible: sec?.visible !== false,
+      }));
+    } else if (nextConfig.customSections !== undefined) {
+      nextConfig.customSections = [];
+    }
+
     if (Array.isArray(nextConfig.examCards)) {
       nextConfig.examCards = nextConfig.examCards.map((c, idx) => ({
         id: String(c?.id || `card_${idx + 1}`).replace(/[^a-zA-Z0-9_-]/g, ''),

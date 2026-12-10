@@ -24,7 +24,7 @@ export const POST = async ({ request }) => {
   try {
     const body = await request.json();
     const examId = String(body?.exam_id || '').trim();
-    const qn = Number(body?.questionNumber);
+    const qn = Number(body?.questionNumber ?? body?.question_number);
     const chosen = String(body?.chosen || '').toUpperCase();
 
     if (!examId || examId.includes('..') || /[\\/]/.test(examId) || !Number.isFinite(qn)) {
@@ -63,6 +63,9 @@ export const POST = async ({ request }) => {
         explanation: q.explanation || '',
         transcript: q.transcript || q.full_transcript || '',
         full_transcript: q.full_transcript || q.transcript || '',
+        transcript_vi: q.transcript_vi || '',
+        dialogue: Array.isArray(q.dialogue) ? q.dialogue : null,
+        talkText: q.talkText || '',
         free_tier: q.free_tier || null,
         premium_tier: q.premium_tier || null,
         forensic_tags: ft

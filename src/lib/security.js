@@ -220,6 +220,9 @@ export function stripToeicSecrets(exam) {
       delete clean.explanationHtml;
       delete clean.full_transcript;
       delete clean.transcript;
+      delete clean.transcript_vi;
+      delete clean.dialogue;
+      delete clean.talkText;
       delete clean.translation;
       delete clean.speed_hack_3s;
       delete clean.distractor_breakdown;
