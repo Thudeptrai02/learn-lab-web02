@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /toeic-admin
+Disallow: /admin
+Disallow: /studio
+Disallow: /api/
+
+Sitemap: https://learnlab.vn/sitemap-index.xml

@@ -9,14 +9,39 @@ interface Props {
   description?: string;
   hideHeader?: boolean;
   hideFooter?: boolean;
+  noindex?: boolean;
+  ogImage?: string;
 }
 
 const { 
-  title = 'Learn Lab | Khảo thí & Luyện thi Tiếng Anh Chuẩn Quốc tế (TOEIC & Cambridge A2)',
-  description = 'Nền tảng luyện thi chứng chỉ Tiếng Anh chuẩn quốc tế TOEIC (ETS) và Cambridge English A2 (KET) tập trung 2 kỹ năng cốt lõi: Nghe hiểu (Listening) & Đọc hiểu (Reading).',
+  title = 'Learn Lab | Luyện thi Chứng chỉ Tiếng Anh Chuẩn Phòng Thi',
+  description = 'Luyện thi trực tuyến TOEIC chuẩn ETS, IELTS, Cambridge English, VSTEP và đề chính thức THPT Quốc gia. Giao diện phòng thi thật, chấm điểm chi tiết.',
   hideHeader = false,
-  hideFooter = false
+  hideFooter = false,
+  noindex = false,
+  ogImage = '/og-cover.png'
 } = Astro.props;
+
+const siteOrigin = 'https://learnlab.vn';
+const canonicalUrl = new URL(Astro.url?.pathname || '/', siteOrigin).toString();
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, siteOrigin).toString();
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'Learn Lab',
+      alternateName: ['LearnLab', 'learnlab.vn'],
+      url: `${siteOrigin}/`,
+    },
+    {
+      '@type': 'Organization',
+      name: 'Learn Lab',
+      url: `${siteOrigin}/`,
+      logo: `${siteOrigin}/favicon-192x192.png`,
+    },
+  ],
+});
 ---
 
 <!doctype html>
@@ -26,6 +51,37 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#0F766E" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Brand Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / Social Share -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="Learn Lab" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Google Site Name Structured Data -->
+    <script type="application/ld+json" set:html={structuredData}></script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
