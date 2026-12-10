@@ -127,7 +127,8 @@ export const POST = async ({ request }) => {
     }
 
     if (action === 'set_role') {
-      const role = body?.role === 'admin' ? 'admin' : 'student';
+      const allowedRoles = ['student', 'pro', 'admin'];
+      const role = allowedRoles.includes(body?.role) ? body.role : 'student';
       const { error } = await supabaseAdmin.from('profiles').update({ role }).eq('id', userId);
       if (error) {
         return new Response(JSON.stringify({ success: false, error: error.message }), {
@@ -135,7 +136,7 @@ export const POST = async ({ request }) => {
           headers: { 'Content-Type': 'application/json' },
         });
       }
-      return new Response(JSON.stringify({ success: true, message: `Đã đổi quyền thành ${role}.` }), {
+      return new Response(JSON.stringify({ success: true, message: `Đã cập nhật hạng tài khoản thành "${role.toUpperCase()}".` }), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
       });

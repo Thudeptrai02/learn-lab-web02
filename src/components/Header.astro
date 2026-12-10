@@ -1,5 +1,7 @@
 ---
 // src/components/Header.astro
+import siteConfig from '../data/site_config.json';
+const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
 ---
 <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur border-b border-slate-200/90">
   <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
@@ -64,19 +66,37 @@
 
         <div id="auth-in" class="hidden relative">
           <button id="avatar-btn" type="button" class="flex items-center gap-2 rounded-full pl-1 pr-3 py-1 bg-teal-50 border border-teal-200/80 hover:bg-teal-100/70 transition-colors cursor-pointer">
-            <span id="user-initial" class="w-7 h-7 rounded-full bg-[#0F766E] text-white text-xs font-extrabold flex items-center justify-center">U</span>
+            <span class="relative inline-flex items-center justify-center w-7 h-7 shrink-0">
+              <!-- Premium Crown (shown for Pro & Admin) -->
+              <svg id="user-crown" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="hidden absolute -top-2.5 left-1/2 -translate-x-1/2 w-4 h-4 drop-shadow-xs pointer-events-none" aria-hidden="true">
+                <path fill="#0F766E" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" d="M3 17h18l-1.5-9-4.5 4-3-6-3 6-4.5-4L3 17zm1 2.5h16a.5.5 0 010 1H4a.5.5 0 010-1z"/>
+              </svg>
+              <img id="user-avatar-img" src="" alt="Avatar" class="hidden w-7 h-7 rounded-full object-cover border border-teal-200 bg-white" />
+              <span id="user-initial" class="w-7 h-7 rounded-full bg-[#0F766E] text-white text-xs font-extrabold flex items-center justify-center">U</span>
+            </span>
             <span id="user-short-name" class="hidden sm:inline text-xs font-bold text-[#0F766E] max-w-[110px] truncate">Học viên</span>
           </button>
 
-          <div id="user-dropdown" class="hidden absolute right-0 mt-2.5 w-60 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50">
+          <div id="user-dropdown" class="hidden absolute right-0 mt-2.5 w-64 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50">
             <div class="px-4 py-2.5 border-b border-slate-100 mb-1">
-              <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Tài khoản học viên</p>
+              <div class="flex items-center justify-between gap-2 mb-0.5">
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tài khoản</p>
+                <span id="user-tier-badge" class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-slate-100 text-slate-600">FREE</span>
+              </div>
               <p id="user-name" class="text-sm font-bold text-slate-900 truncate">Học viên</p>
               <p id="user-email" class="text-xs text-slate-500 truncate"></p>
             </div>
             <a href="/profile" class="flex items-center justify-between px-4 py-2 text-xs sm:text-sm text-slate-700 hover:bg-slate-50 font-semibold transition-colors">
-              <span>Hồ sơ & Lịch sử thi</span>
+              <span>Hồ sơ, Avatar &amp; Lịch sử</span>
               <span class="text-[#0F766E]">&rarr;</span>
+            </a>
+            <a id="admin-panel-link" href="/toeic-admin" class="hidden items-center justify-between px-4 py-2 text-xs sm:text-sm text-[#0F766E] hover:bg-teal-50 font-bold transition-colors">
+              <span>Trang Quản trị (Admin)</span>
+              <span>&rarr;</span>
+            </a>
+            <a id="upgrade-zalo-link" href={zaloUrl} target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-2 text-xs sm:text-sm text-[#0F766E] hover:bg-teal-50 font-semibold transition-colors">
+              <span>Nâng cấp Pro qua Zalo</span>
+              <span>&rarr;</span>
             </a>
             <hr class="my-1 border-slate-100" />
             <button id="logout-btn" type="button" class="w-full text-left px-4 py-2 text-xs sm:text-sm text-rose-600 hover:bg-rose-50 font-semibold transition-colors cursor-pointer">
@@ -122,12 +142,25 @@
     name: document.getElementById('user-name'),
     email: document.getElementById('user-email'),
     initial: document.getElementById('user-initial'),
+    avatarImg: document.getElementById('user-avatar-img') as HTMLImageElement | null,
+    crown: document.getElementById('user-crown'),
+    tierBadge: document.getElementById('user-tier-badge'),
+    adminLink: document.getElementById('admin-panel-link'),
+    upgradeLink: document.getElementById('upgrade-zalo-link'),
     avatarBtn: document.getElementById('avatar-btn'),
     dropdown: document.getElementById('user-dropdown'),
     logoutBtn: document.getElementById('logout-btn'),
   };
 
-  function updateAuthUI(session: any) {
+  function resolveAvatarUrl(user: any) {
+    const meta = user?.user_metadata || {};
+    if (meta.avatar_mode === 'custom' && meta.custom_avatar) {
+      return meta.custom_avatar;
+    }
+    return meta.picture || meta.avatar_url || '';
+  }
+
+  async function updateAuthUI(session: any) {
     if (session?.user) {
       els.out?.classList.add('hidden');
       els.inBox?.classList.remove('hidden');
@@ -140,6 +173,60 @@
       if (els.name) els.name.textContent = fullName;
       if (els.initial) els.initial.textContent = String(fullName).charAt(0).toUpperCase();
       if (els.email) els.email.textContent = session.user.email || '';
+
+      const avatarSrc = resolveAvatarUrl(session.user);
+      if (avatarSrc && els.avatarImg) {
+        els.avatarImg.src = avatarSrc;
+        els.avatarImg.classList.remove('hidden');
+        els.initial?.classList.add('hidden');
+      } else {
+        els.avatarImg?.classList.add('hidden');
+        els.initial?.classList.remove('hidden');
+      }
+
+      let role = 'student';
+      if (supabase) {
+        try {
+          const { data: prof } = await supabase
+            .from('profiles')
+            .select('role')
+            .eq('id', session.user.id)
+            .maybeSingle();
+          if (prof?.role) role = prof.role;
+        } catch {}
+      }
+
+      const isProOrAdmin = role === 'pro' || role === 'admin';
+      if (isProOrAdmin) {
+        els.crown?.classList.remove('hidden');
+        els.avatarBtn?.classList.add('ring-1', 'ring-[#0D9488]/30', 'border-[#0F766E]');
+        els.upgradeLink?.classList.add('hidden');
+      } else {
+        els.crown?.classList.add('hidden');
+        els.avatarBtn?.classList.remove('ring-1', 'ring-[#0D9488]/30', 'border-[#0F766E]');
+        els.upgradeLink?.classList.remove('hidden');
+      }
+
+      if (role === 'admin') {
+        els.adminLink?.classList.remove('hidden');
+        els.adminLink?.classList.add('flex');
+      } else {
+        els.adminLink?.classList.add('hidden');
+        els.adminLink?.classList.remove('flex');
+      }
+
+      if (els.tierBadge) {
+        if (role === 'admin') {
+          els.tierBadge.textContent = 'ADMIN · PRO';
+          els.tierBadge.className = 'px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-slate-900 text-white';
+        } else if (role === 'pro') {
+          els.tierBadge.textContent = 'PRO';
+          els.tierBadge.className = 'px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-teal-50 text-[#0F766E] border border-teal-300';
+        } else {
+          els.tierBadge.textContent = 'FREE';
+          els.tierBadge.className = 'px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-slate-100 text-slate-600';
+        }
+      }
     } else {
       els.out?.classList.remove('hidden');
       els.inBox?.classList.add('hidden');

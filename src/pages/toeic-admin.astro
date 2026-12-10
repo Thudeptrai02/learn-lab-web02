@@ -1321,13 +1321,14 @@ if (fs.existsSync(siteConfigPath)) {
             return;
           }
           supResults.innerHTML = users.map((u) => {
-            const nextRole = u.role === 'admin' ? 'student' : 'admin';
             const badge = u.confirmed
               ? '<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Đã xác nhận</span>'
               : '<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">Chưa xác nhận</span>';
             const roleBadge = u.role === 'admin'
-              ? '<span class="px-1.5 py-0.5 rounded bg-teal-50 text-[#0F766E] border border-teal-200 text-[10px] font-bold">Admin</span>'
-              : '<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold">Student</span>';
+              ? '<span class="px-1.5 py-0.5 rounded bg-slate-900 text-white text-[10px] font-bold">👑 Admin</span>'
+              : u.role === 'pro'
+                ? '<span class="px-1.5 py-0.5 rounded bg-teal-50 text-[#0F766E] border border-teal-300 text-[10px] font-bold">👑 Pro</span>'
+                : '<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold">Student</span>';
             return `
               <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded border border-slate-200 bg-slate-50/70">
                 <div class="min-w-0">
@@ -1340,8 +1341,10 @@ if (fs.existsSync(siteConfigPath)) {
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
                   ${u.confirmed ? '' : `<button type="button" data-sup-act="confirm_email" data-uid="${u.id}" class="sup-act-btn px-2.5 py-1 rounded bg-[#0D9488] hover:bg-[#0F766E] text-white text-[11px] font-bold cursor-pointer">Kích hoạt Email</button>`}
+                  ${u.role !== 'pro' ? `<button type="button" data-sup-act="set_role" data-uid="${u.id}" data-role="pro" class="sup-act-btn px-2.5 py-1 rounded bg-[#0F766E] hover:bg-[#115E59] text-white text-[11px] font-bold cursor-pointer">Nâng cấp Pro</button>` : ''}
+                  ${u.role !== 'student' ? `<button type="button" data-sup-act="set_role" data-uid="${u.id}" data-role="student" class="sup-act-btn px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-bold text-slate-700 cursor-pointer">Về Student</button>` : ''}
+                  ${u.role !== 'admin' ? `<button type="button" data-sup-act="set_role" data-uid="${u.id}" data-role="admin" class="sup-act-btn px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-bold text-slate-700 cursor-pointer">Đặt Admin</button>` : ''}
                   <button type="button" data-sup-act="set_password" data-uid="${u.id}" data-email="${u.email || ''}" class="sup-act-btn px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-bold text-slate-700 cursor-pointer">Đặt mật khẩu mới</button>
-                  <button type="button" data-sup-act="set_role" data-uid="${u.id}" data-role="${nextRole}" class="sup-act-btn px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-bold text-slate-700 cursor-pointer">Đổi thành ${nextRole === 'admin' ? 'Admin' : 'Student'}</button>
                 </div>
               </div>
             `;
