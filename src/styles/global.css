@@ -9,8 +9,8 @@
   --color-card: #FFFFFF;
   --color-border-subtle: #E2E8F0;
   
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-display: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -23,7 +23,7 @@
   }
 
   h1, h2, h3, h4 {
-    letter-spacing: -0.025em;
+    letter-spacing: -0.012em;
     text-wrap: balance;
   }
 

@@ -75,39 +75,49 @@ const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : 
       </div>
     )}
 
-    <!-- ==================== 1. FULL-BLEED JADE HERO WITH BRIGHT ASIAN GRADUATION BACKDROP ==================== -->
-    <section class="relative bg-[#0F766E] text-white overflow-hidden">
+    <!-- ==================== 1. SPLIT EDITORIAL HERO WITH FEATHERED GRADUATION BACKDROP ==================== -->
+    <section class="relative bg-gradient-to-r from-[#0F766E] via-[#0D9488] to-[#115E59] text-white overflow-hidden">
 
-      <!-- Translucent Sliding Asian Graduation Background Layer -->
-      <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
-        <div id="hero-slides" class="absolute inset-0 opacity-65">
-          <img src="/images/hero/grad_uk_bigben.webp" alt="" fetchpriority="high" decoding="async" class="hero-slide is-active w-full h-full object-cover object-[50%_26%]" />
-          <img src="/images/hero/grad_us_harvard.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_22%]" />
-          <img src="/images/hero/grad_uk_oxford.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_24%]" />
-          <img src="/images/hero/grad_au_sydney.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_22%]" />
-          <img src="/images/hero/grad_us_stanford.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_22%]" />
-          <img src="/images/hero/grad_us_nyc.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_26%]" />
+      <!-- Left Editorial Copy Column -->
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-11 lg:py-12 relative z-10">
+        <div class="max-w-xl lg:max-w-[49%] text-left anim-center">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#99F6E4] mb-3">
+            Nền tảng luyện thi chuẩn phòng thi
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.012em] leading-[1.22] text-white">
+            <span class="text-white">{siteConfig.hero.line1Prefix} {siteConfig.hero.line1Rest}</span>
+            <br />
+            <span class="text-[#FDE047] font-extrabold">{siteConfig.hero.line2Highlight}</span>
+          </h1>
+
+          <p class="mt-3.5 text-sm sm:text-[15px] text-teal-50/95 leading-[1.65] font-normal max-w-[44ch]">
+            {siteConfig.hero.subtitle}
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#muc-tieu"
+              class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#FDE047] hover:bg-[#FACC15] text-slate-900 font-bold text-sm shadow-md shadow-teal-950/20 hover:-translate-y-0.5 transition-all">
+              <span>{siteConfig.hero.ctaText}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
-        <div class="absolute inset-0 z-10 bg-gradient-to-b from-[#0F766E]/45 via-[#0D9488]/32 to-[#115E59]/52"></div>
       </div>
 
-      <!-- Centered Headline & Primary Action -->
-      <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-12 lg:py-14 relative z-10 text-center anim-center">
-        <h1 class="font-display text-3xl sm:text-5xl font-light tracking-tight leading-[1.14] text-white [text-shadow:0_2px_16px_rgba(15,23,42,0.45)]">
-          <span class="font-extrabold text-[#99F6E4]">{siteConfig.hero.line1Prefix}</span> {siteConfig.hero.line1Rest}<br />
-          <span class="font-extrabold text-[#FDE047]">{siteConfig.hero.line2Highlight}</span>
-        </h1>
-        <p class="mt-3.5 text-sm sm:text-base text-white/95 max-w-xl mx-auto font-medium [text-shadow:0_1px_10px_rgba(15,23,42,0.45)]">
-          {siteConfig.hero.subtitle}
-        </p>
-        <div class="mt-6 flex flex-wrap items-center justify-center gap-3.5">
-          <a
-            href="#muc-tieu"
-            class="inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[#FDE047] hover:bg-[#FACC15] text-slate-900 font-bold text-sm shadow-[0_5px_0_#CA8A04] active:translate-y-0.5 transition-all">
-            <span>{siteConfig.hero.ctaText}</span>
-            <span aria-hidden="true">→</span>
-          </a>
+      <!-- Right Feathered Asian Graduation Slideshow (Desktop Right 54%, Mobile Below Text — Never Covers Faces) -->
+      <div class="relative h-52 sm:h-64 w-full lg:h-auto lg:w-[54%] lg:absolute lg:inset-y-0 lg:right-0 pointer-events-none select-none overflow-hidden hero-photo-mask" aria-hidden="true">
+        <div id="hero-slides" class="absolute inset-0 opacity-90">
+          <img src="/images/hero/grad_uk_bigben.webp" alt="" fetchpriority="high" decoding="async" class="hero-slide is-active w-full h-full object-cover object-[50%_20%]" />
+          <img src="/images/hero/grad_us_harvard.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_20%]" />
+          <img src="/images/hero/grad_uk_oxford.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_20%]" />
+          <img src="/images/hero/grad_au_sydney.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_20%]" />
+          <img src="/images/hero/grad_us_stanford.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_20%]" />
+          <img src="/images/hero/grad_us_nyc.webp" alt="" decoding="async" class="hero-slide w-full h-full object-cover object-[50%_22%]" />
         </div>
+        <div class="hidden lg:block absolute inset-y-0 left-0 w-24 z-10 bg-gradient-to-r from-[#0D9488] via-[#0D9488]/40 to-transparent"></div>
+        <div class="lg:hidden absolute inset-x-0 top-0 h-14 z-10 bg-gradient-to-b from-[#0D9488] to-transparent"></div>
       </div>
     </section>
 
@@ -257,6 +267,13 @@ const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : 
     opacity: 1;
     z-index: 2;
     transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-photo-mask {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 14%, black 30%, black 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 14%, black 30%, black 100%);
+    }
   }
 
   .goal-card {
