@@ -94,10 +94,10 @@ const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : 
     )}
 
     <!-- ==================== 1. US/UK ACADEMIC EDITORIAL HERO WITH FEATHERED BACKDROP ==================== -->
-    <section class="relative bg-gradient-to-r from-[#0B4F4A] via-[#0F766E] to-[#115E59] text-white overflow-hidden">
+    <section class="relative flex-1 flex items-center bg-gradient-to-r from-[#0B4F4A] via-[#0F766E] to-[#115E59] text-white overflow-hidden">
 
       <!-- Left Editorial Copy Column -->
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-11 lg:py-12 relative z-10">
+      <div class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-14 lg:py-16 relative z-10">
         <div class="max-w-xl lg:max-w-[49%] text-left anim-center">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#99F6E4] mb-3">
             Nền tảng luyện thi chuẩn phòng thi
@@ -115,7 +115,7 @@ const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : 
 
           <div class="mt-6 flex flex-wrap items-center gap-3.5">
             <a
-              href="#muc-tieu"
+              href="/toeic"
               class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-teal-50 text-[#0F766E] font-bold text-sm shadow-md shadow-teal-950/15 hover:-translate-y-0.5 transition-all">
               <span>{siteConfig.hero.ctaText}</span>
               <span aria-hidden="true">→</span>
@@ -137,78 +137,6 @@ const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : 
         </div>
         <div class="hidden lg:block absolute inset-y-0 left-0 w-24 z-10 bg-gradient-to-r from-[#0F766E] via-[#0F766E]/45 to-transparent"></div>
         <div class="lg:hidden absolute inset-x-0 top-0 h-14 z-10 bg-gradient-to-b from-[#0F766E] to-transparent"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 2. DYNAMIC US/UK EDITORIAL EXAM GOAL SELECTOR ==================== -->
-    <section id="muc-tieu" class="flex-1 flex items-center bg-[#F8FAFC] py-6 sm:py-7 border-t border-slate-200/70">
-      <div class="max-w-6xl w-full mx-auto px-5 sm:px-8">
-        <h2 class="text-center font-display text-lg sm:text-2xl font-extrabold text-slate-900 tracking-[-0.012em] mb-4 sm:mb-6">
-          {siteConfig.sectionTitle}
-        </h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {examGoals.map((g) => {
-            const isLive = g.status === 'live';
-            const cardCls =
-              g.theme === 'dark'
-                ? 'bg-[#0F766E] text-white border border-[#0F766E]'
-                : g.theme === 'mint'
-                ? 'bg-[#F0FDFA] text-slate-900 border border-teal-200/80 hover:border-[#0F766E]'
-                : isLive
-                ? 'bg-white text-slate-900 border border-slate-200/90 border-t-[3px] border-t-[#0F766E] hover:border-teal-400'
-                : 'bg-white/95 text-slate-900 border border-slate-200/80 hover:border-slate-300';
-            const tagCls =
-              g.theme === 'dark'
-                ? 'text-[#99F6E4]'
-                : g.theme === 'mint' || isLive
-                ? 'text-[#0F766E]'
-                : 'text-slate-500';
-            const badgeCls =
-              g.theme === 'dark'
-                ? 'bg-white/15 text-white'
-                : g.theme === 'mint'
-                ? 'bg-white text-[#0F766E] border border-teal-200/80'
-                : isLive
-                ? 'bg-teal-50 text-[#0F766E] border border-teal-200/70'
-                : 'bg-slate-100 text-slate-500';
-            const titleCls = g.theme === 'dark' ? 'text-white' : isLive || g.theme === 'mint' ? 'text-slate-900' : 'text-slate-800';
-            const descCls =
-              g.theme === 'dark' ? 'text-teal-50/90' : isLive || g.theme === 'mint' ? 'text-slate-600' : 'text-slate-500';
-            const ctaCls =
-              g.theme === 'dark'
-                ? 'bg-white group-hover:bg-teal-50 text-[#0F766E]'
-                : g.theme === 'mint' || isLive
-                ? 'bg-[#0F766E] group-hover:bg-[#115E59] text-white'
-                : 'bg-slate-100 group-hover:bg-slate-200 text-slate-700';
-
-            return (
-              <a
-                href={g.href}
-                data-coming-soon={g.comingSoon || ''}
-                class={`goal-card group rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-xs ${cardCls}`}>
-                <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class={`text-[11px] font-bold uppercase tracking-wider ${tagCls}`}>{g.code}</span>
-                    <span class={`px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}`}>{g.badge}</span>
-                  </div>
-                  <h3 class={`mt-2 font-display text-lg font-extrabold leading-snug ${titleCls}`}>
-                    {g.title}
-                  </h3>
-                  <p class={`mt-1.5 text-xs sm:text-[13px] leading-relaxed ${descCls}`}>
-                    {g.desc}
-                  </p>
-                </div>
-                <div class="mt-3.5">
-                  <span class={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${ctaCls}`}>
-                    <span>{g.comingSoon ? 'Xem thông tin' : 'Vào ôn luyện'}</span>
-                    <span>→</span>
-                  </span>
-                </div>
-              </a>
-            );
-          })}
-        </div>
       </div>
     </section>
 
