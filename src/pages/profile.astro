@@ -261,14 +261,15 @@ const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
     const subEl = el('profile-subtitle');
     if (subEl) subEl.textContent = `${displayName} · ${session.user.email}`;
 
-    let role = 'student';
+    let role = meta.plan || 'student';
     try {
-      const { data: prof } = await supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', session.user.id)
-        .maybeSingle();
-      if (prof?.role) role = prof.role;
+      const meRes = await fetch('/api/me', {
+        headers: { Authorization: `Bearer ${session.access_token}` },
+      });
+      if (meRes.ok) {
+        const meJson = await meRes.json();
+        if (meJson?.role) role = meJson.role;
+      }
     } catch {}
 
     const isProOrAdmin = role === 'pro' || role === 'admin';

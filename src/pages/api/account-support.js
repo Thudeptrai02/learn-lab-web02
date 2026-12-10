@@ -35,11 +35,18 @@ export const GET = async ({ request, url }) => {
 
     let users = (data?.users || []).map((u) => {
       const p = profMap.get(u.id);
+      const metaPlan = u.user_metadata?.plan;
+      const effectiveRole =
+        p?.role === 'admin' || metaPlan === 'admin'
+          ? 'admin'
+          : p?.role === 'pro' || metaPlan === 'pro'
+            ? 'pro'
+            : 'student';
       return {
         id: u.id,
         email: u.email,
         full_name: p?.full_name || u.user_metadata?.full_name || u.user_metadata?.fullname || '',
-        role: p?.role || 'student',
+        role: effectiveRole,
         target_exam: p?.target_exam || u.user_metadata?.target_exam || 'TOEIC',
         confirmed: Boolean(u.email_confirmed_at),
         email_confirmed_at: u.email_confirmed_at || null,
@@ -129,13 +136,19 @@ export const POST = async ({ request }) => {
     if (action === 'set_role') {
       const allowedRoles = ['student', 'pro', 'admin'];
       const role = allowedRoles.includes(body?.role) ? body.role : 'student';
-      const { error } = await supabaseAdmin.from('profiles').update({ role }).eq('id', userId);
-      if (error) {
-        return new Response(JSON.stringify({ success: false, error: error.message }), {
+      const { data: targetUser } = await supabaseAdmin.auth.admin.getUserById(userId);
+      const prevMeta = targetUser?.user?.user_metadata || {};
+      const { error: metaErr } = await supabaseAdmin.auth.admin.updateUserById(userId, {
+        user_metadata: { ...prevMeta, plan: role },
+      });
+      if (metaErr) {
+        return new Response(JSON.stringify({ success: false, error: metaErr.message }), {
           status: 500,
           headers: { 'Content-Type': 'application/json' },
         });
       }
+      // Also sync public.profiles.role (ignore if DB check constraint only allows student/admin)
+      await supabaseAdmin.from('profiles').update({ role }).eq('id', userId);
       return new Response(JSON.stringify({ success: true, message: `Đã cập nhật hạng tài khoản thành "${role.toUpperCase()}".` }), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },

@@ -220,15 +220,16 @@ const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
         els.initial?.classList.remove('hidden');
       }
 
-      let role = 'student';
-      if (supabase) {
+      let role = session.user.user_metadata?.plan || 'student';
+      if (session.access_token) {
         try {
-          const { data: prof } = await supabase
-            .from('profiles')
-            .select('role')
-            .eq('id', session.user.id)
-            .maybeSingle();
-          if (prof?.role) role = prof.role;
+          const meRes = await fetch('/api/me', {
+            headers: { Authorization: `Bearer ${session.access_token}` },
+          });
+          if (meRes.ok) {
+            const meJson = await meRes.json();
+            if (meJson?.role) role = meJson.role;
+          }
         } catch {}
       }
 
