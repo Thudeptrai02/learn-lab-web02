@@ -1,0 +1,885 @@
+{
+  "year": 2019,
+  "title": "Đề thi chính thức THPT Quốc gia 2019",
+  "source": "Bộ GD&ĐT (Tổng hợp & giải thích chi tiết)",
+  "examCode": "401",
+  "durationMinutes": 60,
+  "format": "Format 50 câu",
+  "totalQuestions": 50,
+  "questions": [
+    {
+      "questionNumber": 1,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "consist",
+        "B": "carry",
+        "C": "remove",
+        "D": "protect"
+      },
+      "correctAnswer": "B",
+      "explanation": "Những từ protect, consist, remove đều được nhấn trọng âm ở âm tiết thứ hai, riêng động từ carry sẽ được nhấn trọng âm ở âm tiết thứ nhất trong từ.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 2,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "solution",
+        "B": "principal",
+        "C": "passenger",
+        "D": "continent"
+      },
+      "correctAnswer": "A",
+      "explanation": "Những từ principal, continent, passenger đều được nhấn trọng âm ở âm tiết đầu tiên, riêng từ solution với đuôi -tion sẽ được nhấn trọng âm ở âm tiết thứ hai trong từ.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 3,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "t ou ch",
+        "B": "gr ou nd",
+        "C": "r ou nd",
+        "D": "sh ou t"
+      },
+      "correctAnswer": "A",
+      "explanation": "Ký tự \"ou\" trong những từ shout, round và ground đều được phát âm là /aʊ/. Riêng trong động từ touch, ký tự \"ou\" sẽ được phát âm là /ʌ/.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "optionsHtml": {
+        "A": "t<u>ou</u>ch",
+        "B": "gr<u>ou</u>nd",
+        "C": "r<u>ou</u>nd",
+        "D": "sh<u>ou</u>t"
+      }
+    },
+    {
+      "questionNumber": 4,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "combin ed",
+        "B": "travell ed",
+        "C": "behav ed",
+        "D": "practis ed"
+      },
+      "correctAnswer": "D",
+      "explanation": "Ký tự \"ed\" trong những từ travelled, behaved, combined đều được phát âm là /d/. Riêng trong động từ practised, ký tự \"ed\" sẽ được phát âm là /t/.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "optionsHtml": {
+        "A": "combin<u>ed</u>",
+        "B": "travell<u>ed</u>",
+        "C": "behav<u>ed</u>",
+        "D": "practis<u>ed</u>"
+      }
+    },
+    {
+      "questionNumber": 5,
+      "section": "",
+      "passage": "",
+      "question": "A shop assistant is talking to a customer . - Shop assistant : \"Do you need anything else?\" - Customer : \"____\"",
+      "options": {
+        "A": "Good job!",
+        "B": "That’s all. Thanks.",
+        "C": "With pleasure.",
+        "D": "You’re welcome."
+      },
+      "correctAnswer": "B",
+      "explanation": "Trong đoạn hội thoại trên, người bán hàng hỏi vị khách có cần gì nữa không nên ở đây ta cần một câu nói để đáp lại. Do đó đáp án \"That's all. Thanks\" (Thế thôi, cảm ơn cô) là đáp án chính xác.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 6,
+      "section": "",
+      "passage": "",
+      "question": "Ann and Peter are talking about housework. - Ann : \"I  think children should be paid for doing the housework. \" - Peter: \"____ . It’s their duty in the family.\"",
+      "options": {
+        "A": "You’re exactly right.",
+        "B": "That’s what I think.",
+        "C": "There's no doubt about it.",
+        "D": "I don't think so."
+      },
+      "correctAnswer": "D",
+      "explanation": "Trong đoạn hội thoại trên, Ann đang nêu ý kiến \"người lớn nên trả tiền công làm việc nhà cho trẻ con\" và Peter bày tỏ sự bất đồng ý kiến khi nói \"Cái ấy là nghĩa vụ\" nên ta phải dùng một mẫu câu bày tỏ sự không đồng thuận. Do đó đáp án \"I don't think so\" (Tớ không nghĩ thế) là đáp án chính xác.",
+      "patternId": "comm_exchange",
+      "patternName": "Chức năng giao tiếp",
+      "patternGroup": "Giao tiếp"
+    },
+    {
+      "questionNumber": 7,
+      "section": "",
+      "passage": "",
+      "question": "These photos brought back many sweet memories of our trip to Hanoi last year.",
+      "options": {
+        "A": "recalled",
+        "B": "released",
+        "C": "revised",
+        "D": "caught"
+      },
+      "correctAnswer": "A",
+      "explanation": "Cụm động từ \"bring back\" trong câu trên mang nghĩa \"mang lại/gợi lại (ký ức)\". Do đó đáp án \"recalled\" là đáp án sát nghĩa và chính xác.",
+      "patternId": "vocab_phrasal_verb",
+      "patternName": "Cụm động từ (Phrasal Verbs)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "questionHtml": "These photos <u>brought back</u> many sweet memories of our trip to Hanoi last year."
+    },
+    {
+      "questionNumber": 8,
+      "section": "",
+      "passage": "",
+      "question": "At first, John said he hadn’t broken the vase, but lour he accepted it.",
+      "options": {
+        "A": "denied",
+        "B": "discussed",
+        "C": "protected",
+        "D": "admitted"
+      },
+      "correctAnswer": "D",
+      "explanation": "Động từ \"accepted\" trong câu trên mang nghĩa \"chấp nhận/thừa nhận\". Do đó đáp án \"admitted\" là đáp án sát nghĩa và chính xác.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "questionHtml": "At first, John said he hadn’t broken the vase, but lour he <u>accepted</u> it."
+    },
+    {
+      "questionNumber": 9,
+      "section": "",
+      "passage": "",
+      "question": "Children brought up in a caring environment lend to grow more sympathetic towards others.",
+      "options": {
+        "A": "loving",
+        "B": "dishonest",
+        "C": "healthy",
+        "D": "hateful"
+      },
+      "correctAnswer": "D",
+      "explanation": "Tính từ \"caring\" mang nghĩa \"thân thiện/đầm ấm\". Do đó đáp án mang nghĩa trái ngược với nó là \"hateful\" (oán ghét/tiêu cực) là đáp án chính xác.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi",
+      "questionHtml": "Children brought up in a <u>caring</u> environment lend to grow more sympathetic towards others."
+    },
+    {
+      "questionNumber": 10,
+      "section": "",
+      "passage": "",
+      "question": "It’s quite disappointing that some people still turn a blind eye to acts of injustice they witness in the street.",
+      "options": {
+        "A": "take no notice of",
+        "B": "have no feeling for",
+        "C": "show respect for",
+        "D": "pay attention to"
+      },
+      "correctAnswer": "D",
+      "explanation": "Cụm từ \"turn a blind eye\" mang nghĩa \"ngó lơ/bỏ mặc\". Do đó đáp án mang nghĩa trái ngược với nó là \"pay attention to\" (quan tâm/chú ý) là đáp án chính xác.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "questionHtml": "It’s quite disappointing that some people still <u>turn a blind eye </u>to acts of injustice they witness in the street."
+    },
+    {
+      "questionNumber": 11,
+      "section": "",
+      "passage": "",
+      "question": "As they remembered ____ about the danger of getting lost in the forest, the tourists closely followed the tour guide.",
+      "options": {
+        "A": "being warned",
+        "B": "warning",
+        "C": "to be warned",
+        "D": "to warn"
+      },
+      "correctAnswer": "A",
+      "explanation": "Câu trên dùng động từ \"remember\" thể hiện ý \"nhớ đến một việc gì đó\" nên ta áp dụng cấu trúc REMEMBER + V-ing. Ngoài ra, câu trên còn mang ý nghĩa \"Họ nhớ rằng mình đã ĐƯỢC cảnh báo về nguy cơ lạc trong rừng...\" nên động từ phải được dùng với dạng bị động. Do đó đáp án \"being warned\" là đáp án chính xác.",
+      "patternId": "grammar_passive",
+      "patternName": "Câu bị động (Passive Voice)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 12,
+      "section": "",
+      "passage": "",
+      "question": "Once ____ for viruses, the software can be installed in the school system for use.",
+      "options": {
+        "A": "has tested",
+        "B": "be tested",
+        "C": "testing",
+        "D": "tested"
+      },
+      "correctAnswer": "D",
+      "explanation": "Chỗ trống trong câu trên được dùng ở vị trí mệnh đề rút gọn nên sẽ ta sẽ không chia hoặc dùng động từ nguyên mẫu (Loại đáp án \"be tested\" và \"has tested\"). Ngoài ra, câu trên mang ý nghĩa \"Một khi ĐƯỢC quét virus...\" nên động từ sẽ được chia ở dạng bị động. Do đó đáp án \"tested\" là đáp án chính xác.",
+      "patternId": "grammar_passive",
+      "patternName": "Câu bị động (Passive Voice)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 13,
+      "section": "",
+      "passage": "",
+      "question": "The teacher entered the room while the students ____ their plan for the excursion.",
+      "options": {
+        "A": "discuss",
+        "B": "were discussing",
+        "C": "discussed",
+        "D": "are discussing"
+      },
+      "correctAnswer": "B",
+      "explanation": "Câu trên được dùng để diễn tả một hành động bất chợt xảy ra (Giáo viên vào lớp) trong lúc một hành động khác đang diễn ra (Học sinh đang bàn kế hoạch đi dã ngoại) nên ở mệnh đề chính ta phải dùng thì tiếp diễn. Ngoài ra, động từ chính \"entered\" trong câu được chia ở thì quá khứ đơn nên mệnh đề chính cũng phải được chia ở thì quá khứ. Do đó đáp án với thì quá khứ tiếp diễn \"were discussing\" là đáp án chính xác.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 14,
+      "section": "",
+      "passage": "",
+      "question": "His choice of future career is quite similar ____ mine.",
+      "options": {
+        "A": "with",
+        "B": "at",
+        "C": "for",
+        "D": "to"
+      },
+      "correctAnswer": "D",
+      "explanation": "Tính từ \"similar\" thường được sử dụng trong cụm \"be similar to something\" mang nghĩa \"giống (cái gì đó)\". Do đó đáp án với giới từ \"to\" là đáp án chính xác.",
+      "patternId": "grammar_preposition",
+      "patternName": "Giới từ & Collocation giới từ",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 15,
+      "section": "",
+      "passage": "",
+      "question": "With his good sense of humour, Martin is quite ____ with the students.",
+      "options": {
+        "A": "popularity",
+        "B": "popular",
+        "C": "popularise",
+        "D": "popularly"
+      },
+      "correctAnswer": "B",
+      "explanation": "Vị trí chỗ trống trong câu trên đứng sau động từ \"to be\" và trước cụm giới từ \"with the students\" nên ta cần một tính từ. Do đó đáp án với tính từ \"popular\" là đáp án chính xác.",
+      "patternId": "grammar_preposition",
+      "patternName": "Giới từ & Collocation giới từ",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 16,
+      "section": "",
+      "passage": "",
+      "question": "The residents of the village are living a happy life ____ they lack modern facilities.",
+      "options": {
+        "A": "because of",
+        "B": "although",
+        "C": "therefore",
+        "D": "despite"
+      },
+      "correctAnswer": "B",
+      "explanation": "Câu trên mang nghĩa \"Dân làng vẫn sống vui vẻ ____ thiếu trang thiết bị hiện đại\" nên ta cần sử dụng một liên từ mang ý nghĩa \"mặc dù\". Tuy cùng mang nghĩa đó nhưng \"despite\" phải kết hợp sau nó một danh từ hoặc cụm danh từ , còn \"although\" được dùng cùng với một mệnh đề như câu trên. Do đó đáp án \"although\" là đáp án chính xác.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 17,
+      "section": "",
+      "passage": "",
+      "question": "Action films with big stars tend to ____ great public attention.",
+      "options": {
+        "A": "achieve",
+        "B": "show",
+        "C": "attract",
+        "D": "reach"
+      },
+      "correctAnswer": "C",
+      "explanation": "Vị trí chỗ trống trong câu trên cần một động từ kết hợp cùng danh từ \"attention\" để thành một cụm từ mang nghĩa \"thu hút sự chú ý\". Do đó đáp án \"attract\" là đáp án chính xác.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 18,
+      "section": "",
+      "passage": "",
+      "question": "That is ____ most beautiful song I’ve ever listened to.",
+      "options": {
+        "A": "an",
+        "B": "a",
+        "C": "the",
+        "D": "Ø"
+      },
+      "correctAnswer": "C",
+      "explanation": "Câu trên sử dụng cấu trúc câu so sánh nhất với những nhiều chủ thể (những bài hát khác) nên ta phải dùng đúng theo cấu trúc với THE + most + long adj + noun. Do đó đáp án \"the\" là đáp án chính xác.",
+      "patternId": "grammar_article",
+      "patternName": "Mạo từ (a / an / the / Ø)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 19,
+      "section": "",
+      "passage": "",
+      "question": "The scientists are working on a drug capable of ____ the spread of cancerous cells.",
+      "options": {
+        "A": "arresting",
+        "B": "catching",
+        "C": "seizing",
+        "D": "grasping"
+      },
+      "correctAnswer": "A",
+      "explanation": "Vị trí chỗ trống trong câu trên cần một danh động từ kết hợp cùng danh từ \"the spread of cancerous cells\" để thành một cụm từ mang nghĩa \"ngăn cản sự phát triển của tế bào ung thư\". Do đó đáp án \"arresting\" là đáp án chính xác.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 20,
+      "section": "",
+      "passage": "",
+      "question": "The little boy took an instant liking to his babysitter ____.",
+      "options": {
+        "A": "upon their first meeting",
+        "B": "before be first met her",
+        "C": "prior to their first meeting",
+        "D": "as soon as he meets her"
+      },
+      "correctAnswer": "A",
+      "explanation": "Câu trên đang dùng với ý \"Thằng bé thích cô bảo mẫu ngay khi vừa gặp mặt\" nên ta có thể dùng mệnh đề với \"as soon as\" hoặc cụm danh từ với \"upon\". Tuy nhiên, đáp án với mệnh đề \"as soon as\" lại có động từ được chia ở thì hiện tại đơn, trái ngược với thì quá khứ đơn trong câu đề. Do đó đáp án với \"upon\" là đáp án chính xác.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 21,
+      "section": "",
+      "passage": "",
+      "question": "It’s time he acted like a ____ adult and stopped blaming others for his wrongdoings.",
+      "options": {
+        "A": "responsible",
+        "B": "sociable",
+        "C": "believable",
+        "D": "suitable"
+      },
+      "correctAnswer": "A",
+      "explanation": "Câu trên đang cần một tính từ để diễn tả theo ý \"stopped blaming others for his wrongdoings\" (không đổ lỗi cho người khác vì việc mình làm sai) nên ta cần một tính từ mang nghĩa \"có trách nhiệm/biết chịu trách nhiệm\". Do đó đáp án \"responsible\" là đáp án chính xác.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 22,
+      "section": "",
+      "passage": "",
+      "question": "We ____ on a field trip if the weather is fine this weekend.",
+      "options": {
+        "A": "could have gone",
+        "B": "will go",
+        "C": "would go",
+        "D": "went"
+      },
+      "correctAnswer": "B",
+      "explanation": "Câu trên dùng cấu trúc câu điều kiện loại 1 với dấu hiệu động từ \"is\" của mệnh đề If được chia ở thì hiện tại đơn nên động từ ở mệnh đề chính phải được chia ở thì tương lai đơn. Do đó đáp án \"will go\" là đáp án chính xác.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 23,
+      "section": "",
+      "passage": "",
+      "question": "One recipe for success is to stay focused and ____ yourself to whatever you do.",
+      "options": {
+        "A": "apply",
+        "B": "attach",
+        "C": "assign",
+        "D": "adhere"
+      },
+      "correctAnswer": "A",
+      "explanation": "Vị trí chỗ trống của câu trên cần một động từ kết hợp cùng cụm \"yourself to whatever you do\". Đồng thời, ta thường dùng cụm động từ \"apply oneself to something/on doing something\" để miêu tả ý \"cố gắng hết sức\". Do đó đáp án với động từ \"apply\" là đáp án chính xác.",
+      "patternId": "vocab_phrasal_verb",
+      "patternName": "Cụm động từ (Phrasal Verbs)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 24,
+      "section": "",
+      "passage": "",
+      "question": "It’s not my ____ to tell you how to run your life, but I think you should settle down and have a family.",
+      "options": {
+        "A": "work",
+        "B": "chore",
+        "C": "job",
+        "D": "career"
+      },
+      "correctAnswer": "C",
+      "explanation": "Câu trên đang muốn diễn tả ý \"Không phải việc của tôi...\" với từ \"việc\" mang ý trừu tượng nên ta có thể dùng danh từ \"job\" hoặc \"business\". Do đó đáp án \"job\" là đáp án chính xác.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 25,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "resemblance",
+        "B": "relevance",
+        "C": "acquaintance",
+        "D": "acceptance"
+      },
+      "correctAnswer": "B",
+      "explanation": "Vị trí chỗ trống trong câu trên cần một danh từ kết hợp cùng cụm \"to language learning\" để thành một cụm danh từ mang nghĩa \"một khía cạnh liên quan đến việc học ngôn ngữ\". Do đó đáp án \"relevance\" là đáp án chính xác.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 26,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "habitual",
+        "B": "spiritual",
+        "C": "perceptive",
+        "D": "instinctive"
+      },
+      "correctAnswer": "D",
+      "explanation": "Vị trí chỗ trống trong câu trên cần một tính từ kết hợp cùng danh từ \"flaw\" để thành một cụm danh từ mang nghĩa \"khiếm khuyết bẩm sinh\". Do đó đáp án \"instinctive\" là đáp án chính xác.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 27,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "successfully",
+        "B": "successful",
+        "C": "succeed",
+        "D": "success"
+      },
+      "correctAnswer": "D",
+      "explanation": "Vị trí chỗ trống đứng sau giới từ \"of\" nên ta cần một danh từ/cụm danh từ. Do đó đáp án \"success\" là đáp án chính xác.",
+      "patternId": "grammar_preposition",
+      "patternName": "Giới từ & Collocation giới từ",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 28,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "who",
+        "B": "why",
+        "C": "where",
+        "D": "which"
+      },
+      "correctAnswer": "A",
+      "explanation": "Vị trí chỗ trống trong câu cần một đại từ quan hệ để hình thành mệnh quan hệ bổ ngữ cho danh từ chỉ người phía trước là \"learners\". Do đó đáp án \"who\" là đáp án chính xác.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 29,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "as a result",
+        "B": "in contrast",
+        "C": "though",
+        "D": "because"
+      },
+      "correctAnswer": "A",
+      "explanation": "Mệnh đề sau chỗ trống có ý chỉ kết quả của ý trong mệnh đề trước đó nên ta cần một liên từ mang ý nghĩa \"do đó, vậy nên\". Do đó đáp án \"as a result\" là đáp án chính xác.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 30,
+      "section": "",
+      "passage": "",
+      "question": "Which best serves as the title for the passage?",
+      "options": {
+        "A": "An Old Tourist Destination",
+        "B": "Holidays with a Difference",
+        "C": "Different Customs of a Tribe",
+        "D": "Peak Holiday Seasons"
+      },
+      "correctAnswer": "B",
+      "explanation": "Xuyên suốt đoạn trích nói về hình thích du lịch mới là giao lưu văn hóa với người dân bộ tộc và những nét riêng biệt, độc đáo mà du khách có thể cảm nhận qua hình thức du lịch này. Do đó tiêu đề \"Holidays with a Difference\" (Du lịch khác biệt) sẽ là tiêu đề phù hợp nhất và cũng là đáp án chính xác.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 31,
+      "section": "",
+      "passage": "",
+      "question": "The word “ They ” in paragraph 1 refers to ____",
+      "options": {
+        "A": "travelers",
+        "B": "facilities",
+        "C": "local people",
+        "D": "remote destinations"
+      },
+      "correctAnswer": "A",
+      "explanation": "Đại từ \"they\" trong câu được dùng để thay thế cho danh từ chính trong câu đứng trước là \"travellers\". Do đó đáp án \"travellers\" là đáp án chính xác.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi",
+      "questionHtml": "The word “<u>They</u>” in paragraph 1 refers to ____"
+    },
+    {
+      "questionNumber": 32,
+      "section": "",
+      "passage": "",
+      "question": "According to paragraph 2, what is the main attraction of tribal tourism ?",
+      "options": {
+        "A": "Tourists can stay with people of the same values.",
+        "B": "Tourists can interact with other foreign visitors.",
+        "C": "Tourists can experience a different lifestyle.",
+        "D": "Tourists can explore beauty spots in remote areas."
+      },
+      "correctAnswer": "C",
+      "explanation": "Ở câu cuối đoạn thứ hai có đề cập đến ý \"...that experiencing this lifestyle is the main attraction\". Do đó đáp án \"Tourists can experience a different lifestyle\" là đáp án chính xác.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 33,
+      "section": "",
+      "passage": "",
+      "question": "The word “ divided ” in paragraph 3 is closest in meaning to ____.",
+      "options": {
+        "A": "similar",
+        "B": "important",
+        "C": "different",
+        "D": "interesting"
+      },
+      "correctAnswer": "C",
+      "explanation": "Bản thân từ \"divide\" mang ý nghĩa phân chia, do đó mệnh đề \"opinions are divided\" mang ý nghĩa \"người ta chia ra thành nhiều luồng ý kiến\". Do đó đáp án \"different\" (khác nhau) là đáp án chính xác.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "questionHtml": "The word “<u>divided</u>” in paragraph 3 is closest in meaning to ____."
+    },
+    {
+      "questionNumber": 34,
+      "section": "",
+      "passage": "",
+      "question": "According to Hilary Waterhouse, the most important thing for a tribal tourist is to ____",
+      "options": {
+        "A": "forget about negative experiences",
+        "B": "respect local customs and traditions",
+        "C": "learn about other guests",
+        "D": "be accompanied by other travellers"
+      },
+      "correctAnswer": "B",
+      "explanation": "Ở cuối bài có đề cập đến ý \"The most important thing for a tribal tourist is to show respect for, learn about, and be aware of, local customs and traditions\". Do đó đáp án \"respect local customs and traditions\" là đáp án chính xác.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 35,
+      "section": "",
+      "passage": "",
+      "question": "Which best serves as the title for the passage ?",
+      "options": {
+        "A": "Waste Recycling: A Storm in a Teacup",
+        "B": "Domestic Recycling: Pros and Cons",
+        "C": "E-waste - An Expert Commodity of the Future",
+        "D": "E-waste - A Mess to Clear up"
+      },
+      "correctAnswer": "D",
+      "explanation": "Xuyên suốt đoạn trích, tác giả bàn về vấn đề rác thải công nghệ (E-waste) và những tranh cãi cũng như rắc rối trong việc xử lý chúng. Do đó tiêu đề \"E-waste - A Mess to Clear up\" (Rác thải công nghệ - Một vấn đề cần được giải quyết) là tiêu đề phù hợp nhất và cũng là đáp án chính xác.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 36,
+      "section": "",
+      "passage": "",
+      "question": "The word “ obsolete ” in paragraph 1 is closest in meaning to ____",
+      "options": {
+        "A": "outdated",
+        "B": "inaccurate",
+        "C": "broken",
+        "D": "incomplete"
+      },
+      "correctAnswer": "A",
+      "explanation": "Tính từ \"obsolete\" mang nghĩa \"lỗi thời\". Do đó đáp án với tính từ \"outdated\" là đáp án chính xác.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi",
+      "questionHtml": "The word “<u>obsolete</u>” in paragraph 1 is closest in meaning to ____"
+    },
+    {
+      "questionNumber": 37,
+      "section": "",
+      "passage": "",
+      "question": "As stated in paragraph 2, a large percentage of e-waste meant for recycling in the developed countries ____",
+      "options": {
+        "A": "is buried deep in the soil at landfills",
+        "B": "contains all valuable metals except gold",
+        "C": "is later recycled in local factories",
+        "D": "is eventually sent to developing nations"
+      },
+      "correctAnswer": "D",
+      "explanation": "Ở câu cuối đoạn thứ hai có đề cập đến ý \"a large percentage of e-waste... is sold and diverted to the developing world\". Do đó đáp án \"is eventually sent to developing nations\" là đáp án chính xác.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 38,
+      "section": "",
+      "passage": "",
+      "question": "The word “ notify ” in paragraph 3 is closest in meaning to ____",
+      "options": {
+        "A": "assure",
+        "B": "notice",
+        "C": "excuse",
+        "D": "inform"
+      },
+      "correctAnswer": "D",
+      "explanation": "Động từ \"notify\" mang nghĩa \"thông báo\". Do đó đáp án với động từ \"inform\" là đáp án chính xác.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "questionHtml": "The word “<u>notify</u>” in paragraph 3 is closest in meaning to ____"
+    },
+    {
+      "questionNumber": 39,
+      "section": "",
+      "passage": "",
+      "question": "The word “ it ” in paragraph 3 refers to ____",
+      "options": {
+        "A": "the ban",
+        "B": "recycling infrastructure",
+        "C": "the European Union",
+        "D": "the Basel Convention"
+      },
+      "correctAnswer": "A",
+      "explanation": "Đại từ \"it\" trong câu được dùng để thay thế cho danh từ và cũng là chủ từ chính trong mệnh đề trạng ngữ đầu câu là cụm danh từ \"the ban\". Do đó đáp án \"the ban\" là đáp án chính xác.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi",
+      "questionHtml": "The word “<u>it</u>” in paragraph 3 refers to ____"
+    },
+    {
+      "questionNumber": 40,
+      "section": "",
+      "passage": "",
+      "question": "According to the European Union's laws, electronics manufacturers are required to ____.",
+      "options": {
+        "A": "upgrade their recycling infrastructure regularly",
+        "B": "sell their waste to developed nations only",
+        "C": "sign the Basel Convention",
+        "D": "take responsibility for disposing of their products safely"
+      },
+      "correctAnswer": "D",
+      "explanation": "Câu cuối đoạn thứ ba có đề cập đến ý \"...manufacturers responsible for the safe disposal of electronics they produce\". Do đó đáp án \"take responsibility for disposing of their products safely\" là đáp án chính xác.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 41,
+      "section": "",
+      "passage": "",
+      "question": "Which of the following statements is TRUE, according to the passage ?",
+      "options": {
+        "A": "The USA's total e-waste output amounts to 70,000 tons per year.",
+        "B": "Creative Recycling Systems has made a fortune from their recycling machine.",
+        "C": "The Basel Convention originally banned the import of high-tech trash into European countries.",
+        "D": "Shipping e-waste abroad yields greater profit than recycling it safely in the USA."
+      },
+      "correctAnswer": "D",
+      "explanation": "Ở câu đầu trong đoạn cuối có nhắc đến ý \"it is still more profitable than processing it safely in the USA\". Do đó đáp án \"Shipping e-waste abroad yields greater profit than recycling it safely in the USA\" là đáp án chính xác.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 42,
+      "section": "",
+      "passage": "",
+      "question": "Which of the following can be inferred from the passage ?",
+      "options": {
+        "A": "Most countries have made enormous efforts to manage their e-waste exports.",
+        "B": "Legislative action is fundamental to solving the problem of e-waste effectively.",
+        "C": "Strict laws against sending e-waste abroad have recently been upheld in Florida.",
+        "D": "Developing nations benefit more from the trade in e-waste than their developed counterparts."
+      },
+      "correctAnswer": "B",
+      "explanation": "Ở đoạn cuối ta thấy có ý \"under current policies, domestic processing of e-waste is not compulsory\" (chính sách hiện tại không bắt buộc xử lý rác công nghệ trong nước) và \"...is hoping that the US government will soon create laws\" (Chính phủ Hoa Kỳ được mong đợi sẽ sớm ban hành những luật cấm). Do đó đáp án \"Legislative action is fundamental to solving the problem of e-waste effectively\" là đáp án chính xác.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 43,
+      "section": "",
+      "passage": "",
+      "question": "Peter moved abroad for a fresh start. He regrets it now.",
+      "options": {
+        "A": "If only Peter had moved abroad for a fresh start.",
+        "B": "Peter wishes he hadn't moved abroad for a fresh start.",
+        "C": "If Peter moved abroad for a fresh start, he would regret it.",
+        "D": "Peter regrets not having moved abroad for a fresh start."
+      },
+      "correctAnswer": "B",
+      "explanation": "Câu đề mang ý \"Peter đi nước ngoài làm lại từ đầu nên giờ hối hận\", do đó ta có thể chuyển câu trên thành cấu trúc câu mong ước với thì quá khứ hoàn thành để diễn tả một hành động đã xảy ra trong quá khứ.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 44,
+      "section": "",
+      "passage": "",
+      "question": "Smartphones are becoming reasonably priced. New applications make them more appealing.",
+      "options": {
+        "A": "Appealing though smartphones are with new applications, they are becoming less affordably priced.",
+        "B": "Whatever new applications smartphones have, they are becoming more appealing with reasonable prices.",
+        "C": "No matter how reasonable the prices of smartphones are, they are not so appealing with new applications.",
+        "D": "Not only are smartphones becoming more affordable but, with new applications, they are also more appealing."
+      },
+      "correctAnswer": "D",
+      "explanation": "Hai ý trong câu đề mang tính hỗ trợ và bổ sung thông tin cho nhau nên ta cần dùng cấu trúc \"not only... but also...\" để biểu thị ý \"không những... mà còn\" của câu trên.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 45,
+      "section": "",
+      "passage": "",
+      "question": "It was wrong of you to criticise your son in front of his friends.",
+      "options": {
+        "A": "You shouldn't hare criticised your son in front of his friends.",
+        "B": "You must have criticised your son in front of his friends.",
+        "C": "You mightn't have criticised your son in front of his friends.",
+        "D": "You could have criticised your son in front of his friends."
+      },
+      "correctAnswer": "A",
+      "explanation": "Câu trên sử dụng cấu trúc hối tiếc về một hành động trong quá khứ với động từ tình thái để biểu thị ý \"lẽ ra\". Do đó đáp án với \"shouldn't have criticised\" là đáp án chính xác.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 46,
+      "section": "",
+      "passage": "",
+      "question": "My father likes reading newspapers more than watching TV .",
+      "options": {
+        "A": "My father doesn't like watching TV as much as reading newspapers.",
+        "B": "My father likes watching TV as much as reading newspapers.",
+        "C": "My father doesn't like reading newspapers as much as watching TV.",
+        "D": "My father likes watching TV more than reading newspapers."
+      },
+      "correctAnswer": "A",
+      "explanation": "Câu trên dùng cấu trúc so sánh hơn với việc \"Bố tôi thích đọc báo hơn xem TV\" nên ta chọn đáp án dùng cấu trúc so sánh không bằng có ý nghĩa tương tự là \"Bố tôi không thích xem TV bằng đọc báo.\"",
+      "patternId": "grammar_comparison",
+      "patternName": "So sánh (Hơn / Nhất / Kép)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 47,
+      "section": "",
+      "passage": "",
+      "question": "“ How long have you lived here, Lucy?” asked Jack .",
+      "options": {
+        "A": "Jack asked Lucy how long did she live here.",
+        "B": "Jack asked Lucy how long she had lived there.",
+        "C": "Jack asked Lucy how long she lived here.",
+        "D": "Jack asked Lucy how long had she lived there."
+      },
+      "correctAnswer": "B",
+      "explanation": "Câu trên dùng cấu trúc câu tường thuật với câu hỏi nên mệnh đề tường thuật KHÔNG thực hiện đảo ngữ. Đồng thời, thì trong câu nói trực tiếp sẽ được lùi về một thì từ thì hiện tại hoàn thành về quá khứ hoàn thành. Do đó đáp án với \"how long she had lived\" là đáp án chính xác.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 48,
+      "section": "",
+      "passage": "",
+      "question": "At the beginning of (A) the ceremony , there was a (B) respectable one-minute silence (C) in remembrance of the victims of the (D) earthquake .",
+      "options": {
+        "A": "the ceremony",
+        "B": "respectable",
+        "C": "in remembrance of",
+        "D": "earthquake"
+      },
+      "correctAnswer": "B",
+      "explanation": "Câu trên đang sử dụng tính từ kết hợp cùng cụm danh từ \"one-minute silence\" để chỉ ý nghĩa \"phút mặc niệm trang nghiêm\" nên tính từ \"respectable\" (tốt/đúng quy tắc) được dùng ở đây không đúng ý nghĩa. Thay vào đó, ta phải sử dụng tính từ \"respectful\" mới chính xác.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi",
+      "questionHtml": "At the beginning of (A) <u>the ceremony</u>, there was a (B) <u>respectable</u> one-minute silence (C) <u>in remembrance of</u> the victims of the (D) <u>earthquake</u>."
+    },
+    {
+      "questionNumber": 49,
+      "section": "",
+      "passage": "",
+      "question": "My mother (A) gets up usually early (B) to prepare breakfast (C) for the (D) whole family.",
+      "options": {
+        "A": "gets up usually",
+        "B": "to prepare",
+        "C": "for",
+        "D": "whole"
+      },
+      "correctAnswer": "A",
+      "explanation": "Câu trên sử dụng trạng từ chỉ sự thường xuyên \"usually\" để bổ nghĩa cho động từ \"gets up\" nên trạng từ phải đặt trước động từ. Do đó ta phải thay bằng \"usually gets up\" mới là đáp án chính xác.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi",
+      "questionHtml": "My mother (A) <u>gets up usually</u> early (B) <u>to prepare</u> breakfast (C) <u>for</u> the (D) <u>whole</u> family."
+    },
+    {
+      "questionNumber": 50,
+      "section": "",
+      "passage": "",
+      "question": "The money raised in (A) the appeal (B) will use to (C) help those in need in remote (D) areas .",
+      "options": {
+        "A": "the",
+        "B": "will use",
+        "C": "help",
+        "D": "areas"
+      },
+      "correctAnswer": "B",
+      "explanation": "Câu trên đang muốn nói ý \"tiền sẽ ĐƯỢC sử dụng để giúp người nghèo...\" nên không thể dùng dạng chủ động với động từ \"will use\". Thay vào đó, ta phải chuyển về dạng bị động là \"will be used\".",
+      "patternId": "grammar_passive",
+      "patternName": "Câu bị động (Passive Voice)",
+      "patternGroup": "Ngữ pháp cốt lõi",
+      "questionHtml": "The money raised in (A) <u>the</u> appeal (B) <u>will use</u> to (C) <u>help</u> those in need in remote (D) <u>areas</u>."
+    }
+  ]
+}

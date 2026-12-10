@@ -1,805 +1,247 @@
 ---
 // src/pages/index.astro
+import fs from 'fs';
+import path from 'path';
 import Layout from '../layouts/Layout.astro';
+
+export const prerender = false;
+
+const defaultConfig = {
+  hero: {
+    line1Prefix: 'Chinh phục',
+    line1Rest: 'chứng chỉ',
+    line2Highlight: 'Tiếng Anh Quốc tế',
+    subtitle: 'Đồng hành cùng bạn chinh phục các kỳ thi tiếng Anh chuẩn quốc tế và trong nước, mở rộng cánh cửa tương lai.',
+    ctaText: 'Chọn mục tiêu của bạn',
+  },
+  announcement: { enabled: false, badge: 'MỚI', text: '', linkText: '', linkHref: '/thptqg' },
+  sectionTitle: 'Bạn đang cần ôn luyện cho kỳ thi nào?',
+  examCards: [],
+  examSettings: { hideHeaderInExam: true, maintenanceMode: false, maintenanceMessage: '' },
+};
+
+let siteConfig = defaultConfig;
+try {
+  const cfgPath = path.join(process.cwd(), 'src', 'data', 'site_config.json');
+  if (fs.existsSync(cfgPath)) {
+    const parsed = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+    siteConfig = {
+      ...defaultConfig,
+      ...parsed,
+      hero: { ...defaultConfig.hero, ...(parsed.hero || {}) },
+      announcement: { ...defaultConfig.announcement, ...(parsed.announcement || {}) },
+      examSettings: { ...defaultConfig.examSettings, ...(parsed.examSettings || {}) },
+    };
+  }
+} catch {
+  siteConfig = defaultConfig;
+}
+
+const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : [])
+  .filter((c) => c && c.status !== 'hidden')
+  .map((c) => ({
+    ...c,
+    comingSoon: c.status === 'coming_soon' ? (c.comingSoonMessage || `Kho đề ${c.title} đang được hoàn thiện và sẽ sớm ra mắt.`) : '',
+    href: c.status === 'live' ? (c.href || '#muc-tieu') : '#muc-tieu',
+  }));
 ---
 
-<Layout 
-  title="Learn Lab | Khảo thí & Luyện thi Tiếng Anh Chuẩn Quốc tế (TOEIC & Cambridge A2)"
-  description="Hệ thống luyện đề và khảo thí số tiếng Anh chuẩn quốc tế: ETS TOEIC (Listening & Reading) và Cambridge English A2 Key (KET). Tích hợp audio chuẩn bản xứ, kịch bản song ngữ và giải thích chi tiết.">
+<Layout
+  title="Learn Lab | Chinh phục chứng chỉ Tiếng Anh Quốc tế"
+  description="Nền tảng luyện thi IELTS, TOEIC, Cambridge A1–C2, VSTEP, THPT Quốc gia và Tiếng Anh Chuyển cấp."
+  hideFooter={true}>
 
-  <!-- ==================== 1. HERO SECTION (CLEAN EDITORIAL / MINIMALIST) ==================== -->
-  <section class="relative pt-14 pb-20 md:pt-20 md:pb-28 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-6">
-      
-      <!-- Top Academic Badge -->
-      <div class="flex items-center justify-center mb-8">
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(15,23,42,0.04)] text-slate-800 text-xs font-semibold tracking-wide">
-          <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-          <span>Khảo thí &amp; Luyện thi Tiếng Anh Chuẩn Quốc tế · ETS TOEIC &amp; Cambridge English A2</span>
-        </div>
+  <div class="min-h-[calc(100dvh-64px)] bg-white flex flex-col justify-between overflow-x-hidden">
+
+    {siteConfig.examSettings?.maintenanceMode && (
+      <div class="bg-amber-400 text-slate-950 px-4 py-2 text-center text-xs sm:text-sm font-bold border-b border-amber-500">
+        {siteConfig.examSettings.maintenanceMessage || 'Hệ thống đang bảo trì nâng cấp.'}
+      </div>
+    )}
+
+    {siteConfig.announcement?.enabled && siteConfig.announcement?.text && (
+      <div class="bg-[#115E59] text-white px-4 py-2 text-center text-xs sm:text-sm border-b border-teal-800/50 flex flex-wrap items-center justify-center gap-2">
+        {siteConfig.announcement.badge && (
+          <span class="px-2 py-0.5 rounded bg-[#FDE047] text-slate-900 text-[10px] font-extrabold uppercase">
+            {siteConfig.announcement.badge}
+          </span>
+        )}
+        <span class="font-medium">{siteConfig.announcement.text}</span>
+        {siteConfig.announcement.linkText && (
+          <a href={siteConfig.announcement.linkHref || '/thptqg'} class="font-bold text-[#99F6E4] underline hover:text-white">
+            {siteConfig.announcement.linkText}
+          </a>
+        )}
+      </div>
+    )}
+
+    <!-- ==================== 1. FULL-BLEED JADE HERO WITH BRIGHT ASIAN GRADUATION BACKDROP ==================== -->
+    <section class="relative bg-[#0F766E] text-white overflow-hidden">
+
+      <!-- Translucent Sliding Asian Graduation Background Layer -->
+      <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+        <img src="/images/hero/grad_uk_bigben.webp" alt="" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-[50%_26%] opacity-65" />
+        <img src="/images/hero/grad_us_harvard.webp" alt="" loading="lazy" decoding="async" class="bg-slide bg-s2 w-full h-full object-cover object-[50%_22%]" />
+        <img src="/images/hero/grad_uk_oxford.webp" alt="" loading="lazy" decoding="async" class="bg-slide bg-s3 w-full h-full object-cover object-[50%_24%]" />
+        <img src="/images/hero/grad_au_sydney.webp" alt="" loading="lazy" decoding="async" class="bg-slide bg-s4 w-full h-full object-cover object-[50%_22%]" />
+        <img src="/images/hero/grad_us_stanford.webp" alt="" loading="lazy" decoding="async" class="bg-slide bg-s5 w-full h-full object-cover object-[50%_22%]" />
+        <img src="/images/hero/grad_us_nyc.webp" alt="" loading="lazy" decoding="async" class="bg-slide bg-s6 w-full h-full object-cover object-[50%_26%]" />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0F766E]/45 via-[#0D9488]/32 to-[#115E59]/52"></div>
       </div>
 
-      <!-- Main Headline -->
-      <div class="text-center max-w-4xl mx-auto">
-        <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold text-slate-900 tracking-tight leading-[1.08]">
-          Luyện thi Tiếng Anh chuẩn mực.<br/>
-          <span class="text-slate-500 font-normal">Trọng tâm Nghe hiểu &amp; Đọc hiểu thực chiến.</span>
+      <!-- Centered Headline & Primary Action -->
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-12 lg:py-14 relative z-10 text-center anim-center">
+        <h1 class="font-display text-3xl sm:text-5xl font-light tracking-tight leading-[1.14] text-white [text-shadow:0_2px_16px_rgba(15,23,42,0.45)]">
+          <span class="font-extrabold text-[#99F6E4]">{siteConfig.hero.line1Prefix}</span> {siteConfig.hero.line1Rest}<br />
+          <span class="font-extrabold text-[#FDE047]">{siteConfig.hero.line2Highlight}</span>
         </h1>
-        
-        <p class="mt-7 text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal">
-          Nền tảng khảo thí số hóa chuyên biệt cho 2 chứng chỉ tiếng Anh thông dụng nhất: <strong class="text-slate-900 font-semibold">ETS TOEIC (Listening &amp; Reading)</strong> và <strong class="text-slate-900 font-semibold">Cambridge English A2 Key (KET)</strong>. Giao diện thi tối giản, âm thanh chuẩn phòng thi và đối chiếu kịch bản chi tiết.
+        <p class="mt-3.5 text-sm sm:text-base text-white/95 max-w-xl mx-auto font-medium [text-shadow:0_1px_10px_rgba(15,23,42,0.45)]">
+          {siteConfig.hero.subtitle}
         </p>
-
-        <!-- Current Phase Notice (Honest Academic Milestone) -->
-        <div class="mt-6 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-100/90 border border-slate-200/80 text-slate-600 text-xs font-medium">
-          <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-          <span>Phiên bản hiện hành: Tập trung 2 kỹ năng cốt lõi <strong>Đọc &amp; Nghe (Reading &amp; Listening)</strong> · Kỹ năng <em>Viết &amp; Nói (Writing &amp; Speaking)</em> sẽ được cập nhật ở giai đoạn tiếp theo.</span>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <a href="/toeic" class="btn-editorial-primary px-7 py-3.5 text-sm sm:text-base rounded-xl font-bold inline-flex items-center gap-2">
-            <span>Luyện đề TOEIC (Listening &amp; Reading)</span>
-            <svg class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-          </a>
-          <a href="/cambridge-a2" class="btn-editorial-secondary px-7 py-3.5 text-sm sm:text-base rounded-xl font-bold inline-flex items-center gap-2">
-            <span>Luyện đề Cambridge A2 (KET)</span>
-            <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3.5">
+          <a
+            href="#muc-tieu"
+            class="inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[#FDE047] hover:bg-[#FACC15] text-slate-900 font-bold text-sm shadow-[0_5px_0_#CA8A04] active:translate-y-0.5 transition-all">
+            <span>{siteConfig.hero.ctaText}</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
-
-        <!-- Academic Trust Metrics -->
-        <div class="mt-14 pt-8 border-t border-slate-200/70 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto text-left">
-          <div>
-            <div class="text-2xl font-black text-slate-900 font-display">2 Chứng chỉ</div>
-            <div class="text-xs text-slate-500 font-medium mt-0.5">TOEIC ETS &amp; Cambridge A2</div>
-          </div>
-          <div>
-            <div class="text-2xl font-black text-blue-600 font-display">100% Đề thật</div>
-            <div class="text-xs text-slate-500 font-medium mt-0.5">Format khảo thí chính quy</div>
-          </div>
-          <div>
-            <div class="text-2xl font-black text-slate-900 font-display">Nghe &amp; Đọc</div>
-            <div class="text-xs text-slate-500 font-medium mt-0.5">Audio bản ngữ &amp; Kịch bản song ngữ</div>
-          </div>
-          <div>
-            <div class="text-2xl font-black text-emerald-600 font-display">Tinh giản</div>
-            <div class="text-xs text-slate-500 font-medium mt-0.5">Chuẩn mực, tập trung 100%</div>
-          </div>
-        </div>
-
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- ==================== 2. DYNAMIC EXAM GOAL SELECTOR ==================== -->
+    <section id="muc-tieu" class="flex-1 flex items-center bg-white py-5 sm:py-6">
+      <div class="max-w-6xl w-full mx-auto px-5 sm:px-8">
+        <h2 class="text-center font-display text-lg sm:text-2xl font-extrabold text-[#0F766E] tracking-tight mb-4 sm:mb-5">
+          {siteConfig.sectionTitle}
+        </h2>
 
-  <!-- ==================== 2. INTERACTIVE EXAM TERMINAL ==================== -->
-  <section id="exam-terminal" class="py-16 bg-slate-50/70 border-y border-slate-200/80 scroll-mt-24">
-    <div class="max-w-5xl mx-auto px-6">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-md border border-blue-200/60">Live Practice Terminal</span>
-          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">Phòng Luyện Đề Tương Tác Trực Tiếp</h2>
-          <p class="text-sm text-slate-500 mt-1">Trải nghiệm bài làm trực tiếp với âm thanh phòng thi, đối chiếu kịch bản (Script) và giải thích ngữ pháp chi tiết.</p>
-        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {examGoals.map((g) => {
+            const cardCls =
+              g.theme === 'dark'
+                ? 'bg-[#0F766E] text-white'
+                : g.theme === 'mint'
+                ? 'bg-[#CCFBF1] text-slate-900'
+                : 'bg-[#FEF08A] text-slate-900';
+            const tagCls =
+              g.theme === 'dark'
+                ? 'text-[#99F6E4]'
+                : g.theme === 'mint'
+                ? 'text-[#0F766E]'
+                : 'text-amber-900';
+            const badgeCls =
+              g.theme === 'dark'
+                ? 'bg-white/15 text-white'
+                : 'bg-white/85 text-[#0F766E]';
+            const titleCls = g.theme === 'mint' ? 'text-[#0F766E]' : '';
+            const descCls =
+              g.theme === 'dark' ? 'text-teal-50/90' : 'text-slate-700';
+            const ctaCls =
+              g.theme === 'dark'
+                ? 'bg-[#99F6E4] group-hover:bg-white text-[#0F766E]'
+                : g.theme === 'mint'
+                ? 'bg-[#0F766E] group-hover:bg-[#115E59] text-white'
+                : 'bg-[#0F766E] group-hover:bg-[#115E59] text-[#FEF08A]';
 
-        <!-- Certificate & Skill Selector Tabs -->
-        <div class="flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-white border border-slate-200 shadow-sm" id="exam-tab-container">
-          <button class="exam-tab active px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-slate-900 text-white" data-exam="toeic-listen-p1">
-            🎧 TOEIC · Nghe Part 1
-          </button>
-          <button class="exam-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all" data-exam="toeic-listen-p2">
-            🎧 TOEIC · Nghe Part 2
-          </button>
-          <button class="exam-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all" data-exam="toeic-read-p5">
-            📖 TOEIC · Đọc Part 5
-          </button>
-          <button class="exam-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all" data-exam="ket-listen">
-            🎧 Cambridge A2 · Nghe
-          </button>
-          <button class="exam-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all" data-exam="ket-read">
-            📖 Cambridge A2 · Đọc
-          </button>
-        </div>
-      </div>
-
-      <!-- MAIN EXAM CONSOLE CARD -->
-      <div class="editorial-card overflow-hidden border border-slate-200/90 shadow-lg bg-white">
-        
-        <!-- Console Header Bar -->
-        <div class="px-6 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-            <div>
-              <span id="player-exam-title" class="text-sm font-bold text-white tracking-tight">TOEIC Listening · Part 1: Photographs</span>
-              <span id="player-track-sub" class="hidden sm:inline-block ml-2 text-[11px] font-mono text-slate-400">· Question 01</span>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3 text-xs" id="speed-wrapper">
-            <span class="text-slate-400 font-mono text-[11px]">Tốc độ:</span>
-            <div class="inline-flex rounded-lg bg-slate-800 p-0.5 border border-slate-700" id="speed-controls">
-              <button class="speed-btn px-2 py-0.5 rounded text-[11px] text-slate-300 hover:text-white" data-speed="0.85">0.85x</button>
-              <button class="speed-btn active px-2 py-0.5 rounded text-[11px] bg-blue-600 text-white font-bold" data-speed="1.0">1.0x</button>
-              <button class="speed-btn px-2 py-0.5 rounded text-[11px] text-slate-300 hover:text-white" data-speed="1.15">1.15x</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Audio Player Block (Active for Listening tasks) -->
-        <div id="audio-player-block" class="p-6 md:p-7 bg-slate-950 text-white border-b border-slate-800">
-          <div class="flex flex-col sm:flex-row items-center gap-6">
-            
-            <!-- Play/Pause Button -->
-            <button id="main-play-btn" class="w-14 h-14 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-blue-600/30 transition-all hover:scale-105 active:scale-95 cursor-pointer">
-              <svg id="play-icon" class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <svg id="pause-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-            </button>
-
-            <!-- Waveform & Track info -->
-            <div class="flex-1 w-full">
-              <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
-                <span id="player-status-text" class="flex items-center gap-2 text-slate-300">
-                  <span class="w-1.5 h-1.5 rounded-full bg-slate-500" id="status-dot"></span>
-                  Sẵn sàng phát âm thanh khảo thí (Nhấn nút Play)
-                </span>
-                <span id="time-display" class="font-bold text-blue-400">00:00 / 00:15</span>
-              </div>
-
-              <!-- Animated Waveform Bars -->
-              <div id="waveform-container" class="h-10 bg-slate-900/90 rounded-xl px-4 flex items-center justify-between gap-1 border border-slate-800/80 cursor-pointer overflow-hidden">
-                <div class="wave-bar w-1.5 h-3 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-5 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-4 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-7 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-5 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-8 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-6 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-7 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-5 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-4 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-7 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-5 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-9 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-6 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-8 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-4 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-7 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-5 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-8 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-4 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-6 bg-slate-700 rounded-full transition-all duration-150"></div>
-                <div class="wave-bar w-1.5 h-3 bg-slate-700 rounded-full transition-all duration-150"></div>
-              </div>
-
-              <!-- Audio Element -->
-              <audio id="audio-engine" preload="auto"></audio>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Question & Task Content Area -->
-        <div class="p-6 md:p-8">
-          
-          <!-- Top Helpers (Script Toggle & Question Header) -->
-          <div class="flex items-center justify-between mb-5">
-            <span id="question-index-tag" class="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Câu hỏi: Part 1 · Miêu tả hình ảnh
-            </span>
-            <button id="toggle-script-btn" class="text-xs font-semibold text-blue-600 hover:text-blue-800 underline flex items-center gap-1 cursor-pointer">
-              <span>Xem kịch bản nghe (Script)</span>
-            </button>
-          </div>
-
-          <!-- Hidden Script Box (Toggleable) -->
-          <div id="script-box" class="hidden mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed font-mono">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Kịch bản thoại đối chiếu:</div>
-            <p id="script-text-en" class="font-bold text-slate-900 mb-1"></p>
-            <p id="script-text-vi" class="text-xs text-slate-500 italic"></p>
-          </div>
-
-          <!-- Visual Photo Container (for TOEIC Part 1 or KET illustrations) -->
-          <div id="visual-container" class="mb-6 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 max-h-72 flex items-center justify-center">
-            <img id="visual-image" src="" alt="Exam Illustration" class="max-h-72 object-contain w-auto mx-auto" />
-          </div>
-
-          <!-- Question Prompt / Reading Passage Box -->
-          <div id="passage-box" class="p-5 rounded-xl bg-slate-50 border border-slate-200/80 mb-6">
-            <h3 id="question-prompt" class="text-base md:text-lg font-bold text-slate-900 leading-relaxed">
-              Look at the picture and choose the statement that best describes what you see.
-            </h3>
-            <p id="question-sub" class="text-xs text-slate-500 mt-1"></p>
-          </div>
-
-          <!-- Options Container (A, B, C, D or A, B, C) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="options-container">
-            <!-- Dynamically populated -->
-          </div>
-
-          <!-- Feedback Banner on Answer Selected -->
-          <div id="feedback-banner" class="hidden mt-6 p-5 rounded-xl border text-sm flex items-start gap-3.5">
-            <div id="feedback-icon" class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 font-bold text-xs mt-0.5"></div>
-            <div class="flex-1">
-              <div id="feedback-title" class="font-bold text-sm"></div>
-              <div id="feedback-desc" class="text-xs mt-1.5 leading-relaxed"></div>
-            </div>
-          </div>
-
-          <!-- Bottom Practice Actions -->
-          <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-            <span class="text-xs text-slate-400 font-mono">Dữ liệu nguồn: ETS Official YBM 2025 &amp; Cambridge KET 01</span>
-            <div class="flex items-center gap-3">
-              <a id="full-exam-link" href="/toeic" class="text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors inline-flex items-center gap-1">
-                <span>Vào phòng luyện trọn bộ đề</span>
-                <span>&rarr;</span>
+            return (
+              <a
+                href={g.href}
+                data-coming-soon={g.comingSoon || ''}
+                class={`goal-card group rounded-[18px] p-4 sm:p-5 flex flex-col justify-between shadow-sm ${cardCls}`}>
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class={`text-[11px] font-bold uppercase tracking-wider ${tagCls}`}>{g.code}</span>
+                    <span class={`px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}`}>{g.badge}</span>
+                  </div>
+                  <h3 class={`mt-2 font-display text-lg font-extrabold leading-snug ${titleCls}`}>
+                    {g.title}
+                  </h3>
+                  <p class={`mt-1.5 text-xs sm:text-[13px] leading-relaxed ${descCls}`}>
+                    {g.desc}
+                  </p>
+                </div>
+                <div class="mt-3.5">
+                  <span class={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${ctaCls}`}>
+                    <span>{g.comingSoon ? 'Xem thông tin' : 'Vào ôn luyện'}</span>
+                    <span>→</span>
+                  </span>
+                </div>
               </a>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== 3. OFFICIAL EXAM CATALOG (EDITORIAL BOOK COVERS) ==================== -->
-  <section id="exam-catalog" class="py-20 max-w-7xl mx-auto px-6 scroll-mt-24">
-    
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Ấn bản khảo thí chuẩn hóa</span>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2 tracking-tight">Kho Đề Thi Nghe &amp; Đọc Chuẩn Quốc Tế</h2>
-        <p class="text-base text-slate-600 mt-2 max-w-2xl">Mỗi bộ đề được xuất bản trọn gói bao gồm: File âm thanh Master bản xứ, Kịch bản song ngữ đối chiếu và Đề thi kèm đáp án giải thích chi tiết từng câu.</p>
-      </div>
-      
-      <div class="shrink-0 text-right">
-        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          Đã hiệu đính 100% ngữ âm &amp; đáp án
-        </span>
-      </div>
-    </div>
-
-    <!-- 3 Core Exam Booklets Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      
-      <!-- Card 1: ETS TOEIC Official Listening & Reading -->
-      <div class="editorial-card overflow-hidden group">
-        <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative border-b border-slate-100">
-          <img 
-            src="/images/exams/toeic_cover.jpg" 
-            alt="ETS TOEIC Official Listening and Reading Practice Booklet" 
-            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
-          />
-          <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-800 shadow-sm border border-slate-200/60">
-            🇺🇸 🇬🇧 ETS TOEIC · 200 Questions
-          </div>
-        </div>
-        <div class="p-6">
-          <div class="text-xs font-semibold text-blue-600 mb-1">Tiêu chuẩn ETS Viện Khảo thí Hoa Kỳ</div>
-          <h3 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-            ETS TOEIC Official Practice Tests 2026
-          </h3>
-          <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-            Trọn vẹn 100 câu Listening (Part 1 - 4) và 100 câu Reading (Part 5 - 7). Đa dạng 4 giọng đọc chuẩn khảo thí: Bắc Mỹ, Anh Quốc, Canada và Australia với tốc độ thực tế.
-          </p>
-          <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-600">
-            <span>Đầy đủ 7 Parts</span>
-            <a href="/toeic" class="text-blue-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-              Luyện ngay &rarr;
-            </a>
-          </div>
+            );
+          })}
         </div>
       </div>
+    </section>
 
-      <!-- Card 2: Cambridge English A2 Key (KET) -->
-      <div class="editorial-card overflow-hidden group">
-        <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative border-b border-slate-100">
-          <img 
-            src="/images/exams/cambridge_a2_cover.jpg" 
-            alt="Cambridge English A2 Key KET Official Practice Tests" 
-            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
-          />
-          <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-800 shadow-sm border border-slate-200/60">
-            🇬🇧 Cambridge CEFR A2 · KET
-          </div>
-        </div>
-        <div class="p-6">
-          <div class="text-xs font-semibold text-amber-700 mb-1">Hội đồng Khảo thí Cambridge Assessment</div>
-          <h3 class="text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors">
-            Cambridge A2 Key (KET) Practice Booklet
-          </h3>
-          <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-            Tuyển tập đề thi chính quy dành cho học sinh và người học đạt chuẩn khung CEFR A2. Tập trung sâu kỹ năng Nghe hiểu đoạn hội thoại ngắn và Đọc hiểu thông báo, thư từ đời sống.
-          </p>
-          <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-600">
-            <span>Reading &amp; Listening</span>
-            <a href="/cambridge-a2" class="text-amber-700 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-              Luyện ngay &rarr;
-            </a>
-          </div>
-        </div>
-      </div>
+  </div>
 
-      <!-- Card 3: TOEIC Grammar & Incomplete Sentences Master -->
-      <div class="editorial-card overflow-hidden group">
-        <div class="aspect-[4/3] bg-slate-800/10 overflow-hidden relative border-b border-slate-100 flex items-center justify-center p-8">
-          <div class="text-center p-6 rounded-2xl bg-white border border-slate-200 shadow-sm w-full">
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-1">Chuyên Đề Part 5 &amp; 6</span>
-            <div class="text-2xl font-black text-slate-900 font-display">TOEIC Master</div>
-            <div class="text-xs text-slate-500 mt-1">1.000 Câu Ngữ Pháp &amp; Từ Loại</div>
-          </div>
-          <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-800 shadow-sm border border-slate-200/60">
-            Trọng điểm Ngữ pháp
-          </div>
-        </div>
-        <div class="p-6">
-          <div class="text-xs font-semibold text-blue-600 mb-1">Chuyên đề bứt phá điểm Reading</div>
-          <h3 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-            1000 Câu Trắc Nghiệm Part 5 Phân Loại Điểm
-          </h3>
-          <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-            Hệ thống hóa toàn diện các bẫy ngữ pháp: mệnh đề quan hệ, chia thì, liên từ, giới từ và từ vựng công sở thông dụng. Có bảng phân tích ngữ pháp chi tiết từng câu.
-          </p>
-          <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-600">
-            <span>30 Chuyên đề ngữ pháp</span>
-            <a href="/toeic" class="text-blue-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-              Luyện ngay &rarr;
-            </a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- ==================== 4. SOLUTION FOR TEACHERS & CENTERS ==================== -->
-  <section id="b2b-solution" class="py-20 bg-slate-900 text-white scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-6">
-      
-      <div class="grid lg:grid-cols-2 gap-16 items-center">
-        
-        <!-- Left: Value Proposition for English Centers -->
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-blue-400 bg-blue-950/80 px-3 py-1 rounded-md border border-blue-800">Dành cho Trung tâm &amp; Giáo viên</span>
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mt-4 tracking-tight leading-tight">
-            Số hóa đề thi Tiếng Anh Chuẩn Quốc Tế
-          </h2>
-          <p class="mt-6 text-slate-300 text-base md:text-lg leading-relaxed font-normal">
-            Bạn đang có ngân hàng đề thi TOEIC và Cambridge nhưng gặp khó khăn trong việc tổ chức thi thử trên máy, chuẩn hóa file nghe và chấm điểm tự động? LearnLab cung cấp giải pháp trọn gói:
-          </p>
-
-          <div class="mt-8 space-y-4">
-            <div class="flex items-start gap-3">
-              <div class="w-6 h-6 rounded-md bg-blue-600/30 text-blue-400 flex items-center justify-center shrink-0 mt-0.5">✓</div>
-              <div>
-                <strong class="text-white block font-semibold">Âm thanh chuẩn khảo thí quốc tế:</strong>
-                <span class="text-slate-400 text-sm">Tự động cấu trúc thời gian dừng (pause) giữa các câu, tiếng chuông báo hiệu chuyển phần đúng quy chuẩn ETS và Cambridge.</span>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-3">
-              <div class="w-6 h-6 rounded-md bg-blue-600/30 text-blue-400 flex items-center justify-center shrink-0 mt-0.5">✓</div>
-              <div>
-                <strong class="text-white block font-semibold">Đối chiếu kịch bản song ngữ &amp; Phân tích lỗi sai:</strong>
-                <span class="text-slate-400 text-sm">Học viên được xem lại toàn bộ transcript kịch bản sau khi nộp bài, giúp nắm chắc bẫy từ vựng và ngữ pháp.</span>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-3">
-              <div class="w-6 h-6 rounded-md bg-blue-600/30 text-blue-400 flex items-center justify-center shrink-0 mt-0.5">✓</div>
-              <div>
-                <strong class="text-white block font-semibold">Giao diện tinh giản, không gây xao nhãng:</strong>
-                <span class="text-slate-400 text-sm">Thiết kế chuẩn mực mang lại trải nghiệm làm bài tập trung cao độ, chuẩn hóa như kỳ thi thật.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Comparison Card -->
-        <div class="bg-slate-950 p-8 rounded-3xl border border-slate-800 shadow-2xl">
-          <div class="text-center pb-6 border-b border-slate-800">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Tiêu chuẩn khảo thí</span>
-            <h3 class="text-2xl font-black text-white mt-1">Hệ Thống Luyện Đề Tối Ưu</h3>
-          </div>
-
-          <div class="mt-6 space-y-5">
-            <!-- Feature 1 -->
-            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-blue-400 font-bold">ETS TOEIC Format</span>
-                <span class="font-mono text-slate-300">100 LC + 100 RC</span>
-              </div>
-              <p class="text-xs text-slate-400 mt-1">Đầy đủ 7 Part: Mô tả tranh, Hỏi - Đáp, Hội thoại, Bài nói ngắn, Điền từ và Đọc hiểu.</p>
-            </div>
-
-            <!-- Feature 2 -->
-            <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
-              <div class="flex items-center justify-between text-sm">
-                <span class="text-amber-400 font-bold">Cambridge A2 Key (KET)</span>
-                <span class="font-mono text-slate-300">CEFR A2</span>
-              </div>
-              <p class="text-xs text-slate-400 mt-1">Phần thi Nghe và Đọc hiểu thực tế đời sống dành cho thiếu niên và người học căn bản.</p>
-            </div>
-
-            <!-- CTA -->
-            <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
-              <div>
-                <span class="text-xs text-slate-400 block">Sẵn sàng trải nghiệm:</span>
-                <span class="text-lg font-extrabold text-white">Bắt đầu luyện tập ngay</span>
-              </div>
-
-              <a href="/toeic" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm px-5 py-3 rounded-xl shadow-lg shadow-blue-600/20 transition-all cursor-pointer">
-                Vào làm bài thi
-              </a>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
+  <!-- Lightweight Coming-Soon Notice Toast -->
+  <div id="exam-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-[#0F766E] text-white text-xs sm:text-sm font-semibold shadow-xl border border-white/20"></div>
 
 </Layout>
 
-<!-- ==================== CLIENT INTERACTION JAVASCRIPT ==================== -->
 <script>
-  // Exam Database for the Interactive Terminal
-  const TERMINAL_EXAMS = {
-    'toeic-listen-p1': {
-      title: "TOEIC Listening · Part 1: Photographs",
-      trackSub: "Question 01 · YBM Test 1",
-      tag: "Câu hỏi: Part 1 · Miêu tả hình ảnh",
-      isListening: true,
-      audioUrl: "https://qfhmnlvgweznzcsoijyr.supabase.co/storage/v1/object/public/mock-test-media/ybm-2025%20audio%20image%20updated/test-1/1.mp3",
-      duration: "00:15",
-      imageUrl: "https://qfhmnlvgweznzcsoijyr.supabase.co/storage/v1/object/public/mock-test-media/ybm-2025%20audio%20image%20updated/test-1/1.png",
-      prompt: "Look at the picture and choose the statement that best describes what you see in the photograph.",
-      promptSub: "Quan sát bức tranh và chọn câu miêu tả chính xác nhất hành động của nhân vật.",
-      scriptEn: "(A) He's looking at a mobile phone.\n(B) He's boarding a train.\n(C) He's putting on his glasses.\n(D) He's placing his bag under a seat.",
-      scriptVi: "(A) Anh ấy đang nhìn vào điện thoại di động.\n(B) Anh ấy đang lên tàu.\n(C) Anh ấy đang đeo kính.\n(D) Anh ấy đang đặt túi xuống dưới ghế.",
-      options: [
-        { key: "A", label: "He's looking at a mobile phone.", vi: "Anh ấy đang nhìn vào điện thoại di động.", correct: true },
-        { key: "B", label: "He's boarding a train.", vi: "Anh ấy đang lên tàu.", correct: false },
-        { key: "C", label: "He's putting on his glasses.", vi: "Anh ấy đang đeo kính.", correct: false },
-        { key: "D", label: "He's placing his bag under a seat.", vi: "Anh ấy đang đặt túi xuống dưới ghế.", correct: false }
-      ],
-      explanation: "Trong hình, người đàn ông đang ngồi và cầm điện thoại di động xem màn hình. Đáp án (A) 'He's looking at a mobile phone' miêu tả hoàn toàn chính xác hành động này.",
-      fullExamLink: "/toeic"
-    },
-
-    'toeic-listen-p2': {
-      title: "TOEIC Listening · Part 2: Question & Response",
-      trackSub: "Question 07 · Meeting Schedule",
-      tag: "Câu hỏi: Part 2 · Hỏi và Đáp",
-      isListening: true,
-      audioUrl: "https://qfhmnlvgweznzcsoijyr.supabase.co/storage/v1/object/public/mock-test-media/ybm-2025%20audio%20image%20updated/test-1/7.mp3",
-      duration: "00:12",
-      imageUrl: "",
-      prompt: "Where is the marketing meeting being held this afternoon?",
-      promptSub: "Cuộc họp tiếp thị chiều nay được tổ chức ở đâu?",
-      scriptEn: "Q: Where is the marketing meeting being held this afternoon?\n(A) In Conference Room B.\n(B) At two o'clock.\n(C) Yes, I attended it yesterday.",
-      scriptVi: "Hỏi: Cuộc họp tiếp thị chiều nay được tổ chức ở đâu?\n(A) Trong phòng hội nghị B.\n(B) Vào lúc 2 giờ.\n(C) Vâng, tôi đã tham dự nó vào hôm qua.",
-      options: [
-        { key: "A", label: "In Conference Room B.", vi: "Trong phòng hội nghị B.", correct: true },
-        { key: "B", label: "At two o'clock.", vi: "Vào lúc hai giờ.", correct: false },
-        { key: "C", label: "Yes, I attended it yesterday.", vi: "Vâng, tôi đã tham dự ngày hôm qua.", correct: false }
-      ],
-      explanation: "Câu hỏi bắt đầu bằng từ để hỏi vị trí 'Where' (Ở đâu?). Câu trả lời phù hợp nhất chỉ nơi chốn là (A) 'In Conference Room B'. Lựa chọn (B) trả lời cho câu hỏi thời gian 'When', lựa chọn (C) có 'Yes' không phù hợp với câu hỏi Wh-question.",
-      fullExamLink: "/toeic"
-    },
-
-    'toeic-read-p5': {
-      title: "TOEIC Reading · Part 5: Incomplete Sentences",
-      trackSub: "Question 101 · Grammar & Word Choice",
-      tag: "Câu hỏi: Part 5 · Hoàn thành câu",
-      isListening: false,
-      audioUrl: "",
-      duration: "",
-      imageUrl: "",
-      prompt: "The town council must be given advance notice of ------- to official historic structures.",
-      promptSub: "Hội đồng thành phố phải được thông báo trước về những sửa đổi đối với các công trình lịch sử chính thức.",
-      scriptEn: "Grammar Rule: Giới từ 'of' + Danh từ (Noun) / Cụm danh từ",
-      scriptVi: "Quy tắc: Sau giới từ 'of' cần điền một danh từ làm tân ngữ. Lựa chọn (A) 'modifications' là danh từ số nhiều (những sự sửa đổi).",
-      options: [
-        { key: "A", label: "modifications", vi: "những sự sửa đổi (Noun)", correct: true },
-        { key: "B", label: "modifying", vi: "sửa đổi (V-ing)", correct: false },
-        { key: "C", label: "modified", vi: "đã sửa đổi (Past/V3)", correct: false },
-        { key: "D", label: "modifies", vi: "sửa đổi (V-s/es)", correct: false }
-      ],
-      explanation: "Sau giới từ 'of' cần một danh từ để tạo thành cụm danh từ. 'Modifications' (n) là danh từ chỉ sự sửa đổi, cải tạo. Dịch câu: Hội đồng thị trấn phải được thông báo trước về những sửa đổi đối với các công trình lịch sử chính thức.",
-      fullExamLink: "/toeic"
-    },
-
-    'ket-listen': {
-      title: "Cambridge A2 Key (KET) · Listening Part 1",
-      trackSub: "Question 01 · Short Dialogue",
-      tag: "Câu hỏi: KET Listening · Hội thoại ngắn",
-      isListening: true,
-      audioUrl: "https://englishpracticetest.net/wp-content/uploads/2021/11/ket-practice-listening-test-01-part-1.mp3",
-      duration: "00:45",
-      imageUrl: "https://englishpracticetest.net/wp-content/uploads/2021/11/ket-practice-listening-test-01-part-1-1.jpg",
-      prompt: "Where's the girl going this afternoon?",
-      promptSub: "Chiều nay bạn nữ sẽ đi đâu?",
-      scriptEn: "Boy: Are you coming shopping with me and Mom this afternoon?\nGirl: To buy your new skateboard? I'd love to, but I'm meeting my classmate Susan. We're going to see that new Japanese cartoon.\nBoy: OK, no problem, Mom can help me choose a skateboard.",
-      scriptVi: "Bạn nam: Chiều nay bạn có đi mua sắm cùng tôi và mẹ không?\nBạn nữ: Để mua ván trượt mới à? Tôi thích lắm, nhưng tôi có hẹn với bạn cùng lớp Susan rồi. Chúng tôi sẽ đi xem bộ phim hoạt hình Nhật Bản mới đó.\nBạn nam: Được rồi, không sao, mẹ có thể giúp tôi chọn.",
-      options: [
-        { key: "A", label: "Go shopping for a skateboard", vi: "Đi mua sắm ván trượt", correct: false },
-        { key: "B", label: "Go to the cinema to see a cartoon", vi: "Đi xem phim hoạt hình ở rạp", correct: true },
-        { key: "C", label: "Go to the new café on Bridge Street", vi: "Đến quán cà phê mới", correct: false }
-      ],
-      explanation: "Bạn nữ từ chối đi mua sắm và giải thích: 'I'm meeting my classmate Susan. We're going to see that new Japanese cartoon' (Tôi hẹn bạn Susan đi xem bộ phim hoạt hình Nhật Bản mới). Do đó đáp án đúng là (B).",
-      fullExamLink: "/cambridge-a2"
-    },
-
-    'ket-read': {
-      title: "Cambridge A2 Key (KET) · Reading Part 1",
-      trackSub: "Question 01 · Real-world Notice",
-      tag: "Câu hỏi: KET Reading · Thông báo thực tế",
-      isListening: false,
-      audioUrl: "",
-      duration: "",
-      imageUrl: "",
-      prompt: "Community Centre Notice:\n\n'Free yoga class for beginners every Tuesday at 6pm. Please bring a towel and water. Call Mrs. Green on 01632 960001 to book your place.'\n\nWhen is the yoga class?",
-      promptSub: "Lớp học yoga diễn ra vào thời gian nào?",
-      scriptEn: "Text Evidence: 'Free yoga class for beginners every Tuesday at 6pm.'",
-      scriptVi: "Dẫn chứng văn bản: Lớp yoga miễn phí cho người mới bắt đầu vào mỗi thứ Ba lúc 6 giờ chiều (Tuesday at 6pm = Tuesday evening).",
-      options: [
-        { key: "A", label: "On Tuesday evening", vi: "Vào buổi tối thứ Ba", correct: true },
-        { key: "B", label: "On Thursday evening", vi: "Vào buổi tối thứ Năm", correct: false },
-        { key: "C", label: "On Saturday morning", vi: "Vào sáng thứ Bảy", correct: false }
-      ],
-      explanation: "Thông báo nêu rõ: 'every Tuesday at 6pm' (mỗi thứ Ba lúc 6h chiều = buổi tối). Vì vậy đáp án (A) 'On Tuesday evening' là chính xác hoàn toàn.",
-      fullExamLink: "/cambridge-a2"
-    }
-  };
-
-  let currentKey = 'toeic-listen-p1';
-  let isPlaying = false;
-  let waveInterval: any = null;
-
-  const audio = document.getElementById('audio-engine') as HTMLAudioElement;
-  const playBtn = document.getElementById('main-play-btn');
-  const playIcon = document.getElementById('play-icon');
-  const pauseIcon = document.getElementById('pause-icon');
-  const statusText = document.getElementById('player-status-text');
-  const timeDisplay = document.getElementById('time-display');
-  const waveBars = document.querySelectorAll('.wave-bar');
-  const scriptBtn = document.getElementById('toggle-script-btn');
-  const scriptBox = document.getElementById('script-box');
-  const audioBlock = document.getElementById('audio-player-block');
-  const speedWrapper = document.getElementById('speed-wrapper');
-  const visualContainer = document.getElementById('visual-container');
-  const visualImage = document.getElementById('visual-image') as HTMLImageElement;
-  const fullExamLink = document.getElementById('full-exam-link') as HTMLAnchorElement;
-
-  function loadExamTask(key: string) {
-    currentKey = key;
-    const task = (TERMINAL_EXAMS as any)[key];
-    if (!task) return;
-
-    // Reset audio
-    audio.pause();
-    isPlaying = false;
-    updatePlayUI(false);
-
-    // Audio block visibility
-    if (task.isListening) {
-      audioBlock?.classList.remove('hidden');
-      speedWrapper?.classList.remove('hidden');
-      audio.src = task.audioUrl;
-      timeDisplay!.textContent = `00:00 / ${task.duration}`;
-      statusText!.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-500" id="status-dot"></span> Sẵn sàng phát âm thanh khảo thí (Nhấn nút Play)`;
-    } else {
-      audioBlock?.classList.add('hidden');
-      speedWrapper?.classList.add('hidden');
-      audio.src = '';
-    }
-
-    // Image visibility
-    if (task.imageUrl) {
-      visualContainer?.classList.remove('hidden');
-      visualImage.src = task.imageUrl;
-    } else {
-      visualContainer?.classList.add('hidden');
-      visualImage.src = '';
-    }
-
-    // Header info
-    document.getElementById('player-exam-title')!.textContent = task.title;
-    document.getElementById('player-track-sub')!.textContent = `· ${task.trackSub}`;
-    document.getElementById('question-index-tag')!.textContent = task.tag;
-
-    // Script info
-    document.getElementById('script-text-en')!.innerHTML = task.scriptEn.replace(/\n/g, '<br/>');
-    document.getElementById('script-text-vi')!.innerHTML = task.scriptVi.replace(/\n/g, '<br/>');
-
-    // Prompt
-    document.getElementById('question-prompt')!.innerHTML = task.prompt.replace(/\n/g, '<br/>');
-    document.getElementById('question-sub')!.textContent = task.promptSub;
-
-    // Full exam link
-    if (fullExamLink) {
-      fullExamLink.href = task.fullExamLink;
-      fullExamLink.querySelector('span')!.textContent = task.fullExamLink === '/toeic' ? 'Vào phòng luyện đề TOEIC trọn bộ' : 'Vào phòng luyện đề Cambridge A2 trọn bộ';
-    }
-
-    // Options
-    const container = document.getElementById('options-container');
-    container!.innerHTML = '';
-    task.options.forEach((opt: any) => {
-      const btn = document.createElement('button');
-      btn.className = "option-btn text-left p-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/20 transition-all flex items-center justify-between group cursor-pointer bg-white";
-      btn.setAttribute('data-choice', opt.key);
-      btn.setAttribute('data-correct', opt.correct ? 'true' : 'false');
-      btn.innerHTML = `
-        <div class="flex items-center gap-3">
-          <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-bold flex items-center justify-center text-sm group-hover:bg-slate-900 group-hover:text-white transition-colors shrink-0">${opt.key}</span>
-          <div>
-            <div class="font-bold text-slate-900 text-sm option-label">${opt.label}</div>
-            <div class="text-xs text-slate-500 option-vi mt-0.5">${opt.vi}</div>
-          </div>
-        </div>
-        <span class="result-badge hidden text-xs font-bold px-2 py-0.5 rounded"></span>
-      `;
-      btn.addEventListener('click', () => handleOptionClick(btn, opt, task));
-      container!.appendChild(btn);
-    });
-
-    // Reset feedback
-    const feedbackBanner = document.getElementById('feedback-banner');
-    feedbackBanner?.classList.add('hidden');
-  }
-
-  function handleOptionClick(btn: HTMLElement, opt: any, task: any) {
-    const allBtns = document.querySelectorAll('.option-btn');
-    allBtns.forEach(b => {
-      b.classList.remove('border-emerald-500', 'bg-emerald-50/50', 'border-rose-400', 'bg-rose-50/40');
-      const badge = b.querySelector('.result-badge');
-      badge?.classList.add('hidden');
-    });
-
-    const badge = btn.querySelector('.result-badge') as HTMLElement;
-    badge?.classList.remove('hidden');
-
-    const feedbackBanner = document.getElementById('feedback-banner');
-    const feedbackIcon = document.getElementById('feedback-icon');
-    const feedbackTitle = document.getElementById('feedback-title');
-    const feedbackDesc = document.getElementById('feedback-desc');
-
-    feedbackBanner?.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
-
-    if (opt.correct) {
-      btn.classList.add('border-emerald-500', 'bg-emerald-50/50');
-      badge.textContent = "CHÍNH XÁC ✓";
-      badge.className = "result-badge text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white shrink-0";
-
-      feedbackBanner?.classList.add('bg-emerald-50/80', 'border-emerald-200', 'text-emerald-950');
-      feedbackIcon!.className = "w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold text-xs mt-0.5";
-      feedbackIcon!.textContent = "✓";
-      feedbackTitle!.textContent = "Đáp án hoàn toàn chính xác!";
-      feedbackDesc!.textContent = task.explanation;
-    } else {
-      btn.classList.add('border-rose-400', 'bg-rose-50/40');
-      badge.textContent = "CHƯA ĐÚNG ✕";
-      badge.className = "result-badge text-[11px] font-bold px-2 py-0.5 rounded bg-rose-600 text-white shrink-0";
-
-      feedbackBanner?.classList.add('bg-rose-50/80', 'border-rose-200', 'text-rose-950');
-      feedbackIcon!.className = "w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0 font-bold text-xs mt-0.5";
-      feedbackIcon!.textContent = "✕";
-      feedbackTitle!.textContent = "Đáp án chưa đúng. Gợi ý phân tích:";
-      feedbackDesc!.textContent = task.explanation;
-    }
-  }
-
-  function updatePlayUI(playing: boolean) {
-    isPlaying = playing;
-    if (playing) {
-      playIcon?.classList.add('hidden');
-      pauseIcon?.classList.remove('hidden');
-      statusText!.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Đang phát âm thanh bài thi...`;
-      startWaveform();
-    } else {
-      playIcon?.classList.remove('hidden');
-      pauseIcon?.classList.add('hidden');
-      stopWaveform();
-    }
-  }
-
-  function startWaveform() {
-    if (waveInterval) clearInterval(waveInterval);
-    waveInterval = setInterval(() => {
-      waveBars.forEach(bar => {
-        const height = Math.floor(Math.random() * 24) + 6;
-        (bar as HTMLElement).style.height = `${height}px`;
-        (bar as HTMLElement).style.backgroundColor = '#60A5FA';
-      });
-    }, 120);
-  }
-
-  function stopWaveform() {
-    if (waveInterval) clearInterval(waveInterval);
-    waveBars.forEach(bar => {
-      (bar as HTMLElement).style.height = '14px';
-      (bar as HTMLElement).style.backgroundColor = '#475569';
-    });
-  }
-
-  // Audio Events
-  playBtn?.addEventListener('click', () => {
-    if (!audio.src) return;
-    if (audio.paused) {
-      audio.play().then(() => updatePlayUI(true)).catch(() => {
-        updatePlayUI(true);
-        setTimeout(() => updatePlayUI(false), 4000);
-      });
-    } else {
-      audio.pause();
-      updatePlayUI(false);
-    }
-  });
-
-  audio.addEventListener('timeupdate', () => {
-    const cur = Math.floor(audio.currentTime);
-    const dur = Math.floor(audio.duration) || 15;
-    const format = (s: number) => `00:${s < 10 ? '0' : ''}${s}`;
-    timeDisplay!.textContent = `${format(cur)} / ${format(dur)}`;
-  });
-
-  audio.addEventListener('ended', () => {
-    updatePlayUI(false);
-    statusText!.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Đã kết thúc audio. Hãy chọn đáp án bên dưới!`;
-  });
-
-  // Tab Switcher
-  const examTabs = document.querySelectorAll('.exam-tab');
-  examTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      examTabs.forEach(t => {
-        t.classList.remove('bg-slate-900', 'text-white');
-        t.classList.add('text-slate-600');
-      });
-      tab.classList.add('bg-slate-900', 'text-white');
-      tab.classList.remove('text-slate-600');
-      const examKey = tab.getAttribute('data-exam');
-      if (examKey) loadExamTask(examKey);
+  const toast = document.getElementById('exam-toast');
+  let toastTimer;
+  document.querySelectorAll('[data-coming-soon]').forEach((el) => {
+    const msg = el.getAttribute('data-coming-soon');
+    if (!msg) return;
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
     });
   });
-
-  // Speed Controls
-  const speedBtns = document.querySelectorAll('.speed-btn');
-  speedBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      speedBtns.forEach(b => {
-        b.classList.remove('bg-blue-600', 'text-white', 'font-bold');
-        b.classList.add('text-slate-300');
-      });
-      btn.classList.add('bg-blue-600', 'text-white', 'font-bold');
-      btn.classList.remove('text-slate-300');
-      const speed = parseFloat(btn.getAttribute('data-speed') || '1.0');
-      audio.playbackRate = speed;
-    });
-  });
-
-  // Script Toggle
-  scriptBtn?.addEventListener('click', () => {
-    scriptBox?.classList.toggle('hidden');
-    const isHidden = scriptBox?.classList.contains('hidden');
-    scriptBtn.querySelector('span')!.textContent = isHidden ? "Xem kịch bản nghe (Script)" : "Ẩn kịch bản nghe";
-  });
-
-  // Initialize with TOEIC Listening Part 1
-  loadExamTask('toeic-listen-p1');
 </script>
 
 <style>
-  .font-display {
-    font-family: var(--font-display);
+  .anim-center {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    animation: slideInY 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes slideInY {
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  .bg-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    will-change: opacity, transform;
+    animation: bgGlideOver 36s ease-in-out infinite;
+  }
+  .bg-s2 { animation-delay: 5s; }
+  .bg-s3 { animation-delay: 11s; }
+  .bg-s4 { animation-delay: 17s; }
+  .bg-s5 { animation-delay: 23s; }
+  .bg-s6 { animation-delay: 29s; }
+
+  @keyframes bgGlideOver {
+    0%   { opacity: 0; transform: scale(1.03) translate3d(14px, 0, 0); }
+    4%   { opacity: 0.65; transform: scale(1.01) translate3d(5px, 0, 0); }
+    17%  { opacity: 0.65; transform: scale(1) translate3d(-5px, 0, 0); }
+    22%  { opacity: 0; transform: scale(1) translate3d(-14px, 0, 0); }
+    100% { opacity: 0; }
+  }
+
+  .goal-card {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  }
+  .goal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 30px -14px rgba(15, 118, 110, 0.28);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim-center, .bg-slide {
+      animation: none !important;
+      transform: none !important;
+    }
+    .bg-s1 { opacity: 0.6; }
   }
 </style>

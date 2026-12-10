@@ -1,0 +1,98 @@
+[
+  {
+    "year": 2026,
+    "id": "thptqg_2026",
+    "title": "Đề thi chính thức THPT Quốc gia 2026",
+    "examCode": "Chuẩn BGD&ĐT",
+    "durationMinutes": 50,
+    "format": "Format mới (40 câu)",
+    "totalQuestions": 40,
+    "keysReady": 40,
+    "category": "official",
+    "categoryLabel": "Đề chính thức BGD&ĐT"
+  },
+  {
+    "year": 2025,
+    "id": "thptqg_2025",
+    "title": "Đề thi chính thức THPT Quốc gia 2025",
+    "examCode": "Chuẩn BGD&ĐT",
+    "durationMinutes": 50,
+    "format": "Format mới (40 câu)",
+    "totalQuestions": 40,
+    "keysReady": 40,
+    "category": "official",
+    "categoryLabel": "Đề chính thức BGD&ĐT"
+  },
+  {
+    "year": 2024,
+    "id": "thptqg_2024",
+    "title": "Đề thi chính thức THPT Quốc gia 2024",
+    "examCode": "401",
+    "durationMinutes": 60,
+    "format": "Format 50 câu",
+    "totalQuestions": 50,
+    "keysReady": 50,
+    "category": "official",
+    "categoryLabel": "Đề chính thức BGD&ĐT"
+  },
+  {
+    "year": 2023,
+    "id": "thptqg_2023",
+    "title": "Đề thi chính thức THPT Quốc gia 2023",
+    "examCode": "401",
+    "durationMinutes": 60,
+    "format": "Format 50 câu",
+    "totalQuestions": 50,
+    "keysReady": 50,
+    "category": "official",
+    "categoryLabel": "Đề chính thức BGD&ĐT"
+  },
+  {
+    "year": 2022,
+    "id": "thptqg_2022",
+    "title": "Đề thi chính thức THPT Quốc gia 2022",
+    "examCode": "401",
+    "durationMinutes": 60,
+    "format": "Format 50 câu",
+    "totalQuestions": 50,
+    "keysReady": 50,
+    "category": "official",
+    "categoryLabel": "Đề chính thức BGD&ĐT"
+  },
+  {
+    "year": 2021,
+    "id": "thptqg_2021",
+    "title": "Đề thi chính thức THPT Quốc gia 2021",
+    "examCode": "401",
+    "durationMinutes": 60,
+    "format": "Format 50 câu",
+    "totalQuestions": 50,
+    "keysReady": 50,
+    "category": "official",
+    "categoryLabel": "Đề chính thức BGD&ĐT"
+  },
+  {
+    "year": 2019,
+    "id": "thptqg_2019",
+    "title": "Đề thi chính thức THPT Quốc gia 2019",
+    "examCode": "401",
+    "durationMinutes": 60,
+    "format": "Format 50 câu",
+    "totalQuestions": 50,
+    "keysReady": 50,
+    "category": "official",
+    "categoryLabel": "Đề chính thức BGD&ĐT"
+  },
+  {
+    "year": 2018,
+    "id": "thptqg_2018",
+    "title": "Đề thi chính thức THPT Quốc gia 2018",
+    "examCode": "402",
+    "durationMinutes": 60,
+    "format": "Format 50 câu",
+    "totalQuestions": 50,
+    "keysReady": 50,
+    "category": "official",
+    "categoryLabel": "Đề chính thức BGD&ĐT"
+  }
+]

@@ -7,11 +7,15 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title?: string;
   description?: string;
+  hideHeader?: boolean;
+  hideFooter?: boolean;
 }
 
 const { 
   title = 'Learn Lab | Khảo thí & Luyện thi Tiếng Anh Chuẩn Quốc tế (TOEIC & Cambridge A2)',
-  description = 'Nền tảng luyện thi chứng chỉ Tiếng Anh chuẩn quốc tế TOEIC (ETS) và Cambridge English A2 (KET) tập trung 2 kỹ năng cốt lõi: Nghe hiểu (Listening) & Đọc hiểu (Reading).'
+  description = 'Nền tảng luyện thi chứng chỉ Tiếng Anh chuẩn quốc tế TOEIC (ETS) và Cambridge English A2 (KET) tập trung 2 kỹ năng cốt lõi: Nghe hiểu (Listening) & Đọc hiểu (Reading).',
+  hideHeader = false,
+  hideFooter = false
 } = Astro.props;
 ---
 
@@ -30,14 +34,14 @@ const {
   <body class="bg-[#FAFAFA] text-[#0F172A] relative min-h-[100dvh] flex flex-col font-sans antialiased selection:bg-slate-900 selection:text-white">
     <!-- Subtle architectural grid & light ambience -->
     <div class="fixed inset-0 -z-50 pointer-events-none bg-[radial-gradient(#E2E8F0_1px,transparent_1px)] [background-size:24px_24px] opacity-60"></div>
-    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-gradient-to-b from-blue-50/50 via-slate-50/30 to-transparent blur-3xl -z-40 pointer-events-none"></div>
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-gradient-to-b from-teal-50/50 via-slate-50/30 to-transparent blur-3xl -z-40 pointer-events-none"></div>
 
-    <Header />
+    {!hideHeader && <Header />}
     
     <main class="flex-grow flex flex-col relative z-10">
       <slot /> 
     </main>
 
-    <Footer />
+    {!hideFooter && <Footer />}
   </body>
 </html>

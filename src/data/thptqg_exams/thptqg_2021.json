@@ -1,0 +1,869 @@
+{
+  "year": 2021,
+  "title": "Đề thi chính thức THPT Quốc gia 2021",
+  "source": "Bộ GD&ĐT (Tổng hợp & giải thích chi tiết)",
+  "examCode": "401",
+  "durationMinutes": 60,
+  "format": "Format 50 câu",
+  "totalQuestions": 50,
+  "questions": [
+    {
+      "questionNumber": 1,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "alive",
+        "B": "careful",
+        "C": "happy",
+        "D": "nervous"
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nAfternoon là buổi trưa, trong tiếng Anh người học sử dụng giới từ “in”.",
+      "patternId": "pron_vowel_cons",
+      "patternName": "Phát âm nguyên âm / phụ âm",
+      "patternGroup": "Ngữ âm"
+    },
+    {
+      "questionNumber": 2,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "customer",
+        "B": "festival",
+        "C": "suggestion",
+        "D": "capital"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nKhi một hành động xảy ra trong quá khứ mà có một hành động khác chen vào người học sử dụng thì quá khứ tiếp diễn.",
+      "patternId": "pron_vowel_cons",
+      "patternName": "Phát âm nguyên âm / phụ âm",
+      "patternGroup": "Ngữ âm"
+    },
+    {
+      "questionNumber": 3,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of stress in each of the following questions.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "clap",
+        "B": "take",
+        "C": "face",
+        "D": "save"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nXét theo hai dữ kiện của đề bài, một là yesterday - ngày hôm qua. Hai là, câu nói chỉ một thời điểm cụ thể trong quá khứ. Vì vậy, đáp án sẽ sử dụng thì quá khứ tiếp diễn.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 4,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of stress in each of the following questions.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "wanted",
+        "B": "cried",
+        "C": "seemed",
+        "D": "rained"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nCấu trúc “càng càng” - the more the more.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 5,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best completes each of the following exchanges.",
+      "passage": "",
+      "question": "Tuan is late for the class meeting.\n- Tuan: “Sorry I’m late, Ha.”\n- Ha: “_______”",
+      "options": {
+        "A": "Good idea.",
+        "B": "Never mind.",
+        "C": "Same to you.",
+        "D": "Thanks a lot."
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nThành ngữ “on someone’s way” có nghĩa là đang trên đường tới.",
+      "patternId": "comm_exchange",
+      "patternName": "Chức năng giao tiếp",
+      "patternGroup": "Giao tiếp"
+    },
+    {
+      "questionNumber": 6,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best completes each of the following exchanges.",
+      "passage": "",
+      "question": "Mai is talking to Hoa about Hoa’s new dress.\n- Mai: “You’ve got a nice dress, Hoa.”\n- Hoa: “_______”",
+      "options": {
+        "A": "Congratulations!",
+        "B": "Thank you.",
+        "C": "Me too.",
+        "D": "No problem."
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nSử dụng điểm ngữ pháp trật tự tính từ “OSASCOMP” (Opinion - Size - Age - Shape - Color - Origin - Material - Purpose).",
+      "patternId": "comm_exchange",
+      "patternName": "Chức năng giao tiếp",
+      "patternGroup": "Giao tiếp"
+    },
+    {
+      "questionNumber": 7,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "I like this_______song because it reminds me of my schooldays.",
+      "options": {
+        "A": "beautiful",
+        "B": "beautifully",
+        "C": "beauty",
+        "D": "beautify"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nXét vế trước của đề “ cô ấy đã không học hành chăm chỉ” và vế sau của đề “cô ấy lười biếng”, người học suy ra sử dụng “because”.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 8,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "When the visitor saw with her own eyes the beach covered with tons of plastic rubbish washed up from around the\nworld, a chill went down her _______.",
+      "options": {
+        "A": "spine",
+        "B": "bone",
+        "C": "mind",
+        "D": "brain"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nSử dụng cụm động từ với danh từ “dishes” là wash up (rửa chén).",
+      "patternId": "vocab_phrasal_verb",
+      "patternName": "Cụm động từ (Phrasal Verbs)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 9,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "_______the book again and again, I finally understood what the author meant.",
+      "options": {
+        "A": "Have been reading",
+        "B": "Have been read",
+        "C": "Have read",
+        "D": "Having read"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\n“Moving the mirror” ám chỉ hành động nguy hiểm và xét theo nghĩa ở đây người học nên sử dụng “careful” cẩn thận.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 10,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "_______, he will go out with his friends.",
+      "options": {
+        "A": "When Tony finished his project",
+        "B": "When Tony finishes his project",
+        "C": "When Tony had finished his project",
+        "D": "When Tony was finishing his project"
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nĐối với trạng từ chỉ thời gian, câu văn chỉ sử dụng thì hiện tại đơn.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 11,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "You should wear\n_______to keep your hands warm. It’s very cold outside.",
+      "options": {
+        "A": "hats",
+        "B": "gloves",
+        "C": "shoes",
+        "D": "boots"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nÁp dụng thành ngữ “go down someone’s spine” - lạnh sống lưng.",
+      "patternId": "vocab_idiom",
+      "patternName": "Thành ngữ (Idioms)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 12,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "My sister and I share the housework. We take turns to_______ the dishes and clean the house.",
+      "options": {
+        "A": "wash up",
+        "B": "wash over",
+        "C": "wash away",
+        "D": "wash through"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nThành ngữ “crack the problem” - giải quyết một vấn đề khó nhằn.",
+      "patternId": "vocab_idiom",
+      "patternName": "Thành ngữ (Idioms)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 13,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "Her aunt gave her a_______ handbag on her birthday last week.",
+      "options": {
+        "A": "beautiful red Korean",
+        "B": "red Korean beautiful",
+        "C": "beautiful Korean red",
+        "D": "Korean red beautiful"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nSử dụng cấu trúc rút gọn chủ ngữ, ở đây hai vế đều cùng một chủ ngữ “they” nên đáp án C là đúng.",
+      "patternId": "grammar_reduced_rel",
+      "patternName": "Rút gọn mệnh đề quan hệ",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 14,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "Jane has been trying to solve this problem all week, but she still hasn’t been able to_______",
+      "options": {
+        "A": "shatter",
+        "B": "break",
+        "C": "crack",
+        "D": "crash"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nÁp dụng kiến thức câu hỏi đuôi, vế trước của đề đã sử dụng động từ to be “is” thì đáp án chính xác là isn’t.",
+      "patternId": "grammar_tag_question",
+      "patternName": "Câu hỏi đuôi (Tag Question)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 15,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "We like to live in the countryside _______ we want to be close to nature.",
+      "options": {
+        "A": "although",
+        "B": "because of",
+        "C": "despite",
+        "D": "because"
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nÁp dụng collocation “say goodbye to someone” - chào tạm biệt ai đó.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 16,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "Life here is so good, _______?",
+      "options": {
+        "A": "was it",
+        "B": "has it",
+        "C": "isn’t it",
+        "D": "wasn’t it"
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nXét tình huống Minh đang khen phòng của Nam đẹp, Nam nên cảm ơn Minh. Vì vậy người học chọn D.",
+      "patternId": "grammar_tag_question",
+      "patternName": "Câu hỏi đuôi (Tag Question)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 17,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "The students _______ the topic when the bell rang.",
+      "options": {
+        "A": "discuss",
+        "B": "were discussing",
+        "C": "have discussed",
+        "D": "are discussing"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nMai xin lỗi Nam vì đã đến trễ. Vì thế Nam nên trả lời lại Mai là “không sao cả”.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 18,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "Don’t worry too much. We all_______ mistakes sometimes.",
+      "options": {
+        "A": "give",
+        "B": "put",
+        "C": "take",
+        "D": "make"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nThành ngữ “pull someone’s socks up” là nghiêm túc để làm việc gì đó, trái nghĩa với đáp án B là lười biếng.",
+      "patternId": "vocab_idiom",
+      "patternName": "Thành ngữ (Idioms)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 19,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "Nam’s family has been living _______ Ha Noi for twenty years.",
+      "options": {
+        "A": "over",
+        "B": "in",
+        "C": "at",
+        "D": "on"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nĐộng từ “fix” có nghĩa là sửa chữa, trái ngược nghĩa với động từ “break” phá hỏng.\nCâu 20-33",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 20,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "The prize_______ to Xuan yesterday.",
+      "options": {
+        "A": "awards",
+        "B": "has awarded",
+        "C": "was awarded",
+        "D": "was awarding"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nTính từ “pleased” hài lòng gần nghĩa nhất với tính từ “happy” vui vẻ nên chọn B.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 21,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "_______ you love English, the better you can learn it.",
+      "options": {
+        "A": "Most",
+        "B": "Most of",
+        "C": "The more",
+        "D": "More"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nĐộng từ “realised” - nhận ra gần nghĩa nhất với “understood” đã hiểu.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 22,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word CLOSEST in meaning to the underlined word in each of the following questions.",
+      "passage": "",
+      "question": "Wilson is a sociable boy. He makes friends at his new school quitejeasily.",
+      "options": {
+        "A": "shy",
+        "B": "careful",
+        "C": "nervous",
+        "D": "friendly"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nTrong bốn đáp án, đáp án A: hand /hænd/; các đáp án còn lại có nguyên âm /eɪ/",
+      "patternId": "synonym",
+      "patternName": "Từ đồng nghĩa (CLOSEST)",
+      "patternGroup": "Đồng / Trái nghĩa",
+      "questionHtml": "Wilson is a <u>sociable</u> boy. He makes friends at his new school quitejeasily."
+    },
+    {
+      "questionNumber": 23,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word CLOSEST in meaning to the underlined word in each of the following questions.",
+      "passage": "",
+      "question": "The children enjoy learning about plants and how they grow.",
+      "options": {
+        "A": "studying",
+        "B": "changing",
+        "C": "breaking",
+        "D": "building"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nDựa vào kiến thức phát âm “ed”, đán án C có phát âm /id/ khác với ba đáp án còn lại là /d/",
+      "patternId": "synonym",
+      "patternName": "Từ đồng nghĩa (CLOSEST)",
+      "patternGroup": "Đồng / Trái nghĩa",
+      "questionHtml": "The children enjoy <u>learning</u> about plants and how they grow."
+    },
+    {
+      "questionNumber": 24,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.",
+      "passage": "",
+      "question": "It’s about time you pulled your socks up and started working seriously. Your final exams are coming.",
+      "options": {
+        "A": "studied harder",
+        "B": "got furious",
+        "C": "became lazy",
+        "D": "lost confidence"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nĐáp án C “pollution” - người học nhấn âm trước “tion”. Các đáp án còn lại nhấn âm thứ nhất.",
+      "patternId": "antonym",
+      "patternName": "Từ trái nghĩa (OPPOSITE)",
+      "patternGroup": "Đồng / Trái nghĩa",
+      "questionHtml": "It’s about time you <u>pulled your socks up</u> and started working seriously. Your final exams are coming."
+    },
+    {
+      "questionNumber": 25,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.",
+      "passage": "",
+      "question": "The couple have saved a lot of money for their old age.",
+      "options": {
+        "A": "spent",
+        "B": "earned",
+        "C": "left",
+        "D": "won"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\n“Afraid” trọng âm rơi vào âm hai. Các đáp án còn lại trọng âm rơi vào âm thứ nhất.",
+      "patternId": "antonym",
+      "patternName": "Từ trái nghĩa (OPPOSITE)",
+      "patternGroup": "Đồng / Trái nghĩa",
+      "questionHtml": "The couple have <u>saved</u> a lot of money for their old age."
+    },
+    {
+      "questionNumber": 26,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": "Many people say that schooldays are the best days of their life, and they often feel that this should be a period of\nenjoyment. (26) _______, exams often make them unhappy, and many students prefer having no exams at all. They say the\nexams (27) _______ they have to take often make them worried, and they have no time to relax. Others, on the other hand, say\nthat exams help students study better. They will have to study throughout the year, and if they do well, they will become more\n(28) _______ in studying.\nThere are (29) _______ students who prefer only final exams. They say that they have to work hard for two months a year\nand so they have more time for their leisure activities. They think that this is a better way of (30) _______ students’ knowledge\nand ability in the subjects they are studying.\n(Adapted from Complete First for Schools by Brook-Hart, Hutchison, Passmore and Uddin)",
+      "question": "",
+      "options": {
+        "A": "Although",
+        "B": "Moreover",
+        "C": "Therefore",
+        "D": "However"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nDịch nghĩa đề: Học sinh bị cấm mang điện thoại vào phòng thi. Không có lý do nào được chấp nhận.\nĐáp án A thể hiện đúng nhất “on no account” đồng nghĩa với không có trường hợp ngoại lệ.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 27,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": "Many people say that schooldays are the best days of their life, and they often feel that this should be a period of\nenjoyment. (26) _______, exams often make them unhappy, and many students prefer having no exams at all. They say the\nexams (27) _______ they have to take often make them worried, and they have no time to relax. Others, on the other hand, say\nthat exams help students study better. They will have to study throughout the year, and if they do well, they will become more\n(28) _______ in studying.\nThere are (29) _______ students who prefer only final exams. They say that they have to work hard for two months a year\nand so they have more time for their leisure activities. They think that this is a better way of (30) _______ students’ knowledge\nand ability in the subjects they are studying.\n(Adapted from Complete First for Schools by Brook-Hart, Hutchison, Passmore and Uddin)",
+      "question": "",
+      "options": {
+        "A": "where",
+        "B": "who",
+        "C": "when",
+        "D": "which"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nJames không có máy tính nên cô ấy không thể làm việc tại nhà được. Trong trường hợp này, đáp án chính xác là C “James ước mình có máy tính để có thể làm việc ở nhà”.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 28,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": "Many people say that schooldays are the best days of their life, and they often feel that this should be a period of\nenjoyment. (26) _______, exams often make them unhappy, and many students prefer having no exams at all. They say the\nexams (27) _______ they have to take often make them worried, and they have no time to relax. Others, on the other hand, say\nthat exams help students study better. They will have to study throughout the year, and if they do well, they will become more\n(28) _______ in studying.\nThere are (29) _______ students who prefer only final exams. They say that they have to work hard for two months a year\nand so they have more time for their leisure activities. They think that this is a better way of (30) _______ students’ knowledge\nand ability in the subjects they are studying.\n(Adapted from Complete First for Schools by Brook-Hart, Hutchison, Passmore and Uddin)",
+      "question": "",
+      "options": {
+        "A": "bored",
+        "B": "nervous",
+        "C": "friendly",
+        "D": "interested"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nTrong câu có từ chỉ thời gian là “yesterday” - ngày hôm qua nhưng đáp án A lại chia thì hiện tại đơn.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 29,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": "Many people say that schooldays are the best days of their life, and they often feel that this should be a period of\nenjoyment. (26) _______, exams often make them unhappy, and many students prefer having no exams at all. They say the\nexams (27) _______ they have to take often make them worried, and they have no time to relax. Others, on the other hand, say\nthat exams help students study better. They will have to study throughout the year, and if they do well, they will become more\n(28) _______ in studying.\nThere are (29) _______ students who prefer only final exams. They say that they have to work hard for two months a year\nand so they have more time for their leisure activities. They think that this is a better way of (30) _______ students’ knowledge\nand ability in the subjects they are studying.\n(Adapted from Complete First for Schools by Brook-Hart, Hutchison, Passmore and Uddin)",
+      "question": "",
+      "options": {
+        "A": "each",
+        "B": "another",
+        "C": "some",
+        "D": "fever"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nNgười phát ngôn phải lựa những lời giải thích dễ hiểu cho những người không có kinh nghiệm nhiều. Vậy đáp án C “intelligent” là không phù hợp.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 30,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": "Many people say that schooldays are the best days of their life, and they often feel that this should be a period of\nenjoyment. (26) _______, exams often make them unhappy, and many students prefer having no exams at all. They say the\nexams (27) _______ they have to take often make them worried, and they have no time to relax. Others, on the other hand, say\nthat exams help students study better. They will have to study throughout the year, and if they do well, they will become more\n(28) _______ in studying.\nThere are (29) _______ students who prefer only final exams. They say that they have to work hard for two months a year\nand so they have more time for their leisure activities. They think that this is a better way of (30) _______ students’ knowledge\nand ability in the subjects they are studying.\n(Adapted from Complete First for Schools by Brook-Hart, Hutchison, Passmore and Uddin)",
+      "question": "",
+      "options": {
+        "A": "accessing",
+        "B": "assessing",
+        "C": "assisting",
+        "D": "accepting"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nChủ ngữ là “students” - những học sinh, vì vậy đáp án B sử dụng “his” là không phù hợp.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 31,
+      "section": "Read the following passage and mark the letter A, B, c, or D on your answer sheet to indicate the correct answer to each of the questions from 31 to 35.",
+      "passage": "Since the 19th century, companies have looked for better and cleaner ways of creating electricity. One UK company has\ncreated a special type of floor made of square tiles. Under each square, there is a system that can create electricity very cheaply\nwhen someone steps on it!\nThe design of the floor works very well when it is used in very busy areas. And the reason is that a lot of energy is created\nsimply because of the large numbers of people walking across the floor.\nThe floor can have other uses too; one of them is to record how many people visit a shopping centre. This kind of\ninformation is very useful for shop owners because very often they want to know at which times of days they have the highest\nnumbers of customers. So the next time you visit shopping centre, have a careful look at the floor that you are walking across!\n(Adapted from Preliminary for Schools Trainer)",
+      "question": "What is the passage mainly about?",
+      "options": {
+        "A": "A shopping centre that sells electricity.",
+        "B": "A new way to build houses.",
+        "C": "A special floor that creates electricity.",
+        "D": "A difficulty in creating electricity."
+      },
+      "correctAnswer": "A",
+      "explanation": ".\n“It’s not necessary” gần nghĩa nhất với cụm “it needn’t”.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 32,
+      "section": "Read the following passage and mark the letter A, B, c, or D on your answer sheet to indicate the correct answer to each of the questions from 31 to 35.",
+      "passage": "Since the 19th century, companies have looked for better and cleaner ways of creating electricity. One UK company has\ncreated a special type of floor made of square tiles. Under each square, there is a system that can create electricity very cheaply\nwhen someone steps on it!\nThe design of the floor works very well when it is used in very busy areas. And the reason is that a lot of energy is created\nsimply because of the large numbers of people walking across the floor.\nThe floor can have other uses too; one of them is to record how many people visit a shopping centre. This kind of\ninformation is very useful for shop owners because very often they want to know at which times of days they have the highest\nnumbers of customers. So the next time you visit shopping centre, have a careful look at the floor that you are walking across!\n(Adapted from Preliminary for Schools Trainer)",
+      "question": "According paragraph 1, the special floor creates electricity when______.",
+      "options": {
+        "A": "someone covers it",
+        "B": "someone steps on it",
+        "C": "someone looks at it",
+        "D": "someone cleans it"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nĐề bài cho rằng “ cô ấy chưa gọi điện về nhà đã 2 tuần” - đáp án nên nói lại “đã 2 tuần rồi cô ấy chưa về nhà, chọn C.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 33,
+      "section": "Read the following passage and mark the letter A, B, c, or D on your answer sheet to indicate the correct answer to each of the questions from 31 to 35.",
+      "passage": "Since the 19th century, companies have looked for better and cleaner ways of creating electricity. One UK company has\ncreated a special type of floor made of square tiles. Under each square, there is a system that can create electricity very cheaply\nwhen someone steps on it!\nThe design of the floor works very well when it is used in very busy areas. And the reason is that a lot of energy is created\nsimply because of the large numbers of people walking across the floor.\nThe floor can have other uses too; one of them is to record how many people visit a shopping centre. This kind of\ninformation is very useful for shop owners because very often they want to know at which times of days they have the highest\nnumbers of customers. So the next time you visit shopping centre, have a careful look at the floor that you are walking across!\n(Adapted from Preliminary for Schools Trainer)",
+      "question": "The word useful in paragraph 3 is closest in meaning to______.",
+      "options": {
+        "A": "kind",
+        "B": "false",
+        "C": "helpful",
+        "D": "careful"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nCâu tường thuật nên người học đổi chủ ngữ từ “I” thành he.\nCâu 34-46",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 34,
+      "section": "Read the following passage and mark the letter A, B, c, or D on your answer sheet to indicate the correct answer to each of the questions from 31 to 35.",
+      "passage": "Since the 19th century, companies have looked for better and cleaner ways of creating electricity. One UK company has\ncreated a special type of floor made of square tiles. Under each square, there is a system that can create electricity very cheaply\nwhen someone steps on it!\nThe design of the floor works very well when it is used in very busy areas. And the reason is that a lot of energy is created\nsimply because of the large numbers of people walking across the floor.\nThe floor can have other uses too; one of them is to record how many people visit a shopping centre. This kind of\ninformation is very useful for shop owners because very often they want to know at which times of days they have the highest\nnumbers of customers. So the next time you visit shopping centre, have a careful look at the floor that you are walking across!\n(Adapted from Preliminary for Schools Trainer)",
+      "question": "The word they in paragraph 3 refers to_______.",
+      "options": {
+        "A": "people",
+        "B": "times",
+        "C": "days",
+        "D": "shop owners"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nXét theo nghĩa của câu hiện tại, “bạn bè không nên bị so sánh với nhau” - chọn compared - B.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu",
+      "questionHtml": "The word <u>they</u> in paragraph 3 refers to_______."
+    },
+    {
+      "questionNumber": 35,
+      "section": "Read the following passage and mark the letter A, B, c, or D on your answer sheet to indicate the correct answer to each of the questions from 31 to 35.",
+      "passage": "Since the 19th century, companies have looked for better and cleaner ways of creating electricity. One UK company has\ncreated a special type of floor made of square tiles. Under each square, there is a system that can create electricity very cheaply\nwhen someone steps on it!\nThe design of the floor works very well when it is used in very busy areas. And the reason is that a lot of energy is created\nsimply because of the large numbers of people walking across the floor.\nThe floor can have other uses too; one of them is to record how many people visit a shopping centre. This kind of\ninformation is very useful for shop owners because very often they want to know at which times of days they have the highest\nnumbers of customers. So the next time you visit shopping centre, have a careful look at the floor that you are walking across!\n(Adapted from Preliminary for Schools Trainer)",
+      "question": "Which of the following is NOT mentioned as a good thing about the floor in the passage?",
+      "options": {
+        "A": "It helps shops attract more customers.",
+        "B": "It is good for shop owners.",
+        "C": "It creates electricity very cheaply.",
+        "D": "It works very well in very busy areas."
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nDựa vào “the amount of studying which they need to do”, người học có thể lựa chọn tính từ phù hợp ở đây là “exhausted” - mệt mỏi.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 36,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 36 to 42.",
+      "passage": "Today, text-messaging has probably become young people’s most common form of communication. Someleachers think\nthat because of this, young people are not writing correctly at school. They fear that once students get used to it, they will find\nit hard to switch back to using correct grammar and spelling. How did things begin this way?\nIt all began with e-mail, online chat rooms, and games. Then step by step young people made sentences, phrases and\nwords shorter. As text-messaging continued to become popular, people invented more and more words. Today, it is like a real\nlanguage with its own grammar and vocabulary. The growth of text-messaging has raised an important question: As students\nbecome fluent in textmessaging, do their writing skills suffer?\nPeople have different ideas about the effects of text-messaging on students’ writing skills. Some say that students are\nlosing the ability to write long, correct sentences. Others say that text-messaging is having a good effect on the language\nstudents use in then schoolwork. It shows that they are creative and good at expressing themselves. And if students can keep\nthe two systems separate - one for textmessaging and one for school - this will help students appreciate reading and writing\nmore.\nSome people suggest that one way to reduce the bad effects of text-messaging is to find ways to use technology as a\npositive learning tool. For example, students can be allowed to type their assignments in a cell phone message and send them\nto their teachers, but they must type correctly. In this way, students are using the technology that they are familiar with to\ncommunicate in a form of language suitable for schoolwork. It shows students that text-messaging is fine for social\ncommunication, but correct grammar and spelling are necessary for communication in school.\n(Adapted from Strategic Reading by Richards and Eckstut-Didier)",
+      "question": "Which of the following is the best title for the passage?",
+      "options": {
+        "A": "What is Text-messaging Doing to Students’ Writing?",
+        "B": "How have Schools Changed Technology?",
+        "C": "What can be Done to Increase the Quality of Text-messaging?",
+        "D": "How can Teachers Teach Text-messaging?"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\n“Activities” là danh từ đếm được vì vậy ở đây dùng many.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 37,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 36 to 42.",
+      "passage": "Today, text-messaging has probably become young people’s most common form of communication. Someleachers think\nthat because of this, young people are not writing correctly at school. They fear that once students get used to it, they will find\nit hard to switch back to using correct grammar and spelling. How did things begin this way?\nIt all began with e-mail, online chat rooms, and games. Then step by step young people made sentences, phrases and\nwords shorter. As text-messaging continued to become popular, people invented more and more words. Today, it is like a real\nlanguage with its own grammar and vocabulary. The growth of text-messaging has raised an important question: As students\nbecome fluent in textmessaging, do their writing skills suffer?\nPeople have different ideas about the effects of text-messaging on students’ writing skills. Some say that students are\nlosing the ability to write long, correct sentences. Others say that text-messaging is having a good effect on the language\nstudents use in then schoolwork. It shows that they are creative and good at expressing themselves. And if students can keep\nthe two systems separate - one for textmessaging and one for school - this will help students appreciate reading and writing\nmore.\nSome people suggest that one way to reduce the bad effects of text-messaging is to find ways to use technology as a\npositive learning tool. For example, students can be allowed to type their assignments in a cell phone message and send them\nto their teachers, but they must type correctly. In this way, students are using the technology that they are familiar with to\ncommunicate in a form of language suitable for schoolwork. It shows students that text-messaging is fine for social\ncommunication, but correct grammar and spelling are necessary for communication in school.\n(Adapted from Strategic Reading by Richards and Eckstut-Didier)",
+      "question": "The word “switch” in paragraph 1 is closest in meaning to_______.",
+      "options": {
+        "A": "give",
+        "B": "change",
+        "C": "look",
+        "D": "send"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\n“Teenagers” là một danh từ chỉ người vì vậy ở đây người học sử dụng đại từ quan hệ “who”.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 38,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 36 to 42.",
+      "passage": "Today, text-messaging has probably become young people’s most common form of communication. Someleachers think\nthat because of this, young people are not writing correctly at school. They fear that once students get used to it, they will find\nit hard to switch back to using correct grammar and spelling. How did things begin this way?\nIt all began with e-mail, online chat rooms, and games. Then step by step young people made sentences, phrases and\nwords shorter. As text-messaging continued to become popular, people invented more and more words. Today, it is like a real\nlanguage with its own grammar and vocabulary. The growth of text-messaging has raised an important question: As students\nbecome fluent in textmessaging, do their writing skills suffer?\nPeople have different ideas about the effects of text-messaging on students’ writing skills. Some say that students are\nlosing the ability to write long, correct sentences. Others say that text-messaging is having a good effect on the language\nstudents use in then schoolwork. It shows that they are creative and good at expressing themselves. And if students can keep\nthe two systems separate - one for textmessaging and one for school - this will help students appreciate reading and writing\nmore.\nSome people suggest that one way to reduce the bad effects of text-messaging is to find ways to use technology as a\npositive learning tool. For example, students can be allowed to type their assignments in a cell phone message and send them\nto their teachers, but they must type correctly. In this way, students are using the technology that they are familiar with to\ncommunicate in a form of language suitable for schoolwork. It shows students that text-messaging is fine for social\ncommunication, but correct grammar and spelling are necessary for communication in school.\n(Adapted from Strategic Reading by Richards and Eckstut-Didier)",
+      "question": "The word “invented” in paragraph 2 is closest in meaning to_______.",
+      "options": {
+        "A": "explained",
+        "B": "created",
+        "C": "described",
+        "D": "guessed"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nDựa vào nghĩa câu trước “học sinh sẽ cảm thấy rất áp lực và mệt mỏi nếu thiếu động lực học tập. Trạng từ cần thiết ở đây là “therefore” - vì vậy.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 39,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 36 to 42.",
+      "passage": "Today, text-messaging has probably become young people’s most common form of communication. Someleachers think\nthat because of this, young people are not writing correctly at school. They fear that once students get used to it, they will find\nit hard to switch back to using correct grammar and spelling. How did things begin this way?\nIt all began with e-mail, online chat rooms, and games. Then step by step young people made sentences, phrases and\nwords shorter. As text-messaging continued to become popular, people invented more and more words. Today, it is like a real\nlanguage with its own grammar and vocabulary. The growth of text-messaging has raised an important question: As students\nbecome fluent in textmessaging, do their writing skills suffer?\nPeople have different ideas about the effects of text-messaging on students’ writing skills. Some say that students are\nlosing the ability to write long, correct sentences. Others say that text-messaging is having a good effect on the language\nstudents use in then schoolwork. It shows that they are creative and good at expressing themselves. And if students can keep\nthe two systems separate - one for textmessaging and one for school - this will help students appreciate reading and writing\nmore.\nSome people suggest that one way to reduce the bad effects of text-messaging is to find ways to use technology as a\npositive learning tool. For example, students can be allowed to type their assignments in a cell phone message and send them\nto their teachers, but they must type correctly. In this way, students are using the technology that they are familiar with to\ncommunicate in a form of language suitable for schoolwork. It shows students that text-messaging is fine for social\ncommunication, but correct grammar and spelling are necessary for communication in school.\n(Adapted from Strategic Reading by Richards and Eckstut-Didier)",
+      "question": "According to paragraph 3, how can text-messaging affect students’ writing?",
+      "options": {
+        "A": "Students no longer use handwriting for their schoolwork.",
+        "B": "Students’ ability to write long, correct sentences is gradually decreasing.",
+        "C": "Students will lose interest in their school writing.",
+        "D": "Students are losing their creativity in writing."
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nNội dung chủ chốt của bài là lợi ích của việc học âm nhạc. Nội dung này được thể hiện bằng các luận điểm trong bài như “music training can help you understand your own language better”. ( m nhạc giúp bạn thấu hiểu ngôn ngữ của mình tốt hơn).",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 40,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 36 to 42.",
+      "passage": "Today, text-messaging has probably become young people’s most common form of communication. Someleachers think\nthat because of this, young people are not writing correctly at school. They fear that once students get used to it, they will find\nit hard to switch back to using correct grammar and spelling. How did things begin this way?\nIt all began with e-mail, online chat rooms, and games. Then step by step young people made sentences, phrases and\nwords shorter. As text-messaging continued to become popular, people invented more and more words. Today, it is like a real\nlanguage with its own grammar and vocabulary. The growth of text-messaging has raised an important question: As students\nbecome fluent in textmessaging, do their writing skills suffer?\nPeople have different ideas about the effects of text-messaging on students’ writing skills. Some say that students are\nlosing the ability to write long, correct sentences. Others say that text-messaging is having a good effect on the language\nstudents use in then schoolwork. It shows that they are creative and good at expressing themselves. And if students can keep\nthe two systems separate - one for textmessaging and one for school - this will help students appreciate reading and writing\nmore.\nSome people suggest that one way to reduce the bad effects of text-messaging is to find ways to use technology as a\npositive learning tool. For example, students can be allowed to type their assignments in a cell phone message and send them\nto their teachers, but they must type correctly. In this way, students are using the technology that they are familiar with to\ncommunicate in a form of language suitable for schoolwork. It shows students that text-messaging is fine for social\ncommunication, but correct grammar and spelling are necessary for communication in school.\n(Adapted from Strategic Reading by Richards and Eckstut-Didier)",
+      "question": "The word “them” in paragraoh 4 refers _______.",
+      "options": {
+        "A": "effects",
+        "B": "people",
+        "C": "students",
+        "D": "assignments"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nDựa vào câu liền kề trước nó, câu văn có đề cập đến “music” đóng vai trò như chủ ngữ. Vì vậy “it” ở đây thay thế chủ ngữ là âm nhạc.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 41,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 36 to 42.",
+      "passage": "Today, text-messaging has probably become young people’s most common form of communication. Someleachers think\nthat because of this, young people are not writing correctly at school. They fear that once students get used to it, they will find\nit hard to switch back to using correct grammar and spelling. How did things begin this way?\nIt all began with e-mail, online chat rooms, and games. Then step by step young people made sentences, phrases and\nwords shorter. As text-messaging continued to become popular, people invented more and more words. Today, it is like a real\nlanguage with its own grammar and vocabulary. The growth of text-messaging has raised an important question: As students\nbecome fluent in textmessaging, do their writing skills suffer?\nPeople have different ideas about the effects of text-messaging on students’ writing skills. Some say that students are\nlosing the ability to write long, correct sentences. Others say that text-messaging is having a good effect on the language\nstudents use in then schoolwork. It shows that they are creative and good at expressing themselves. And if students can keep\nthe two systems separate - one for textmessaging and one for school - this will help students appreciate reading and writing\nmore.\nSome people suggest that one way to reduce the bad effects of text-messaging is to find ways to use technology as a\npositive learning tool. For example, students can be allowed to type their assignments in a cell phone message and send them\nto their teachers, but they must type correctly. In this way, students are using the technology that they are familiar with to\ncommunicate in a form of language suitable for schoolwork. It shows students that text-messaging is fine for social\ncommunication, but correct grammar and spelling are necessary for communication in school.\n(Adapted from Strategic Reading by Richards and Eckstut-Didier)",
+      "question": "Which of the folio wing is NOT true according to the passage?",
+      "options": {
+        "A": "People have different opinions about the effects of text-messaging on students writing.",
+        "B": "Correct grammar and spefiing are important for communication in school.",
+        "C": "Text-messaging has probably become the most common form of communication for young people.",
+        "D": "Text-messaging is like a real language with its own grammar and vocabulary."
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nm nhạc có thể giúp bạn đạt được điểm cao. High marks và high scores có nghĩa tương tự nhau.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 42,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 36 to 42.",
+      "passage": "Today, text-messaging has probably become young people’s most common form of communication. Someleachers think\nthat because of this, young people are not writing correctly at school. They fear that once students get used to it, they will find\nit hard to switch back to using correct grammar and spelling. How did things begin this way?\nIt all began with e-mail, online chat rooms, and games. Then step by step young people made sentences, phrases and\nwords shorter. As text-messaging continued to become popular, people invented more and more words. Today, it is like a real\nlanguage with its own grammar and vocabulary. The growth of text-messaging has raised an important question: As students\nbecome fluent in textmessaging, do their writing skills suffer?\nPeople have different ideas about the effects of text-messaging on students’ writing skills. Some say that students are\nlosing the ability to write long, correct sentences. Others say that text-messaging is having a good effect on the language\nstudents use in then schoolwork. It shows that they are creative and good at expressing themselves. And if students can keep\nthe two systems separate - one for textmessaging and one for school - this will help students appreciate reading and writing\nmore.\nSome people suggest that one way to reduce the bad effects of text-messaging is to find ways to use technology as a\npositive learning tool. For example, students can be allowed to type their assignments in a cell phone message and send them\nto their teachers, but they must type correctly. In this way, students are using the technology that they are familiar with to\ncommunicate in a form of language suitable for schoolwork. It shows students that text-messaging is fine for social\ncommunication, but correct grammar and spelling are necessary for communication in school.\n(Adapted from Strategic Reading by Richards and Eckstut-Didier)",
+      "question": "Which of the following can be inferred from the passage.",
+      "options": {
+        "A": "Text-messaging has been accepted as an official language.",
+        "B": "Text-messaging can help students write more correctly.",
+        "C": "Students should know how to use standard language in all circumstances.",
+        "D": "Students should know how to use text-messaging properly for their purposes."
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nTừ “composing” là soạn nhạc, đồng nghĩa với từ “write” viết nhạc.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 43,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.",
+      "passage": "",
+      "question": "Mike doesn’t feel well today. He can’t go out with his friends.",
+      "options": {
+        "A": "If Mike had felt well today, he couldn’t have gone out with his friends.",
+        "B": "Mike wishes he felt well today so that he could go out with his friends.",
+        "C": "If only Mike had felt well today, he couldn’t have gone out with his friends.",
+        "D": "Provided that Mike feels well today, he can’t go out with his friends."
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nLợi ích kết bạn thông qua âm nhạc không được nhắc đến trong bài.",
+      "patternId": "sentence_combine",
+      "patternName": "Kết hợp câu (Đảo ngữ / Điều kiện - Ước)",
+      "patternGroup": "Lỗi sai & Viết lại câu"
+    },
+    {
+      "questionNumber": 44,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.",
+      "passage": "",
+      "question": "Students are forbidden to bring their phones into the exam room.",
+      "options": {
+        "A": "Under no circumstances are students prohibited from bringing their phones into the exam room.",
+        "B": "On no account are students permitted to bring their phones into the exam room.",
+        "C": "At no time were students permitted to bring their phones into the exam room.",
+        "D": "In no way are students prohibited from bringing their phones into the exam room."
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nDựa vào nội dung xuyên suốt của bài, đáp án là Desire for success (khát vọng để thành công”.",
+      "patternId": "sentence_combine",
+      "patternName": "Kết hợp câu (Đảo ngữ / Điều kiện - Ước)",
+      "patternGroup": "Lỗi sai & Viết lại câu"
+    },
+    {
+      "questionNumber": 45,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.",
+      "passage": "",
+      "question": "“I have a lot of homework to do,” Ha said.",
+      "options": {
+        "A": "Ha said that I had a lot of homework to do.",
+        "B": "Ha said that I have a lot of homework to do.",
+        "C": "Ha said that she has had a lot of homework to do.",
+        "D": "Ha said that she had a lot of homework to do."
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nTính từ “outstanding” (nổi bật) đồng nghĩa với “excellent” (xuất sắc).",
+      "patternId": "sentence_closest",
+      "patternName": "Câu đồng nghĩa (So sánh / Gián tiếp / Modal)",
+      "patternGroup": "Lỗi sai & Viết lại câu"
+    },
+    {
+      "questionNumber": 46,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.",
+      "passage": "",
+      "question": "She last phoned her close friend two months ago.",
+      "options": {
+        "A": "She has two months to phone her close friend.",
+        "B": "She didn’t phone her close friend two months ago.",
+        "C": "She has phoned her close friend for two months.",
+        "D": "She hasn’t phoned her close friend for two months."
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nTheo đoạn văn thứ nhất, khi nói về sự tham vọng thì không ai là giống ai cả.\nCâu 47-50",
+      "patternId": "sentence_closest",
+      "patternName": "Câu đồng nghĩa (So sánh / Gián tiếp / Modal)",
+      "patternGroup": "Lỗi sai & Viết lại câu"
+    },
+    {
+      "questionNumber": 47,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.",
+      "passage": "",
+      "question": "It is not neccessary for you to wear formal clothes to the party this evening.",
+      "options": {
+        "A": "You can’t wear formal clothes to the party this evening.",
+        "B": "You needn’t wear formal clothes to the party this evening.",
+        "C": "You must wear formal clothes to the party this evening.",
+        "D": "You would wear formal clothes to the party this evening."
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nPhân tích cả câu “they know how to set goals and keep trying until they achieve them” - đại từ sở hữu them thuộc về “goals” - chọn B.",
+      "patternId": "sentence_closest",
+      "patternName": "Câu đồng nghĩa (So sánh / Gián tiếp / Modal)",
+      "patternGroup": "Lỗi sai & Viết lại câu"
+    },
+    {
+      "questionNumber": 48,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the underlined part that needs correction in each of thefollowing questions.",
+      "passage": "",
+      "question": "The boy has a lot of toy cars, but he never plays with it.",
+      "options": {
+        "A": "has",
+        "B": "but",
+        "C": "never",
+        "D": "it"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nDanh từ “illnesses” đồng nghĩa với “health problem” - vấn đề về sức khỏe.",
+      "patternId": "error_id",
+      "patternName": "Tìm lỗi sai (Thì / Đại từ / Từ dễ nhầm)",
+      "patternGroup": "Lỗi sai & Viết lại câu",
+      "questionHtml": "The boy <u>has</u> <b>(A)</b> a lot of toy cars, <u>but</u> <b>(B)</b> he <u>never</u> <b>(C)</b> plays with <u>it</u> <b>(D)</b>."
+    },
+    {
+      "questionNumber": 49,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the underlined part that needs correction in each of thefollowing questions.",
+      "passage": "",
+      "question": "The spokesman had an uphill struggle to find an explanation that was readily intelligent to the layman.",
+      "options": {
+        "A": "spokesman",
+        "B": "uphill",
+        "C": "intelligent",
+        "D": "layman"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nĐáp án A - tiền không quan trọng trong định nghĩa thành công của một người - câu này không được đề cập trong bài.",
+      "patternId": "error_id",
+      "patternName": "Tìm lỗi sai (Thì / Đại từ / Từ dễ nhầm)",
+      "patternGroup": "Lỗi sai & Viết lại câu",
+      "questionHtml": "The <u>spokesman</u> <b>(A)</b> had an <u>uphill</u> <b>(B)</b> struggle to find an explanation that was readily <u>intelligent</u> <b>(C)</b> to the <u>layman</u> <b>(D)</b>."
+    },
+    {
+      "questionNumber": 50,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the underlined part that needs correction in each of thefollowing questions.",
+      "passage": "",
+      "question": "She borrows a lot of English books from the school library last week.",
+      "options": {
+        "A": "borrows",
+        "B": "of",
+        "C": "from",
+        "D": "library"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nNgụ ý có thể được dịch ra từ bài viết là sự thành công chính là sự kết hợp của việc đặt mục tiêu đúng và sự khát vọng.\nTổng kết\nHy vọng qua bài viết “\nGiải đề tiếng Anh THPT Quốc gia 2021 chi tiết\n” trên người học đã có thêm nhiều kiến thức hữu ích để vượt qua kì thi này.",
+      "patternId": "error_id",
+      "patternName": "Tìm lỗi sai (Thì / Đại từ / Từ dễ nhầm)",
+      "patternGroup": "Lỗi sai & Viết lại câu",
+      "questionHtml": "She <u>borrows</u> <b>(A)</b> a lot <u>of</u> <b>(B)</b> English books <u>from</u> <b>(C)</b> the school <u>library</u> <b>(D)</b> last week."
+    }
+  ]
+}

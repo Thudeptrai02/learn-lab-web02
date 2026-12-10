@@ -4,347 +4,482 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout 
-  title="Studio Soạn Đề & Bơm Đề Khảo Thí | Learn Lab"
-  description="Hệ thống thiết kế, nhập câu hỏi, tải audio và xuất bản đề thi tiếng Anh chuyên nghiệp dành cho giáo viên và trung tâm đào tạo: ETS TOEIC & Cambridge A2.">
+  title="Studio Quản Trị Đề Thi | Learn Lab"
+  description="Hệ thống quản trị đề thi, lưu trữ an toàn, tải audio bản xứ và xuất bản bài thi tiếng Anh.">
 
-  <section class="py-8 md:py-12 max-w-7xl mx-auto px-6">
+  <section class="py-6 md:py-10 max-w-7xl mx-auto px-6">
     
     <!-- Top Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-200">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-200">
       <div>
         <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-1">
           <a href="/" class="hover:text-slate-900 transition-colors">Trang chủ</a>
           <span>/</span>
-          <span class="text-blue-600 font-bold">Studio Soạn Đề (CMS)</span>
+          <span class="text-teal-600 font-bold">Quản Trị Đề Thi (CMS)</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Studio Thiết Kế &amp; Bơm Đề Thi Khảo Thí
+          Hệ Thống Quản Trị &amp; Soạn Đề Khảo Thí
         </h1>
         <p class="text-xs sm:text-sm text-slate-500 mt-1">
-          Tạo đề thi mới, tải file audio và hình ảnh trực tiếp từ máy, soạn đáp án và xuất bản bài thi vào hệ thống trong nháy mắt.
+          Lưu trữ an toàn trên máy chủ, tải file audio, quản lý kho đề thi và xuất bản vào phòng luyện đề.
         </p>
       </div>
 
-      <!-- Action Buttons -->
-      <div class="flex items-center gap-3">
-        <button id="open-bulk-modal-btn" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all border border-slate-200 shadow-sm flex items-center gap-2 cursor-pointer">
-          <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-          <span>Bơm đề nhanh (JSON)</span>
+      <!-- Main Navigation Tabs between Manager and Authoring Studio -->
+      <div class="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200 shadow-sm" id="main-view-tabs">
+        <button class="view-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-slate-900 shadow-sm flex items-center gap-2 cursor-pointer" data-view="vault">
+          <svg class="w-4 h-4 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          <span>Kho Đề Thi Đã Lưu</span>
+          <span class="text-[10px] px-1.5 py-0.2 rounded-full bg-teal-100 text-teal-700 font-mono" id="vault-badge-count">0</span>
         </button>
 
-        <button id="save-publish-btn" class="btn-editorial-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-md flex items-center gap-2 cursor-pointer">
-          <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-          <span>Lưu &amp; Xuất bản đề thi</span>
+        <button class="view-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-2 cursor-pointer" data-view="editor">
+          <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          <span id="editor-tab-label">Soạn &amp; Bơm Đề Mới</span>
         </button>
       </div>
     </div>
 
-    <!-- 1. EXAM METADATA PANEL -->
-    <div class="editorial-card p-6 md:p-8 bg-white border border-slate-200 shadow-sm mb-8">
-      <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
-        <div class="flex items-center gap-3">
-          <span class="w-3 h-3 rounded-full bg-blue-600"></span>
-          <h2 class="text-base font-extrabold text-slate-900 tracking-tight">1. Thiết lập thông tin chung bộ đề</h2>
-        </div>
-        <span class="text-xs font-mono text-slate-400">ID: <span id="display-exam-id">auto-generated</span></span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-        
-        <!-- Exam Title (6 cols) -->
-        <div class="md:col-span-6">
-          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Tên bộ đề thi</label>
-          <input 
-            type="text" 
-            id="exam-title-input" 
-            placeholder="Ví dụ: ETS TOEIC 2026 Test 02 · Full Listening Practice" 
-            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 bg-slate-50/50"
-            value="ETS TOEIC 2026 · Đề Luyện Thi Nghe Số 02"
-          />
-        </div>
-
-        <!-- Certification Type (3 cols) -->
-        <div class="md:col-span-3">
-          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Chứng chỉ</label>
-          <select id="exam-type-select" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white">
-            <option value="toeic">ETS TOEIC (Quốc tế)</option>
-            <option value="cambridge-a2">Cambridge English A2 (KET)</option>
-          </select>
-        </div>
-
-        <!-- Skill (3 cols) -->
-        <div class="md:col-span-3">
-          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Kỹ năng chính</label>
-          <select id="exam-skill-select" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white">
-            <option value="listening">Nghe hiểu (Listening)</option>
-            <option value="reading">Đọc hiểu (Reading)</option>
-          </select>
-        </div>
-
-      </div>
-
-      <!-- Part selection pills -->
-      <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
-        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Phần thi / Part:</span>
-        <div class="flex flex-wrap gap-2" id="part-pills-container">
-          <!-- Populated by JS based on exam type -->
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. WORKSPACE: QUESTION BUILDER -->
-    <div class="grid lg:grid-cols-12 gap-8 items-start">
+    <!-- ==================== VIEW 1: EXAM MANAGEMENT & STORAGE VAULT ==================== -->
+    <div id="view-vault" class="space-y-6">
       
-      <!-- Left: Question List & Navigator (4 cols) -->
-      <div class="lg:col-span-4 space-y-4">
-        
-        <div class="editorial-card p-5 bg-white border border-slate-200 shadow-sm">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-900 tracking-tight">Danh sách câu hỏi</h3>
-              <p class="text-[11px] text-slate-500 mt-0.5"><span id="q-total-count">1</span> câu đã soạn</p>
+      <!-- Storage Diagnostics & Path Info Card -->
+      <div class="editorial-card p-6 md:p-7 bg-white border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-900">
+              Kiến Trúc &amp; Vị Trí Lưu Trữ Dữ Liệu Thực Tế
+            </h2>
+          </div>
+          <span class="text-xs text-slate-400 font-mono">Hệ thống lưu trữ nội bộ (Local Storage Active)</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <!-- Text Storage -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center gap-2 font-bold text-slate-900 mb-1">
+              <span>📄 Lưu trữ Dữ liệu Câu hỏi &amp; Lời giải:</span>
             </div>
-            
-            <button id="add-question-btn" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
-              <span>+ Thêm câu</span>
-            </button>
+            <p class="text-slate-500 font-mono text-[11px] truncate" title="C:/Users/egree/Learn-lab-web/src/data/exams/custom/">
+              src/data/exams/custom/*.json
+            </p>
+            <span class="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded mt-2 inline-block font-semibold">Tồn tại vĩnh viễn trên máy</span>
           </div>
 
-          <!-- Question Cards Container -->
-          <div class="space-y-2 max-h-[560px] overflow-y-auto pr-1" id="questions-nav-list">
-            <!-- Dynamically populated -->
+          <!-- Audio Storage -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center gap-2 font-bold text-slate-900 mb-1">
+              <span>🎧 Lưu trữ Tệp Âm thanh (Audio):</span>
+            </div>
+            <p class="text-slate-500 font-mono text-[11px] truncate" title="C:/Users/egree/Learn-lab-web/public/uploads/audio/">
+              public/uploads/audio/*.mp3
+            </p>
+            <span class="text-[10px] text-teal-700 bg-teal-50 px-2 py-0.5 rounded mt-2 inline-block font-semibold">URL phát: /uploads/audio/...</span>
+          </div>
+
+          <!-- Image Storage -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center gap-2 font-bold text-slate-900 mb-1">
+              <span>🖼️ Lưu trữ Hình ảnh minh họa:</span>
+            </div>
+            <p class="text-slate-500 font-mono text-[11px] truncate" title="C:/Users/egree/Learn-lab-web/public/uploads/images/">
+              public/uploads/images/*.jpg
+            </p>
+            <span class="text-[10px] text-amber-700 bg-amber-50 px-2 py-0.5 rounded mt-2 inline-block font-semibold">URL phát: /uploads/images/...</span>
           </div>
         </div>
 
-        <!-- Quick Help -->
-        <div class="editorial-card p-5 bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-2">
-          <div class="font-bold text-slate-900 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span>Hướng dẫn soạn đề:</span>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-3">
+          <p>💡 <em>Mọi đề thi và file audio bạn tải lên đều được lưu trực tiếp vào ổ cứng của dự án, có thể mở bằng code hoặc sao lưu bất kỳ lúc nào.</em></p>
+          <div class="flex items-center gap-2">
+            <!-- Import from JSON file button -->
+            <label class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold hover:bg-slate-50 transition-colors cursor-pointer flex items-center gap-1.5 shadow-sm">
+              <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              <span>Tải file đề .json từ máy tính lên</span>
+              <input type="file" id="upload-json-file-input" accept=".json" class="hidden" />
+            </label>
           </div>
-          <p>• Bạn có thể tải trực tiếp file audio (.mp3, .wav) cho từng câu nghe.</p>
-          <p>• Chọn nút tròn bên cạnh đáp án để đánh dấu đáp án chính xác.</p>
-          <p>• Bấm <strong>"Bơm đề nhanh"</strong> nếu đã có sẵn dữ liệu JSON hoặc danh sách câu hỏi.</p>
+        </div>
+      </div>
+
+      <!-- List of Created Exams -->
+      <div class="editorial-card p-6 md:p-8 bg-white border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 tracking-tight">Danh Sách Bộ Đề Đang Quản Trị</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Chọn một bộ đề để chỉnh sửa, tải về máy tính (export) hoặc vào thi thử ngay.</p>
+          </div>
+
+          <button id="create-new-exam-btn" class="btn-editorial-primary px-4 py-2 text-xs font-bold rounded-xl shadow cursor-pointer flex items-center gap-2">
+            <span>+ Tạo bộ đề thi mới</span>
+          </button>
+        </div>
+
+        <!-- Table of Exams -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse" id="exams-table">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <th class="py-3 px-4">Tên Bộ Đề Thi</th>
+                <th class="py-3 px-4">Chứng Chỉ</th>
+                <th class="py-3 px-4">Kỹ Năng / Part</th>
+                <th class="py-3 px-4 text-center">Số Câu</th>
+                <th class="py-3 px-4">Ngày Cập Nhật</th>
+                <th class="py-3 px-4 text-right">Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody id="exams-table-body" class="divide-y divide-slate-100 text-xs">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div id="exams-empty-state" class="hidden py-16 text-center text-slate-400">
+          <svg class="w-12 h-12 mx-auto text-slate-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <p class="font-bold text-slate-700 text-sm">Chưa có bộ đề nào được tạo</p>
+          <p class="text-xs text-slate-400 mt-1">Bấm nút "Tạo bộ đề thi mới" bên trên để bắt đầu soạn đề.</p>
         </div>
 
       </div>
 
-      <!-- Right: Question Details Editor (8 cols) -->
-      <div class="lg:col-span-8">
-        
-        <div class="editorial-card p-6 md:p-8 bg-white border border-slate-200 shadow-sm" id="editor-card">
+    </div>
+
+    <!-- ==================== VIEW 2: EXAM AUTHORING STUDIO (EDITOR) ==================== -->
+    <div id="view-editor" class="hidden space-y-6">
+      
+      <!-- Top Action Bar for Editor -->
+      <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-3">
+          <button id="back-to-vault-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+            <span>&larr;</span>
+            <span>Về kho đề</span>
+          </button>
+          <span class="text-xs font-bold text-slate-800" id="editor-status-indicator">Đang tạo đề mới</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="open-bulk-modal-btn" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all border border-slate-200 shadow-sm flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span>Bơm đề nhanh (JSON)</span>
+          </button>
+
+          <button id="save-publish-btn" class="btn-editorial-primary px-5 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-md flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span>Lưu &amp; Xuất bản đề thi</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. EXAM METADATA PANEL -->
+      <div class="editorial-card p-6 md:p-8 bg-white border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-teal-600"></span>
+            <h2 class="text-base font-extrabold text-slate-900 tracking-tight">1. Thiết lập thông tin chung bộ đề</h2>
+          </div>
+          <span class="text-xs font-mono text-slate-400">ID: <span id="display-exam-id">auto-generated</span></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
           
-          <!-- Header of Active Question -->
-          <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-100">
-            <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-xs flex items-center justify-center font-mono" id="active-q-badge">Q1</span>
+          <!-- Exam Title (6 cols) -->
+          <div class="md:col-span-6">
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Tên bộ đề thi</label>
+            <input 
+              type="text" 
+              id="exam-title-input" 
+              placeholder="Ví dụ: ETS TOEIC 2026 Test 02 · Full Listening Practice" 
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 bg-slate-50/50"
+              value="ETS TOEIC 2026 · Đề Luyện Thi Nghe Số 02"
+            />
+          </div>
+
+          <!-- Certification Type (3 cols) -->
+          <div class="md:col-span-3">
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Chứng chỉ</label>
+            <select id="exam-type-select" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 bg-white">
+              <option value="toeic">ETS TOEIC (Quốc tế)</option>
+              <option value="cambridge-a2">Cambridge English A2 (KET)</option>
+            </select>
+          </div>
+
+          <!-- Skill (3 cols) -->
+          <div class="md:col-span-3">
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Kỹ năng chính</label>
+            <select id="exam-skill-select" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 bg-white">
+              <option value="listening">Nghe hiểu (Listening)</option>
+              <option value="reading">Đọc hiểu (Reading)</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Part selection pills -->
+        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Phần thi / Part:</span>
+          <div class="flex flex-wrap gap-2" id="part-pills-container">
+            <!-- Populated by JS based on exam type -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. WORKSPACE: QUESTION BUILDER -->
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left: Question List & Navigator (4 cols) -->
+        <div class="lg:col-span-4 space-y-4">
+          
+          <div class="editorial-card p-5 bg-white border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="text-base font-extrabold text-slate-900" id="active-q-title">Chi tiết câu hỏi số 1</h3>
-                <span class="text-xs text-slate-400" id="active-q-part-label">Phần thi Listening</span>
+                <h3 class="text-sm font-extrabold text-slate-900 tracking-tight">Danh sách câu hỏi</h3>
+                <p class="text-[11px] text-slate-500 mt-0.5"><span id="q-total-count">1</span> câu đã soạn</p>
               </div>
+              
+              <button id="add-question-btn" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+                <span>+ Thêm câu</span>
+              </button>
             </div>
 
-            <div class="flex items-center gap-2">
-              <button id="duplicate-q-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer">
-                Nhân bản
-              </button>
-              <button id="delete-q-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-rose-200 transition-colors cursor-pointer">
-                Xóa câu
-              </button>
+            <!-- Question Cards Container -->
+            <div class="space-y-2 max-h-[560px] overflow-y-auto pr-1" id="questions-nav-list">
+              <!-- Dynamically populated -->
             </div>
           </div>
 
-          <!-- Form Fields -->
-          <div class="space-y-6">
+          <!-- Quick Help -->
+          <div class="editorial-card p-5 bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-2">
+            <div class="font-bold text-slate-900 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Hướng dẫn soạn đề:</span>
+            </div>
+            <p>• Bạn có thể tải trực tiếp file audio (.mp3, .wav) cho từng câu nghe.</p>
+            <p>• Chọn nút tròn bên cạnh đáp án để đánh dấu đáp án chính xác.</p>
+            <p>• Bấm <strong>"Bơm đề nhanh"</strong> nếu đã có sẵn dữ liệu JSON hoặc danh sách câu hỏi.</p>
+          </div>
+
+        </div>
+
+        <!-- Right: Question Details Editor (8 cols) -->
+        <div class="lg:col-span-8">
+          
+          <div class="editorial-card p-6 md:p-8 bg-white border border-slate-200 shadow-sm" id="editor-card">
             
-            <!-- Guideline / Hướng dẫn đề -->
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Hướng dẫn làm bài (Guideline / Task Instruction)
-              </label>
-              <input 
-                type="text" 
-                id="q-guideline-input" 
-                placeholder="Ví dụ: Look at the picture and choose the statement that best describes what you see."
-                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white"
-              />
-            </div>
-
-            <!-- Question Prompt / Câu hỏi -->
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Nội dung câu hỏi (Question Prompt)
-              </label>
-              <textarea 
-                rows="2" 
-                id="q-prompt-input" 
-                placeholder="Ví dụ: The town council must be given advance notice of ------- to official historic structures."
-                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white leading-relaxed"
-              ></textarea>
-            </div>
-
-            <!-- AUDIO UPLOADER BLOCK -->
-            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
-                  <span>🎧 Tải File Âm Thanh (Audio File)</span>
-                  <span class="text-[10px] text-slate-400 font-normal">(.mp3, .wav, .m4a)</span>
-                </span>
-                <span id="audio-upload-status" class="text-xs font-semibold text-emerald-600 hidden">Đã tải lên ✓</span>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-                <!-- File Picker (8 cols) -->
-                <div class="md:col-span-7">
-                  <label class="flex items-center gap-3 px-4 py-2.5 rounded-xl border border-dashed border-slate-300 hover:border-blue-500 bg-white cursor-pointer transition-colors group">
-                    <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-600 transition-colors shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
-                    <span class="text-xs font-semibold text-slate-600 group-hover:text-slate-900 truncate" id="audio-filename-display">
-                      Chọn file audio từ máy tính...
-                    </span>
-                    <input type="file" id="audio-file-input" accept="audio/*" class="hidden" />
-                  </label>
-                </div>
-
-                <!-- URL Alternative (5 cols) -->
-                <div class="md:col-span-5">
-                  <input 
-                    type="url" 
-                    id="audio-url-input" 
-                    placeholder="Hoặc dán Link URL audio..." 
-                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white"
-                  />
+            <!-- Header of Active Question -->
+            <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-100">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-xs flex items-center justify-center font-mono" id="active-q-badge">Q1</span>
+                <div>
+                  <h3 class="text-base font-extrabold text-slate-900" id="active-q-title">Chi tiết câu hỏi số 1</h3>
+                  <span class="text-xs text-slate-400" id="active-q-part-label">Phần thi Listening</span>
                 </div>
               </div>
 
-              <!-- Mini Audio Player Preview -->
-              <div id="audio-preview-box" class="mt-3.5 hidden pt-3 border-t border-slate-200/80 flex items-center gap-3">
-                <audio id="audio-preview-player" controls class="h-9 w-full rounded-lg"></audio>
+              <div class="flex items-center gap-2">
+                <button id="duplicate-q-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer">
+                  Nhân bản
+                </button>
+                <button id="delete-q-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-rose-200 transition-colors cursor-pointer">
+                  Xóa câu
+                </button>
               </div>
             </div>
 
-            <!-- IMAGE UPLOADER BLOCK -->
-            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
-                  <span>🖼️ Hình Ảnh Minh Họa (Part 1 hoặc KET)</span>
-                  <span class="text-[10px] text-slate-400 font-normal">(.png, .jpg, .webp)</span>
-                </span>
-                <span id="image-upload-status" class="text-xs font-semibold text-emerald-600 hidden">Đã có ảnh ✓</span>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-                <div class="md:col-span-7">
-                  <label class="flex items-center gap-3 px-4 py-2.5 rounded-xl border border-dashed border-slate-300 hover:border-blue-500 bg-white cursor-pointer transition-colors group">
-                    <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-600 transition-colors shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    <span class="text-xs font-semibold text-slate-600 group-hover:text-slate-900 truncate" id="image-filename-display">
-                      Chọn file ảnh từ máy tính...
-                    </span>
-                    <input type="file" id="image-file-input" accept="image/*" class="hidden" />
-                  </label>
-                </div>
-                <div class="md:col-span-5">
-                  <input 
-                    type="url" 
-                    id="image-url-input" 
-                    placeholder="Hoặc dán Link URL ảnh..." 
-                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white"
-                  />
-                </div>
-              </div>
-
-              <!-- Mini Image Preview -->
-              <div id="image-preview-box" class="mt-3.5 hidden pt-3 border-t border-slate-200/80">
-                <img id="image-preview-element" src="" alt="Preview" class="h-32 object-contain rounded-lg border border-slate-200 bg-white mx-auto" />
-              </div>
-            </div>
-
-            <!-- Passage / Script (Reading text or Listening dialogue) -->
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Văn bản bài đọc / Kịch bản hội thoại nghe (Passage / Script)
-              </label>
-              <textarea 
-                rows="3" 
-                id="q-passage-input" 
-                placeholder="Nhập kịch bản hội thoại nghe hoặc đoạn văn đọc hiểu tại đây..."
-                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white font-mono leading-relaxed"
-              ></textarea>
-            </div>
-
-            <!-- 4 OPTIONS BUILDER (A, B, C, D) -->
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                  Bộ Lựa Chọn Đáp Án &amp; Đánh Dấu Đáp Án Đúng
+            <!-- Form Fields -->
+            <div class="space-y-6">
+              
+              <!-- Guideline / Hướng dẫn đề -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  Hướng dẫn làm bài (Guideline / Task Instruction)
                 </label>
-                <span class="text-[11px] text-slate-500 italic">Nhấn vào nút tròn xanh để chọn đáp án chính xác</span>
+                <input 
+                  type="text" 
+                  id="q-guideline-input" 
+                  placeholder="Ví dụ: Look at the picture and choose the statement that best describes what you see."
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 bg-white"
+                />
               </div>
 
-              <div class="space-y-3" id="options-inputs-container">
-                <!-- Option A -->
-                <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 option-row" data-opt="A">
-                  <button type="button" class="correct-toggle-btn w-7 h-7 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold text-white transition-all cursor-pointer hover:border-emerald-500" data-opt="A">
-                  </button>
-                  <span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center shrink-0">A</span>
-                  <input type="text" class="opt-text-input flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Nội dung đáp án A..." />
-                  <input type="text" class="opt-vi-input w-48 hidden sm:block px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600 bg-white" placeholder="Dịch nghĩa tiếng Việt (tùy chọn)" />
+              <!-- Question Prompt / Câu hỏi -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  Nội dung câu hỏi (Question Prompt)
+                </label>
+                <textarea 
+                  rows="2" 
+                  id="q-prompt-input" 
+                  placeholder="Ví dụ: The town council must be given advance notice of ------- to official historic structures."
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 bg-white leading-relaxed"
+                ></textarea>
+              </div>
+
+              <!-- AUDIO UPLOADER BLOCK -->
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                    <span>🎧 Tải File Âm Thanh (Audio File)</span>
+                    <span class="text-[10px] text-slate-400 font-normal">(.mp3, .wav, .m4a)</span>
+                  </span>
+                  <span id="audio-upload-status" class="text-xs font-semibold text-emerald-600 hidden">Đã tải lên ✓</span>
                 </div>
 
-                <!-- Option B -->
-                <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 option-row" data-opt="B">
-                  <button type="button" class="correct-toggle-btn w-7 h-7 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold text-white transition-all cursor-pointer hover:border-emerald-500" data-opt="B">
-                  </button>
-                  <span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center shrink-0">B</span>
-                  <input type="text" class="opt-text-input flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Nội dung đáp án B..." />
-                  <input type="text" class="opt-vi-input w-48 hidden sm:block px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600 bg-white" placeholder="Dịch nghĩa tiếng Việt (tùy chọn)" />
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                  <!-- File Picker (8 cols) -->
+                  <div class="md:col-span-7">
+                    <label class="flex items-center gap-3 px-4 py-2.5 rounded-xl border border-dashed border-slate-300 hover:border-teal-500 bg-white cursor-pointer transition-colors group">
+                      <svg class="w-5 h-5 text-slate-400 group-hover:text-teal-600 transition-colors shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                      <span class="text-xs font-semibold text-slate-600 group-hover:text-slate-900 truncate" id="audio-filename-display">
+                        Chọn file audio từ máy tính...
+                      </span>
+                      <input type="file" id="audio-file-input" accept="audio/*" class="hidden" />
+                    </label>
+                  </div>
+
+                  <!-- URL Alternative (5 cols) -->
+                  <div class="md:col-span-5">
+                    <input 
+                      type="url" 
+                      id="audio-url-input" 
+                      placeholder="Hoặc dán Link URL audio..." 
+                      class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 bg-white"
+                    />
+                  </div>
                 </div>
 
-                <!-- Option C -->
-                <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 option-row" data-opt="C">
-                  <button type="button" class="correct-toggle-btn w-7 h-7 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold text-white transition-all cursor-pointer hover:border-emerald-500" data-opt="C">
-                  </button>
-                  <span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center shrink-0">C</span>
-                  <input type="text" class="opt-text-input flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Nội dung đáp án C..." />
-                  <input type="text" class="opt-vi-input w-48 hidden sm:block px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600 bg-white" placeholder="Dịch nghĩa tiếng Việt (tùy chọn)" />
+                <!-- Mini Audio Player Preview -->
+                <div id="audio-preview-box" class="mt-3.5 hidden pt-3 border-t border-slate-200/80 flex items-center gap-3">
+                  <audio id="audio-preview-player" controls class="h-9 w-full rounded-lg"></audio>
+                </div>
+              </div>
+
+              <!-- IMAGE UPLOADER BLOCK -->
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                    <span>🖼️ Hình Ảnh Minh Họa (Part 1 hoặc KET)</span>
+                    <span class="text-[10px] text-slate-400 font-normal">(.png, .jpg, .webp)</span>
+                  </span>
+                  <span id="image-upload-status" class="text-xs font-semibold text-emerald-600 hidden">Đã có ảnh ✓</span>
                 </div>
 
-                <!-- Option D -->
-                <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 option-row" data-opt="D">
-                  <button type="button" class="correct-toggle-btn w-7 h-7 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold text-white transition-all cursor-pointer hover:border-emerald-500" data-opt="D">
-                  </button>
-                  <span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center shrink-0">D</span>
-                  <input type="text" class="opt-text-input flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Nội dung đáp án D..." />
-                  <input type="text" class="opt-vi-input w-48 hidden sm:block px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600 bg-white" placeholder="Dịch nghĩa tiếng Việt (tùy chọn)" />
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                  <div class="md:col-span-7">
+                    <label class="flex items-center gap-3 px-4 py-2.5 rounded-xl border border-dashed border-slate-300 hover:border-teal-500 bg-white cursor-pointer transition-colors group">
+                      <svg class="w-5 h-5 text-slate-400 group-hover:text-teal-600 transition-colors shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                      <span class="text-xs font-semibold text-slate-600 group-hover:text-slate-900 truncate" id="image-filename-display">
+                        Chọn file ảnh từ máy tính...
+                      </span>
+                      <input type="file" id="image-file-input" accept="image/*" class="hidden" />
+                    </label>
+                  </div>
+                  <div class="md:col-span-5">
+                    <input 
+                      type="url" 
+                      id="image-url-input" 
+                      placeholder="Hoặc dán Link URL ảnh..." 
+                      class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 bg-white"
+                    />
+                  </div>
                 </div>
+
+                <!-- Mini Image Preview -->
+                <div id="image-preview-box" class="mt-3.5 hidden pt-3 border-t border-slate-200/80">
+                  <img id="image-preview-element" src="" alt="Preview" class="h-32 object-contain rounded-lg border border-slate-200 bg-white mx-auto" />
+                </div>
+              </div>
+
+              <!-- Passage / Script (Reading text or Listening dialogue) -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  Văn bản bài đọc / Kịch bản hội thoại nghe (Passage / Script)
+                </label>
+                <textarea 
+                  rows="3" 
+                  id="q-passage-input" 
+                  placeholder="Nhập kịch bản hội thoại nghe hoặc đoạn văn đọc hiểu tại đây..."
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 bg-white font-mono leading-relaxed"
+                ></textarea>
+              </div>
+
+              <!-- 4 OPTIONS BUILDER (A, B, C, D) -->
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                    Bộ Lựa Chọn Đáp Án &amp; Đánh Dấu Đáp Án Đúng
+                  </label>
+                  <span class="text-[11px] text-slate-500 italic">Nhấn vào nút tròn xanh để chọn đáp án chính xác</span>
+                </div>
+
+                <div class="space-y-3" id="options-inputs-container">
+                  <!-- Option A -->
+                  <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 option-row" data-opt="A">
+                    <button type="button" class="correct-toggle-btn w-7 h-7 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold text-white transition-all cursor-pointer hover:border-emerald-500" data-opt="A">
+                    </button>
+                    <span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center shrink-0">A</span>
+                    <input type="text" class="opt-text-input flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" placeholder="Nội dung đáp án A..." />
+                    <input type="text" class="opt-vi-input w-48 hidden sm:block px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600 bg-white" placeholder="Dịch nghĩa tiếng Việt (tùy chọn)" />
+                  </div>
+
+                  <!-- Option B -->
+                  <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 option-row" data-opt="B">
+                    <button type="button" class="correct-toggle-btn w-7 h-7 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold text-white transition-all cursor-pointer hover:border-emerald-500" data-opt="B">
+                    </button>
+                    <span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center shrink-0">B</span>
+                    <input type="text" class="opt-text-input flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" placeholder="Nội dung đáp án B..." />
+                    <input type="text" class="opt-vi-input w-48 hidden sm:block px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600 bg-white" placeholder="Dịch nghĩa tiếng Việt (tùy chọn)" />
+                  </div>
+
+                  <!-- Option C -->
+                  <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 option-row" data-opt="C">
+                    <button type="button" class="correct-toggle-btn w-7 h-7 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold text-white transition-all cursor-pointer hover:border-emerald-500" data-opt="C">
+                    </button>
+                    <span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center shrink-0">C</span>
+                    <input type="text" class="opt-text-input flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" placeholder="Nội dung đáp án C..." />
+                    <input type="text" class="opt-vi-input w-48 hidden sm:block px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600 bg-white" placeholder="Dịch nghĩa tiếng Việt (tùy chọn)" />
+                  </div>
+
+                  <!-- Option D -->
+                  <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 option-row" data-opt="D">
+                    <button type="button" class="correct-toggle-btn w-7 h-7 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold text-white transition-all cursor-pointer hover:border-emerald-500" data-opt="D">
+                    </button>
+                    <span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center shrink-0">D</span>
+                    <input type="text" class="opt-text-input flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" placeholder="Nội dung đáp án D..." />
+                    <input type="text" class="opt-vi-input w-48 hidden sm:block px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600 bg-white" placeholder="Dịch nghĩa tiếng Việt (tùy chọn)" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Explanation & Vocabulary -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  Giải thích đáp án &amp; Từ vựng trọng tâm (Explanation)
+                </label>
+                <textarea 
+                  rows="3" 
+                  id="q-explanation-input" 
+                  placeholder="Nhập phân tích ngữ pháp, tại sao đáp án này đúng, và liệt kê các từ vựng mới..."
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 bg-white leading-relaxed"
+                ></textarea>
+              </div>
+
+            </div>
+
+            <!-- Question Footer Navigation -->
+            <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-400" id="save-status-text">Đã tự động lưu nháp</span>
+              <div class="flex items-center gap-3">
+                <button id="prev-q-btn" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer">
+                  &larr; Câu trước
+                </button>
+                <button id="next-q-btn" class="px-5 py-2 rounded-lg text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition-colors cursor-pointer">
+                  Câu tiếp theo &rarr;
+                </button>
               </div>
             </div>
 
-            <!-- Explanation & Vocabulary -->
-            <div>
-              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                Giải thích đáp án &amp; Từ vựng trọng tâm (Explanation)
-              </label>
-              <textarea 
-                rows="3" 
-                id="q-explanation-input" 
-                placeholder="Nhập phân tích ngữ pháp, tại sao đáp án này đúng, và liệt kê các từ vựng mới..."
-                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white leading-relaxed"
-              ></textarea>
-            </div>
-
-          </div>
-
-          <!-- Question Footer Navigation -->
-          <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-xs font-mono text-slate-400" id="save-status-text">Đã tự động lưu nháp</span>
-            <div class="flex items-center gap-3">
-              <button id="prev-q-btn" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer">
-                &larr; Câu trước
-              </button>
-              <button id="next-q-btn" class="px-5 py-2 rounded-lg text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition-colors cursor-pointer">
-                Câu tiếp theo &rarr;
-              </button>
-            </div>
           </div>
 
         </div>
@@ -370,7 +505,7 @@ import Layout from '../layouts/Layout.astro';
       </div>
 
       <div class="flex gap-2 mb-3">
-        <button id="load-sample-toeic-btn" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold border border-blue-200 transition-colors cursor-pointer">
+        <button id="load-sample-toeic-btn" class="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold border border-teal-200 transition-colors cursor-pointer">
           Nạp mẫu TOEIC (5 câu)
         </button>
         <button id="load-sample-ket-btn" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold border border-amber-200 transition-colors cursor-pointer">
@@ -381,8 +516,8 @@ import Layout from '../layouts/Layout.astro';
       <textarea 
         id="bulk-json-input" 
         rows="12" 
-        placeholder='Dán JSON định dạng: [{"prompt": "...", "options": {"A": "...", "B": "..."}, "correctAnswer": "A", "audio": "...", "explanation": "..."}]'
-        class="w-full p-4 rounded-xl border border-slate-200 font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 bg-slate-50"
+        placeholder="Dán mảng JSON danh sách câu hỏi tại đây..."
+        class="w-full p-4 rounded-xl border border-slate-200 font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 bg-slate-50"
       ></textarea>
 
       <div class="mt-5 flex items-center justify-between">
@@ -413,9 +548,10 @@ import Layout from '../layouts/Layout.astro';
   let currentExamId = 'exam_' + Date.now();
   let selectedPart = '1';
   let activeQuestionIndex = 0;
+  let savedExamsList: any[] = [];
   
   // Array of questions in this exam
-  let questions = [
+  let questions: any[] = [
     {
       id: 1,
       guideline: "Look at the picture and choose the statement that best describes what you see.",
@@ -435,6 +571,15 @@ import Layout from '../layouts/Layout.astro';
   ];
 
   // DOM Elements
+  const viewVault = document.getElementById('view-vault');
+  const viewEditor = document.getElementById('view-editor');
+  const vaultTabs = document.querySelectorAll('.view-tab');
+  const vaultBadgeCount = document.getElementById('vault-badge-count');
+  const examsTableBody = document.getElementById('exams-table-body');
+  const examsEmptyState = document.getElementById('exams-empty-state');
+  const editorTabLabel = document.getElementById('editor-tab-label');
+  const editorStatusIndicator = document.getElementById('editor-status-indicator');
+
   const examTitleInput = document.getElementById('exam-title-input') as HTMLInputElement;
   const examTypeSelect = document.getElementById('exam-type-select') as HTMLSelectElement;
   const examSkillSelect = document.getElementById('exam-skill-select') as HTMLSelectElement;
@@ -467,7 +612,6 @@ import Layout from '../layouts/Layout.astro';
   const imageUploadStatus = document.getElementById('image-upload-status');
 
   // Option rows & correct radio buttons
-  const optionRows = document.querySelectorAll('.option-row');
   const correctToggleBtns = document.querySelectorAll('.correct-toggle-btn');
 
   displayExamId!.textContent = currentExamId;
@@ -492,6 +636,279 @@ import Layout from '../layouts/Layout.astro';
     ]
   };
 
+  // Switch between Vault and Editor
+  function switchView(viewName: string) {
+    vaultTabs.forEach(t => {
+      const active = t.getAttribute('data-view') === viewName;
+      if (active) {
+        t.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+        t.classList.remove('text-slate-600');
+      } else {
+        t.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        t.classList.add('text-slate-600');
+      }
+    });
+
+    if (viewName === 'vault') {
+      viewVault?.classList.remove('hidden');
+      viewEditor?.classList.add('hidden');
+      loadVaultExams();
+    } else {
+      viewVault?.classList.add('hidden');
+      viewEditor?.classList.remove('hidden');
+    }
+  }
+
+  vaultTabs.forEach(t => {
+    t.addEventListener('click', () => {
+      const view = t.getAttribute('data-view') || 'vault';
+      switchView(view);
+    });
+  });
+
+  document.getElementById('back-to-vault-btn')?.addEventListener('click', () => {
+    switchView('vault');
+  });
+
+  document.getElementById('create-new-exam-btn')?.addEventListener('click', () => {
+    startNewExam();
+  });
+
+  function startNewExam() {
+    currentExamId = 'exam_' + Date.now();
+    displayExamId!.textContent = currentExamId;
+    examTitleInput.value = 'Bộ Đề Thi Mới ' + new Date().toLocaleDateString('vi-VN');
+    editorTabLabel!.textContent = 'Soạn Đề Mới';
+    editorStatusIndicator!.textContent = 'Đang soạn đề mới';
+
+    questions = [
+      {
+        id: 1,
+        guideline: "Choose the correct answer for the question.",
+        prompt: "",
+        audio: "",
+        image: "",
+        passage: "",
+        options: {
+          A: { text: "", vi: "" },
+          B: { text: "", vi: "" },
+          C: { text: "", vi: "" },
+          D: { text: "", vi: "" }
+        },
+        correctAnswer: "A",
+        explanation: ""
+      }
+    ];
+
+    activeQuestionIndex = 0;
+    renderPartPills();
+    renderQuestionNav();
+    loadActiveQuestionToInputs();
+    switchView('editor');
+  }
+
+  // Load Saved Exams from Backend API
+  async function loadVaultExams() {
+    try {
+      const res = await fetch('/api/get-exams');
+      const data = await res.json();
+      if (data.success && data.exams) {
+        savedExamsList = data.exams;
+        vaultBadgeCount!.textContent = savedExamsList.length.toString();
+        renderVaultTable(savedExamsList);
+      }
+    } catch (e) {
+      console.error('Lỗi tải danh sách đề:', e);
+    }
+  }
+
+  function renderVaultTable(exams: any[]) {
+    examsTableBody!.innerHTML = '';
+
+    if (!exams.length) {
+      examsEmptyState?.classList.remove('hidden');
+      return;
+    }
+    examsEmptyState?.classList.add('hidden');
+
+    exams.forEach(ex => {
+      const row = document.createElement('tr');
+      row.className = "hover:bg-slate-50/80 transition-colors group";
+
+      const isToeic = ex.examType === 'toeic';
+      const certBadge = isToeic 
+        ? '<span class="px-2 py-0.5 rounded bg-teal-50 text-teal-700 font-bold border border-teal-200">TOEIC ETS</span>'
+        : '<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-bold border border-amber-200">Cambridge A2</span>';
+
+      const skillBadge = ex.skill === 'listening' ? '🎧 Nghe' : '📖 Đọc';
+      const dateFormatted = ex.updatedAt ? new Date(ex.updatedAt).toLocaleDateString('vi-VN') : 'Mới tạo';
+
+      row.innerHTML = `
+        <td class="py-3.5 px-4">
+          <div class="font-bold text-slate-900 group-hover:text-teal-600 transition-colors">${ex.title}</div>
+          <div class="text-[11px] text-slate-400 font-mono mt-0.5">ID: ${ex.id} · Part ${ex.part || '1'}</div>
+        </td>
+        <td class="py-3.5 px-4">${certBadge}</td>
+        <td class="py-3.5 px-4 text-slate-600 font-medium">${skillBadge} · Part ${ex.part || '1'}</td>
+        <td class="py-3.5 px-4 text-center font-bold font-mono text-slate-900">${ex.questionCount || 0}</td>
+        <td class="py-3.5 px-4 text-slate-500 text-[11px] font-mono">${dateFormatted}</td>
+        <td class="py-3.5 px-4 text-right">
+          <div class="flex items-center justify-end gap-1.5">
+            <!-- Edit -->
+            <button class="edit-exam-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors cursor-pointer" data-id="${ex.id}" title="Chỉnh sửa bộ đề">
+              ✏️ Sửa
+            </button>
+            <!-- Test practice -->
+            <a href="${isToeic ? '/toeic' : '/cambridge-a2'}" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 font-bold text-xs transition-colors" title="Làm bài thi thử">
+              👁️ Thi thử
+            </a>
+            <!-- Export JSON -->
+            <button class="export-exam-btn px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs transition-colors cursor-pointer" data-id="${ex.id}" title="Tải về file JSON lưu trữ">
+              📥 Tải file
+            </button>
+            <!-- Delete -->
+            <button class="delete-exam-btn px-2 py-1 rounded-lg hover:bg-rose-50 text-rose-600 font-bold text-xs transition-colors cursor-pointer" data-id="${ex.id}" title="Xóa đề này">
+              🗑️
+            </button>
+          </div>
+        </td>
+      `;
+
+      examsTableBody!.appendChild(row);
+    });
+
+    // Wire action buttons
+    document.querySelectorAll('.edit-exam-btn').forEach(b => {
+      b.addEventListener('click', async () => {
+        const id = b.getAttribute('data-id');
+        if (id) loadExamIntoEditor(id);
+      });
+    });
+
+    document.querySelectorAll('.export-exam-btn').forEach(b => {
+      b.addEventListener('click', async () => {
+        const id = b.getAttribute('data-id');
+        if (id) exportExamAsJson(id);
+      });
+    });
+
+    document.querySelectorAll('.delete-exam-btn').forEach(b => {
+      b.addEventListener('click', async () => {
+        const id = b.getAttribute('data-id');
+        if (id) deleteExamAction(id);
+      });
+    });
+  }
+
+  // Load Exam into Editor to modify
+  async function loadExamIntoEditor(id: string) {
+    try {
+      const res = await fetch(`/api/get-exams?id=${id}`);
+      const data = await res.json();
+      if (data.success && data.exam) {
+        const ex = data.exam;
+        currentExamId = ex.id;
+        displayExamId!.textContent = ex.id;
+        examTitleInput.value = ex.title || '';
+        examTypeSelect.value = ex.examType || 'toeic';
+        examSkillSelect.value = ex.skill || 'listening';
+        selectedPart = ex.part || '1';
+        questions = ex.questions || [];
+
+        editorTabLabel!.textContent = `Sửa: ${ex.title.slice(0, 18)}...`;
+        editorStatusIndicator!.textContent = `Đang chỉnh sửa: ${ex.title}`;
+
+        activeQuestionIndex = 0;
+        renderPartPills();
+        renderQuestionNav();
+        loadActiveQuestionToInputs();
+        switchView('editor');
+        showToast(`Đã mở đề "${ex.title}" vào trình soạn!`);
+      }
+    } catch (e: any) {
+      alert('Lỗi tải dữ liệu đề: ' + e.message);
+    }
+  }
+
+  // Export Exam as Downloadable JSON
+  async function exportExamAsJson(id: string) {
+    try {
+      const res = await fetch(`/api/get-exams?id=${id}`);
+      const data = await res.json();
+      if (data.success && data.exam) {
+        const jsonStr = JSON.stringify(data.exam, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${id}_backup.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Đã tải về tệp ${id}_backup.json!`);
+      }
+    } catch (e: any) {
+      alert('Lỗi xuất tệp: ' + e.message);
+    }
+  }
+
+  // Delete Exam Action
+  async function deleteExamAction(id: string) {
+    if (!confirm(`Bạn có chắc muốn xóa vĩnh viễn bộ đề ${id}?`)) return;
+
+    try {
+      const res = await fetch('/api/delete-exam', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast('Đã xóa bộ đề thành công!');
+        loadVaultExams();
+      } else {
+        alert('Lỗi xóa đề: ' + data.error);
+      }
+    } catch (e: any) {
+      alert('Lỗi kết nối: ' + e.message);
+    }
+  }
+
+  // Upload JSON File from PC
+  const uploadJsonFileInput = document.getElementById('upload-json-file-input') as HTMLInputElement;
+  uploadJsonFileInput?.addEventListener('change', async (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = async (evt) => {
+      try {
+        const parsed = JSON.parse(evt.target?.result as string);
+        if (!parsed.title || !parsed.questions) {
+          throw new Error('Tệp JSON không đúng cấu trúc đề thi LearnLab');
+        }
+
+        const res = await fetch('/api/save-exam', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(parsed)
+        });
+        const saveRes = await res.json();
+        if (saveRes.success) {
+          showToast('🎉 Đã nạp thành công bộ đề từ máy tính!');
+          loadVaultExams();
+        } else {
+          alert('Lỗi lưu đề: ' + saveRes.error);
+        }
+      } catch (err: any) {
+        alert('Tệp JSON không hợp lệ: ' + err.message);
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // Part Pills Rendering
   function renderPartPills() {
     const cert = examTypeSelect.value;
     const parts = PART_CONFIG[cert] || PART_CONFIG['toeic'];
@@ -532,7 +949,7 @@ import Layout from '../layouts/Layout.astro';
 
       card.innerHTML = `
         <div class="flex items-center gap-3 truncate">
-          <span class="w-6 h-6 rounded-md ${isActive ? 'bg-slate-800 text-blue-400' : 'bg-slate-100 text-slate-700'} font-bold text-xs flex items-center justify-center font-mono shrink-0">${idx + 1}</span>
+          <span class="w-6 h-6 rounded-md ${isActive ? 'bg-slate-800 text-teal-400' : 'bg-slate-100 text-slate-700'} font-bold text-xs flex items-center justify-center font-mono shrink-0">${idx + 1}</span>
           <div class="truncate">
             <div class="text-xs font-bold truncate">Câu ${idx + 1}</div>
             <div class="text-[11px] opacity-70 truncate">${promptPreview}</div>
@@ -691,7 +1108,6 @@ import Layout from '../layouts/Layout.astro';
     }
   });
 
-  // Direct Audio URL input
   audioUrlInput.addEventListener('input', () => {
     const url = audioUrlInput.value;
     if (url) {
@@ -820,7 +1236,6 @@ import Layout from '../layouts/Layout.astro';
       loadActiveQuestionToInputs();
       renderQuestionNav();
     } else {
-      // Auto add new question on next at the end
       document.getElementById('add-question-btn')?.click();
     }
   });
@@ -862,10 +1277,8 @@ import Layout from '../layouts/Layout.astro';
       if (data.success) {
         showToast('🎉 Đã lưu và xuất bản đề thi thành công!');
         setTimeout(() => {
-          if (confirm('Đề thi đã được xuất bản thành công! Bạn có muốn chuyển tới làm bài thi ngay không?')) {
-            window.location.href = payload.examType === 'toeic' ? '/toeic' : '/cambridge-a2';
-          }
-        }, 800);
+          switchView('vault');
+        }, 600);
       } else {
         alert('Lỗi lưu đề: ' + data.error);
       }
@@ -953,7 +1366,6 @@ import Layout from '../layouts/Layout.astro';
         throw new Error('Dữ liệu JSON phải là một mảng danh sách câu hỏi!');
       }
 
-      // Convert to format
       const importedQuestions = parsed.map((item, idx) => ({
         id: idx + 1,
         guideline: item.guideline || item.Passage || "Choose the best answer.",
@@ -999,4 +1411,5 @@ import Layout from '../layouts/Layout.astro';
   renderPartPills();
   renderQuestionNav();
   loadActiveQuestionToInputs();
+  loadVaultExams();
 </script>

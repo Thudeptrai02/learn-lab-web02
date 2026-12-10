@@ -1,0 +1,90 @@
+{
+  "hero": {
+    "line1Prefix": "Chinh phục",
+    "line1Rest": "chứng chỉ",
+    "line2Highlight": "Tiếng Anh Quốc tế",
+    "subtitle": "Đồng hành cùng bạn chinh phục các kỳ thi tiếng Anh chuẩn quốc tế và trong nước, mở rộng cánh cửa tương lai.",
+    "ctaText": "Chọn mục tiêu của bạn"
+  },
+  "announcement": {
+    "enabled": false,
+    "badge": "MỚI",
+    "text": "Đã mở kho đề chính thức THPT Quốc gia 2018–2026 kèm bảng đối chiếu cấu trúc qua các năm!",
+    "linkText": "Trải nghiệm ngay →",
+    "linkHref": "/thptqg"
+  },
+  "sectionTitle": "Bạn đang cần ôn luyện cho kỳ thi nào?",
+  "examCards": [
+    {
+      "id": "ielts",
+      "code": "IELTS",
+      "badge": "Sắp ra mắt",
+      "title": "Luyện thi IELTS",
+      "desc": "Academic & General Training hướng tới mục tiêu du học, định cư và học thuật.",
+      "href": "/ielts",
+      "status": "coming_soon",
+      "comingSoonMessage": "Kho đề IELTS đang được biên soạn và sẽ sớm ra mắt.",
+      "theme": "dark"
+    },
+    {
+      "id": "toeic",
+      "code": "TOEIC",
+      "badge": "Đang mở",
+      "title": "Luyện thi TOEIC (ETS)",
+      "desc": "Hệ thống đề Listening & Reading sát chuẩn phòng thi phục vụ học tập và công việc.",
+      "href": "/toeic",
+      "status": "live",
+      "comingSoonMessage": "",
+      "theme": "mint"
+    },
+    {
+      "id": "cambridge",
+      "code": "CAMBRIDGE · A1 – C2",
+      "badge": "Đang mở A2",
+      "title": "Cambridge English (KET · PET · FCE · CAE)",
+      "desc": "Đầy đủ cấp độ A1 (Movers) · A2 (KET) · B1 (PET) · B2 (FCE) · C1 (CAE) · C2 (CPE).",
+      "href": "/cambridge-a2",
+      "status": "live",
+      "comingSoonMessage": "",
+      "theme": "yellow"
+    },
+    {
+      "id": "vstep",
+      "code": "VSTEP · VIỆT NAM",
+      "badge": "Sắp ra mắt",
+      "title": "Chứng chỉ VSTEP (A1 – C2)",
+      "desc": "Đánh giá năng lực ngoại ngữ 6 bậc dùng cho Việt Nam (B1, B2, C1 và các bậc liên quan).",
+      "href": "/vstep",
+      "status": "coming_soon",
+      "comingSoonMessage": "Kho đề VSTEP (Bậc 1–6) đang được hoàn thiện và sẽ sớm ra mắt.",
+      "theme": "mint"
+    },
+    {
+      "id": "thptqg",
+      "code": "THPT QUỐC GIA",
+      "badge": "8 năm · BGD&ĐT",
+      "title": "Tốt nghiệp THPT Quốc gia",
+      "desc": "Bộ đề chính thức 2018–2026 kèm đáp án, giải thích và đối chiếu cấu trúc qua các năm.",
+      "href": "/thptqg",
+      "status": "live",
+      "comingSoonMessage": "",
+      "theme": "yellow"
+    },
+    {
+      "id": "chuyencap",
+      "code": "CHUYỂN CẤP",
+      "badge": "Sắp ra mắt",
+      "title": "Tiếng Anh Chuyển cấp",
+      "desc": "Ôn luyện trọng tâm kỳ thi tuyển sinh vào lớp 6 chất lượng cao và vào lớp 10.",
+      "href": "/chuyen-cap",
+      "status": "coming_soon",
+      "comingSoonMessage": "Kho đề Tiếng Anh Chuyển cấp (Vào 6 & Vào 10) sẽ sớm ra mắt.",
+      "theme": "dark"
+    }
+  ],
+  "examSettings": {
+    "hideHeaderInExam": true,
+    "maintenanceMode": false,
+    "maintenanceMessage": "Hệ thống đang bảo trì nâng cấp trong ít phút. Mong bạn quay lại sau!"
+  }
+}

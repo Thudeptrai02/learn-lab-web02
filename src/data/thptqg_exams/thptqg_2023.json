@@ -1,0 +1,882 @@
+{
+  "year": 2023,
+  "title": "Đề thi chính thức THPT Quốc gia 2023",
+  "source": "Bộ GD&ĐT (Tổng hợp & giải thích chi tiết)",
+  "examCode": "401",
+  "durationMinutes": 60,
+  "format": "Format 50 câu",
+  "totalQuestions": 50,
+  "questions": [
+    {
+      "questionNumber": 1,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best completes each of the following exchanges.",
+      "passage": "",
+      "question": "Hong and Mike are in the school canteen.\n- Hong: “_____?”\n- Mike: “Here you are.”",
+      "options": {
+        "A": "Can you sit here",
+        "B": "Can you play basketball",
+        "C": "Can you speak Japanese, please",
+        "D": "Can you pass the salt, please"
+      },
+      "correctAnswer": "D",
+      "explanation": ". Can you pass the salt, please?\nDịch:\nHồng và Mike đang ở quán ăn của trường học.\nHồng: “Bạn làm ơn có thể đưa tôi muối được không?”\nMike: “Của bạn đây”",
+      "patternId": "comm_exchange",
+      "patternName": "Chức năng giao tiếp",
+      "patternGroup": "Giao tiếp"
+    },
+    {
+      "questionNumber": 2,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best completes each of the following exchanges.",
+      "passage": "",
+      "question": "Peter and Khanh are talking about learning foreign languages.\n- Peter: “I think students should learn two foreign languages when they are at school.”\n- Khanh: “_____. It helps them communicate with more people and broaden their minds.”",
+      "options": {
+        "A": "I quite agree with you",
+        "B": "I don’t think it’s a good idea",
+        "C": "That’s not a good idea",
+        "D": "I quite disagree with you"
+      },
+      "correctAnswer": "A",
+      "explanation": ". I quite agree with you.\nDịch:\nPeter và Khánh đang nói về việc học ngoại ngữ.\nPeter: “Mình nghĩ học sinh nên học hai ngoại ngữ khi còn đi học.”\nKhanh: “Mình hoàn toàn đồng ý với bạn. Việc đó giúp cho họ có thể giao tiếp với nhiều người hơn và mở rộng tầm nhìn của mình.”\nTìm hiểu thêm:\nCách làm dạng bài chức năng giao tiếp tiếng Anh THPT Quốc gia\n.\nĐánh dấu chữ cái A, B, C hoặc D  để chỉ ra từ có phần được gạch chân phát âm khác với ba từ còn lại trong mỗi câu hỏi sau đây.",
+      "patternId": "comm_exchange",
+      "patternName": "Chức năng giao tiếp",
+      "patternGroup": "Giao tiếp"
+    },
+    {
+      "questionNumber": 3,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "post",
+        "B": "cold",
+        "C": "sport",
+        "D": "home"
+      },
+      "correctAnswer": "C",
+      "explanation": ". sp\no\nrt.\nGiải thích:\nA. post /poʊst/ → “o” trong “post” được phát âm là /oʊ/.\nB. cold /koʊld/ → “o” trong “cold” được phát âm là /oʊ/.\nC. sport /spɔːrt/ → “o” trong “sport” được phát âm là /ɔː/.\nD. home /hoʊm/ → “o” trong “home” được phát âm là /oʊ/.",
+      "patternId": "pron_vowel_cons",
+      "patternName": "Phát âm nguyên âm / phụ âm",
+      "patternGroup": "Ngữ âm",
+      "optionsHtml": {
+        "A": "p<u>o</u>st",
+        "B": "c<u>o</u>ld",
+        "C": "sp<u>o</u>rt",
+        "D": "h<u>o</u>me"
+      }
+    },
+    {
+      "questionNumber": 4,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "chorus",
+        "B": "chairman",
+        "C": "chicken",
+        "D": "children"
+      },
+      "correctAnswer": "A",
+      "explanation": ". chorus.\nGiải thích:\nA. chorus /ˈkɔːrəs/ -> “ch”trong “post” được phát âm là /k/.\nB. chairman /ˈtʃeərmən/ -> “ch”trong “chairman” được phát âm là /tʃ/.\nC. chicken /ˈtʃɪkɪn/ -> “ch”trong “chicken” được phát âm là /tʃ/.\nD. children /ˈtʃɪldrən/ -> “ch”trong “children” được phát âm là /tʃ/.\nĐánh dấu chữ cái A, B, C hoặc D để chỉ ra từ có vị trí trọng âm khác với ba từ còn lại trong mỗi câu hỏi sau đây.",
+      "patternId": "pron_vowel_cons",
+      "patternName": "Phát âm nguyên âm / phụ âm",
+      "patternGroup": "Ngữ âm",
+      "optionsHtml": {
+        "A": "<u>ch</u>orus",
+        "B": "<u>ch</u>airman",
+        "C": "<u>ch</u>icken",
+        "D": "<u>ch</u>ildren"
+      }
+    },
+    {
+      "questionNumber": 5,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of stress in each of the following questions.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "important",
+        "B": "terrific",
+        "C": "exciting",
+        "D": "confident"
+      },
+      "correctAnswer": "D",
+      "explanation": ". confident.\nGiải thích: “confident” có trọng âm rơi vào âm tiết 1, những từ khác là âm tiết thứ 2.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 6,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of stress in each of the following questions.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "arrive",
+        "B": "require",
+        "C": "connect",
+        "D": "follow"
+      },
+      "correctAnswer": "D",
+      "explanation": ". follow.\nGiải thích: “follow” có trọng âm rơi vào âm tiết 1, những từ khác là âm tiết thứ 2.\nTìm hiểu thêm:\nCách làm dạng bài ngữ âm trong bài thi THPT Quốc gia\n.\nĐánh dấu chữ cái A, B, C hoặc D để chỉ ra từ/cụm từ CÓ NGHĨA GẦN VỚI từ/cụm từ được gạch chân trong mỗi câu hỏi sau đây.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 7,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word CLOSEST in meaning to the underlined word in each of the following questions.",
+      "passage": "",
+      "question": "Returning home after the earthquake, Simon saw that his house was extremely chaotic.",
+      "options": {
+        "A": "organised",
+        "B": "tidy",
+        "C": "messy",
+        "D": "neat"
+      },
+      "correctAnswer": "C",
+      "explanation": ". messy.\nGiải thích: “chaotic” có nghĩa là hỗn loạn, lộn xộn. Trong khi đó, các từ trong 4 phương án có nghĩa như sau:\nA. organised (tổ chức, có trật tự).\nB. tidy (gọn gàng, ngăn nắp).\nC. messy (bừa bộn, lộn xộn).\nD. neat (sạch sẽ, gọn gàng).",
+      "patternId": "synonym",
+      "patternName": "Từ đồng nghĩa (CLOSEST)",
+      "patternGroup": "Đồng / Trái nghĩa",
+      "questionHtml": "Returning home after the earthquake, Simon saw that his house was extremely <u>chaotic</u>."
+    },
+    {
+      "questionNumber": 8,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word CLOSEST in meaning to the underlined word in each of the following questions.",
+      "passage": "",
+      "question": "My uncle dreams of having a new house, so he plans to save up for it.",
+      "options": {
+        "A": "leaves",
+        "B": "moves",
+        "C": "intends",
+        "D": "quits"
+      },
+      "correctAnswer": "C",
+      "explanation": ". intends\nGiải thích: “plan” có nghĩa là dự định, kế hoạch. Trong khi đó, các từ trong 4 phương án có nghĩa như sau:\nA. leaves: rời đi, ra đi, rụng lá (tùy vào ngữ cảnh).\nB. moves: di chuyển, chuyển động.\nC. intends: dự định, có ý định.\nD. quits: từ bỏ, chấm dứt.\nĐánh dấu chữ cái A, B, C hoặc D trên tờ trả lời của bạn để chỉ ra từ/cụm từ CÓ NGHĨA TRÁI NGHĨA với từ/cụm từ được gạch chân trong mỗi câu hỏi sau đây.",
+      "patternId": "synonym",
+      "patternName": "Từ đồng nghĩa (CLOSEST)",
+      "patternGroup": "Đồng / Trái nghĩa",
+      "questionHtml": "My uncle dreams of having a new house, so he <u>plans</u> to save up for it."
+    },
+    {
+      "questionNumber": 9,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.",
+      "passage": "",
+      "question": "He had some business to do in a foreign country, but his company denied responsibility to pay\nfor his expenses.",
+      "options": {
+        "A": "accepted",
+        "B": "refused",
+        "C": "avoided",
+        "D": "neglected"
+      },
+      "correctAnswer": "A",
+      "explanation": ". accepted.\nGiải thích: “denied” có nghĩa là từ chối. Trong khi đó, các từ trong 4 phương án có nghĩa như sau:\nA. accepted: được chấp nhận.\nB. refused: bị từ chối.\nC. avoided: tránh.\nD. neglected: bị bỏ bê, không chăm sóc.",
+      "patternId": "antonym",
+      "patternName": "Từ trái nghĩa (OPPOSITE)",
+      "patternGroup": "Đồng / Trái nghĩa",
+      "questionHtml": "He had some business to do in a foreign country, but his company <u>denied</u> responsibility to pay\nfor his expenses."
+    },
+    {
+      "questionNumber": 10,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.",
+      "passage": "",
+      "question": "I think you should apologise to Mary. What you commented on her new hairstyle yesterday\nwas really below the belt.",
+      "options": {
+        "A": "fair and unkind",
+        "B": "fair and cruel",
+        "C": "fair and kind",
+        "D": "cruel and kind"
+      },
+      "correctAnswer": "C",
+      "explanation": ". fair and kind.\nGiải thích: “below the belt” có nghĩa là  xúc phạm và bất công. Trong khi đó, các từ trong 4 phương án có nghĩa như sau:\nA. fair and unkind: công bằng nhưng không tốt tính.\nB. fair and cruel: công bằng nhưng tàn nhẫn.\nC. fair and kind: công bằng và tử tế.\nD. cruel and kind: tàn nhẫn và tử tế.\nXem thêm:\nTìm từ đồng nghĩa - trái nghĩa trong bài thi Tiếng Anh THPT Quốc gia\n.\nĐánh dấu chữ cái A, B, C hoặc D để chỉ ra câu trả lời đúng cho mỗi câu hỏi sau đây.",
+      "patternId": "antonym",
+      "patternName": "Từ trái nghĩa (OPPOSITE)",
+      "patternGroup": "Đồng / Trái nghĩa",
+      "questionHtml": "I think you should apologise to Mary. What you commented on her new hairstyle yesterday\nwas really <u>below the belt</u>."
+    },
+    {
+      "questionNumber": 11,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "The Youth International Conference _____ by a lot of young people from around the world.",
+      "options": {
+        "A": "was attending",
+        "B": "attended",
+        "C": "attends",
+        "D": "was attended"
+      },
+      "correctAnswer": "D",
+      "explanation": ". was attended.\nGiải thích: Kiến thức cấu trúc\ncâu bị động\n(Passive voice) với thì quá khứ đơn: S + was/were + PII. Chủ ngữ là danh từ số ít “conference” nên đáp án là “was attended”.\nDịch: Hội nghị Thanh niên Quốc tế đã được tham dự bởi rất nhiều người trẻ từ khắp nơi trên thế giới.",
+      "patternId": "grammar_passive",
+      "patternName": "Câu bị động (Passive Voice)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 12,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "The man _____ home when his car broke down.",
+      "options": {
+        "A": "was driving",
+        "B": "drives",
+        "C": "has driven",
+        "D": "is driving"
+      },
+      "correctAnswer": "A",
+      "explanation": ". was driving.\nGiải thích:\nSự phối hợp thì\n(Sequence Of Tenses) giữa thì Quá khứ đơn và Quá khứ tiếp diễn: Diễn tả hành động đang xảy ra (chia Quá khứ tiếp diễn) thì có hành động khác chen vào (chia Quá khứ đơn). Trong câu, hành động đang xảy ra là hành động lái xe, được chia quá khứ tiếp diễn “S + was/were + Ving”. Do chủ ngữ là danh từ số ít “man”, nên đáp án là “was driving”.\nDịch: Người đàn ông đang lái xe về nhà thì xe ô tô của anh ta bị hỏng.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 13,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "Although the students in my class has been learning English for three months, they can\n_____ confidently with foreigners.",
+      "options": {
+        "A": "communicative",
+        "B": "communicate",
+        "C": "communicatively",
+        "D": "communication"
+      },
+      "correctAnswer": "B",
+      "explanation": ". communicate.\nGiải thích: Sau\nđộng từ khuyết thiếu\n(Modal verbs) “can” cần một động từ nguyên thể Vo. Bốn phương án trong đề có nghĩa và loại từ cụ thể như sau:\nA. communicative: (tính từ) giao tiếp, có tính chất giao tiếp.\nB. communicate: (động từ) giao tiếp, truyền đạt thông tin.\nC. communicatively: (trạng từ) một cách giao tiếp, có tính chất giao tiếp.\nD. communication: (danh từ) sự giao tiếp, truyền đạt thông tin.\n→ Vì vậy đáp án là “communicate”.\nDịch: Mặc dù các học sinh lớp tôi học tiếng Anh trong ba tháng, nhưng họ có thể giao tiếp một cách tự tin với người nước ngoài.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 14,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "We have travelled to almost every tourist attraction in _____ Africa.",
+      "options": {
+        "A": "the",
+        "B": "an",
+        "C": "∅ (no article)",
+        "D": "a"
+      },
+      "correctAnswer": "C",
+      "explanation": ". ∅ (no article).\nGiải thích: “Africa” được sử dụng như một danh từ riêng để chỉ cả châu lục, không cần thiết phải sử dụng mạo từ trước nó.\nDịch: Chúng tôi đã du lịch đến gần như tất cả các điểm du lịch ở châu Phi.",
+      "patternId": "grammar_article",
+      "patternName": "Mạo từ (a / an / the / Ø)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 15,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "Binh is 1.80 meters tall, and Linh is 1.65 meters tall. Binh is _____ Linh.",
+      "options": {
+        "A": "younger than",
+        "B": "older than",
+        "C": "taller than",
+        "D": "shorter than"
+      },
+      "correctAnswer": "C",
+      "explanation": ". taller than.\nGiải thích: kiến thức so sánh hơn (Comparatives) với tính từ ngắn “S + tobe + short adj-er + than O”. Đồng thời trong câu đang đề cập đến chiều cao “meters tall”. Vì vậy, đáp án là C. taller than.\nDịch: Bình cao 1,80 mét và Linh cao 1,65 mét. Bình cao hơn Linh.\nCâu 16-30",
+      "patternId": "grammar_comparison",
+      "patternName": "So sánh (Hơn / Nhất / Kép)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 16,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "Her parents are working on the farm, _____?",
+      "options": {
+        "A": "are they",
+        "B": "don’t they",
+        "C": "do they",
+        "D": "aren’t they"
+      },
+      "correctAnswer": "D",
+      "explanation": ". aren’t they.\nGiải thích: kiến thức câu hỏi đuôi (Tag question): Do chủ ngữ là danh từ số nhiều chỉ người “her parents” và động từ chính là “are”. Do vậy, câu hỏi đuôi là “aren’t they”.\nDịch: Ba mẹ cô ấy đang làm việc trên nông trại, có phải không?",
+      "patternId": "grammar_tag_question",
+      "patternName": "Câu hỏi đuôi (Tag Question)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 17,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "The foreign teacher was speaking so fast. Nga couldn’t _____ the main contents of his lesson.",
+      "options": {
+        "A": "call for",
+        "B": "go on",
+        "C": "note down",
+        "D": "make up"
+      },
+      "correctAnswer": "C",
+      "explanation": ". note down.\nGiải thích: Bốn phương án cụm động từ lần lượt có nghĩa như sau:\nA. call for: kêu gọi, yêu cầu.\nB. go on: tiếp tục.\nC. note down: ghi chú lại.\nD. make up: tạo nên, bịa đặt.\nDựa vào ngữ cảnh câu được dịch sau đây, đáp án là “note down”.\nDịch: Giáo viên nước ngoài nói rất nhanh. Nga không thể ghi chú lại nội dung chính của bài học của thầy ấy.",
+      "patternId": "vocab_phrasal_verb",
+      "patternName": "Cụm động từ (Phrasal Verbs)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 18,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "The journalist is talking about having a new _____ published in the local newspaper next week.",
+      "options": {
+        "A": "editor",
+        "B": "documentary",
+        "C": "cartoon",
+        "D": "article"
+      },
+      "correctAnswer": "D",
+      "explanation": ". article.\nGiải thích: Bốn phương án từ vựng lần lượt có nghĩa như sau:\nA. editor: biên tập viên.\nB. documentary: phim tài liệu.\nC. cartoon: hoạt hình.\nD. article: bài báo.\nDựa vào ngữ cảnh câu được dịch sau đây, đáp án là “article”.\nDịch: Nhà báo đang nói về việc sẽ có một bài báo mới được xuất bản trên báo địa phương vào tuần sau.",
+      "patternId": "comm_exchange",
+      "patternName": "Chức năng giao tiếp",
+      "patternGroup": "Giao tiếp"
+    },
+    {
+      "questionNumber": 19,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "It’s not difficult _____ her to go to work because the office is near her home.",
+      "options": {
+        "A": "on",
+        "B": "for",
+        "C": "towards",
+        "D": "to"
+      },
+      "correctAnswer": "B",
+      "explanation": ". for.\nGiải thích: Cấu trúc : It + tobe + adj + (for sb) + to do sth (như thế nào cho ai khi làm gì). Vì vậy đáp án là “for”.\nDịch: Việc đi làm không khó đối với cô ấy vì văn phòng gần nhà cô ấy.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 20,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "_____ a job in a small company, he turned it down and kept on applying for a more suitable one.",
+      "options": {
+        "A": "Offered",
+        "B": "Having offered",
+        "C": "Offering",
+        "D": "To offer"
+      },
+      "correctAnswer": "A",
+      "explanation": ". Offered.\nGiải thích:\nRút gọn mệnh đề trạng ngữ\ntrong câu bị động khi hai mệnh đề đồng chủ ngữ. Động từ trong câu bị động (Be + V3/ed) ở MĐTN có thể được chuyển đổi thành dạng Being V3/ed hoặc V3/ed. Vì vậy, đáp án trong câu này chỉ có “Offered” hợp lệ.\nDịch: Được đề nghị một công việc ở một công ty nhỏ, anh ta từ chối và tiếp tục nộp đơn xin việc cho một công việc phù hợp hơn.",
+      "patternId": "grammar_passive",
+      "patternName": "Câu bị động (Passive Voice)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 21,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "Before you decide to purchase that car, it is crucial that you should look into it carefully. It’s\nunwise to buy a pig _____.",
+      "options": {
+        "A": "in a pack",
+        "B": "in a roll",
+        "C": "in a rack",
+        "D": "in a poke"
+      },
+      "correctAnswer": "D",
+      "explanation": ". in a poke.\nGiải thích: cụm “buy a pig in a poke” diễn tả hành động mua một thứ gì đó mà không chắc chắn về chất lượng.\nDịch: Trước khi quyết định mua chiếc xe ô tô đó, rất quan trọng rằng bạn nên xem xét nó một cách cẩn thận. Mua hú họa là một quyết định không khôn ngoan.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 22,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "Nam is trying to break the _____ of staying up too late.",
+      "options": {
+        "A": "sound",
+        "B": "habit",
+        "C": "option",
+        "D": "race"
+      },
+      "correctAnswer": "B",
+      "explanation": ". habit.\nGiải thích: cụm “break the habit” là từ bỏ một thói quen xấu.\nDịch: Nam đang cố gắng từ bỏ thói quen thức khuya.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 23,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "She promised _____ to my birthday party, but she didn’t.",
+      "options": {
+        "A": "to come",
+        "B": "come",
+        "C": "coming",
+        "D": "to coming"
+      },
+      "correctAnswer": "A",
+      "explanation": ". to come.\nGiải thích: cấu trúc “S + promise + to-V”.\nDịch: Cô ấy đã hứa sẽ đến dự tiệc sinh nhật của tôi, nhưng cô ấy không đến.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 24,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "It is uncommon for the director to _____ power to his finance manager to make financial\ndecisions for the company.",
+      "options": {
+        "A": "authorise",
+        "B": "stimulate",
+        "C": "navigate",
+        "D": "delegate"
+      },
+      "correctAnswer": "D",
+      "explanation": ". delegate.\nGiải thích: “To delegate power to somebody” có nghĩa là ủy quyền cho ai.\nDịch: Thường thì giám đốc không ủy quyền lực cho quản lý tài chính của mình để đưa ra quyết định tài chính cho công ty.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 25,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "We will inform you _____.",
+      "options": {
+        "A": "as soon as we have the interview result",
+        "B": "as soon as we were having the interview result",
+        "C": "as soon as we had the interview result",
+        "D": "as soon as we had had the interview result"
+      },
+      "correctAnswer": "A",
+      "explanation": ". as soon as we have the interview result.\nGiải thích: Sự phối hợp thì (Sequence Of Tenses) giữa thì Hiện tại đơn và Tương lai đơn. Cấu trúc “S + will + Vo + as soon as + S + Vo/s/es”, do vậy sau as soon as, động từ chia thì hiện tại đơn. Đáp án là A.\nDịch: Chúng tôi sẽ thông báo cho bạn ngay khi chúng tôi có kết quả phỏng vấn.\nĐánh dấu chữ cái A, B, C hoặc D để chỉ ra đáp án hoàn chỉnh nhất khi kết hợp hai câu sau đây thành một câu.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 26,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.",
+      "passage": "",
+      "question": "The boy band had just finished their first live performance. All the audiences at the theatre\ngave them a loud round of applause.",
+      "options": {
+        "A": "No matter when the boy band finished their first live performance did all the audiences at the theatre give them a loud round of applause.",
+        "B": "Had it not been for the boy band’s first live performance, all the audiences at the theatre would have given them a loud round of applause.",
+        "C": "Not until all the audiences at the theatre gave them a loud round of applause did the boy band finish their first live performance.",
+        "D": "Barely had the boy band finished their first live performance when all the audiences at the theatre gave them a loud round of applause."
+      },
+      "correctAnswer": "D",
+      "explanation": ". Barely had the boy band finished their first live performance when all the audiences at the theatre gave them a loud round of applause.\nGiải thích: Cấu trúc\nđảo ngữ\n“Barely + trợ động từ + S + Vo”, dùng để diễn tả một hành động vừa hoàn thành thì một hành động khác xảy ra ngay sau đó.\nDịch:\nCâu hỏi: Ban nhạc nam vừa mới hoàn thành buổi biểu diễn trực tiếp đầu tiên của họ. Tất cả khán giả trong nhà hát đã vỗ tay nhiệt tình chào đón họ.\n→ Đáp án D: Vừa mới kết thúc buổi biểu diễn trực tiếp đầu tiên, ban nhạc nam đã nhận được một vòng vỗ tay nồng nhiệt từ tất cả khán giả trong nhà hát.",
+      "patternId": "sentence_combine",
+      "patternName": "Kết hợp câu (Đảo ngữ / Điều kiện - Ước)",
+      "patternGroup": "Lỗi sai & Viết lại câu"
+    },
+    {
+      "questionNumber": 27,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.",
+      "passage": "",
+      "question": "The gold ring was expensive. I couldn’t afford to buy it.",
+      "options": {
+        "A": "If the gold ring had been cheaper, I can’t have afforded to buy it.",
+        "B": "If the gold ring had been less expensive, I could have afforded to buy it.",
+        "C": "If the gold ring had been cheaper, I couldn’t have afforded to buy it.",
+        "D": "If the gold ring had been more expensive, I could have afforded to buy it."
+      },
+      "correctAnswer": "B",
+      "explanation": ". If the gold ring had been less expensive, I could have afforded to buy it.\nGiải thích: kiến thức\ncâu điều kiện loại 3\ndùng để chỉ những hành động không thể xảy ra, trái ngược với thực tế trong quá khứ. Cấu trúc “If + S1 + had + PII, S2 + would/could + have + PII”.\nDịch: Nếu chiếc nhẫn vàng rẻ hơn thì tôi có thể đủ khả năng để mua nó.\nĐánh dấu chữ cái A, B, C hoặc D để chỉ ra câu có ý nghĩa gần nhất với mỗi câu hỏi sau đây.",
+      "patternId": "sentence_combine",
+      "patternName": "Kết hợp câu (Đảo ngữ / Điều kiện - Ước)",
+      "patternGroup": "Lỗi sai & Viết lại câu"
+    },
+    {
+      "questionNumber": 28,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.",
+      "passage": "",
+      "question": "Mark started learning Spanish seven years ago.",
+      "options": {
+        "A": "Mark has learned Spanish for seven years.",
+        "B": "Mark has started learning Spanish since seven years.",
+        "C": "Mark has learned Spanish since he was seven years old.",
+        "D": "Mark started learning Spanish when he was seven years old."
+      },
+      "correctAnswer": "A",
+      "explanation": ". Mark has learned Spanish for seven years.\nGiải thích:\nCấu trúc viết lại câu với thì hiện tại hoàn thành\n.\n“S + have/has + PII + for + khoảng thời gian = S + started + Ving + khoảng thời gian + ago”, để diễn đạt ai đó đã làm gì trong bao lâu.\nDịch:\nCâu hỏi: Mark bắt đầu học tiếng Tây Ban Nha bảy năm tước.\n→ Đáp án A: Mark đã học tiếng Tây Ban Nha trong bảy năm.",
+      "patternId": "sentence_closest",
+      "patternName": "Câu đồng nghĩa (So sánh / Gián tiếp / Modal)",
+      "patternGroup": "Lỗi sai & Viết lại câu"
+    },
+    {
+      "questionNumber": 29,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.",
+      "passage": "",
+      "question": "“I helped the old lady cross the road,” said the teacher.",
+      "options": {
+        "A": "The teacher said I helped the old lady cross the road.",
+        "B": "The teacher said she helped the old lady cross the road.",
+        "C": "The teacher said she would help the old lady cross the road.",
+        "D": "The teacher said she had helped the old lady cross the road."
+      },
+      "correctAnswer": "D",
+      "explanation": ". The teacher said she had helped the old lady cross the road.\nGiải thích: Kiến thức\nCâu gián tiếp\n(Indirect speech) dạng trần thuật. Lưu ý: lùi thì động từ từ quá khứ đơn “ helped” thành quá khứ hoàn thành “had helped”, đổi đại từ nhân xưng “I” thành “she”.\nDịch:\nCâu hỏi: Cô giáo nói: \"Tôi đã giúp bà cụ qua đường”.\nĐáp án D: Cô giáo nói rằng cô ấy đã giúp bà cụ qua đường.",
+      "patternId": "sentence_closest",
+      "patternName": "Câu đồng nghĩa (So sánh / Gián tiếp / Modal)",
+      "patternGroup": "Lỗi sai & Viết lại câu"
+    },
+    {
+      "questionNumber": 30,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.",
+      "passage": "",
+      "question": "Students are not allowed to bring food into the computer room.",
+      "options": {
+        "A": "Students wouldn’t bring food into the computer room.",
+        "B": "Students won’t bring food into the computer room.",
+        "C": "Students mustn’t bring food into the computer room.",
+        "D": "Students needn’t bring food into the computer room."
+      },
+      "correctAnswer": "C",
+      "explanation": ". Students mustn’t bring food into the computer room.\nGiải thích: kiến thức Động từ khuyết thiếu (Modal verbs). Cấu trúc “ S + tobe + not + allowed to V = S mustn’t + Vo”: ai đó bị cấm không được làm gì.\nDịch:\nCâu hỏi: Học sinh không được cho phép mang thức ăn vào phòng máy tính.\n→ Đáp án C: Học sinh không được mang thức ăn vào phòng máy tính.\nCâu 31-39\nĐánh dấu chữ cái A, B, C hoặc D để chỉ ra phần được gạch chân cần sửa trong mỗi câu hỏi sau đây.",
+      "patternId": "sentence_closest",
+      "patternName": "Câu đồng nghĩa (So sánh / Gián tiếp / Modal)",
+      "patternGroup": "Lỗi sai & Viết lại câu"
+    },
+    {
+      "questionNumber": 31,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the underlined part that needs correction in each of the following questions.",
+      "passage": "",
+      "question": "Their pioneering research showed that the learning motivation of the two groups of learners was quite distinctive from each other, and the comparative group whose learning motivation was stronger performed better than the control group.",
+      "options": {
+        "A": "pioneering",
+        "B": "distinctive",
+        "C": "comparative",
+        "D": "control"
+      },
+      "correctAnswer": "B",
+      "explanation": ". distinctive hoặc C. comparative.\nGiải thích: “distinctive” là đặc trưng, điển hình không đi với “from”. Cách dùng đúng “distinct from”. Với cụm “comparative group” đang dùng sai thuật ngữ, cách dùng đúng là “comparision group”.\nDịch: Nghiên cứu tiên phong của họ cho thấy động cơ học tập của hai nhóm người học khá khác biệt với nhau, và nhóm thí nghiệm, với những người có động cơ học tập mạnh mẽ hơn, đạt kết quả học tập tốt hơn nhóm đối chứng.",
+      "patternId": "error_id",
+      "patternName": "Tìm lỗi sai (Thì / Đại từ / Từ dễ nhầm)",
+      "patternGroup": "Lỗi sai & Viết lại câu",
+      "questionHtml": "Their <u>pioneering</u> <b>(A)</b> research showed that the learning motivation of the two groups of learners was quite <u>distinctive</u> <b>(B)</b> from each other, and the <u>comparative</u> <b>(C)</b> group whose learning motivation was stronger performed better than the <u>control</u> <b>(D)</b> group."
+    },
+    {
+      "questionNumber": 32,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the underlined part that needs correction in each of the following questions.",
+      "passage": "",
+      "question": "The man bought the old painting and then resold them to a collector at a higher price.",
+      "options": {
+        "A": "bought",
+        "B": "and",
+        "C": "them",
+        "D": "at"
+      },
+      "correctAnswer": "C",
+      "explanation": ". them.\nGiải thích: them ở đây đang chỉ “the old painting” tuy nhiên danh từ này là danh từ số ít vì vậy, từ thay thế phải là “it”.\nDịch: Người đàn ông đã mua bức tranh cũ và sau đó bán lại cho một người sưu tập với giá cao hơn.",
+      "patternId": "error_id",
+      "patternName": "Tìm lỗi sai (Thì / Đại từ / Từ dễ nhầm)",
+      "patternGroup": "Lỗi sai & Viết lại câu",
+      "questionHtml": "The man <u>bought</u> <b>(A)</b> the old painting <u>and</u> <b>(B)</b> then resold <u>them</u> <b>(C)</b> to a collector <u>at</u> <b>(D)</b> a higher price."
+    },
+    {
+      "questionNumber": 33,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the underlined part that needs correction in each of the following questions.",
+      "passage": "",
+      "question": "They give a good presentation on how to adopt a green lifestyle last week.",
+      "options": {
+        "A": "give",
+        "B": "on",
+        "C": "to adopt",
+        "D": "green"
+      },
+      "correctAnswer": "A",
+      "explanation": ". give.\nGiải thích: câu đang diễn tả hành động đã xảy ra trong quá khứ (dấu hiệu nhận biết “last week”), vì vậy động từ cần chia ở thì Quá khứ đơn thành “gave”.\nDịch: Họ đã thực hiện một buổi thuyết trình tốt về cách thức áp dụng một lối sống xanh vào tuần trước.\nLuyện tập thêm:\nDạng bài tìm lỗi sai trong câu tiếng Anh THPT Quốc gia\n.\nĐọc đoạn văn sau và đánh dấu chữ cái A, B, C hoặc D để chỉ ra từ hoặc cụm từ chính xác nhất điền vào mỗi chỗ trống từ số 26 đến 30.",
+      "patternId": "error_id",
+      "patternName": "Tìm lỗi sai (Thì / Đại từ / Từ dễ nhầm)",
+      "patternGroup": "Lỗi sai & Viết lại câu",
+      "questionHtml": "They <u>give</u> <b>(A)</b> a good presentation <u>on</u> <b>(B)</b> how <u>to adopt</u> <b>(C)</b> a <u>green</u> <b>(D)</b> lifestyle last week."
+    },
+    {
+      "questionNumber": 34,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": "Getting work experience is a good way for young people who are still at school to see whether they\nwould enjoy a particular career. Future employers like to know about their work experience (34) _____ they\nthink is important for them in the process of recruiting employees. And young people get the chance to\nconsider (35) _____ possibilities for a future career with working professionals. In addition, they will find\nthese professionals’ advice specially helpful when thinking about the different choices they will have to\n(36) _____.\nWork experience often involves uncomfortable situations, (37) _____ people who are in such\nsituations can learn how to behave appropriately in front of clients and how to respond to things in the\nworkplace. Appearance is also important and they need to dress suitably whether they are going for a job as\nan engineer or an IT specialist, or a job which is perhaps less technical but equally (38) _____ such as a\nmedical doctor or a teacher.\n(Adapted from Complete First for Schools)",
+      "question": "",
+      "options": {
+        "A": "who",
+        "B": "which",
+        "C": "when",
+        "D": "where"
+      },
+      "correctAnswer": "B",
+      "explanation": ". which.\nGiải thích: kiến thức\nmệnh đề quan hệ\n(Relative clause). Vị trí ô trống cần một\nđại từ quan hệ\ncho danh từ chỉ sự vật/ sự việc “their work experience”, vì vậy đáp án là “which”.\nDịch: Các nhà tuyển dụng trong tương lai thích biết về kinh nghiệm làm việc của họ, điều mà họ cho là quan trọng trong quá trình tuyển dụng nhân viên.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 35,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": "Getting work experience is a good way for young people who are still at school to see whether they\nwould enjoy a particular career. Future employers like to know about their work experience (34) _____ they\nthink is important for them in the process of recruiting employees. And young people get the chance to\nconsider (35) _____ possibilities for a future career with working professionals. In addition, they will find\nthese professionals’ advice specially helpful when thinking about the different choices they will have to\n(36) _____.\nWork experience often involves uncomfortable situations, (37) _____ people who are in such\nsituations can learn how to behave appropriately in front of clients and how to respond to things in the\nworkplace. Appearance is also important and they need to dress suitably whether they are going for a job as\nan engineer or an IT specialist, or a job which is perhaps less technical but equally (38) _____ such as a\nmedical doctor or a teacher.\n(Adapted from Complete First for Schools)",
+      "question": "",
+      "options": {
+        "A": "each",
+        "B": "many",
+        "C": "none",
+        "D": "one"
+      },
+      "correctAnswer": "B",
+      "explanation": ". many.\nGiải thích: many + danh từ số nhiều (posibilities). Trong khi đó:\nA. each + danh từ số ít: từng cái gì\nC. none of the + danh từ đếm được số nhiều/ danh từ không đếm được\nD. one + danh từ số ít\nDo vậy, sử dụng kiến thức về “many” và biện pháp loại trừ, ta chọn đáp án B.\nDịch: Và các bạn trẻ có cơ hội xem xét nhiều khả năng cho một sự nghiệp trong tương lai với các chuyên gia làm việc.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 36,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": "Getting work experience is a good way for young people who are still at school to see whether they\nwould enjoy a particular career. Future employers like to know about their work experience (34) _____ they\nthink is important for them in the process of recruiting employees. And young people get the chance to\nconsider (35) _____ possibilities for a future career with working professionals. In addition, they will find\nthese professionals’ advice specially helpful when thinking about the different choices they will have to\n(36) _____.\nWork experience often involves uncomfortable situations, (37) _____ people who are in such\nsituations can learn how to behave appropriately in front of clients and how to respond to things in the\nworkplace. Appearance is also important and they need to dress suitably whether they are going for a job as\nan engineer or an IT specialist, or a job which is perhaps less technical but equally (38) _____ such as a\nmedical doctor or a teacher.\n(Adapted from Complete First for Schools)",
+      "question": "",
+      "options": {
+        "A": "build",
+        "B": "fill",
+        "C": "do",
+        "D": "make"
+      },
+      "correctAnswer": "D",
+      "explanation": ". make.\nGiải thích: collocation “ make a choice/ make choices”: lựa chọn.\nDịch: Hơn nữa, họ sẽ thấy lời khuyên của những chuyên gia này đặc biệt hữu ích khi suy nghĩ về những lựa chọn khác nhau mà họ sẽ phải đưa ra.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 37,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": "Getting work experience is a good way for young people who are still at school to see whether they\nwould enjoy a particular career. Future employers like to know about their work experience (34) _____ they\nthink is important for them in the process of recruiting employees. And young people get the chance to\nconsider (35) _____ possibilities for a future career with working professionals. In addition, they will find\nthese professionals’ advice specially helpful when thinking about the different choices they will have to\n(36) _____.\nWork experience often involves uncomfortable situations, (37) _____ people who are in such\nsituations can learn how to behave appropriately in front of clients and how to respond to things in the\nworkplace. Appearance is also important and they need to dress suitably whether they are going for a job as\nan engineer or an IT specialist, or a job which is perhaps less technical but equally (38) _____ such as a\nmedical doctor or a teacher.\n(Adapted from Complete First for Schools)",
+      "question": "",
+      "options": {
+        "A": "nor",
+        "B": "for",
+        "C": "but",
+        "D": "either"
+      },
+      "correctAnswer": "C",
+      "explanation": ". but.\nGiải thích: but + S + V, mang nghĩa là nhưng.\nDịch: Kinh nghiệm làm việc thường liên quan đến những tình huống không thoải mái, nhưng những người đang gặp phải những tình huống như vậy có thể học cách cư xử phù hợp trước khách hàng và làm thế nào để đáp ứng các tình huống trong môi trường làm việc.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 38,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": "Getting work experience is a good way for young people who are still at school to see whether they\nwould enjoy a particular career. Future employers like to know about their work experience (34) _____ they\nthink is important for them in the process of recruiting employees. And young people get the chance to\nconsider (35) _____ possibilities for a future career with working professionals. In addition, they will find\nthese professionals’ advice specially helpful when thinking about the different choices they will have to\n(36) _____.\nWork experience often involves uncomfortable situations, (37) _____ people who are in such\nsituations can learn how to behave appropriately in front of clients and how to respond to things in the\nworkplace. Appearance is also important and they need to dress suitably whether they are going for a job as\nan engineer or an IT specialist, or a job which is perhaps less technical but equally (38) _____ such as a\nmedical doctor or a teacher.\n(Adapted from Complete First for Schools)",
+      "question": "",
+      "options": {
+        "A": "confusing",
+        "B": "commanding",
+        "C": "demanding",
+        "D": "understanding"
+      },
+      "correctAnswer": "C",
+      "explanation": ". demanding.\nGiải thích: demanding (adj): đòi hỏi, khắt khe.\nDịch: Ngoại hình cũng quan trọng và họ cần mặc phù hợp cho công việc, cho dù đó là công việc như kỹ sư hay chuyên gia công nghệ thông tin, hoặc công việc có thể không kỹ thuật nhưng đòi hỏi tương đương như bác sĩ hay giáo viên.\nĐọc đoạn văn sau đây và chọn đáp án đúng A, B, C hoặc D để chỉ ra câu trả lời đúng cho từng câu hỏi từ 39 đến 43.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 39,
+      "section": "Read the following passage and mark the letter A, B, c, or D on your answer sheet to indicate the correct answer to each of the questions from 39 to 43.",
+      "passage": "Device-centred communication has become almost universal over the past twenty years. More than three\nquarters of people in the world now own a mobile device, and more than half communicate via social\nnetworking.\nIt is now hard to imagine a world without mobile devices consisting of such things as mobile phones,\nlaptops and tablets. They allow us to stay in touch with a large network of friends, no matter where they are.\nBut many experts say that communicating with a device is nothing like talking with someone in person.\n“Body language, eye contact and tone of voice can tell us so much,” psychologist Mary Peters says. “And\nnone of those exist on a device. Even video chat removes many subtle clues.”\nWe don’t know to what extent these technologies will permanently change the way people interact.\nPeople will always want to meet up with others in small and large groups. Indeed, it is fair to say that social\nmedia makes it easier than ever before for people to organise social events. However, there is still a danger\nthat device-centred communication may have a negative long-term impact on the way people interact with\neach other on a day-to-day basis.\nWe must not, therefore, lose sight of the need to focus on the actual people around us, and remember that\nthey deserve our real - not virtual - attention. The idea of a culture where people always have a screen\nbetween them sounds a bit funny, because deep understanding comes when we see the reactions on other\npeople’s faces.\n(Adapted from Solutions)",
+      "question": "The passage is mainly about _____.",
+      "options": {
+        "A": "the development of device-centred communication",
+        "B": "the impact of device-centred communication",
+        "C": "the definition of device-centred communication",
+        "D": "the misunderstanding of device-centred communication"
+      },
+      "correctAnswer": "B",
+      "explanation": ". the impact of device-centred communication.\nGiải thích: Đoạn văn trình bày về tác động của giao tiếp tập trung vào thiết bị. Nó cho biết rằng việc sử dụng các thiết bị di động và mạng xã hội đã trở nên phổ biến và phát triển trong suốt hai mươi năm qua. Nhiều người sở hữu điện thoại di động và giao tiếp thông qua mạng xã hội. Tuy nhiên, đoạn văn cũng nhấn mạnh rằng giao tiếp qua thiết bị không thể thay thế giao tiếp trực tiếp với người khác. Việc sử dụng thiết bị có thể ảnh hưởng tiêu cực đến cách mọi người tương tác hàng ngày. Do đó, đáp án B. tác động của giao tiếp tập trung vào thiết bị là phù hợp với nội dung chính của đoạn văn.\nCâu 40-50",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 40,
+      "section": "Read the following passage and mark the letter A, B, c, or D on your answer sheet to indicate the correct answer to each of the questions from 39 to 43.",
+      "passage": "Device-centred communication has become almost universal over the past twenty years. More than three\nquarters of people in the world now own a mobile device, and more than half communicate via social\nnetworking.\nIt is now hard to imagine a world without mobile devices consisting of such things as mobile phones,\nlaptops and tablets. They allow us to stay in touch with a large network of friends, no matter where they are.\nBut many experts say that communicating with a device is nothing like talking with someone in person.\n“Body language, eye contact and tone of voice can tell us so much,” psychologist Mary Peters says. “And\nnone of those exist on a device. Even video chat removes many subtle clues.”\nWe don’t know to what extent these technologies will permanently change the way people interact.\nPeople will always want to meet up with others in small and large groups. Indeed, it is fair to say that social\nmedia makes it easier than ever before for people to organise social events. However, there is still a danger\nthat device-centred communication may have a negative long-term impact on the way people interact with\neach other on a day-to-day basis.\nWe must not, therefore, lose sight of the need to focus on the actual people around us, and remember that\nthey deserve our real - not virtual - attention. The idea of a culture where people always have a screen\nbetween them sounds a bit funny, because deep understanding comes when we see the reactions on other\npeople’s faces.\n(Adapted from Solutions)",
+      "question": "The word They in paragraph 2 refers to _____.",
+      "options": {
+        "A": "mobile phones",
+        "B": "tablets",
+        "C": "mobile devices",
+        "D": "laptops"
+      },
+      "correctAnswer": "C",
+      "explanation": ". mobile devices.\nGiải thích: Từ “They” trong đoạn văn 2 ám chỉ đến “mobile devices”. Điều này bởi vì câu trước đó đã đề cập đến “mobile phones, laptops, and tablets” như là các ví dụ về các thiết bị di động.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu",
+      "questionHtml": "The word <u>They</u> in paragraph 2 refers to _____."
+    },
+    {
+      "questionNumber": 41,
+      "section": "Read the following passage and mark the letter A, B, c, or D on your answer sheet to indicate the correct answer to each of the questions from 39 to 43.",
+      "passage": "Device-centred communication has become almost universal over the past twenty years. More than three\nquarters of people in the world now own a mobile device, and more than half communicate via social\nnetworking.\nIt is now hard to imagine a world without mobile devices consisting of such things as mobile phones,\nlaptops and tablets. They allow us to stay in touch with a large network of friends, no matter where they are.\nBut many experts say that communicating with a device is nothing like talking with someone in person.\n“Body language, eye contact and tone of voice can tell us so much,” psychologist Mary Peters says. “And\nnone of those exist on a device. Even video chat removes many subtle clues.”\nWe don’t know to what extent these technologies will permanently change the way people interact.\nPeople will always want to meet up with others in small and large groups. Indeed, it is fair to say that social\nmedia makes it easier than ever before for people to organise social events. However, there is still a danger\nthat device-centred communication may have a negative long-term impact on the way people interact with\neach other on a day-to-day basis.\nWe must not, therefore, lose sight of the need to focus on the actual people around us, and remember that\nthey deserve our real - not virtual - attention. The idea of a culture where people always have a screen\nbetween them sounds a bit funny, because deep understanding comes when we see the reactions on other\npeople’s faces.\n(Adapted from Solutions)",
+      "question": "In paragraph 2, in her statement about the advantages of communicating in person, Mary\nPeters mentioned all of the following EXCEPT _____.",
+      "options": {
+        "A": "body language",
+        "B": "eye contact",
+        "C": "handshake",
+        "D": "tone of voice"
+      },
+      "correctAnswer": "C",
+      "explanation": ". handshake.\nGiải thích: Trong đoạn văn 2, Mary Peters đã đề cập đến tất cả các lợi ích sau đây của việc giao tiếp trực tiếp: ngôn ngữ cơ thể, ánh mắt và giọng nói. Tùy chọn không được đề cập đến đó là C. bắt tay.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 42,
+      "section": "Read the following passage and mark the letter A, B, c, or D on your answer sheet to indicate the correct answer to each of the questions from 39 to 43.",
+      "passage": "Device-centred communication has become almost universal over the past twenty years. More than three\nquarters of people in the world now own a mobile device, and more than half communicate via social\nnetworking.\nIt is now hard to imagine a world without mobile devices consisting of such things as mobile phones,\nlaptops and tablets. They allow us to stay in touch with a large network of friends, no matter where they are.\nBut many experts say that communicating with a device is nothing like talking with someone in person.\n“Body language, eye contact and tone of voice can tell us so much,” psychologist Mary Peters says. “And\nnone of those exist on a device. Even video chat removes many subtle clues.”\nWe don’t know to what extent these technologies will permanently change the way people interact.\nPeople will always want to meet up with others in small and large groups. Indeed, it is fair to say that social\nmedia makes it easier than ever before for people to organise social events. However, there is still a danger\nthat device-centred communication may have a negative long-term impact on the way people interact with\neach other on a day-to-day basis.\nWe must not, therefore, lose sight of the need to focus on the actual people around us, and remember that\nthey deserve our real - not virtual - attention. The idea of a culture where people always have a screen\nbetween them sounds a bit funny, because deep understanding comes when we see the reactions on other\npeople’s faces.\n(Adapted from Solutions)",
+      "question": "The word meet up in paragraph 3 is closest in meaning to _____.",
+      "options": {
+        "A": "come down",
+        "B": "get together",
+        "C": "get away",
+        "D": "come away"
+      },
+      "correctAnswer": "B",
+      "explanation": ". get together.\nGiải thích: Từ “meet up” trong đoạn văn 3 có ý nghĩa gần nhất là “get together”. Điều này có nghĩa là tập hợp hoặc tụ tập tại một nơi.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 43,
+      "section": "Read the following passage and mark the letter A, B, c, or D on your answer sheet to indicate the correct answer to each of the questions from 39 to 43.",
+      "passage": "Device-centred communication has become almost universal over the past twenty years. More than three\nquarters of people in the world now own a mobile device, and more than half communicate via social\nnetworking.\nIt is now hard to imagine a world without mobile devices consisting of such things as mobile phones,\nlaptops and tablets. They allow us to stay in touch with a large network of friends, no matter where they are.\nBut many experts say that communicating with a device is nothing like talking with someone in person.\n“Body language, eye contact and tone of voice can tell us so much,” psychologist Mary Peters says. “And\nnone of those exist on a device. Even video chat removes many subtle clues.”\nWe don’t know to what extent these technologies will permanently change the way people interact.\nPeople will always want to meet up with others in small and large groups. Indeed, it is fair to say that social\nmedia makes it easier than ever before for people to organise social events. However, there is still a danger\nthat device-centred communication may have a negative long-term impact on the way people interact with\neach other on a day-to-day basis.\nWe must not, therefore, lose sight of the need to focus on the actual people around us, and remember that\nthey deserve our real - not virtual - attention. The idea of a culture where people always have a screen\nbetween them sounds a bit funny, because deep understanding comes when we see the reactions on other\npeople’s faces.\n(Adapted from Solutions)",
+      "question": "According to paragraph 4, deep understanding appears when _____.",
+      "options": {
+        "A": "we communicate through social networking",
+        "B": "we interact with modern technology",
+        "C": "we care about our virtual friends",
+        "D": "we see the reactions on the faces of other people"
+      },
+      "correctAnswer": "D",
+      "explanation": ". we see the reactions on the faces of other people.\nGiải thích: Theo đoạn văn 4, sự hiểu biết sâu sắc xuất hiện khi \"chúng ta nhìn thấy những phản ứng trên khuôn mặt của người khác.\" Điều này cho thấy rằng biểu hiện khuôn mặt và gợi ý phi ngôn ngữ đóng một vai trò quan trọng trong việc hiểu người khác ở một cấp độ sâu sắc hơn.\nTham khảo thêm:\nCách làm bài đọc hiểu tiếng Anh THPT Quốc gia đạt điểm cao\n.\nĐọc đoạn văn sau đây và chọn đáp án đúng A, B, C hoặc D để chỉ ra câu trả lời đúng cho từng câu hỏi từ 44 đến 50.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 44,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 44 to 50.",
+      "passage": "A recent survey into how teenagers in a Southeast Asian country spend their free time has come up with\nwhat some people regard as a surprising finding: many of those surveyed reported that they would rather stay\nat home and do things indoors than go out and experience real-life adventures. One in four teenagers\nsurveyed believed that online experiences were as fulfilling as real life, and more than half were actually\nafraid of trying new experiences. When asked about their most memorable experience over the previous ten\nmonths, nearly 30% of boys said ‘playing a new video game’, while 10% of all teenagers said it was\nwatching a new TV series. On asking for more detailed information, researchers found that 20% of boys and\n22% of girls said they had never had a real-life adventure.\nIt would be easy to blame technological advances for these findings. After all, today’s teenagers have\nmany more indoor activities to choose from than did their parents. About half a century ago, children were\nexpected to spend more of their free time outside. But researchers do not put the blame wholly on technology.\nTo members of older generations, these findings are worrying, because it means that young people\nincreasingly rely on virtual reality and are consequently missing out on real outdoor activities such as\nmountain climbing, kayaking, etc., which have always been regarded as both enjoyable and character-\nbuilding. The surveyed adults said they thought today’s youth were more protected than they had been when\nthey were growing up. Giving examples of this protection, more than half said they would not let their\nteenage children hitchhike or go on holiday without an adult. Seven in ten said they would not even allow\nteenagers to get into a taxi on their own. It is not clear whether adults believe the world is more dangerous\nthan it used to be or whether they do not trust today’s youngsters to look after themselves.\n(Adapted from Cambridge English First for Schools)",
+      "question": "Which of the following can be the main idea of the passage?",
+      "options": {
+        "A": "Thorough research on teenagers’ online games and outdoor activities",
+        "B": "Teenagers’ free-time activity preferences and adults’ concerns",
+        "C": "Viewpoints on teenagers’ free-time adventures and online games",
+        "D": "Fears and tensions encountered by teenagers and adults’ concerns"
+      },
+      "correctAnswer": "B",
+      "explanation": ". Teenagers’ free-time activity preferences and adults’ concerns.\nGiải thích: Ý chính của đoạn văn là B. Sở thích hoạt động giải trí trong thời gian rảnh của thanh thiếu niên và những lo ngại của người lớn. Đoạn văn đề cập đến việc nhiều thanh thiếu niên thích các hoạt động trong nhà hơn là những cuộc phiêu lưu ngoài trời, và nó khám phá những lo ngại của người lớn về sự phụ thuộc ngày càng tăng vào thực tế ảo và tác động tiềm năng đối với trải nghiệm thực tế.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 45,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 44 to 50.",
+      "passage": "A recent survey into how teenagers in a Southeast Asian country spend their free time has come up with\nwhat some people regard as a surprising finding: many of those surveyed reported that they would rather stay\nat home and do things indoors than go out and experience real-life adventures. One in four teenagers\nsurveyed believed that online experiences were as fulfilling as real life, and more than half were actually\nafraid of trying new experiences. When asked about their most memorable experience over the previous ten\nmonths, nearly 30% of boys said ‘playing a new video game’, while 10% of all teenagers said it was\nwatching a new TV series. On asking for more detailed information, researchers found that 20% of boys and\n22% of girls said they had never had a real-life adventure.\nIt would be easy to blame technological advances for these findings. After all, today’s teenagers have\nmany more indoor activities to choose from than did their parents. About half a century ago, children were\nexpected to spend more of their free time outside. But researchers do not put the blame wholly on technology.\nTo members of older generations, these findings are worrying, because it means that young people\nincreasingly rely on virtual reality and are consequently missing out on real outdoor activities such as\nmountain climbing, kayaking, etc., which have always been regarded as both enjoyable and character-\nbuilding. The surveyed adults said they thought today’s youth were more protected than they had been when\nthey were growing up. Giving examples of this protection, more than half said they would not let their\nteenage children hitchhike or go on holiday without an adult. Seven in ten said they would not even allow\nteenagers to get into a taxi on their own. It is not clear whether adults believe the world is more dangerous\nthan it used to be or whether they do not trust today’s youngsters to look after themselves.\n(Adapted from Cambridge English First for Schools)",
+      "question": "The word fulfilling in paragraph 1 is closest in meaning to _____.",
+      "options": {
+        "A": "frightening",
+        "B": "satisfying",
+        "C": "devastating",
+        "D": "discouraging"
+      },
+      "correctAnswer": "B",
+      "explanation": ". satisfying.\nGiải thích: Từ “fulfilling” trong đoạn 1 có nghĩa gần nhất là B. satisfying. Nó ngụ ý rằng một số thanh thiếu niên cảm thấy trải nghiệm trực tuyến làm hài lòng như những trải nghiệm trong cuộc sống thực.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 46,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 44 to 50.",
+      "passage": "A recent survey into how teenagers in a Southeast Asian country spend their free time has come up with\nwhat some people regard as a surprising finding: many of those surveyed reported that they would rather stay\nat home and do things indoors than go out and experience real-life adventures. One in four teenagers\nsurveyed believed that online experiences were as fulfilling as real life, and more than half were actually\nafraid of trying new experiences. When asked about their most memorable experience over the previous ten\nmonths, nearly 30% of boys said ‘playing a new video game’, while 10% of all teenagers said it was\nwatching a new TV series. On asking for more detailed information, researchers found that 20% of boys and\n22% of girls said they had never had a real-life adventure.\nIt would be easy to blame technological advances for these findings. After all, today’s teenagers have\nmany more indoor activities to choose from than did their parents. About half a century ago, children were\nexpected to spend more of their free time outside. But researchers do not put the blame wholly on technology.\nTo members of older generations, these findings are worrying, because it means that young people\nincreasingly rely on virtual reality and are consequently missing out on real outdoor activities such as\nmountain climbing, kayaking, etc., which have always been regarded as both enjoyable and character-\nbuilding. The surveyed adults said they thought today’s youth were more protected than they had been when\nthey were growing up. Giving examples of this protection, more than half said they would not let their\nteenage children hitchhike or go on holiday without an adult. Seven in ten said they would not even allow\nteenagers to get into a taxi on their own. It is not clear whether adults believe the world is more dangerous\nthan it used to be or whether they do not trust today’s youngsters to look after themselves.\n(Adapted from Cambridge English First for Schools)",
+      "question": "The word advances in paragraph 2 is closest in meaning to _____.",
+      "options": {
+        "A": "movements",
+        "B": "advantages",
+        "C": "barriers",
+        "D": "developments"
+      },
+      "correctAnswer": "D",
+      "explanation": ". developments.\nGiải thích: Từ \"advances\" trong đoạn 2 có nghĩa gần nhất là D. developments. Nó chỉ sự tiến bộ và cải tiến trong công nghệ đã mang đến cho thanh thiếu niên nhiều hoạt động trong nhà để lựa chọn.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 47,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 44 to 50.",
+      "passage": "A recent survey into how teenagers in a Southeast Asian country spend their free time has come up with\nwhat some people regard as a surprising finding: many of those surveyed reported that they would rather stay\nat home and do things indoors than go out and experience real-life adventures. One in four teenagers\nsurveyed believed that online experiences were as fulfilling as real life, and more than half were actually\nafraid of trying new experiences. When asked about their most memorable experience over the previous ten\nmonths, nearly 30% of boys said ‘playing a new video game’, while 10% of all teenagers said it was\nwatching a new TV series. On asking for more detailed information, researchers found that 20% of boys and\n22% of girls said they had never had a real-life adventure.\nIt would be easy to blame technological advances for these findings. After all, today’s teenagers have\nmany more indoor activities to choose from than did their parents. About half a century ago, children were\nexpected to spend more of their free time outside. But researchers do not put the blame wholly on technology.\nTo members of older generations, these findings are worrying, because it means that young people\nincreasingly rely on virtual reality and are consequently missing out on real outdoor activities such as\nmountain climbing, kayaking, etc., which have always been regarded as both enjoyable and character-\nbuilding. The surveyed adults said they thought today’s youth were more protected than they had been when\nthey were growing up. Giving examples of this protection, more than half said they would not let their\nteenage children hitchhike or go on holiday without an adult. Seven in ten said they would not even allow\nteenagers to get into a taxi on their own. It is not clear whether adults believe the world is more dangerous\nthan it used to be or whether they do not trust today’s youngsters to look after themselves.\n(Adapted from Cambridge English First for Schools)",
+      "question": "The word they in paragraph 3 refers to _____.",
+      "options": {
+        "A": "outdoor activities",
+        "B": "young people",
+        "C": "older generations",
+        "D": "surveyed adults"
+      },
+      "correctAnswer": "D",
+      "explanation": ". surveyed adults.\nGiải thích: Từ \"they\" trong đoạn 3 chỉ đến B. thanh thiếu niên. Nó đại diện cho chủ ngữ của câu và ám chỉ đến những thanh thiếu niên được đề cập trong câu trước đó.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu",
+      "questionHtml": "The word <u>they</u> in paragraph 3 refers to _____."
+    },
+    {
+      "questionNumber": 48,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 44 to 50.",
+      "passage": "A recent survey into how teenagers in a Southeast Asian country spend their free time has come up with\nwhat some people regard as a surprising finding: many of those surveyed reported that they would rather stay\nat home and do things indoors than go out and experience real-life adventures. One in four teenagers\nsurveyed believed that online experiences were as fulfilling as real life, and more than half were actually\nafraid of trying new experiences. When asked about their most memorable experience over the previous ten\nmonths, nearly 30% of boys said ‘playing a new video game’, while 10% of all teenagers said it was\nwatching a new TV series. On asking for more detailed information, researchers found that 20% of boys and\n22% of girls said they had never had a real-life adventure.\nIt would be easy to blame technological advances for these findings. After all, today’s teenagers have\nmany more indoor activities to choose from than did their parents. About half a century ago, children were\nexpected to spend more of their free time outside. But researchers do not put the blame wholly on technology.\nTo members of older generations, these findings are worrying, because it means that young people\nincreasingly rely on virtual reality and are consequently missing out on real outdoor activities such as\nmountain climbing, kayaking, etc., which have always been regarded as both enjoyable and character-\nbuilding. The surveyed adults said they thought today’s youth were more protected than they had been when\nthey were growing up. Giving examples of this protection, more than half said they would not let their\nteenage children hitchhike or go on holiday without an adult. Seven in ten said they would not even allow\nteenagers to get into a taxi on their own. It is not clear whether adults believe the world is more dangerous\nthan it used to be or whether they do not trust today’s youngsters to look after themselves.\n(Adapted from Cambridge English First for Schools)",
+      "question": "According to paragraph 3, the older generations are worried about _____.",
+      "options": {
+        "A": "the young’s preferences for outdoor activities",
+        "B": "the young’s reliance on virtual reality",
+        "C": "the young’s ignorance about virtual reality",
+        "D": "the young’s lack of indoor activities"
+      },
+      "correctAnswer": "B",
+      "explanation": ". the young’s reliance on virtual reality.\nGiải thích: Theo đoạn 3, những thế hệ lớn tuổi lo lắng về B. sự phụ thuộc của thanh thiếu niên vào thực tế ảo. Đoạn văn đề cập đến việc những thế hệ lớn tuổi quan ngại về việc thanh thiếu niên phụ thuộc nhiều hơn vào thực tế ảo và bỏ lỡ những hoạt động ngoài trời thực tế.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 49,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 44 to 50.",
+      "passage": "A recent survey into how teenagers in a Southeast Asian country spend their free time has come up with\nwhat some people regard as a surprising finding: many of those surveyed reported that they would rather stay\nat home and do things indoors than go out and experience real-life adventures. One in four teenagers\nsurveyed believed that online experiences were as fulfilling as real life, and more than half were actually\nafraid of trying new experiences. When asked about their most memorable experience over the previous ten\nmonths, nearly 30% of boys said ‘playing a new video game’, while 10% of all teenagers said it was\nwatching a new TV series. On asking for more detailed information, researchers found that 20% of boys and\n22% of girls said they had never had a real-life adventure.\nIt would be easy to blame technological advances for these findings. After all, today’s teenagers have\nmany more indoor activities to choose from than did their parents. About half a century ago, children were\nexpected to spend more of their free time outside. But researchers do not put the blame wholly on technology.\nTo members of older generations, these findings are worrying, because it means that young people\nincreasingly rely on virtual reality and are consequently missing out on real outdoor activities such as\nmountain climbing, kayaking, etc., which have always been regarded as both enjoyable and character-\nbuilding. The surveyed adults said they thought today’s youth were more protected than they had been when\nthey were growing up. Giving examples of this protection, more than half said they would not let their\nteenage children hitchhike or go on holiday without an adult. Seven in ten said they would not even allow\nteenagers to get into a taxi on their own. It is not clear whether adults believe the world is more dangerous\nthan it used to be or whether they do not trust today’s youngsters to look after themselves.\n(Adapted from Cambridge English First for Schools)",
+      "question": "Which of the following is NOT TRUE according to the passage?",
+      "options": {
+        "A": "One fourth of the surveyed teenagers believed online experiences in their free time were as pleasing as real life.",
+        "B": "The older generations surveyed thought that today’s teenagers were more protected than they had been.",
+        "C": "The majority of teenagers surveyed enjoyed real outdoor activities in their leisure time.",
+        "D": "Researchers do not put all the blame on technology for causing teenagers’ lack of real-life experiences."
+      },
+      "correctAnswer": "C",
+      "explanation": ". The majority of teenagers surveyed enjoyed real outdoor activities in their leisure time.\nGiải thích: Tuyên bố không đúng theo đoạn văn là C. Đa số thanh thiếu niên thích các hoạt động ngoài trời thực tế trong thời gian rảnh của họ. Đoạn văn nêu rõ rằng 20% nam thanh thiếu niên và 22% nữ thanh thiếu niên cho biết họ chưa từng có cuộc phiêu lưu thực tế.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 50,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 44 to 50.",
+      "passage": "A recent survey into how teenagers in a Southeast Asian country spend their free time has come up with\nwhat some people regard as a surprising finding: many of those surveyed reported that they would rather stay\nat home and do things indoors than go out and experience real-life adventures. One in four teenagers\nsurveyed believed that online experiences were as fulfilling as real life, and more than half were actually\nafraid of trying new experiences. When asked about their most memorable experience over the previous ten\nmonths, nearly 30% of boys said ‘playing a new video game’, while 10% of all teenagers said it was\nwatching a new TV series. On asking for more detailed information, researchers found that 20% of boys and\n22% of girls said they had never had a real-life adventure.\nIt would be easy to blame technological advances for these findings. After all, today’s teenagers have\nmany more indoor activities to choose from than did their parents. About half a century ago, children were\nexpected to spend more of their free time outside. But researchers do not put the blame wholly on technology.\nTo members of older generations, these findings are worrying, because it means that young people\nincreasingly rely on virtual reality and are consequently missing out on real outdoor activities such as\nmountain climbing, kayaking, etc., which have always been regarded as both enjoyable and character-\nbuilding. The surveyed adults said they thought today’s youth were more protected than they had been when\nthey were growing up. Giving examples of this protection, more than half said they would not let their\nteenage children hitchhike or go on holiday without an adult. Seven in ten said they would not even allow\nteenagers to get into a taxi on their own. It is not clear whether adults believe the world is more dangerous\nthan it used to be or whether they do not trust today’s youngsters to look after themselves.\n(Adapted from Cambridge English First for Schools)",
+      "question": "Which of the following can be inferred from the passage?",
+      "options": {
+        "A": "Many adults think that the present world is as dangerous as it used to be.",
+        "B": "Many adults are doubtful about their children’s ability to take care of themselves.",
+        "C": "Virtual life is considered to be more and more challenging for teenagers in the present world.",
+        "D": "The majority of teenagers surveyed believed virtual reality was as interesting as the real life."
+      },
+      "correctAnswer": "B",
+      "explanation": ". Many adults are doubtful about their children’s ability to take care of themselves.\nGiải thích: Từ đoạn văn, có thể suy ra rằng B. Nhiều người lớn hoài nghi về khả năng của con cái họ tự chăm sóc bản thân. Điều này được ngụ ý qua các ví dụ cho thấy người lớn không cho phép con cái thanh thiếu niên của họ đi tramp xe hay đi nghỉ mà không có người lớn đi cùng, và thậm chí không cho phép họ đi taxi một mình.\nTổng kết\nTrên đây, tác giả đã trình bày cách\ngiải đề tiếng Anh THPT Quốc gia 2023\nchi tiết và chính xác nhất. Hy vọng đây sẽ là nguồn tài liệu đáng hữu dụng, giúp người học trong quá trình ôn luyện cho kỳ thi tiếng Anh THPT Quốc gia 2024.\nÔn tập thêm:\n13 chuyên đề ngữ pháp Tiếng Anh ôn thi THPT Quốc gia\nTừ vựng tiếng Anh thi THPT Quốc Gia - Cơ bản\nTừ vựng tiếng Anh luyện thi THPT Quốc gia - Nâng cao và mở rộng",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    }
+  ]
+}

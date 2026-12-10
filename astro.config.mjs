@@ -7,6 +7,7 @@ export default defineConfig({
   site: 'https://learnlab.vn',
   output: 'server', // <--- ĐỔI TỪ 'static' THÀNH 'server' (Hoặc 'hybrid')
   adapter: vercel(), // <--- Đảm bảo có dòng này
+  devToolbar: { enabled: false },
   vite: {
     plugins: [tailwindcss()]
   },

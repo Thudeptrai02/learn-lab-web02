@@ -1,584 +1,3180 @@
 ---
-// src/pages/toeic.astro
-import Layout from '../layouts/Layout.astro';
-import toeicData from '../data/Toeic_Test_Super_Clean_200.json';
+import fs from 'fs';
+import path from 'path';
+import '../styles/global.css';
 
-// Pre-filter sample questions from each core part
-const part1Questions = toeicData.filter(q => q.part === 1).slice(0, 6);
-const part2Questions = toeicData.filter(q => q.part === 2).slice(0, 8);
-const part5Questions = toeicData.filter(q => q.part === 5).slice(0, 10);
+export const prerender = false;
+
+const examsDir = path.join(process.cwd(), 'src', 'data', 'toeic_exams');
+const catalogPath = path.join(examsDir, 'catalog.json');
+
+let initialCatalog = [];
+if (fs.existsSync(catalogPath)) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    if (Array.isArray(parsed)) initialCatalog = parsed;
+  } catch {
+    initialCatalog = [];
+  }
+}
+
 ---
 
-<Layout 
-  title="Luyện thi TOEIC (Listening & Reading) | Learn Lab"
-  description="Phòng luyện thi trực tuyến chuyên sâu ETS TOEIC định dạng Listening (Part 1, 2) và Reading (Part 5). Tích hợp audio chuẩn bản xứ, hình ảnh đề thi và giải thích ngữ pháp chi tiết.">
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TOEIC Listening &amp; Reading | LearnLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style is:global>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #F7F8FA;
+        color: #0F172A;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+        -webkit-font-smoothing: antialiased;
+      }
 
-  <!-- Top Progress Bar -->
-  <div class="sticky top-0 z-40 w-full bg-slate-200/80 h-1.5 overflow-hidden">
-    <div id="toeic-progress-bar" class="bg-blue-600 h-full transition-all duration-300 w-[15%]"></div>
-  </div>
+      .font-display-num {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+      }
 
-  <section class="py-6 md:py-10 max-w-7xl mx-auto px-6">
-    
-    <!-- EXAM COMMAND BAR -->
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-200">
-      
-      <!-- Left: Breadcrumb & Title -->
-      <div class="flex items-center gap-3">
-        <a href="/" class="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-600 hover:text-slate-900 transition-colors" title="Trở về trang chủ">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-        </a>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200/70">ETS Official Exam</span>
-            <span class="text-xs font-semibold text-slate-400">· YBM Test 1</span>
+      .font-mono-num {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Theme variables for Dual-Mode Workspace (Light Editorial Practice vs Flat Graphite Real Exam) */
+      [data-theme='light'] {
+        --ws-bg: #FFFFFF;
+        --ws-chrome: #FFFFFF;
+        --ws-left: #F8FAFC;
+        --ws-right: #FFFFFF;
+        --ws-surface: #FFFFFF;
+        --ws-subtle: #F1F5F9;
+        --ws-border: #E2E8F0;
+        --ws-border-strong: #CBD5E1;
+        --ws-text: #0F172A;
+        --ws-muted: #64748B;
+      }
+
+      [data-theme='exam'] {
+        --ws-bg: #0F172A;
+        --ws-chrome: #0B1222;
+        --ws-left: #131C31;
+        --ws-right: #0F172A;
+        --ws-surface: #19243C;
+        --ws-subtle: #1E293B;
+        --ws-border: #2A3954;
+        --ws-border-strong: #3B4F73;
+        --ws-text: #F1F5F9;
+        --ws-muted: #94A3B8;
+      }
+
+      @keyframes cbtFadeSlide {
+        from { opacity: 0; transform: translate3d(0, 6px, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+      .cbt-anim-stage {
+        animation: cbtFadeSlide 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        will-change: transform, opacity;
+      }
+      .cbt-press {
+        transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, border-color 140ms ease;
+        will-change: transform;
+      }
+      .cbt-press:active {
+        transform: scale(0.985) translate3d(0, 0, 0);
+      }
+      .folder-accordion-body {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+        will-change: grid-template-rows, opacity;
+      }
+      .folder-accordion-body[data-open='true'] {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+      .folder-accordion-inner {
+        overflow: hidden;
+        min-height: 0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cbt-anim-stage { animation: none; }
+        .cbt-press { transition: none; }
+      }
+
+      .ws-themed {
+        background-color: var(--ws-bg);
+        color: var(--ws-text);
+      }
+      .ws-chrome-bar {
+        background-color: var(--ws-chrome);
+        border-color: var(--ws-border);
+      }
+      .ws-left-surface {
+        background-color: var(--ws-left);
+        border-color: var(--ws-border);
+      }
+      .ws-right-surface {
+        background-color: var(--ws-right);
+      }
+      .ws-card-surface {
+        background-color: var(--ws-surface);
+        border-color: var(--ws-border);
+      }
+      .ws-subtle-surface {
+        background-color: var(--ws-subtle);
+        border-color: var(--ws-border);
+      }
+      .ws-border-hair {
+        border-color: var(--ws-border);
+      }
+      .passage-prose {
+        line-height: 1.65;
+        color: #111827;
+        font-family: 'Times New Roman', Times, Georgia, serif;
+      }
+      .rc-lead-line {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .passage-prose .doc {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 8px;
+        padding: 18px 22px;
+        margin-bottom: 14px;
+      }
+      .passage-prose .doc p {
+        margin: 0.55em 0;
+      }
+      .passage-prose .doc h3,
+      .passage-prose .doc h4 {
+        margin: 0 0 0.6em 0;
+        font-weight: 700;
+        color: #0F172A;
+      }
+      .passage-prose hr {
+        border: 0;
+        margin: 10px 0;
+      }
+      .passage-prose table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 0.9em;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .passage-prose th,
+      .passage-prose td {
+        border: 1px solid #CBD5E1;
+        padding: 7px 10px;
+        text-align: left;
+      }
+      .passage-prose th {
+        background: #F8FAFC;
+        font-weight: 600;
+      }
+      .passage-prose.dark-surface {
+        color: #E4E4E7;
+      }
+      .passage-prose.dark-surface .doc {
+        background: #18181B;
+        border-color: #27272A;
+        color: #E4E4E7;
+      }
+      .passage-prose.dark-surface .doc h3,
+      .passage-prose.dark-surface .doc h4 {
+        color: #FAFAFA;
+      }
+      .passage-prose.dark-surface th,
+      .passage-prose.dark-surface td {
+        border-color: #3F3F46;
+      }
+      .passage-prose.dark-surface th {
+        background: #27272A;
+      }
+      .rc-blank-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0 6px;
+        margin: 0 2px;
+        border-radius: 4px;
+        background: #F0FDFA;
+        color: #0D9488;
+        border: 1px solid #99F6E4;
+        font-weight: 700;
+        font-size: 0.88em;
+        font-variant-numeric: tabular-nums;
+      }
+      .passage-prose.dark-surface .rc-blank-tag {
+        background: rgba(20, 184, 166, 0.15);
+        color: #5EEAD4;
+        border-color: rgba(94, 234, 212, 0.35);
+      }
+      /* ETS Authentic Document Frames (Phone Chat, Desktop Chat, Email, Memo, Coupon) */
+      .passage-prose .doc-phone {
+        max-width: 440px;
+        margin: 0 auto 14px;
+        border: 2.5px solid #334155;
+        border-radius: 22px;
+        padding: 12px 12px 14px;
+        background: #FFFFFF;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .doc-phone-top {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 5px;
+        padding: 0 4px 8px;
+      }
+      .doc-phone-top span {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #64748B;
+      }
+      .doc-phone-top span:last-child {
+        width: 9px;
+        height: 9px;
+        background: #475569;
+      }
+      .doc-phone-screen {
+        background: #E2E8F0;
+        border: 1.5px solid #64748B;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .doc-phone-msg {
+        background: #FFFFFF;
+        border: 1px solid #475569;
+        padding: 8px 10px;
+        font-size: 0.92em;
+        line-height: 1.48;
+        width: 86%;
+      }
+      .doc-phone-msg.is-left { align-self: flex-start; }
+      .doc-phone-msg.is-right { align-self: flex-end; }
+      .doc-phone-home {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        border: 2px solid #475569;
+        background: #CBD5E1;
+        margin: 10px auto 0;
+      }
+      .passage-prose .doc-chat-desktop {
+        border: 1.5px solid #475569;
+        border-radius: 2px;
+        padding: 0;
+        overflow: hidden;
+        background: #FFFFFF;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .doc-chat-bar {
+        background: #CBD5E1;
+        border-bottom: 1.5px solid #475569;
+        padding: 6px 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #1E293B;
+      }
+      .doc-chat-body {
+        padding: 14px 16px;
+        font-size: 0.94em;
+        line-height: 1.58;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .doc-chat-scroll-x {
+        height: 14px;
+        background: #E2E8F0;
+        border-top: 1px solid #94A3B8;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 4px;
+        font-size: 9px;
+        color: #475569;
+      }
+      .passage-prose .doc-email {
+        border: 1.5px solid #475569;
+        border-radius: 2px;
+        background: #D4D8DD;
+        padding: 0 10px 10px;
+      }
+      .doc-email-titlebar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 5px 4px 6px;
+        font-size: 0.88em;
+        font-weight: 700;
+        color: #0F172A;
+        border-bottom: 1.5px solid #475569;
+        margin: 0 -10px 10px;
+        background: repeating-linear-gradient(
+          to bottom,
+          #CBD5E1 0px,
+          #CBD5E1 2px,
+          #E2E8F0 2px,
+          #E2E8F0 4px
+        );
+      }
+      .doc-email-titlebar span {
+        background: #D4D8DD;
+        padding: 0 10px;
+      }
+      .doc-email-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin-bottom: 10px;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .doc-email-row {
+        display: grid;
+        grid-template-columns: 74px 1fr;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9em;
+      }
+      .doc-email-lbl {
+        color: #1E293B;
+        font-weight: 500;
+      }
+      .doc-email-val {
+        background: #FFFFFF;
+        border: 1px solid #475569;
+        padding: 2px 8px;
+        color: #0F172A;
+        min-height: 24px;
+      }
+      .doc-email-body {
+        background: #FFFFFF;
+        border: 1px solid #475569;
+        padding: 16px 18px;
+      }
+      .passage-prose .doc-memo-hdr {
+        border-bottom: 2px solid #334155;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+      }
+      .passage-prose .doc-centered-title {
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .passage-prose.dark-surface .doc-email {
+        background: #27272A;
+        border-color: #52525B;
+      }
+      .passage-prose.dark-surface .doc-email-titlebar {
+        background: #3F3F46;
+        border-color: #52525B;
+        color: #FAFAFA;
+      }
+      .passage-prose.dark-surface .doc-email-titlebar span {
+        background: #3F3F46;
+      }
+      .passage-prose.dark-surface .doc-email-lbl {
+        color: #D4D4D8;
+      }
+      .passage-prose.dark-surface .doc-email-val,
+      .passage-prose.dark-surface .doc-email-body {
+        background: #18181B;
+        border-color: #52525B;
+        color: #E4E4E7;
+      }
+      .passage-prose .doc-coupon {
+        border: 2px dashed #334155;
+        background: #FFFFFF;
+      }
+      .doc-web-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #E2E8F0;
+        border-bottom: 1.5px solid #64748B;
+        margin: -18px -22px 14px;
+        padding: 7px 14px;
+        font-size: 11px;
+        color: #334155;
+      }
+      .doc-web-url {
+        flex: 1;
+        background: #FFFFFF;
+        border: 1px solid #94A3B8;
+        border-radius: 3px;
+        padding: 2px 8px;
+        font-family: 'Inter', monospace;
+        font-size: 11px;
+        color: #1E293B;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .passage-prose.dark-surface .doc-web-bar {
+        background: #27272A;
+        border-color: #52525B;
+        color: #D4D4D8;
+      }
+      .passage-prose.dark-surface .doc-web-url {
+        background: #18181B;
+        border-color: #52525B;
+        color: #E4E4E7;
+      }
+      /* ETS Article (2-column newspaper & narrow top/bottom-ruled column) & Invoice Frames */
+      .passage-prose .doc-article {
+        border: 0;
+        background: #FFFFFF;
+        padding: 16px 20px;
+        font-family: Georgia, 'Times New Roman', serif;
+      }
+      .doc-article-head {
+        border-bottom: 4px solid #94A3B8;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+        text-align: center;
+      }
+      .doc-article-head h3,
+      .doc-article-head h4,
+      .doc-article-head p {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 1.2em;
+        font-weight: 700;
+        line-height: 1.28;
+        margin: 0 0 4px 0;
+      }
+      .doc-article-cols {
+        column-count: 1;
+        column-gap: 24px;
+      }
+      @media (min-width: 640px) {
+        .doc-article-cols {
+          column-count: 2;
+        }
+      }
+      .doc-article-byline {
+        font-size: 0.85em !important;
+        font-weight: 400 !important;
+        font-style: italic;
+        color: #475569;
+      }
+      .passage-prose .doc-article-col {
+        max-width: 390px;
+        margin: 0 auto 18px;
+        border: 0;
+        border-top: 2.5px solid #0F172A;
+        border-bottom: 2.5px solid #0F172A;
+        border-radius: 0;
+        padding: 12px 6px;
+        background: transparent;
+        font-family: Georgia, 'Times New Roman', serif;
+      }
+      .passage-prose .doc-invoice {
+        border: 1.5px solid #334155;
+        background: #FFFFFF;
+      }
+      .doc-invoice-top {
+        border-bottom: 2px solid #0F172A;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .passage-prose.dark-surface .doc-article {
+        background: #18181B;
+      }
+      .passage-prose.dark-surface .doc-article-col {
+        border-color: #A1A1AA;
+        background: transparent;
+      }
+      .passage-prose.dark-surface .doc-invoice {
+        background: #18181B;
+        border-color: #52525B;
+      }
+      .passage-prose.dark-surface .doc-article-head,
+      .passage-prose.dark-surface .doc-invoice-top {
+        border-color: #52525B;
+      }
+      .passage-prose.dark-surface .doc-article-byline {
+        color: #A1A1AA;
+      }
+      .passage-prose.dark-surface .doc-phone,
+      .passage-prose.dark-surface .doc-chat-desktop,
+      .passage-prose.dark-surface .doc-coupon {
+        background: #18181B;
+        border-color: #52525B;
+      }
+      .passage-prose.dark-surface .doc-phone-screen {
+        background: #27272A;
+        border-color: #52525B;
+      }
+      .passage-prose.dark-surface .doc-phone-msg {
+        background: #18181B;
+        border-color: #52525B;
+        color: #E4E4E7;
+      }
+      .passage-prose.dark-surface .doc-chat-bar,
+      .passage-prose.dark-surface .doc-chat-scroll-x {
+        background: #27272A;
+        border-color: #52525B;
+        color: #E4E4E7;
+      }
+      .passage-prose.dark-surface .doc-memo-hdr {
+        border-color: #52525B;
+      }
+      .ws-text-primary {
+        color: var(--ws-text);
+      }
+      .ws-text-muted {
+        color: var(--ws-muted);
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#F7F8FA] text-[#0F172A] min-h-[100dvh] selection:bg-teal-600/15 selection:text-teal-900">
+    <!-- ==================== VIEW 1: ENERGETIC SWISS EDITORIAL LOBBY ==================== -->
+    <div id="view-lobby" class="min-h-[100dvh] flex flex-col bg-[#F7F8FA]">
+      <!-- Crisp White Header -->
+      <header class="h-14 shrink-0 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <a href="/" class="flex items-center gap-2 group">
+            <span class="w-7 h-7 rounded bg-[#18181B] text-white font-black text-xs flex items-center justify-center">L</span>
+            <span class="text-base font-extrabold tracking-tight text-slate-900">LearnLab</span>
+          </a>
+          <span class="h-4 w-px bg-slate-200"></span>
+          <span class="text-xs sm:text-sm font-bold text-[#0D9488] tracking-tight">TOEIC&reg; Listening &amp; Reading</span>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <a
+            href="/"
+            class="px-3 py-1.5 rounded border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors"
+          >
+            &larr; Trang chủ
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-10 flex flex-col gap-7">
+        <!-- Compact Title Row -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-[#0D9488] mb-1">Phòng thi &amp; Luyện đề TOEIC</div>
+            <h1 class="font-display-num text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Chọn bộ đề &amp; Bắt đầu làm bài
+            </h1>
           </div>
-          <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-0.5">
-            Luyện Thi ETS TOEIC Listening &amp; Reading
-          </h1>
-        </div>
-      </div>
-
-      <!-- Right: Part Selector, Timer & Score -->
-      <div class="flex items-center gap-3">
-        
-        <!-- Part Tabs -->
-        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80" id="toeic-part-tabs">
-          <button class="toeic-part-btn active px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-sm" data-part="1">
-            Part 1 · Tranh
-          </button>
-          <button class="toeic-part-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900" data-part="2">
-            Part 2 · Hỏi đáp
-          </button>
-          <button class="toeic-part-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-slate-900" data-part="5">
-            Part 5 · Điền câu
-          </button>
         </div>
 
-        <!-- Timer -->
-        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm font-mono text-xs font-bold text-slate-700">
-          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span id="toeic-timer">00:00</span>
-        </div>
-
-        <!-- Score Counter -->
-        <div class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 shadow-sm text-xs font-bold font-mono text-slate-900">
-          <span id="t-score-counter" class="text-blue-600">0</span> / <span id="t-total-answered">0</span> Đúng
-        </div>
-
-        <!-- Reset Button -->
-        <button id="reset-toeic-btn" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 transition-colors shadow-sm cursor-pointer" title="Làm lại bài">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-        </button>
-
-      </div>
-
-    </div>
-
-    <!-- MAIN TWO-COLUMN WORKSPACE -->
-    <div class="grid lg:grid-cols-12 gap-8 items-start">
-      
-      <!-- LEFT COLUMN: AUDIO / PHOTO / PASSAGE (6 cols) -->
-      <div class="lg:col-span-6 space-y-6">
-        
-        <!-- AUDIO PLAYER CARD (Listening Parts) -->
-        <div id="toeic-audio-card" class="editorial-card p-6 md:p-7 bg-white border border-slate-200/90 shadow-sm">
-          
-          <div class="flex items-center justify-between mb-5 pb-3 border-b border-slate-100">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-800">Âm Thanh Băng Ghi Âm ETS</span>
-            </div>
-            
-            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 text-xs font-mono">
-              <button class="t-speed px-2 py-0.5 rounded text-[11px] text-slate-500 hover:text-slate-900 cursor-pointer" data-speed="0.85">0.85x</button>
-              <button class="t-speed active px-2 py-0.5 rounded text-[11px] bg-white font-bold text-slate-900 shadow-sm cursor-pointer" data-speed="1.0">1.0x</button>
-              <button class="t-speed px-2 py-0.5 rounded text-[11px] text-slate-500 hover:text-slate-900 cursor-pointer" data-speed="1.15">1.15x</button>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-4">
-            <button id="toeic-play-btn" class="w-14 h-14 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shrink-0 shadow-lg shadow-blue-600/20 transition-transform active:scale-95 cursor-pointer">
-              <svg id="t-play-icon" class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <svg id="t-pause-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-            </button>
-
-            <div class="flex-1">
-              <div class="flex items-center justify-between text-xs font-mono text-slate-500 mb-2">
-                <span id="t-track-label" class="font-bold text-slate-800 truncate">Question 01 · Photograph</span>
-                <span id="t-time-display" class="font-bold text-blue-600">00:00 / 00:00</span>
+        <!-- Asymmetric 12-Column Split: 7/12 Catalog + 5/12 Tabbed Launch Panel -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left 7 Cols: Clean Collapsible Series Folders -->
+          <section class="lg:col-span-7 space-y-3.5">
+            <div class="flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Kho bộ đề</h2>
+                <span id="lobby-catalog-count" class="text-xs font-mono-num font-semibold text-[#0D9488] bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full"></span>
               </div>
-
-              <input 
-                type="range" 
-                id="t-scrubber" 
-                min="0" 
-                max="100" 
-                value="0" 
-                class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+              <input
+                id="lobby-search-input"
+                type="search"
+                placeholder="Tìm tên đề hoặc mã đề..."
+                class="w-48 sm:w-64 px-3 py-1.5 rounded-md border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0D9488] transition-colors"
               />
             </div>
-          </div>
 
-          <audio id="t-audio-engine" preload="auto"></audio>
-
-          <!-- Transcript Drawer Toggle -->
-          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-            <button id="toggle-t-script-btn" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1.5 cursor-pointer">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span>Xem kịch bản nghe (Transcript &amp; Dịch nghĩa)</span>
-            </button>
-            <span class="text-[11px] text-slate-400 font-mono">TOEIC Master LC</span>
-          </div>
-
-          <div id="t-transcript-drawer" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed font-mono">
-            <div class="font-bold text-slate-900 mb-1 uppercase tracking-wider text-[11px]">Kịch bản thoại đối chiếu:</div>
-            <p id="t-transcript-body" class="whitespace-pre-line"></p>
-          </div>
-
-        </div>
-
-        <!-- PART 1 PHOTOGRAPH CARD -->
-        <div id="toeic-photo-card" class="editorial-card overflow-hidden bg-white border border-slate-200/90 shadow-sm">
-          <div class="p-3.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Hình Ảnh Đề Thi Part 1</span>
-            <span class="text-[11px] text-slate-400 font-mono">YBM ETS Official</span>
-          </div>
-          <div class="p-6 bg-slate-50/50 flex items-center justify-center min-h-[240px]">
-            <img id="toeic-photo-img" src="" alt="TOEIC Question Illustration" class="max-h-64 object-contain mx-auto rounded-lg" />
-          </div>
-        </div>
-
-        <!-- PART 5 GRAMMAR REFERENCE CARD -->
-        <div id="toeic-grammar-card" class="hidden editorial-card p-6 md:p-8 bg-white border border-slate-200/90 shadow-sm">
-          <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200/60">
-              Chuyên Đề Part 5
-            </span>
-            <span class="text-xs font-mono text-slate-400">Incomplete Sentences</span>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-blue-50/30 border border-blue-100 my-2">
-            <h3 class="text-sm font-bold text-slate-900 mb-2">Quy tắc trọng tâm Part 5:</h3>
-            <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
-              <li>Xác định thành phần còn thiếu trong câu: Chủ ngữ (S), Động từ chính (V), Tân ngữ (O) hay Bổ ngữ (C).</li>
-              <li>Sau giới từ (of, in, at, with, about...) luôn là Danh từ (Noun) hoặc V-ing.</li>
-              <li>Phân biệt từ loại (Danh từ, Động từ, Tính từ, Trạng từ) dựa vào các đuôi đặc trưng (-tion, -ly, -ive, -able).</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- RIGHT COLUMN: QUESTION & OPTIONS (6 cols) -->
-      <div class="lg:col-span-6 space-y-6">
-        
-        <div class="editorial-card p-6 md:p-8 bg-white border border-slate-200/90 shadow-sm">
-          
-          <!-- Header Tag -->
-          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400" id="t-q-index-tag">
-              CÂU HỎI 1 / 6
-            </span>
-            <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200/60" id="t-part-badge">
-              Part 1 · Miêu tả tranh
-            </span>
-          </div>
-
-          <!-- Prompt Heading -->
-          <div class="mb-6">
-            <p id="t-q-sub" class="text-xs font-semibold text-slate-500 mb-2">
-              Look at the picture and choose the statement that best describes what you see.
-            </p>
-            <h2 id="t-q-heading" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
-              Question Prompt
-            </h2>
-          </div>
-
-          <!-- Choices Container -->
-          <div class="space-y-3.5 mb-6" id="toeic-choices-container">
-            <!-- Dynamically populated -->
-          </div>
-
-          <!-- Explanation Box -->
-          <div id="toeic-exp-drawer" class="hidden mt-6 p-5 rounded-2xl border text-sm leading-relaxed transition-all">
-            <div class="flex items-center gap-2 font-bold mb-2 text-sm" id="t-exp-header">
-              <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white" id="t-exp-icon">✓</span>
-              <span id="t-exp-title">Chính xác</span>
+            <div id="lobby-exam-list" class="space-y-3">
+              <!-- Populated by JS -->
             </div>
-            <div id="t-exp-body" class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2"></div>
-          </div>
+          </section>
 
-          <!-- Navigation Footer -->
-          <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between">
-            <button id="t-prev-btn" class="btn-editorial-secondary px-4 py-2.5 text-xs font-bold rounded-xl cursor-pointer flex items-center gap-1.5">
-              <span>&larr;</span>
-              <span>Câu trước</span>
-            </button>
-
-            <!-- Dot Indicators -->
-            <div class="flex items-center gap-1.5 flex-wrap" id="t-dots-container">
-              <!-- Dots -->
+          <!-- Right 5 Cols: Crisp Sticky 2-Tab Mode Launch Panel -->
+          <section class="lg:col-span-5 lg:sticky lg:top-16 bg-white border border-slate-200 rounded-lg overflow-hidden">
+            <!-- Segmented Tabs -->
+            <div class="grid grid-cols-2 border-b border-slate-200 bg-white">
+              <button
+                id="tab-btn-practice"
+                type="button"
+                class="py-3 px-4 text-xs sm:text-sm font-bold border-b-2 border-[#0D9488] bg-white text-[#0D9488] cursor-pointer transition-colors"
+              >
+                Ôn luyện từng phần
+              </button>
+              <button
+                id="tab-btn-exam"
+                type="button"
+                class="py-3 px-4 text-xs sm:text-sm font-semibold border-b-2 border-transparent bg-white text-slate-500 hover:text-slate-800 cursor-pointer transition-colors"
+              >
+                Thi mô phỏng
+              </button>
             </div>
 
-            <button id="t-next-btn" class="btn-editorial-primary px-5 py-2.5 text-xs font-bold rounded-xl cursor-pointer flex items-center gap-1.5 shadow-md">
-              <span>Câu tiếp</span>
-              <span>&rarr;</span>
-            </button>
-          </div>
+            <!-- Panel A: Practice Mode -->
+            <div id="panel-mode-practice" class="p-5 sm:p-6 space-y-5">
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Chấm đáp án và xem giải thích từng câu.
+              </p>
 
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Chọn từng Part (có thể ghép nhiều Part)</span>
+                  <div class="flex flex-wrap items-center gap-1">
+                    <button type="button" data-preset="all" class="p-preset-btn px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 cursor-pointer">Tất cả</button>
+                    <button type="button" data-preset="listening" class="p-preset-btn px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 cursor-pointer">Listening (P1–4)</button>
+                    <button type="button" data-preset="reading" class="p-preset-btn px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 cursor-pointer">Reading (P5–7)</button>
+                    <button type="button" data-preset="clear" class="p-preset-btn px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-500 cursor-pointer">Bỏ chọn</button>
+                  </div>
+                </div>
+                <div id="practice-part-pills" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                  <button type="button" data-part="1" class="p-part-toggle py-2 px-2.5 rounded text-xs font-bold bg-[#0D9488] text-white border border-[#0D9488] cursor-pointer flex items-center justify-between gap-1"><span>✓ Part 1</span><span class="p-cnt font-mono-num text-[10px] opacity-85">6</span></button>
+                  <button type="button" data-part="2" class="p-part-toggle py-2 px-2.5 rounded text-xs font-bold bg-[#0D9488] text-white border border-[#0D9488] cursor-pointer flex items-center justify-between gap-1"><span>✓ Part 2</span><span class="p-cnt font-mono-num text-[10px] opacity-85">25</span></button>
+                  <button type="button" data-part="3" class="p-part-toggle py-2 px-2.5 rounded text-xs font-bold bg-[#0D9488] text-white border border-[#0D9488] cursor-pointer flex items-center justify-between gap-1"><span>✓ Part 3</span><span class="p-cnt font-mono-num text-[10px] opacity-85">39</span></button>
+                  <button type="button" data-part="4" class="p-part-toggle py-2 px-2.5 rounded text-xs font-bold bg-[#0D9488] text-white border border-[#0D9488] cursor-pointer flex items-center justify-between gap-1"><span>✓ Part 4</span><span class="p-cnt font-mono-num text-[10px] opacity-85">30</span></button>
+                  <button type="button" data-part="5" class="p-part-toggle py-2 px-2.5 rounded text-xs font-bold bg-[#0D9488] text-white border border-[#0D9488] cursor-pointer flex items-center justify-between gap-1"><span>✓ Part 5</span><span class="p-cnt font-mono-num text-[10px] opacity-85">30</span></button>
+                  <button type="button" data-part="6" class="p-part-toggle py-2 px-2.5 rounded text-xs font-bold bg-[#0D9488] text-white border border-[#0D9488] cursor-pointer flex items-center justify-between gap-1"><span>✓ Part 6</span><span class="p-cnt font-mono-num text-[10px] opacity-85">16</span></button>
+                  <button type="button" data-part="7" class="p-part-toggle py-2 px-2.5 rounded text-xs font-bold bg-[#0D9488] text-white border border-[#0D9488] cursor-pointer flex items-center justify-between gap-1"><span>✓ Part 7</span><span class="p-cnt font-mono-num text-[10px] opacity-85">54</span></button>
+                </div>
+              </div>
+
+              <button
+                id="btn-start-practice"
+                type="button"
+                class="w-full py-2.5 px-4 rounded-md bg-[#0D9488] hover:bg-[#0F766E] disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed text-white text-sm font-bold transition-colors cursor-pointer flex items-center justify-center gap-2"
+              >
+                <span id="btn-start-practice-label">Bắt đầu Ôn luyện (200 câu)</span>
+                <span id="btn-start-practice-arrow">&rarr;</span>
+              </button>
+            </div>
+
+            <!-- Panel B: Real Exam Mode -->
+            <div id="panel-mode-exam" class="hidden p-5 sm:p-6 space-y-5">
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Làm bài tính giờ, nộp bài để xem điểm.
+              </p>
+
+              <div class="space-y-3">
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Hình thức thi</div>
+                  <div id="exam-section-pills" class="grid grid-cols-1 gap-1.5">
+                    <button data-section="full" class="e-sec-btn text-left py-2 px-3 rounded text-xs font-bold bg-[#0D9488] text-white border border-[#0D9488] cursor-pointer flex items-center justify-between">
+                      <span>Full 200 câu (Listening + Reading)</span>
+                      <span class="font-mono-num text-[11px] opacity-85">45p + 75p</span>
+                    </button>
+                    <button data-section="listening" class="e-sec-btn text-left py-2 px-3 rounded text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-teal-300 cursor-pointer flex items-center justify-between">
+                      <span>Listening (100 câu)</span>
+                      <span class="font-mono-num text-[11px] text-slate-500">45 phút</span>
+                    </button>
+                    <button data-section="reading" class="e-sec-btn text-left py-2 px-3 rounded text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-teal-300 cursor-pointer flex items-center justify-between">
+                      <span>Reading (100 câu)</span>
+                      <span class="font-mono-num text-[11px] text-slate-500">75 phút</span>
+                    </button>
+                  </div>
+                </div>
+
+                <label class="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer select-none">
+                  <input id="chk-exam-fullscreen" type="checkbox" checked class="accent-[#0D9488] w-3.5 h-3.5 rounded" />
+                  <span>Tự động mở Toàn màn hình (Fullscreen) khi vào thi</span>
+                </label>
+              </div>
+
+              <button
+                id="btn-start-exam"
+                type="button"
+                class="w-full py-2.5 px-4 rounded-md bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-bold transition-colors cursor-pointer flex items-center justify-center gap-2"
+              >
+                <span>Bắt đầu thi</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </section>
         </div>
-
-        <!-- Quick Advice -->
-        <div class="editorial-card p-5 bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-3">
-          <div class="w-7 h-7 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 font-bold text-sm">🎯</div>
-          <div>
-            <strong class="text-slate-900 block font-semibold mb-0.5">Kinh nghiệm phân bổ thời gian TOEIC:</strong>
-            <p>Ở phần Reading, hãy dành tối đa <strong>30 giây</strong> cho mỗi câu Part 5 để giữ lại ít nhất 50 phút cho các bài đọc dài Part 7.</p>
-          </div>
-        </div>
-
-      </div>
-
+      </main>
     </div>
 
-  </section>
-
-</Layout>
-
-<script define:vars={{ part1Questions, part2Questions, part5Questions }}>
-  const dataBank = {
-    1: part1Questions,
-    2: part2Questions,
-    5: part5Questions
-  };
-
-  let currentPart = 1;
-  let currentIndex = 0;
-  let userAnswers = {};
-  let timerSeconds = 0;
-  let timerInterval = null;
-
-  // Audio elements
-  const audio = document.getElementById('t-audio-engine');
-  const playBtn = document.getElementById('toeic-play-btn');
-  const playIcon = document.getElementById('t-play-icon');
-  const pauseIcon = document.getElementById('t-pause-icon');
-  const scrubber = document.getElementById('t-scrubber');
-  const timeDisplay = document.getElementById('t-time-display');
-  const trackLabel = document.getElementById('t-track-label');
-
-  // Timer
-  timerInterval = setInterval(() => {
-    timerSeconds++;
-    const m = Math.floor(timerSeconds / 60);
-    const s = timerSeconds % 60;
-    const format = (n) => (n < 10 ? '0' : '') + n;
-    const timerEl = document.getElementById('toeic-timer');
-    if (timerEl) timerEl.textContent = `${format(m)}:${format(s)}`;
-  }, 1000);
-
-  function renderQuestion() {
-    const list = dataBank[currentPart] || [];
-    const q = list[currentIndex];
-    if (!q) return;
-
-    // Progress Bar
-    const percent = Math.round(((currentIndex + 1) / list.length) * 100);
-    document.getElementById('toeic-progress-bar').style.width = `${percent}%`;
-
-    // Reset Audio
-    audio.pause();
-    updatePlayState(false);
-
-    // Toggle Left Panels
-    const audioCard = document.getElementById('toeic-audio-card');
-    const photoCard = document.getElementById('toeic-photo-card');
-    const grammarCard = document.getElementById('toeic-grammar-card');
-
-    if (currentPart === 1 || currentPart === 2) {
-      audioCard.classList.remove('hidden');
-      grammarCard.classList.add('hidden');
-
-      if (q.audio) {
-        audio.src = q.audio;
-        trackLabel.textContent = `Part ${currentPart} · Question ${currentIndex + 1}`;
-        timeDisplay.textContent = '00:00 / 00:00';
-      }
-
-      if (currentPart === 1 && q.image) {
-        photoCard.classList.remove('hidden');
-        document.getElementById('toeic-photo-img').src = q.image;
-      } else {
-        photoCard.classList.add('hidden');
-      }
-
-      // Transcript
-      document.getElementById('t-transcript-body').textContent = q.transcript || "Không có kịch bản thoại.";
-      document.getElementById('t-transcript-drawer').classList.add('hidden');
-
-    } else {
-      audioCard.classList.add('hidden');
-      photoCard.classList.add('hidden');
-      grammarCard.classList.remove('hidden');
-    }
-
-    // Right Column Information
-    document.getElementById('t-q-index-tag').textContent = `CÂU HỎI ${currentIndex + 1} / ${list.length}`;
-    document.getElementById('t-part-badge').textContent = currentPart === 1 ? 'Part 1 · Miêu tả tranh' : (currentPart === 2 ? 'Part 2 · Hỏi & Đáp' : 'Part 5 · Điền câu');
-
-    if (currentPart === 1) {
-      document.getElementById('t-q-sub').textContent = "Look at the picture and choose the statement that best describes what you see.";
-      document.getElementById('t-q-heading').textContent = "Nghe 4 phương án miêu tả và chọn câu trả lời đúng nhất:";
-    } else if (currentPart === 2) {
-      document.getElementById('t-q-sub').textContent = "Listen to the question and choose the best response.";
-      document.getElementById('t-q-heading').textContent = "Nghe câu hỏi và chọn câu phản hồi phù hợp nhất:";
-    } else {
-      document.getElementById('t-q-sub').textContent = "Choose the word or phrase that best completes the sentence.";
-      document.getElementById('t-q-heading').textContent = q.question;
-    }
-
-    // Render Choices
-    const choicesContainer = document.getElementById('toeic-choices-container');
-    choicesContainer.innerHTML = '';
-    const record = userAnswers[`${currentPart}-${currentIndex}`];
-
-    Object.keys(q.options).forEach(key => {
-      const optVal = q.options[key];
-      if (!optVal) return;
-
-      const btn = document.createElement('button');
-      btn.className = "w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between group cursor-pointer bg-white ";
-
-      let letterStyle = "w-9 h-9 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 transition-colors ";
-      let badgeHtml = '';
-
-      if (record) {
-        if (key === q.correctAnswer) {
-          btn.className += "border-emerald-500 bg-emerald-50/60 shadow-sm";
-          letterStyle += "bg-emerald-600 text-white";
-          badgeHtml = '<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-600 text-white">CHÍNH XÁC ✓</span>';
-        } else if (key === record.chosen) {
-          btn.className += "border-rose-400 bg-rose-50/50 shadow-sm";
-          letterStyle += "bg-rose-600 text-white";
-          badgeHtml = '<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-600 text-white">CHƯA ĐÚNG ✕</span>';
-        } else {
-          btn.className += "border-slate-200 opacity-60";
-          letterStyle += "bg-slate-100 text-slate-600";
-        }
-      } else {
-        btn.className += "border-slate-200 hover:border-blue-500 hover:bg-blue-50/20";
-        letterStyle += "bg-slate-100 text-slate-700 group-hover:bg-slate-900 group-hover:text-white";
-      }
-
-      btn.innerHTML = `
-        <div class="flex items-center gap-3.5 flex-1 pr-2">
-          <span class="${letterStyle}">${key}</span>
-          <span class="font-bold text-slate-900 text-sm md:text-base leading-snug">${optVal}</span>
+    <!-- ==================== VIEW 2: DUAL-THEME FULL-VIEWPORT WORKSPACE ==================== -->
+    <div id="view-workspace" data-theme="light" class="hidden fixed inset-0 h-[100dvh] w-screen flex flex-col overflow-hidden ws-themed">
+      <!-- Top Bar (48px) -->
+      <header class="relative h-12 shrink-0 border-b px-3 sm:px-5 flex items-center justify-between gap-3 ws-chrome-bar">
+        <!-- Left -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button
+            id="btn-exit-lobby"
+            type="button"
+            class="px-2.5 py-1 rounded border text-xs font-semibold cursor-pointer shrink-0 ws-subtle-surface ws-text-primary hover:opacity-85 transition-opacity"
+          >
+            &larr; Danh sách đề
+          </button>
+          <span id="ws-exam-title" class="text-xs sm:text-sm font-bold truncate max-w-[160px] sm:max-w-[260px] ws-text-primary">TOEIC Test</span>
+          <span id="ws-mode-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded shrink-0">ÔN LUYỆN</span>
         </div>
-        ${badgeHtml}
-      `;
 
-      btn.addEventListener('click', () => {
-        if (!userAnswers[`${currentPart}-${currentIndex}`]) {
-          const isCorrect = (key === q.correctAnswer);
-          userAnswers[`${currentPart}-${currentIndex}`] = { chosen: key, isCorrect };
-          updateScore();
-          renderQuestion();
+        <!-- Center: Part Tabs (Practice/Review) OR Audio Strip (Exam) -->
+        <div class="flex items-center justify-center min-w-0">
+          <div id="ws-part-pills" class="hidden items-center gap-0.5 p-0.5 rounded border ws-subtle-surface">
+            <!-- Populated by JS -->
+          </div>
+
+          <div id="ws-exam-hud" class="hidden items-center gap-3 px-3 py-1 rounded border ws-card-surface">
+            <span class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-400">
+              <span id="exam-hud-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="exam-hud-label">ÂM THANH ETS</span>
+            </span>
+            <span id="exam-hud-time" class="text-xs font-mono-num ws-text-primary">00:00 / 00:00</span>
+            <button
+              id="btn-exam-audio-play"
+              type="button"
+              class="hidden px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold cursor-pointer"
+            >
+              ▶ Phát âm thanh
+            </button>
+            <div class="hidden sm:flex items-center gap-1.5 border-l pl-2.5 ws-border-hair">
+              <span class="text-[11px] ws-text-muted">Vol</span>
+              <input id="exam-volume-slider" type="range" min="0" max="100" value="90" class="cbt-range w-20" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Timer, Navigator, Fullscreen, Submit -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div id="ws-timer-box" class="flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs font-mono-num font-bold ws-subtle-surface ws-text-primary">
+            <span id="ws-timer-prefix" class="text-[10px] hidden sm:inline ws-text-muted">TIME</span>
+            <span id="ws-timer">00:00</span>
+          </div>
+
+          <button
+            id="btn-open-navigator"
+            type="button"
+            class="px-2.5 py-1 rounded border text-xs font-semibold cursor-pointer flex items-center gap-1.5 ws-subtle-surface ws-text-primary"
+            title="Bảng điều hướng câu hỏi"
+          >
+            <span>Bảng câu</span>
+            <span id="ws-answered-count" class="font-mono-num font-bold">0/0</span>
+          </button>
+
+          <button
+            id="btn-ws-theme-toggle"
+            type="button"
+            class="hidden px-2.5 py-1 rounded border text-xs font-semibold cursor-pointer ws-subtle-surface ws-text-primary"
+            title="Chuyển nền sáng / tối"
+          >
+            Nền tối
+          </button>
+
+          <button
+            id="btn-fullscreen"
+            type="button"
+            class="hidden sm:inline-flex px-2 py-1 rounded border text-xs font-bold cursor-pointer ws-subtle-surface ws-text-muted"
+            title="Toàn màn hình"
+          >
+            ⛶
+          </button>
+
+          <button
+            id="btn-submit-exam"
+            type="button"
+            class="px-3.5 py-1 rounded text-xs font-bold cursor-pointer transition-colors"
+          >
+            Nộp bài
+          </button>
+        </div>
+
+        <!-- Hairline GPU Progress Line -->
+        <div id="ws-progress-bar" class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#38BDF8] origin-left transition-transform duration-200 ease-out" style="transform:scaleX(0); will-change:transform;"></div>
+      </header>
+
+      <!-- Hidden global Audio Engine -->
+      <audio id="cbt-audio" preload="auto"></audio>
+
+      <!-- Full-Bleed Split Workspace -->
+      <main id="ws-main" class="relative flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+        <!-- Centered ETS Directions Screen -->
+        <div id="ws-directions-overlay" class="hidden absolute inset-0 z-30 flex items-center justify-center p-6 sm:p-10 ws-themed cbt-anim-stage">
+          <div class="max-w-2xl w-full rounded-lg border p-6 sm:p-9 ws-card-surface ws-border-hair space-y-5 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded border text-[11px] font-extrabold uppercase tracking-wider ws-subtle-surface ws-border-hair text-[#0D9488]">
+              <span id="dir-overlay-badge">PART 1 · DIRECTIONS</span>
+            </div>
+            <h2 id="dir-overlay-title" class="text-xl sm:text-2xl font-extrabold ws-text-primary tracking-tight">Listening Test Directions</h2>
+            <p id="dir-overlay-text" class="text-sm sm:text-base leading-relaxed ws-text-muted text-left ws-subtle-surface rounded-md p-4 sm:p-5 border ws-border-hair"></p>
+            <div class="text-xs font-semibold ws-text-muted">
+              Đang phát hướng dẫn...
+            </div>
+          </div>
+        </div>
+        <!-- Left Pane -->
+        <section
+          id="ws-left-pane"
+          class="lg:col-span-6 h-full overflow-y-auto cbt-scroll border-b lg:border-b-0 lg:border-r p-4 sm:p-6 lg:p-8 ws-left-surface"
+        ></section>
+
+        <!-- Right Pane -->
+        <section
+          id="ws-right-pane"
+          class="lg:col-span-6 h-full overflow-y-auto cbt-scroll p-4 sm:p-6 lg:p-8 ws-right-surface"
+        >
+          <div id="ws-questions-inner" class="divide-y ws-border-hair"></div>
+        </section>
+      </main>
+
+      <!-- Bottom Bar (48px) -->
+      <footer class="h-12 shrink-0 border-t px-3 sm:px-5 flex items-center justify-between gap-3 ws-chrome-bar">
+        <div class="flex items-center gap-3">
+          <span id="ws-unit-status" class="text-xs font-mono-num ws-text-muted">Part 1 · Câu 1</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-prev-unit"
+            type="button"
+            class="px-3 py-1 rounded border disabled:opacity-35 disabled:cursor-not-allowed text-xs font-bold cursor-pointer flex items-center gap-1.5 ws-subtle-surface ws-text-primary"
+          >
+            <span>&larr;</span>
+            <span>Trước</span>
+          </button>
+          <button
+            id="btn-switch-reading"
+            type="button"
+            class="hidden px-4 py-1 rounded bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer"
+          >
+            Chuyển sang Reading (75:00) &rarr;
+          </button>
+          <button
+            id="btn-next-unit"
+            type="button"
+            class="px-4 py-1 rounded text-xs font-bold cursor-pointer flex items-center gap-1.5"
+          >
+            <span>Tiếp theo</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </footer>
+
+      <!-- Question Navigator Drawer -->
+      <div id="review-drawer" class="hidden fixed inset-0 z-50 flex justify-end">
+        <div id="review-drawer-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-[1px]"></div>
+        <aside class="relative z-10 w-full max-w-md h-full border-l flex flex-col ws-chrome-bar">
+          <div class="h-12 px-4 border-b flex items-center justify-between shrink-0 ws-border-hair">
+            <span class="text-sm font-bold ws-text-primary">Bảng điều hướng câu hỏi</span>
+            <button id="btn-close-navigator" type="button" class="px-2.5 py-1 rounded border text-xs font-bold cursor-pointer ws-subtle-surface ws-text-primary">
+              &times; Đóng
+            </button>
+          </div>
+
+          <div class="px-4 py-2.5 border-b flex items-center gap-1.5 shrink-0 ws-border-hair">
+            <button data-navfilter="all" class="nav-filter-btn px-2.5 py-1 rounded text-xs font-bold cursor-pointer">Tất cả</button>
+            <button data-navfilter="unanswered" class="nav-filter-btn px-2.5 py-1 rounded text-xs font-semibold cursor-pointer">Chưa làm</button>
+            <button data-navfilter="flagged" class="nav-filter-btn px-2.5 py-1 rounded text-xs font-semibold cursor-pointer">Đã đánh dấu</button>
+          </div>
+
+          <div id="navigator-grid" class="flex-1 overflow-y-auto cbt-scroll p-4 space-y-5"></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: CRISP BRIGHT SCORE REPORT ==================== -->
+    <div id="view-result" class="hidden min-h-[100dvh] bg-[#F7F8FA] flex items-center justify-center p-4 sm:p-8">
+      <div class="max-w-3xl w-full bg-white border border-slate-200 border-t-4 border-t-[#0D9488] rounded-md p-6 sm:p-8 space-y-6 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-[#0D9488]">Score Report · TOEIC&reg; Simulation</p>
+            <h2 id="res-exam-title" class="font-display-num text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">TOEIC Test</h2>
+            <p id="res-meta-line" class="text-xs font-mono-num text-slate-500 mt-1"></p>
+          </div>
+          <div class="text-right bg-slate-50 border border-slate-200 rounded-md px-5 py-3">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Tổng điểm quy đổi</div>
+            <div id="res-total-score" class="text-3xl sm:text-4xl font-black font-mono-num text-[#0D9488]">0</div>
+            <div class="text-[10px] font-mono-num text-slate-500">/ 990 điểm</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Quy đổi chuẩn ETS: Listening 5–495 + Reading 5–495</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-emerald-50/60 border border-emerald-200 rounded-md p-4">
+            <div class="flex items-center justify-between text-xs text-slate-600 mb-1">
+              <span class="font-bold uppercase tracking-wider">Listening (Nghe hiểu)</span>
+              <span id="res-lc-raw" class="font-mono-num font-semibold text-slate-700">0 / 100</span>
+            </div>
+            <div id="res-lc-score" class="text-2xl font-extrabold font-mono-num text-emerald-700">5</div>
+          </div>
+
+          <div class="bg-teal-50/60 border border-teal-200 rounded-md p-4">
+            <div class="flex items-center justify-between text-xs text-slate-600 mb-1">
+              <span class="font-bold uppercase tracking-wider">Reading (Đọc hiểu)</span>
+              <span id="res-rc-raw" class="font-mono-num font-semibold text-slate-700">0 / 100</span>
+            </div>
+            <div id="res-rc-score" class="text-2xl font-extrabold font-mono-num text-[#0D9488]">5</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Độ chính xác từng Part</h3>
+          <div id="res-part-bars" class="space-y-2.5"></div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-end gap-3">
+          <button
+            id="btn-result-lobby"
+            type="button"
+            class="px-4 py-2 rounded-md bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer"
+          >
+            Về danh sách đề
+          </button>
+          <button
+            id="btn-enter-review"
+            type="button"
+            class="px-5 py-2 rounded-md bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold cursor-pointer"
+          >
+            Xem lại bài làm &amp; Giải thích chi tiết &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CENTERED MODAL (THEME-ADAPTIVE) ==================== -->
+    <div id="cbt-modal" data-theme="light" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+      <div id="cbt-modal-backdrop" class="fixed inset-0 bg-black/55 backdrop-blur-[1px]"></div>
+      <div class="relative z-10 w-full max-w-md border rounded-md p-6 shadow-xl space-y-4 ws-card-surface ws-text-primary">
+        <div class="flex items-start justify-between gap-3">
+          <h3 id="cbt-modal-title" class="text-base font-extrabold leading-snug ws-text-primary">Xác nhận</h3>
+          <button id="cbt-modal-x" type="button" class="text-sm font-bold px-2 py-0.5 rounded cursor-pointer ws-text-muted">
+            &times;
+          </button>
+        </div>
+        <p id="cbt-modal-msg" class="text-xs sm:text-sm leading-relaxed ws-text-muted"></p>
+        <div id="cbt-modal-stats" class="hidden grid grid-cols-3 gap-2 pt-1"></div>
+        <div class="pt-3 border-t flex items-center justify-end gap-2 ws-border-hair">
+          <button id="cbt-modal-cancel" type="button" class="px-3.5 py-2 rounded border text-xs font-bold cursor-pointer ws-subtle-surface ws-text-primary">
+            Hủy
+          </button>
+          <button id="cbt-modal-confirm" type="button" class="px-4 py-2 rounded text-xs font-bold cursor-pointer">
+            Xác nhận
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script define:vars={{ initialCatalog }}>
+      // ============ STATE ============
+      let catalog = Array.isArray(initialCatalog) ? initialCatalog : [];
+      let loadedExam = null;
+      let selectedExamId = catalog[0]?.exam_id || '';
+
+      let selectedPracticeParts = new Set([1, 2, 3, 4, 5, 6, 7]);
+      let examSection = 'full';
+
+      let appMode = 'lobby'; // 'practice' | 'exam' | 'review'
+      let examPhase = 'full';
+      let examAudioMode = 'full_tape';
+
+      let units = [];
+      let allSessionQuestions = [];
+      let currentUnitIdx = 0;
+      let focusedQNum = null;
+
+      let answers = {};
+      let flags = new Set();
+      let showP12TextInPractice = false;
+      let showTranscriptPractice = false;
+      let darkReadingInPractice = false;
+      let passageFontPx = 15;
+
+      let timerInterval = null;
+      let elapsedSec = 0;
+      let remainingSec = 0;
+      let examStartTimestamp = 0;
+      let navFilter = 'all';
+
+      const audioEl = document.getElementById('cbt-audio');
+      const viewLobby = document.getElementById('view-lobby');
+      const viewWorkspace = document.getElementById('view-workspace');
+      const viewResult = document.getElementById('view-result');
+
+      const SPEAKER_LABELS = {
+        c_w_am: 'W_Am',
+        c_w_br: 'W_Br',
+        c_m_au: 'M_Au',
+        c_m_cn: 'M_Cn',
+        'W-Am': 'W_Am',
+        'W-Br': 'W_Br',
+        'M-Au': 'M_Au',
+        'M-Cn': 'M_Cn',
+        W_Am: 'W_Am',
+        W_Br: 'W_Br',
+        M_Au: 'M_Au',
+        M_Cn: 'M_Cn',
+        proctor: 'Proctor',
+      };
+
+      function normalizeSpeakerPrefixes(text) {
+        return String(text || '')
+          .replace(/\b(?:c_w_am|W-Am|Woman\s*\(US\))\s*:/gi, 'W_Am:')
+          .replace(/\b(?:c_w_br|W-Br|Woman\s*\(UK\))\s*:/gi, 'W_Br:')
+          .replace(/\b(?:c_m_au|M-Au|Man\s*\(AU\))\s*:/gi, 'M_Au:')
+          .replace(/\b(?:c_m_cn|M-Cn|Man\s*\(US\/CA\))\s*:/gi, 'M_Cn:');
+      }
+
+      function currentTheme() {
+        return appMode === 'exam' || darkReadingInPractice ? 'exam' : 'light';
+      }
+
+      function showView(name) {
+        viewLobby.classList.toggle('hidden', name !== 'lobby');
+        viewWorkspace.classList.toggle('hidden', name !== 'workspace');
+        viewResult.classList.toggle('hidden', name !== 'result');
+      }
+
+      function escHtml(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatMmSs(sec) {
+        if (!Number.isFinite(sec) || sec < 0) sec = 0;
+        const total = Math.floor(sec);
+        const m = Math.floor(total / 60);
+        const s = total % 60;
+        return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+
+      const ETS_LC_TABLE = [5, 5, 5, 5, 5, 5, 5, 10, 15, 20, 25, 35, 40, 45, 50, 55, 60, 65, 75, 80, 85, 90, 95, 100, 105, 115, 120, 125, 130, 135, 140, 145, 150, 160, 165, 170, 175, 180, 185, 190, 200, 205, 210, 215, 220, 225, 230, 240, 245, 250, 255, 260, 265, 270, 275, 285, 290, 295, 300, 305, 310, 315, 320, 330, 335, 340, 345, 350, 355, 360, 365, 375, 380, 385, 390, 395, 400, 405, 415, 420, 425, 430, 435, 445, 450, 455, 460, 465, 470, 475, 480, 485, 490, 495, 495, 495, 495, 495, 495, 495, 495];
+      const ETS_RC_TABLE = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 10, 15, 20, 25, 30, 35, 40, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 120, 125, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 195, 200, 205, 210, 215, 220, 225, 230, 235, 240, 245, 255, 260, 265, 270, 275, 280, 285, 290, 300, 305, 310, 315, 320, 325, 330, 335, 345, 350, 355, 360, 365, 370, 375, 385, 390, 395, 400, 405, 415, 420, 425, 430, 435, 445, 450, 455, 460, 465, 470, 475, 480, 485, 490, 495, 495, 495];
+
+      function scaleToeicScore(raw, maxRaw = 100, section = 'lc') {
+        if (raw <= 0 || maxRaw <= 0) return 5;
+        const normalizedRaw = maxRaw === 100
+          ? Math.min(100, Math.max(0, Math.round(raw)))
+          : Math.min(100, Math.max(0, Math.round((raw / maxRaw) * 100)));
+        return section === 'rc' ? ETS_RC_TABLE[normalizedRaw] : ETS_LC_TABLE[normalizedRaw];
+      }
+
+      // ============ LOBBY LAUNCH PANEL TABS ============
+      const tabBtnPractice = document.getElementById('tab-btn-practice');
+      const tabBtnExam = document.getElementById('tab-btn-exam');
+      const panelPractice = document.getElementById('panel-mode-practice');
+      const panelExam = document.getElementById('panel-mode-exam');
+
+      function switchLobbyTab(tab) {
+        const isPr = tab === 'practice';
+        panelPractice.classList.toggle('hidden', !isPr);
+        panelExam.classList.toggle('hidden', isPr);
+        tabBtnPractice.className = isPr
+          ? 'py-3 px-4 text-xs sm:text-sm font-bold border-b-2 border-[#0D9488] bg-white text-[#0D9488] cursor-pointer transition-colors'
+          : 'py-3 px-4 text-xs sm:text-sm font-semibold border-b-2 border-transparent bg-white text-slate-500 hover:text-slate-800 cursor-pointer transition-colors';
+        tabBtnExam.className = !isPr
+          ? 'py-3 px-4 text-xs sm:text-sm font-bold border-b-2 border-[#0D9488] bg-white text-[#0D9488] cursor-pointer transition-colors'
+          : 'py-3 px-4 text-xs sm:text-sm font-semibold border-b-2 border-transparent bg-white text-slate-500 hover:text-slate-800 cursor-pointer transition-colors';
+      }
+
+      tabBtnPractice?.addEventListener('click', () => switchLobbyTab('practice'));
+      tabBtnExam?.addEventListener('click', () => switchLobbyTab('exam'));
+
+      // ============ LOBBY CATALOG ============
+      let lobbySearchQuery = '';
+      let didInitFolders = false;
+      const expandedSeries = new Set();
+
+      document.getElementById('lobby-search-input')?.addEventListener('input', (e) => {
+        lobbySearchQuery = String(e.target?.value || '').trim().toLowerCase();
+        renderLobbyCatalog();
+      });
+
+      function renderLobbyCatalog() {
+        const listEl = document.getElementById('lobby-exam-list');
+        const countEl = document.getElementById('lobby-catalog-count');
+        listEl.innerHTML = '';
+
+        const filteredCatalog = catalog.filter((item) => {
+          if (!lobbySearchQuery) return true;
+          const hay = `${item.exam_title || ''} ${item.exam_code || ''} ${item.exam_id || ''} ${item.series_name || ''}`.toLowerCase();
+          return hay.includes(lobbySearchQuery);
+        });
+
+        if (!filteredCatalog.length) {
+          countEl.textContent = `${catalog.length} đề`;
+          listEl.innerHTML = `
+            <div class="bg-white border border-slate-200 rounded-lg p-6 text-center text-sm text-slate-500">
+              ${catalog.length ? 'Không tìm thấy đề phù hợp.' : 'Chưa có đề thi nào được đồng bộ.'}
+            </div>
+          `;
+          return;
+        }
+
+        countEl.textContent = `${filteredCatalog.length} đề`;
+
+        const groups = new Map();
+        filteredCatalog.forEach((m) => {
+          const key = (m.series_name || '').trim() || 'Bộ đề hiện hành';
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(m);
+        });
+
+        if (!didInitFolders && groups.size > 0) {
+          didInitFolders = true;
+          let activeGroup = null;
+          groups.forEach((items, gName) => {
+            if (items.some((x) => x.exam_id === selectedExamId)) activeGroup = gName;
+          });
+          expandedSeries.add(activeGroup || Array.from(groups.keys())[0]);
+        }
+
+        groups.forEach((items, groupName) => {
+          const isOpen = Boolean(lobbySearchQuery) || expandedSeries.has(groupName);
+          const folder = document.createElement('div');
+          folder.className = 'bg-white border border-slate-200 rounded-lg overflow-hidden';
+
+          const folderHeader = document.createElement('button');
+          folderHeader.type = 'button';
+          folderHeader.className = 'w-full px-4 py-3 flex items-center justify-between gap-3 bg-slate-50/70 hover:bg-teal-50/50 transition-colors cursor-pointer text-left';
+          folderHeader.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span data-chevron class="text-slate-400 text-xs inline-block transition-transform duration-200 ease-out ${isOpen ? 'rotate-90 text-[#0D9488]' : ''}">▶</span>
+              <svg data-ficon class="w-4 h-4 shrink-0 transition-colors duration-200 ${isOpen ? 'text-[#0D9488]' : 'text-slate-400'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+              </svg>
+              <span class="font-bold text-sm text-slate-900 truncate">${escHtml(groupName)}</span>
+            </div>
+            <span class="text-xs font-mono-num font-semibold text-slate-500 shrink-0">${items.length} đề</span>
+          `;
+
+          const bodyWrap = document.createElement('div');
+          bodyWrap.className = 'folder-accordion-body';
+          bodyWrap.setAttribute('data-open', isOpen ? 'true' : 'false');
+
+          const bodyInner = document.createElement('div');
+          bodyInner.className = 'folder-accordion-inner';
+
+          const grid = document.createElement('div');
+          grid.className = 'p-3.5 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-white';
+
+          items.forEach((item) => {
+            const active = item.exam_id === selectedExamId;
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = `cbt-press text-left rounded-md border p-3.5 transition-all cursor-pointer flex flex-col justify-between gap-2.5 ${
+              active
+                ? 'border-[#0D9488] ring-2 ring-teal-500/20 bg-teal-50/45'
+                : 'border-slate-200 bg-white hover:border-teal-300 hover:bg-slate-50/60'
+            }`;
+            card.innerHTML = `
+              <div class="space-y-1.5 w-full">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono-num text-[11px] font-semibold ${active ? 'text-[#0D9488]' : 'text-slate-400'} truncate">${escHtml(item.exam_code || item.exam_id)}</span>
+                  <span class="text-[11px] font-mono-num font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded shrink-0">
+                    ${item.total_questions || 200} câu
+                  </span>
+                </div>
+                <div class="font-bold text-sm text-slate-900 leading-snug line-clamp-2">${escHtml(item.exam_title || item.exam_id)}</div>
+              </div>
+              <div class="flex items-center justify-end pt-1 border-t border-slate-100 w-full">
+                <span class="text-[11px] font-bold ${active ? 'text-[#0D9488]' : 'text-slate-400'}">
+                  ${active ? 'Đang chọn ✓' : 'Chọn đề →'}
+                </span>
+              </div>
+            `;
+            card.addEventListener('click', () => selectLobbyExam(item.exam_id));
+            grid.appendChild(card);
+          });
+
+          bodyInner.appendChild(grid);
+          bodyWrap.appendChild(bodyInner);
+
+          folderHeader.addEventListener('click', () => {
+            const nextOpen = !expandedSeries.has(groupName);
+            if (nextOpen) expandedSeries.add(groupName);
+            else expandedSeries.delete(groupName);
+            bodyWrap.setAttribute('data-open', nextOpen ? 'true' : 'false');
+            const chev = folderHeader.querySelector('[data-chevron]');
+            const ficon = folderHeader.querySelector('[data-ficon]');
+            if (chev) {
+              chev.classList.toggle('rotate-90', nextOpen);
+              chev.classList.toggle('text-[#0D9488]', nextOpen);
+              chev.classList.toggle('text-slate-400', !nextOpen);
+            }
+            if (ficon) {
+              ficon.classList.toggle('text-[#0D9488]', nextOpen);
+              ficon.classList.toggle('text-slate-400', !nextOpen);
+            }
+          });
+
+          folder.appendChild(folderHeader);
+          folder.appendChild(bodyWrap);
+          listEl.appendChild(folder);
+        });
+      }
+
+      async function selectLobbyExam(examId) {
+        if (!examId || examId === selectedExamId) return;
+        selectedExamId = examId;
+        renderLobbyCatalog();
+        try {
+          const res = await fetch(`/api/toeic-exams?id=${encodeURIComponent(examId)}`);
+          const data = await res.json();
+          if (res.ok && data.success && data.exam) {
+            loadedExam = data.exam;
+            updatePracticeSelectionUI();
+          }
+        } catch (err) {
+          console.error('Failed to load exam:', err);
+        }
+      }
+
+      function getPartCountsForLoadedExam() {
+        const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 };
+        if (!loadedExam || loadedExam?.meta?.exam_id !== selectedExamId) {
+          if (selectedExamId) {
+            return { 1: 6, 2: 25, 3: 39, 4: 30, 5: 30, 6: 16, 7: 54 };
+          }
+          return counts;
+        }
+        const qs = loadedExam?.questions || [];
+        qs.forEach((q) => {
+          const p = Number(q.part);
+          if (p >= 1 && p <= 7) counts[p]++;
+        });
+        return counts;
+      }
+
+      function updatePracticeSelectionUI() {
+        const counts = getPartCountsForLoadedExam();
+        let totalSelected = 0;
+
+        document.querySelectorAll('.p-part-toggle').forEach((btn) => {
+          const p = Number(btn.getAttribute('data-part'));
+          const on = selectedPracticeParts.has(p);
+          const cnt = counts[p] || 0;
+          if (on) totalSelected += cnt;
+
+          btn.className = on
+            ? 'p-part-toggle py-2 px-2.5 rounded text-xs font-bold bg-[#0D9488] text-white border border-[#0D9488] cursor-pointer flex items-center justify-between gap-1'
+            : 'p-part-toggle py-2 px-2.5 rounded text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-400 cursor-pointer flex items-center justify-between gap-1';
+
+          const lblSpan = btn.querySelector('span:first-child');
+          const cntSpan = btn.querySelector('.p-cnt');
+          if (lblSpan) lblSpan.textContent = on ? `✓ Part ${p}` : `Part ${p}`;
+          if (cntSpan) {
+            cntSpan.textContent = String(cnt);
+            cntSpan.className = on ? 'p-cnt font-mono-num text-[10px] opacity-85' : 'p-cnt font-mono-num text-[10px] text-slate-400';
+          }
+        });
+
+        const startBtn = document.getElementById('btn-start-practice');
+        const startLbl = document.getElementById('btn-start-practice-label');
+        const startArr = document.getElementById('btn-start-practice-arrow');
+        if (selectedPracticeParts.size === 0) {
+          if (startBtn) startBtn.disabled = true;
+          if (startLbl) startLbl.textContent = 'Chọn ít nhất 1 Part';
+          if (startArr) startArr.classList.add('hidden');
+        } else {
+          if (startBtn) startBtn.disabled = false;
+          if (startLbl) startLbl.textContent = `Bắt đầu Ôn luyện (${totalSelected} câu)`;
+          if (startArr) startArr.classList.remove('hidden');
+        }
+      }
+
+      document.querySelectorAll('.p-part-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = Number(btn.getAttribute('data-part'));
+          if (selectedPracticeParts.has(p)) selectedPracticeParts.delete(p);
+          else selectedPracticeParts.add(p);
+          updatePracticeSelectionUI();
+        });
+      });
+
+      document.querySelectorAll('.p-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const preset = btn.getAttribute('data-preset');
+          if (preset === 'all') selectedPracticeParts = new Set([1, 2, 3, 4, 5, 6, 7]);
+          else if (preset === 'listening') selectedPracticeParts = new Set([1, 2, 3, 4]);
+          else if (preset === 'reading') selectedPracticeParts = new Set([5, 6, 7]);
+          else selectedPracticeParts = new Set();
+          updatePracticeSelectionUI();
+        });
+      });
+
+      document.querySelectorAll('.e-sec-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          examSection = btn.getAttribute('data-section') || 'full';
+          document.querySelectorAll('.e-sec-btn').forEach((b) => {
+            const on = b === btn;
+            const span = b.querySelector('span:last-child');
+            if (span) {
+              span.className = on ? 'font-mono-num text-[11px] opacity-80' : 'font-mono-num text-[11px] text-slate-500';
+            }
+            b.className = on
+              ? 'e-sec-btn text-left py-2 px-3 rounded text-xs font-bold bg-[#0D9488] text-white border border-[#0D9488] cursor-pointer flex items-center justify-between'
+              : 'e-sec-btn text-left py-2 px-3 rounded text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-teal-300 cursor-pointer flex items-center justify-between';
+          });
+        });
+      });
+
+      // ============ UNIT GROUPING ============
+      function buildUnitsFromQuestions(rawQuestions, allowedParts) {
+        const filtered = (rawQuestions || [])
+          .filter((q) => allowedParts.includes(Number(q.part)))
+          .sort((a, b) => Number(a.questionNumber || 0) - Number(b.questionNumber || 0));
+
+        const built = [];
+        const groupMap = new Map();
+
+        filtered.forEach((q, idx) => {
+          const p = Number(q.part);
+          const qn = Number(q.questionNumber || idx + 1);
+          const isGrouped = p === 3 || p === 4 || p === 6 || p === 7;
+          let gKey;
+          if (!isGrouped) {
+            gKey = `single_${p}_${qn}`;
+          } else if (q.groupId && q.groupId !== `p${p}_q${qn}`) {
+            gKey = `grp_${p}_${q.groupId}`;
+          } else if (p === 3 || p === 4) {
+            const base = p === 3 ? 32 + Math.floor((qn - 32) / 3) * 3 : 71 + Math.floor((qn - 71) / 3) * 3;
+            gKey = `grp_${p}_${base}`;
+          } else {
+            gKey = `grp_${p}_${q.groupId || qn}`;
+          }
+
+          if (!groupMap.has(gKey)) {
+            const unit = {
+              id: gKey,
+              part: p,
+              qStart: qn,
+              qEnd: qn,
+              lead: q.lead || '',
+              passageTitle: q.passageTitle || '',
+              transcript: q.transcript || '',
+              transcript_vi: q.transcript_vi || '',
+              dialogue: Array.isArray(q.dialogue) ? q.dialogue : [],
+              talkText: q.talkText || '',
+              speakerId: q.speakerId || '',
+              askerId: q.askerId || '',
+              respId: q.respId || '',
+              audio: q.audio || '',
+              image: q.image || '',
+              graphic_url: q.graphic_url || '',
+              passageHtml: q.passageHtml || '',
+              questions: [],
+            };
+            groupMap.set(gKey, unit);
+            built.push(unit);
+          }
+
+          const u = groupMap.get(gKey);
+          u.questions.push(q);
+          if (qn < u.qStart) u.qStart = qn;
+          if (qn > u.qEnd) u.qEnd = qn;
+          if (!u.audio && q.audio) u.audio = q.audio;
+          if (!u.image && q.image) u.image = q.image;
+          if (!u.graphic_url && q.graphic_url) u.graphic_url = q.graphic_url;
+          if (!u.passageHtml && q.passageHtml) u.passageHtml = q.passageHtml;
+          if (!u.transcript && q.transcript) u.transcript = q.transcript;
+          if (!u.transcript_vi && q.transcript_vi) u.transcript_vi = q.transcript_vi;
+          if (!u.speakerId && q.speakerId) u.speakerId = q.speakerId;
+          if (!u.askerId && q.askerId) u.askerId = q.askerId;
+          if (!u.respId && q.respId) u.respId = q.respId;
+        });
+
+        return { units: built, flat: filtered };
+      }
+
+      // ============ START SESSION ============
+      async function ensureExamLoaded() {
+        if (loadedExam && loadedExam.meta?.exam_id === selectedExamId) return true;
+        if (!selectedExamId) return false;
+        const res = await fetch(`/api/toeic-exams?id=${encodeURIComponent(selectedExamId)}`);
+        const data = await res.json();
+        if (res.ok && data.success && data.exam) {
+          loadedExam = data.exam;
+          return true;
+        }
+        return false;
+      }
+
+      async function startSession(mode) {
+        if (mode === 'exam' && document.getElementById('chk-exam-fullscreen')?.checked) {
+          try {
+            if (!document.fullscreenElement) {
+              document.documentElement.requestFullscreen?.().catch(() => {});
+            }
+          } catch {}
+        }
+
+        const ok = await ensureExamLoaded();
+        if (!ok || !loadedExam?.questions?.length) {
+          openCbtModal({
+            title: 'Không tải được dữ liệu',
+            message: 'Không tìm thấy hoặc không thể đọc dữ liệu của đề thi đã chọn.',
+            confirmText: 'Đóng',
+            cancelText: '',
+          });
+          return;
+        }
+
+        appMode = mode;
+        answers = {};
+        flags = new Set();
+        showP12TextInPractice = false;
+        showTranscriptPractice = false;
+        darkReadingInPractice = false;
+        currentUnitIdx = 0;
+        _lastTapeSyncKey = '';
+        hideDirectionsOverlay();
+        clearTimers();
+        stopAudio();
+
+        let allowedParts = [1, 2, 3, 4, 5, 6, 7];
+        if (mode === 'practice') {
+          if (selectedPracticeParts.size === 0) {
+            openCbtModal({
+              title: 'Chưa chọn Part ôn luyện',
+              message: 'Vui lòng chọn ít nhất một Part trước khi bắt đầu ôn luyện.',
+              confirmText: 'Đóng',
+              cancelText: '',
+            });
+            return;
+          }
+          allowedParts = [...selectedPracticeParts].sort((a, b) => a - b);
+        } else {
+          examAudioMode = 'full_tape';
+          if (examSection === 'listening') {
+            allowedParts = [1, 2, 3, 4];
+            examPhase = 'listening';
+          } else if (examSection === 'reading') {
+            allowedParts = [5, 6, 7];
+            examPhase = 'reading';
+          } else {
+            allowedParts = [1, 2, 3, 4, 5, 6, 7];
+            examPhase = 'listening';
+          }
+        }
+
+        const built = buildUnitsFromQuestions(loadedExam.questions, allowedParts);
+        units = built.units;
+        allSessionQuestions = built.flat;
+        if (!units.length) {
+          openCbtModal({
+            title: 'Chưa có câu hỏi',
+            message: 'Phạm vi phần thi bạn chọn hiện chưa có câu hỏi nào trong đề.',
+            confirmText: 'Đóng',
+            cancelText: '',
+          });
+          return;
+        }
+        focusedQNum = units[0].questions[0]?.questionNumber || 1;
+        examStartTimestamp = Date.now();
+
+        setupWorkspaceChrome();
+        showView('workspace');
+        startSessionTimer();
+
+        if (mode === 'exam' && examPhase === 'listening' && examAudioMode === 'full_tape' && loadedExam.meta?.listening_full_audio) {
+          startContinuousExamAudio(loadedExam.meta.listening_full_audio);
+        } else if (mode === 'exam' && examPhase === 'listening') {
+          playCurrentUnitExamAudio();
+        }
+
+        renderCurrentUnit();
+      }
+
+      function setupWorkspaceChrome() {
+        const theme = currentTheme();
+        viewWorkspace.setAttribute('data-theme', theme);
+        document.getElementById('cbt-modal').setAttribute('data-theme', theme);
+        document.getElementById('ws-exam-title').textContent = loadedExam?.meta?.exam_title || selectedExamId;
+
+        const badge = document.getElementById('ws-mode-badge');
+        const partPills = document.getElementById('ws-part-pills');
+        const examHud = document.getElementById('ws-exam-hud');
+        const submitBtn = document.getElementById('btn-submit-exam');
+        const nextBtn = document.getElementById('btn-next-unit');
+        const progBar = document.getElementById('ws-progress-bar');
+        const navCount = document.getElementById('ws-answered-count');
+
+        const themeBtn = document.getElementById('btn-ws-theme-toggle');
+        if (themeBtn) {
+          themeBtn.classList.toggle('hidden', appMode === 'exam');
+          themeBtn.textContent = darkReadingInPractice ? 'Nền sáng' : 'Nền tối';
+        }
+
+        if (appMode === 'practice') {
+          badge.textContent = 'ÔN LUYỆN';
+          badge.className = 'text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded shrink-0 bg-teal-50 text-[#0D9488] border border-teal-200';
+          partPills.classList.remove('hidden');
+          partPills.classList.add('hidden', 'lg:flex');
+          examHud.classList.add('hidden');
+          examHud.classList.remove('flex');
+          submitBtn.textContent = 'Xem điểm';
+          submitBtn.className = 'px-3.5 py-1 rounded bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold cursor-pointer transition-colors';
+          nextBtn.className = 'px-4 py-1 rounded bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold cursor-pointer flex items-center gap-1.5';
+          progBar.className = 'absolute bottom-0 left-0 right-0 h-[2px] bg-[#0D9488] origin-left transition-transform duration-200 ease-out';
+          navCount.className = 'font-mono-num font-bold text-[#0D9488]';
+          renderTopPartPills();
+        } else if (appMode === 'review') {
+          badge.textContent = 'XEM LẠI';
+          badge.className = 'text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded shrink-0 bg-emerald-50 text-emerald-700 border border-emerald-200';
+          partPills.classList.add('hidden', 'lg:flex');
+          examHud.classList.add('hidden');
+          examHud.classList.remove('flex');
+          submitBtn.textContent = 'Về Bảng điểm';
+          submitBtn.className = 'px-3.5 py-1 rounded bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-bold cursor-pointer transition-colors';
+          nextBtn.className = 'px-4 py-1 rounded bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold cursor-pointer flex items-center gap-1.5';
+          progBar.className = 'absolute bottom-0 left-0 right-0 h-[2px] bg-emerald-600 origin-left transition-transform duration-200 ease-out';
+          navCount.className = 'font-mono-num font-bold text-[#0D9488]';
+          renderTopPartPills();
+        } else {
+          badge.textContent = 'THI MÔ PHỎNG';
+          badge.className = 'text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded shrink-0 bg-teal-500/15 text-teal-300 border border-teal-400/30';
+          partPills.classList.add('hidden');
+          partPills.classList.remove('flex', 'lg:flex');
+          examHud.classList.remove('hidden');
+          examHud.classList.add('flex');
+          submitBtn.textContent = 'Nộp bài';
+          submitBtn.className = 'px-3.5 py-1 rounded bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-extrabold cursor-pointer cbt-press';
+          nextBtn.className = 'px-4 py-1 rounded bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-extrabold cursor-pointer flex items-center gap-1.5 cbt-press';
+          progBar.className = 'absolute bottom-0 left-0 right-0 h-[2px] bg-[#38BDF8] origin-left transition-transform duration-200 ease-out';
+          navCount.className = 'font-mono-num font-bold text-teal-300';
+          updateExamHudLabel();
+        }
+        updateAnsweredCounter();
+      }
+
+      function renderTopPartPills() {
+        const wrap = document.getElementById('ws-part-pills');
+        const presentParts = [...new Set(units.map((u) => u.part))];
+        const curPart = units[currentUnitIdx]?.part;
+        wrap.innerHTML = '';
+        presentParts.forEach((p) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = p === curPart;
+          btn.className = `px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer transition-colors ${
+            active ? 'bg-[#0D9488] text-white' : 'text-slate-600 hover:text-slate-900'
+          }`;
+          btn.textContent = `P${p}`;
+          btn.addEventListener('click', () => {
+            const idx = units.findIndex((u) => u.part === p);
+            if (idx >= 0) jumpToUnit(idx);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function updateExamHudLabel() {
+        const lbl = document.getElementById('exam-hud-label');
+        const dot = document.getElementById('exam-hud-dot');
+        const timeEl = document.getElementById('exam-hud-time');
+        if (examPhase === 'reading') {
+          lbl.textContent = 'READING · Q101–200';
+          dot.className = 'w-2 h-2 rounded-full bg-zinc-400';
+          timeEl.textContent = 'Phần Đọc hiểu';
+        } else {
+          lbl.textContent = 'AUDIO';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        }
+      }
+
+      // ============ TIMERS ============
+      function clearTimers() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startSessionTimer() {
+        clearTimers();
+        const timerEl = document.getElementById('ws-timer');
+        const prefixEl = document.getElementById('ws-timer-prefix');
+        const boxEl = document.getElementById('ws-timer-box');
+
+        const themeBtn = document.getElementById('btn-ws-theme-toggle');
+        if (themeBtn) {
+          themeBtn.classList.toggle('hidden', appMode === 'exam');
+          themeBtn.textContent = darkReadingInPractice ? 'Nền sáng' : 'Nền tối';
+        }
+
+        if (appMode === 'practice') {
+          elapsedSec = 0;
+          prefixEl.textContent = 'ELAPSED';
+          timerEl.textContent = '00:00';
+          boxEl.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs font-mono-num font-bold ws-subtle-surface ws-text-primary';
+          timerInterval = setInterval(() => {
+            elapsedSec++;
+            timerEl.textContent = formatMmSs(elapsedSec);
+          }, 1000);
+        } else if (appMode === 'exam') {
+          remainingSec = examPhase === 'listening' ? 45 * 60 : 75 * 60;
+          prefixEl.textContent = examPhase === 'listening' ? 'LC LEFT' : 'RC LEFT';
+          timerEl.textContent = formatMmSs(remainingSec);
+          timerInterval = setInterval(() => {
+            remainingSec--;
+            timerEl.textContent = formatMmSs(Math.max(0, remainingSec));
+            if (remainingSec <= 300) {
+              boxEl.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded border border-red-500/60 bg-red-950/50 text-xs font-mono-num font-bold text-red-300 animate-pulse';
+            } else {
+              boxEl.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs font-mono-num font-bold ws-subtle-surface ws-text-primary';
+            }
+            if (remainingSec <= 0) {
+              if (examSection === 'full' && examPhase === 'listening') {
+                switchToReadingPhase(true);
+              } else {
+                finishAndGrade();
+              }
+            }
+          }, 1000);
+        } else {
+          prefixEl.textContent = 'REVIEW';
+          timerEl.textContent = formatMmSs(elapsedSec);
+          boxEl.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs font-mono-num font-bold ws-subtle-surface ws-text-primary';
+        }
+      }
+
+      function executeSwitchToReadingPhase() {
+        stopAudio();
+        examPhase = 'reading';
+        hideDirectionsOverlay();
+        updateExamHudLabel();
+        startSessionTimer();
+        const rIdx = units.findIndex((u) => u.part >= 5);
+        if (rIdx >= 0) {
+          currentUnitIdx = rIdx;
+          focusedQNum = units[rIdx].questions[0]?.questionNumber || 101;
+          renderCurrentUnit();
+        }
+      }
+
+      function switchToReadingPhase(auto = false) {
+        if (!auto) {
+          openCbtModal({
+            title: 'Chuyển sang phần Reading (75 phút)',
+            message: 'Sau khi chuyển sang phần Reading, bạn sẽ không thể quay lại phần Listening trong bài thi này.',
+            confirmText: 'Chuyển sang Reading',
+            cancelText: 'Ở lại Listening',
+            onConfirm: executeSwitchToReadingPhase,
+          });
+          return;
+        }
+        executeSwitchToReadingPhase();
+      }
+
+      // ============ AUDIO ENGINE ============
+      function stopAudio() {
+        audioEl.pause();
+        audioEl.removeAttribute('src');
+        audioEl.load();
+      }
+
+      function setExamVolumeFromSlider() {
+        const s = document.getElementById('exam-volume-slider');
+        if (s) audioEl.volume = Math.min(1, Math.max(0, Number(s.value) / 100));
+      }
+
+      document.getElementById('exam-volume-slider')?.addEventListener('input', setExamVolumeFromSlider);
+
+      function startContinuousExamAudio(url) {
+        setExamVolumeFromSlider();
+        audioEl.src = url;
+        audioEl.playbackRate = 1.0;
+        const playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            document.getElementById('btn-exam-audio-play')?.classList.remove('hidden');
+          });
+        }
+      }
+
+      let _lastTapeSyncKey = '';
+
+      function showDirectionsOverlay(partNum, badgeTxt, titleTxt, bodyTxt) {
+        const ov = document.getElementById('ws-directions-overlay');
+        if (!ov) return;
+        document.getElementById('dir-overlay-badge').textContent = badgeTxt || `PART ${partNum} · DIRECTIONS`;
+        document.getElementById('dir-overlay-title').textContent = titleTxt || `Part ${partNum} Directions`;
+        document.getElementById('dir-overlay-text').textContent = bodyTxt || '';
+        ov.classList.remove('hidden');
+      }
+
+      function hideDirectionsOverlay() {
+        document.getElementById('ws-directions-overlay')?.classList.add('hidden');
+      }
+
+      function syncExamFromFullTapeTime(curSec) {
+        const tl = loadedExam?.meta?.listening_timeline;
+        if (!Array.isArray(tl) || !tl.length) {
+          hideDirectionsOverlay();
+          return;
+        }
+        const dirs = loadedExam?.meta?.directions || {};
+        const introDir = loadedExam?.meta?.listening_direction || '';
+
+        // 1. Check if inside any active question/cluster interval
+        for (let i = 0; i < tl.length; i++) {
+          const item = tl[i];
+          if (curSec >= item.start_s - 0.15 && curSec < item.end_s) {
+            hideDirectionsOverlay();
+            const targetKey = `u:${item.unit_id}`;
+            if (_lastTapeSyncKey !== targetKey) {
+              _lastTapeSyncKey = targetKey;
+              const qFirst = (item.qNums && item.qNums[0]) || null;
+              const uIdx = units.findIndex((u) => Number(u.part) === Number(item.part) && (!qFirst || u.questions.some((q) => Number(q.questionNumber) === Number(qFirst))));
+              if (uIdx >= 0 && uIdx !== currentUnitIdx) {
+                currentUnitIdx = uIdx;
+                focusedQNum = qFirst || units[uIdx].questions[0]?.questionNumber || 1;
+                renderCurrentUnit();
+              }
+            }
+            return;
+          }
+        }
+
+        // 2. Inside Intro / Part Directions gap -> keep Listening Intro separate from Part 1 Directions!
+        const q1Start = Number(tl[0]?.start_s || 0);
+        if (curSec < q1Start) {
+          const introSplit = introDir ? Math.min(22, q1Start * 0.42) : 0;
+          if (introDir && curSec < introSplit) {
+            const dKey = 'd:intro';
+            if (_lastTapeSyncKey !== dKey) {
+              _lastTapeSyncKey = dKey;
+              showDirectionsOverlay(0, 'LISTENING TEST · INTRODUCTION', 'Listening Test Introduction', introDir);
+            }
+          } else {
+            const dKey = 'd:1';
+            if (_lastTapeSyncKey !== dKey) {
+              _lastTapeSyncKey = dKey;
+              showDirectionsOverlay(1, 'PART 1 · DIRECTIONS', 'Part 1 Directions', dirs['1'] || 'Part 1 Directions');
+            }
+          }
+          return;
+        }
+
+        for (let i = 0; i < tl.length; i++) {
+          if (curSec >= tl[i].end_s && tl[i + 1] && curSec < tl[i + 1].start_s && tl[i + 1].part > tl[i].part) {
+            const dirPart = tl[i + 1].part;
+            const dKey = `d:${dirPart}`;
+            if (_lastTapeSyncKey !== dKey) {
+              _lastTapeSyncKey = dKey;
+              showDirectionsOverlay(
+                dirPart,
+                `PART ${dirPart} · DIRECTIONS`,
+                `Part ${dirPart} Directions`,
+                dirs[String(dirPart)] || `Part ${dirPart} Directions`
+              );
+            }
+            return;
+          }
+        }
+      }
+
+      function playCurrentUnitExamAudio() {
+        const u = units[currentUnitIdx];
+        if (!u || !u.audio || u.part > 4) return;
+        setExamVolumeFromSlider();
+        if (audioEl.src !== u.audio) {
+          audioEl.src = u.audio;
+        }
+        audioEl.playbackRate = 1.0;
+        audioEl.play().catch(() => {
+          document.getElementById('btn-exam-audio-play')?.classList.remove('hidden');
+        });
+      }
+
+      document.getElementById('btn-exam-audio-play')?.addEventListener('click', () => {
+        audioEl.play().then(() => {
+          document.getElementById('btn-exam-audio-play')?.classList.add('hidden');
+        }).catch(() => {});
+      });
+
+      audioEl.addEventListener('timeupdate', () => {
+        const cur = audioEl.currentTime || 0;
+        const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+
+        if (appMode === 'exam') {
+          const hudTime = document.getElementById('exam-hud-time');
+          if (hudTime && examPhase === 'listening') {
+            hudTime.textContent = `${formatMmSs(cur)} / ${formatMmSs(dur)}`;
+          }
+          if (examPhase === 'listening' && examAudioMode === 'full_tape') {
+            syncExamFromFullTapeTime(cur);
+          }
+          return;
+        }
+
+        const timeLbl = document.getElementById('pr-audio-time');
+        const scrubber = document.getElementById('pr-audio-scrubber');
+        if (timeLbl) timeLbl.textContent = `${formatMmSs(cur)} / ${formatMmSs(dur)}`;
+        if (scrubber) {
+          scrubber.value = dur > 0 ? String(Math.floor((cur / dur) * 100)) : '0';
         }
       });
 
-      choicesContainer.appendChild(btn);
-    });
-
-    // Explanation Box
-    const expDrawer = document.getElementById('toeic-exp-drawer');
-    const expIcon = document.getElementById('t-exp-icon');
-    const expTitle = document.getElementById('t-exp-title');
-    const expContent = document.getElementById('t-exp-body');
-
-    if (record) {
-      expDrawer.classList.remove('hidden');
-      if (record.isCorrect) {
-        expDrawer.className = "mt-6 p-5 rounded-2xl border bg-emerald-50/80 border-emerald-200 text-emerald-950 text-sm leading-relaxed";
-        expIcon.className = "w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold";
-        expIcon.textContent = "✓";
-        expTitle.textContent = "Đáp án hoàn toàn chính xác!";
-      } else {
-        expDrawer.className = "mt-6 p-5 rounded-2xl border bg-rose-50/80 border-rose-200 text-rose-950 text-sm leading-relaxed";
-        expIcon.className = "w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs font-bold";
-        expIcon.textContent = "✕";
-        expTitle.textContent = `Chưa đúng! Đáp án đúng là (${q.correctAnswer})`;
-      }
-      expContent.innerHTML = q.explanationHtml || `Đáp án đúng là ${q.correctAnswer}.`;
-    } else {
-      expDrawer.classList.add('hidden');
-    }
-
-    renderNavDots();
-  }
-
-  function renderNavDots() {
-    const list = dataBank[currentPart] || [];
-    const container = document.getElementById('t-dots-container');
-    container.innerHTML = '';
-
-    list.forEach((_, idx) => {
-      const dot = document.createElement('button');
-      dot.className = "w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center cursor-pointer ";
-      const record = userAnswers[`${currentPart}-${idx}`];
-
-      if (idx === currentIndex) {
-        dot.className += "bg-slate-900 text-white ring-2 ring-slate-900 ring-offset-1";
-      } else if (record) {
-        dot.className += record.isCorrect ? "bg-emerald-500 text-white" : "bg-rose-500 text-white";
-      } else {
-        dot.className += "bg-slate-100 text-slate-600 hover:bg-slate-200";
-      }
-
-      dot.textContent = (idx + 1).toString();
-      dot.addEventListener('click', () => {
-        currentIndex = idx;
-        renderQuestion();
+      audioEl.addEventListener('loadedmetadata', () => {
+        const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+        if (appMode === 'exam') {
+          const hudTime = document.getElementById('exam-hud-time');
+          if (hudTime && examPhase === 'listening') {
+            hudTime.textContent = `00:00 / ${formatMmSs(dur)}`;
+          }
+        } else {
+          const timeLbl = document.getElementById('pr-audio-time');
+          if (timeLbl) timeLbl.textContent = `00:00 / ${formatMmSs(dur)}`;
+        }
       });
 
-      container.appendChild(dot);
-    });
-  }
+      audioEl.addEventListener('play', () => syncPracticePlayIcon(true));
+      audioEl.addEventListener('pause', () => syncPracticePlayIcon(false));
+      audioEl.addEventListener('ended', () => {
+        syncPracticePlayIcon(false);
+        const scrubber = document.getElementById('pr-audio-scrubber');
+        if (scrubber) scrubber.value = '100';
+        if (appMode === 'exam' && examPhase === 'listening' && examAudioMode === 'per_item') {
+          const nextIdx = currentUnitIdx + 1;
+          if (nextIdx < units.length && units[nextIdx].part <= 4) {
+            setTimeout(() => {
+              if (appMode === 'exam' && examPhase === 'listening') jumpToUnit(nextIdx);
+            }, 650);
+          } else if (examSection === 'full') {
+            switchToReadingPhase(true);
+          }
+        }
+      });
 
-  function updateScore() {
-    let correct = 0;
-    let total = 0;
-    const list = dataBank[currentPart] || [];
-    list.forEach((_, idx) => {
-      const r = userAnswers[`${currentPart}-${idx}`];
-      if (r) {
-        total++;
-        if (r.isCorrect) correct++;
+      function syncPracticePlayIcon(playing) {
+        const pIcon = document.getElementById('pr-play-svg');
+        const paIcon = document.getElementById('pr-pause-svg');
+        if (pIcon) pIcon.classList.toggle('hidden', playing);
+        if (paIcon) paIcon.classList.toggle('hidden', !playing);
       }
-    });
 
-    document.getElementById('t-score-counter').textContent = correct.toString();
-    document.getElementById('t-total-answered').textContent = total.toString();
-  }
+      // ============ WORKSPACE RENDERING ============
+      function jumpToUnit(idx, targetQNum = null) {
+        if (idx < 0 || idx >= units.length) return;
+        if (appMode === 'exam' && examPhase === 'reading' && units[idx].part <= 4) return;
+        if (appMode === 'exam' && examSection === 'full' && examPhase === 'listening' && units[idx].part >= 5) {
+          switchToReadingPhase(false);
+          return;
+        }
 
-  function updatePlayState(playing) {
-    if (playing) {
-      playIcon?.classList.add('hidden');
-      pauseIcon?.classList.remove('hidden');
-    } else {
-      playIcon?.classList.remove('hidden');
-      pauseIcon?.classList.add('hidden');
-    }
-  }
+        currentUnitIdx = idx;
+        focusedQNum = targetQNum || units[idx].questions[0]?.questionNumber || 1;
+        showTranscriptPractice = false;
 
-  playBtn?.addEventListener('click', () => {
-    if (!audio.src) return;
-    if (audio.paused) {
-      audio.play().then(() => updatePlayState(true)).catch(() => updatePlayState(true));
-    } else {
-      audio.pause();
-      updatePlayState(false);
-    }
-  });
+        if (appMode !== 'exam') {
+          audioEl.pause();
+          audioEl.currentTime = 0;
+        } else if (examAudioMode === 'per_item' && examPhase === 'listening') {
+          playCurrentUnitExamAudio();
+        }
 
-  audio.addEventListener('timeupdate', () => {
-    const cur = Math.floor(audio.currentTime);
-    const dur = Math.floor(audio.duration) || 0;
-    const format = (s) => `00:${s < 10 ? '0' : ''}${s}`;
-    timeDisplay.textContent = `${format(cur)} / ${format(dur)}`;
-    if (dur > 0) {
-      scrubber.value = Math.floor((cur / dur) * 100).toString();
-    }
-  });
+        renderCurrentUnit();
+        if (targetQNum) {
+          requestAnimationFrame(() => {
+            document.getElementById(`q-card-${targetQNum}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        }
+      }
 
-  audio.addEventListener('ended', () => {
-    updatePlayState(false);
-    scrubber.value = "100";
-  });
+      function renderCurrentUnit() {
+        const unit = units[currentUnitIdx];
+        if (!unit) return;
 
-  scrubber?.addEventListener('input', () => {
-    if (audio.duration) {
-      audio.currentTime = (parseInt(scrubber.value) / 100) * audio.duration;
-    }
-  });
+        if (appMode !== 'exam') renderTopPartPills();
 
-  // Speed controls
-  document.querySelectorAll('.t-speed').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.t-speed').forEach(b => {
-        b.classList.remove('bg-white', 'font-bold', 'text-slate-900', 'shadow-sm');
-        b.classList.add('text-slate-500');
+        const wsMain = document.getElementById('ws-main');
+        const leftPane = document.getElementById('ws-left-pane');
+        const rightPane = document.getElementById('ws-right-pane');
+
+        const pct = units.length > 0 ? (currentUnitIdx + 1) / units.length : 0;
+        document.getElementById('ws-progress-bar').style.transform = `scaleX(${pct})`;
+
+        const isSingleCol = unit.part === 5;
+        const isRCReadingSplit = unit.part === 6 || unit.part === 7;
+        if (isSingleCol) {
+          leftPane.classList.add('hidden');
+          rightPane.className = 'lg:col-span-12 h-full overflow-y-auto cbt-scroll p-5 sm:p-10 flex justify-center ws-right-surface';
+          document.getElementById('ws-questions-inner').className = 'divide-y max-w-3xl w-full ws-border-hair';
+        } else if (isRCReadingSplit) {
+          leftPane.classList.remove('hidden');
+          leftPane.className = 'lg:col-span-7 h-full overflow-y-auto cbt-scroll border-b lg:border-b-0 lg:border-r p-4 sm:p-6 lg:p-7 ws-left-surface';
+          rightPane.className = 'lg:col-span-5 h-full overflow-y-auto cbt-scroll p-4 sm:p-5 lg:p-6 ws-right-surface';
+          document.getElementById('ws-questions-inner').className = 'divide-y ws-border-hair';
+          renderLeftPane(unit, leftPane);
+        } else {
+          leftPane.classList.remove('hidden');
+          leftPane.className = 'lg:col-span-6 h-full overflow-y-auto cbt-scroll border-b lg:border-b-0 lg:border-r p-4 sm:p-6 lg:p-8 ws-left-surface';
+          rightPane.className = 'lg:col-span-6 h-full overflow-y-auto cbt-scroll p-4 sm:p-6 lg:p-8 ws-right-surface';
+          document.getElementById('ws-questions-inner').className = 'divide-y ws-border-hair';
+          renderLeftPane(unit, leftPane);
+        }
+
+        renderRightPane(unit);
+        renderBottomBar(unit);
+        leftPane.classList.remove('cbt-anim-stage');
+        rightPane.classList.remove('cbt-anim-stage');
+        void leftPane.offsetWidth;
+        leftPane.classList.add('cbt-anim-stage');
+        rightPane.classList.add('cbt-anim-stage');
+        wsMain.scrollTop = 0;
+        rightPane.scrollTop = 0;
+        leftPane.scrollTop = 0;
+      }
+
+      function buildPracticePlayerHtml(unit) {
+        const partLabels = {
+          1: 'Part 1 · Photograph',
+          2: 'Part 2 · Question-Response',
+          3: `Part 3 · Conversation (${unit.qStart}–${unit.qEnd})`,
+          4: `Part 4 · Short Talk (${unit.qStart}–${unit.qEnd})`,
+        };
+        const hasAudio = Boolean(unit.audio);
+        return `
+          <div class="bg-white border border-slate-200 rounded-md p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full ${hasAudio ? 'bg-emerald-600' : 'bg-slate-300'}"></span>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-800">${partLabels[unit.part] || `Part ${unit.part}`}</span>
+              </div>
+              <div class="flex items-center gap-0.5 bg-slate-100 p-0.5 rounded border border-slate-200 text-[11px] font-mono-num">
+                <button data-spd="0.85" class="pr-speed-btn px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 cursor-pointer">0.85x</button>
+                <button data-spd="1.0" class="pr-speed-btn px-2 py-0.5 rounded bg-[#0D9488] text-white font-bold cursor-pointer">1.0x</button>
+                <button data-spd="1.15" class="pr-speed-btn px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 cursor-pointer">1.15x</button>
+              </div>
+            </div>
+
+            ${
+              hasAudio
+                ? `
+              <div class="flex items-center gap-3.5">
+                <button id="pr-play-btn" type="button" class="w-11 h-11 rounded-md bg-[#0D9488] hover:bg-[#0F766E] text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors">
+                  <svg id="pr-play-svg" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <svg id="pr-pause-svg" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                <div class="flex-1 min-w-0 space-y-1.5">
+                  <div class="flex items-center justify-between text-xs font-mono-num">
+                    <span class="text-slate-600 font-semibold truncate">Audio R2</span>
+                    <span id="pr-audio-time" class="text-[#0D9488] font-bold">00:00 / 00:00</span>
+                  </div>
+                  <input id="pr-audio-scrubber" type="range" min="0" max="100" value="0" class="cbt-range w-full cursor-pointer" />
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <div class="flex items-center gap-1.5">
+                  <button id="pr-seek-back" type="button" class="px-2.5 py-1 rounded bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[11px] font-mono-num font-semibold text-slate-700 cursor-pointer">-5s</button>
+                  <button id="pr-seek-fwd" type="button" class="px-2.5 py-1 rounded bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[11px] font-mono-num font-semibold text-slate-700 cursor-pointer">+5s</button>
+                </div>
+                <button id="pr-toggle-transcript" type="button" class="px-3 py-1 rounded bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-bold text-[#0D9488] cursor-pointer">
+                  ${showTranscriptPractice ? 'Ẩn Transcript' : 'Xem Transcript'}
+                </button>
+              </div>
+            `
+                : `<div class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded px-3 py-2">Câu này chưa có file audio MP3. Hãy render trên TOEIC Audio Studio.</div>`
+            }
+          </div>
+        `;
+      }
+
+      function highlightTranscriptKeys(rawText, unitQuestions) {
+        let html = escHtml(rawText || '');
+        if (!html || !Array.isArray(unitQuestions) || !unitQuestions.length) return html;
+
+        const keySnippets = [];
+        unitQuestions.forEach((q) => {
+          const qn = Number(q.questionNumber);
+          const clue = String(q.premium_tier?.clue_locator || '');
+          const qText = String(q.question || '');
+          const cands = [];
+          const sq = clue.matchAll(/'([^']{8,140})'|"([^"]{8,140})"/g);
+          for (const m of sq) {
+            const val = (m[1] || m[2] || '').trim();
+            if (val.includes('...')) {
+              val.split('...').map((s) => s.trim()).filter((s) => s.length >= 8).forEach((s) => cands.push(s));
+            } else {
+              cands.push(val);
+            }
+          }
+          const qm = qText.match(/"([^"]{8,140})"/);
+          if (qm) cands.push(qm[1].trim());
+          const pairs = Array.isArray(q.premium_tier?.paraphrase_golden_pairs) ? q.premium_tier.paraphrase_golden_pairs : [];
+          if (pairs.length && pairs[0] && pairs[0][0] && String(pairs[0][0]).length >= 6) {
+            cands.push(String(pairs[0][0]).trim());
+          }
+          const best = cands.find((c) => rawText.toLowerCase().includes(c.toLowerCase()));
+          if (best) keySnippets.push({ qn, phrase: best });
+        });
+
+        keySnippets.forEach(({ qn, phrase }) => {
+          const escPhrase = escHtml(phrase).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const re = new RegExp(`(${escPhrase})`, 'i');
+          if (re.test(html)) {
+            html = html.replace(
+              re,
+              `<mark class="bg-amber-100/90 text-slate-900 border-b-2 border-amber-400 px-1 py-0.5 rounded-xs font-medium"><span class="inline-flex items-center px-1.5 py-0 mr-1 rounded-xs bg-[#0D9488] text-white font-mono-num text-[10px] font-bold align-middle">Q${qn}</span>$1</mark>`
+            );
+          }
+        });
+        return html;
+      }
+
+      function formatAccentTag(rawId, fallback = 'W_Am') {
+        const key = String(rawId || '').trim();
+        return SPEAKER_LABELS[key] || SPEAKER_LABELS[key.toLowerCase()] || fallback;
+      }
+
+      function styleTranscriptLine(lineText, unitQuestions) {
+        const m = String(lineText || '').match(/^\s*(W_Am|W_Br|M_Au|M_Cn|Proctor)\s*:\s*(.*)$/i);
+        if (m) {
+          const tag = m[1];
+          const rest = highlightTranscriptKeys(m[2] || '', unitQuestions);
+          return `<div class="py-1 flex items-baseline gap-2.5"><span class="font-mono-num text-[11px] font-bold text-[#0D9488] shrink-0 min-w-[46px]">${escHtml(tag)}:</span><span class="flex-1">${rest}</span></div>`;
+        }
+        return `<div class="py-0.5">${highlightTranscriptKeys(lineText || '', unitQuestions)}</div>`;
+      }
+
+      function enhancePassageHtml(rawHtml) {
+        const html = (rawHtml || '<p class="text-slate-400">Không có nội dung bài đọc.</p>')
+          .replace(/\[(\d{1,3})\]/g, (_, num) => {
+            if (Number(num) >= 101) {
+              return `<span class="inline-flex items-center gap-1 whitespace-nowrap font-sans"><span class="opacity-60">.....</span><span class="rc-blank-tag">[${num}]</span><span class="opacity-60">.....</span></span>`;
+            }
+            return `<span class="rc-blank-tag">[${num}]</span>`;
+          });
+        const tmp = document.createElement('div');
+        tmp.innerHTML = html;
+        tmp.querySelectorAll('.doc').forEach((docEl) => {
+          if (docEl.classList.contains('doc-phone') || docEl.classList.contains('doc-chat-desktop')) return;
+          const ps = Array.from(docEl.querySelectorAll('p'));
+          const msgTurns = ps.filter((p) => {
+            const t = (p.textContent || '').trim();
+            return /^[^:]{2,40}(\(\d{1,2}:\d{2}\s*(?:A\.M\.|P\.M\.|AM|PM)?\))?\s*:/.test(t) || /^\[\d{1,2}:\d{2}/.test(t);
+          });
+          const hasChatTitle = /text message|chat|instant message/i.test(docEl.textContent || '');
+          if (hasChatTitle && msgTurns.length >= 3) {
+            if (msgTurns.length <= 6) {
+              docEl.className = 'doc doc-phone';
+              const bubbles = msgTurns
+                .map((p, idx) => `<div class="doc-phone-msg ${idx % 2 === 0 ? 'is-left' : 'is-right'}">${p.innerHTML}</div>`)
+                .join('');
+              docEl.innerHTML = `
+                <div class="doc-phone-top"><span></span><span></span><span></span></div>
+                <div class="doc-phone-screen">${bubbles}</div>
+                <div class="doc-phone-home"></div>
+              `;
+            } else {
+              docEl.className = 'doc doc-chat-desktop';
+              const lines = msgTurns.map((p) => `<div>${p.innerHTML}</div>`).join('');
+              docEl.innerHTML = `
+                <div class="doc-chat-bar">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                </div>
+                <div class="doc-chat-body">${lines}</div>
+                <div class="doc-chat-scroll-x"><span>◀</span><span>▶</span></div>
+              `;
+            }
+            return;
+          }
+          // Style Email (*E-mail* desktop window with boxed To/From/Date/Subject fields) or Memo
+          const firstFew = ps.slice(0, 6);
+          const firstPText = (firstFew[0]?.textContent || '').trim();
+          const firstPHtml = firstFew[0]?.innerHTML || '';
+          const brHeaderMatches = (firstPHtml.match(/\b(From|To|Cc|Date|Subject|Sent|Attachment)\s*:/gi) || []).length;
+          const separateHdrCount = firstFew.filter((p) => /^(From|To|Cc|Date|Subject|Sent|Attachment)\s*:/i.test((p.textContent || '').trim())).length;
+          const isMemo = /\b(MEMORANDUM|INTERNAL MEMO|INTERNAL POLICY|MEMO)\b/i.test(firstPText);
+
+          if (isMemo && (brHeaderMatches >= 2 || separateHdrCount >= 2)) {
+            if (brHeaderMatches >= 2) firstFew[0].classList.add('doc-memo-hdr');
+            else {
+              const hdrBox = document.createElement('div');
+              hdrBox.className = 'doc-memo-hdr';
+              const hdrNodes = [];
+              for (const p of ps) {
+                const txt = (p.textContent || '').trim();
+                if (/^(MEMORANDUM|INTERNAL MEMO|INTERNAL POLICY|MEMO)\b/i.test(txt) || /^(From|To|Cc|Date|Subject|Sent|Attachment)\s*:/i.test(txt)) hdrNodes.push(p);
+                else break;
+              }
+              hdrNodes.forEach((n) => hdrBox.appendChild(n.cloneNode(true)));
+              hdrNodes.forEach((n) => n.remove());
+              docEl.prepend(hdrBox);
+            }
+          } else if ((brHeaderMatches >= 2 || separateHdrCount >= 2) && !docEl.classList.contains('doc-email')) {
+            const fieldPairs = [];
+            if (brHeaderMatches >= 2) {
+              const rawLines = firstPHtml.split(/<br\s*\/?>/i);
+              const keepBody = [];
+              rawLines.forEach((ln) => {
+                const plain = ln
+                  .replace(/<[^>]+>/g, '')
+                  .replace(/&lt;/g, '<')
+                  .replace(/&gt;/g, '>')
+                  .replace(/&amp;/g, '&')
+                  .trim();
+                const m = plain.match(/^(To|From|Cc|Date|Sent|Subject|Attachment)\s*:\s*(.*)$/i);
+                if (m && keepBody.length === 0) fieldPairs.push({ k: m[1] + ':', v: m[2] });
+                else if (plain) keepBody.push(ln);
+              });
+              if (keepBody.length) firstFew[0].innerHTML = keepBody.join('<br>');
+              else firstFew[0].remove();
+            } else {
+              for (const p of ps) {
+                const plain = (p.textContent || '').trim();
+                const m = plain.match(/^(To|From|Cc|Date|Sent|Subject|Attachment)\s*:\s*(.*)$/i);
+                if (m) {
+                  fieldPairs.push({ k: m[1] + ':', v: m[2] });
+                  p.remove();
+                } else break;
+              }
+            }
+            if (fieldPairs.length >= 2) {
+              const bodyHtml = docEl.innerHTML;
+              docEl.className = 'doc doc-email';
+              const rowsHtml = fieldPairs
+                .map((fp) => `<div class="doc-email-row"><span class="doc-email-lbl">${escHtml(fp.k)}</span><span class="doc-email-val">${escHtml(fp.v)}</span></div>`)
+                .join('');
+              docEl.innerHTML = `
+                <div class="doc-email-titlebar"><span>*E-mail*</span></div>
+                <div class="doc-email-fields">${rowsHtml}</div>
+                <div class="doc-email-body">${bodyHtml}</div>
+              `;
+            }
+          }
+          // Style Webpage with browser address bar if URL line exists
+          const urlP = ps.find((p) => /^(?:https?:\/\/|www\.)\S+/i.test((p.textContent || '').trim()));
+          if (urlP && !docEl.querySelector('.doc-web-bar') && !docEl.classList.contains('doc-email')) {
+            const urlBar = document.createElement('div');
+            urlBar.className = 'doc-web-bar';
+            urlBar.innerHTML = `<span class="font-bold">◀ ▶ ⟳</span><span class="doc-web-url">${escHtml((urlP.textContent || '').trim())}</span>`;
+            urlP.remove();
+            docEl.prepend(urlBar);
+          }
+          // Style Coupon / Voucher dashed border
+          if (!docEl.classList.contains('doc-email') && /coupon|voucher|promo code|% off|business special/i.test((firstFew[0]?.textContent || '').trim())) {
+            docEl.classList.add('doc-coupon');
+          }
+          // Style Article: 2-column newspaper for single passage, or centered top/bottom-ruled column when paired in Double/Triple!
+          const totalDocs = tmp.querySelectorAll('.doc').length;
+          const firstTwoTxt = firstFew.slice(0, 3).map((p) => (p.textContent || '').trim()).join(' | ');
+          const hasByline = firstFew.some((p) => /^By\s+[A-Z]/i.test((p.textContent || '').trim()));
+          if (
+            !docEl.classList.contains('doc-coupon') &&
+            !docEl.classList.contains('doc-email') &&
+            !docEl.querySelector('.doc-memo-hdr') &&
+            (hasByline || /\b(article|review|chronicle|gazette|times|journal|press release|newsletter|unveils)\b/i.test(firstTwoTxt))
+          ) {
+            if (totalDocs > 1) {
+              docEl.classList.add('doc-article-col');
+            } else {
+              docEl.classList.add('doc-article');
+              const headNodes = [];
+              for (const el of Array.from(docEl.children).slice(0, 2)) {
+                const t = (el.textContent || '').trim();
+                if (/^h[1-4]$/i.test(el.tagName) || (el.tagName === 'P' && t.length < 130 && !el.querySelector('table'))) {
+                  headNodes.push(el);
+                  if (/^By\s+/i.test(t) || el.tagName.match(/^h[1-4]$/i)) break;
+                } else break;
+              }
+              if (headNodes.length >= 1 && !docEl.querySelector('.doc-article-head')) {
+                const artHead = document.createElement('div');
+                artHead.className = 'doc-article-head';
+                headNodes.forEach((n) => {
+                  const clone = n.cloneNode(true);
+                  if (/^By\s+/i.test((clone.textContent || '').trim())) clone.classList.add('doc-article-byline');
+                  artHead.appendChild(clone);
+                });
+                headNodes.forEach((n) => n.remove());
+                const colsWrap = document.createElement('div');
+                colsWrap.className = 'doc-article-cols';
+                while (docEl.firstChild) colsWrap.appendChild(docEl.firstChild);
+                docEl.appendChild(artHead);
+                docEl.appendChild(colsWrap);
+              }
+            }
+          } else if (!docEl.classList.contains('doc-email') && /invoice|receipt|quote\s*#|order\s*#|order\s+form|packing\s+slip|billing/i.test(firstTwoTxt) && docEl.querySelector('table')) {
+            docEl.classList.add('doc-invoice');
+          }
+          // Center top title for Notice / Note / Policy / Schedule / Guide / Brochure / Form / Memo
+          if (
+            !docEl.classList.contains('doc-email') &&
+            !docEl.classList.contains('doc-phone') &&
+            !docEl.classList.contains('doc-chat-desktop') &&
+            !docEl.querySelector('.doc-article-head')
+          ) {
+            const topEl = docEl.querySelector('h3, h4') || docEl.querySelector('p');
+            if (topEl) {
+              const t = (topEl.textContent || '').trim();
+              if (/^h[34]$/i.test(topEl.tagName)) {
+                topEl.classList.add('doc-centered-title');
+                topEl.style.textAlign = 'center';
+                topEl.style.fontWeight = '700';
+              } else if (topEl.querySelector('b, strong') && t.length <= 110 && !/^(To|From|Cc|Date|Subject|Dear)\b/i.test(t) && !topEl.innerHTML.includes('<br')) {
+                topEl.classList.add('doc-centered-title');
+                topEl.style.textAlign = 'center';
+                topEl.style.fontWeight = '700';
+              }
+            }
+          }
+        });
+        return tmp.innerHTML;
+      }
+
+      function normalizeDocNounList(raw) {
+        return String(raw || '')
+          .replace(/^(triple|double)\s+passage\s*:\s*/i, '')
+          .replace(/\s*&\s*/g, ' and ')
+          .replace(/\s*\+\s*/g, ', ')
+          .replace(/\b(short|long|internal|company|customer|online|multi-person)\s+/gi, '')
+          .replace(/\s+—\s+.*$/i, '')
+          .replace(/\s*\([^)]*\)/g, '')
+          .replace(/,\s*([^,]+)$/, ', and $1')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .toLowerCase();
+      }
+
+      function buildRcLeadLine(unit) {
+        if (unit.lead && /^questions\s+\d+/i.test(unit.lead.trim())) {
+          return unit.lead.trim().replace(/\s*&\s*/g, ' and ');
+        }
+        const t = String(unit.passageTitle || '').trim();
+        if (t) {
+          const clean = normalizeDocNounList(t);
+          return `Questions ${unit.qStart}–${unit.qEnd} refer to the following ${clean}.`;
+        }
+        return `Questions ${unit.qStart}–${unit.qEnd} refer to the following passage.`;
+      }
+
+      function buildTranscriptCardHtml(unit) {
+        if (appMode === 'exam' || (appMode === 'practice' && !showTranscriptPractice)) return '';
+        let body = '';
+        if (unit.part === 3 && Array.isArray(unit.dialogue) && unit.dialogue.length) {
+          body = unit.dialogue
+            .map((t) => {
+              const niceSpk = formatAccentTag(t.speaker || t.actorId, 'W_Am');
+              const lineHtml = highlightTranscriptKeys(t.text || '', unit.questions);
+              return `<div class="py-1.5 flex items-baseline gap-2.5"><span class="font-mono-num text-[11px] font-bold text-[#0D9488] shrink-0 min-w-[46px]">${escHtml(niceSpk)}:</span><span class="flex-1">${lineHtml}</span></div>`;
+            })
+            .join('');
+        } else {
+          let rawTr = normalizeSpeakerPrefixes(unit.talkText || unit.transcript || 'Chưa có transcript.');
+          const hasAnyPrefix = /\b(W_Am|W_Br|M_Au|M_Cn)\s*:/i.test(rawTr);
+          if (!hasAnyPrefix && rawTr !== 'Chưa có transcript.') {
+            if (unit.part === 1) {
+              const spk = formatAccentTag(unit.speakerId, 'W_Am');
+              rawTr = `${spk}: ${rawTr}`;
+            } else if (unit.part === 2) {
+              const askTag = formatAccentTag(unit.askerId, 'M_Au');
+              const respTag = formatAccentTag(unit.respId, 'W_Br');
+              const lines = rawTr.split(/\r?\n/).filter((l) => l.trim());
+              if (lines.length >= 2) {
+                rawTr = [
+                  `${askTag}: ${lines[0]}`,
+                  ...lines.slice(1).map((ln) => `${respTag}: ${ln}`),
+                ].join('\n');
+              } else {
+                rawTr = `${askTag}: ${rawTr}`;
+              }
+            } else if (unit.part === 4) {
+              const spk = formatAccentTag(unit.speakerId, 'W_Br');
+              rawTr = `${spk}: ${rawTr}`;
+            }
+          }
+          const lines = rawTr.split(/\r?\n/).filter((l) => l.trim().length > 0);
+          body = lines.map((ln) => styleTranscriptLine(ln, unit.questions)).join('');
+        }
+        const label =
+          unit.part === 3
+            ? 'Transcript Hội thoại (Part 3)'
+            : unit.part === 4
+              ? 'Transcript Bài nói (Part 4)'
+              : `Transcript Listening (Part ${unit.part})`;
+        const viBlock = unit.transcript_vi
+          ? `<div class="pt-3.5 mt-3.5 border-t ws-border-hair">
+               <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1.5">Dịch nghĩa tiếng Việt</div>
+               <div class="text-[13px] sm:text-sm ws-text-muted leading-relaxed whitespace-pre-line">${escHtml(normalizeSpeakerPrefixes(unit.transcript_vi))}</div>
+             </div>`
+          : '';
+        return `
+          <div class="ws-card-surface border ws-border-hair rounded-md p-4 sm:p-5 space-y-2.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#0D9488]">${label}</div>
+            <div class="text-[13px] sm:text-sm ws-text-primary leading-[1.7]">${body}</div>
+            ${viBlock}
+          </div>
+        `;
+      }
+
+      function renderLeftPane(unit, container) {
+        const isExam = appMode === 'exam';
+        const isDarkUI = isExam || darkReadingInPractice;
+        const parts = [];
+
+        if (unit.part === 1) {
+          parts.push(`
+            <div class="border rounded-md overflow-hidden ws-card-surface">
+              <div class="px-4 py-2 border-b flex items-center justify-between text-[11px] font-bold uppercase tracking-wider ws-subtle-surface ws-text-muted">
+                <span>Photograph · Question ${unit.qStart}</span>
+                <span>Part 1</span>
+              </div>
+              <div class="p-5 flex items-center justify-center min-h-[260px] ${isExam ? 'bg-[#111113]' : 'bg-slate-100/70'}">
+                ${
+                  unit.image
+                    ? `<img src="${escHtml(unit.image)}" alt="Part 1 Photograph" class="max-h-[360px] w-auto object-contain rounded" />`
+                    : `<div class="text-center space-y-1.5 py-8">
+                        <div class="text-xs font-mono-num ws-text-muted">Chưa có ảnh WebP cho Question ${unit.qStart}</div>
+                        <div class="text-[11px] opacity-70 ws-text-muted">Tải ảnh Part 1 lên R2 trong Audio Studio để hiển thị tại đây</div>
+                      </div>`
+                }
+              </div>
+            </div>
+          `);
+          if (!isExam) {
+            parts.push(buildPracticePlayerHtml(unit));
+            parts.push(buildTranscriptCardHtml(unit));
+          }
+        } else if (unit.part === 2) {
+          if (isExam) {
+            parts.push(`
+              <div class="h-full flex items-center justify-center">
+                <div class="max-w-md w-full border rounded-md p-6 text-center space-y-2 ws-card-surface">
+                  <div class="text-xs font-bold uppercase tracking-wider ws-text-muted">Part 2 · Question-Response</div>
+                  <div class="text-base font-bold ws-text-primary">Question ${unit.qStart}</div>
+                  <p class="text-xs leading-relaxed ws-text-muted">
+                    Nghe câu hỏi và 3 phương án (A), (B), (C) từ bản ghi âm và chọn đáp án đúng nhất.
+                  </p>
+                </div>
+              </div>
+            `);
+          } else {
+            parts.push(buildPracticePlayerHtml(unit));
+            parts.push(buildTranscriptCardHtml(unit));
+          }
+        } else if (unit.part === 3 || unit.part === 4) {
+          if (!isExam) parts.push(buildPracticePlayerHtml(unit));
+          if (unit.graphic_url) {
+            parts.push(`
+              <div class="border rounded-md overflow-hidden ws-card-surface">
+                <div class="px-4 py-2 border-b text-[11px] font-bold uppercase tracking-wider ws-subtle-surface ws-text-muted">
+                  Biểu đồ / Tài liệu minh họa (${unit.qStart}–${unit.qEnd})
+                </div>
+                <div class="p-4 flex justify-center ${isExam ? 'bg-[#111113]' : 'bg-slate-50'}">
+                  <img src="${escHtml(unit.graphic_url)}" alt="Graphic" class="max-h-[360px] object-contain rounded bg-white p-1.5 border border-slate-200" />
+                </div>
+              </div>
+            `);
+          } else if (isExam) {
+            parts.push(`
+              <div class="border rounded-md p-6 space-y-2 ws-card-surface">
+                <div class="text-xs font-bold uppercase tracking-wider ws-text-muted">
+                  Part ${unit.part} · ${unit.part === 3 ? 'Conversations' : 'Short Talks'}
+                </div>
+                <div class="text-sm font-semibold ws-text-primary">
+                  ${escHtml(unit.lead || `Questions ${unit.qStart} through ${unit.qEnd} refer to the following ${unit.part === 3 ? 'conversation' : 'talk'}.`)}
+                </div>
+                <p class="text-xs ws-text-muted">Lắng nghe bản ghi âm và trả lời ${unit.questions.length} câu hỏi ở khung bên phải.</p>
+              </div>
+            `);
+          }
+          parts.push(buildTranscriptCardHtml(unit));
+        } else if (unit.part === 6 || unit.part === 7) {
+          const useDarkSurface = isExam || darkReadingInPractice;
+          parts.push(`
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b ws-border-hair">
+                <span class="text-xs font-bold uppercase tracking-wider ${isExam ? 'text-zinc-300' : 'text-[#0D9488]'}">
+                  Part ${unit.part} · Questions ${unit.qStart}–${unit.qEnd}
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <button id="btn-font-dec" type="button" class="px-2 py-1 rounded border text-[11px] font-bold cursor-pointer ws-card-surface ws-text-primary">A-</button>
+                  <button id="btn-font-inc" type="button" class="px-2 py-1 rounded border text-[11px] font-bold cursor-pointer ws-card-surface ws-text-primary">A+</button>
+                </div>
+              </div>
+              <div class="rc-lead-line font-bold text-sm sm:text-[15px] ws-text-primary pb-1">${escHtml(buildRcLeadLine(unit))}</div>
+              <div class="passage-prose ${useDarkSurface ? 'dark-surface' : ''}" style="font-size: ${passageFontPx}px;">
+                ${enhancePassageHtml(unit.passageHtml)}
+              </div>
+            </div>
+          `);
+        }
+
+        container.innerHTML = `<div class="space-y-4">${parts.join('')}</div>`;
+        wireLeftPaneEvents(unit);
+      }
+
+      function wireLeftPaneEvents(unit) {
+        if (appMode !== 'exam' && unit.part <= 4 && unit.audio) {
+          if (audioEl.src !== unit.audio) {
+            audioEl.src = unit.audio;
+          }
+          const scrubber = document.getElementById('pr-audio-scrubber');
+          const playBtn = document.getElementById('pr-play-btn');
+          const backBtn = document.getElementById('pr-seek-back');
+          const fwdBtn = document.getElementById('pr-seek-fwd');
+
+          playBtn?.addEventListener('click', togglePracticePlay);
+          scrubber?.addEventListener('input', () => {
+            if (audioEl.duration) {
+              audioEl.currentTime = (Number(scrubber.value) / 100) * audioEl.duration;
+            }
+          });
+          backBtn?.addEventListener('click', () => {
+            audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 5);
+          });
+          fwdBtn?.addEventListener('click', () => {
+            if (audioEl.duration) {
+              audioEl.currentTime = Math.min(audioEl.duration, (audioEl.currentTime || 0) + 5);
+            }
+          });
+
+          document.querySelectorAll('.pr-speed-btn').forEach((btn) => {
+            const spd = Number(btn.getAttribute('data-spd') || '1');
+            const active = Math.abs(spd - (audioEl.playbackRate || 1)) < 0.02;
+            btn.className = active
+              ? 'pr-speed-btn px-2 py-0.5 rounded bg-[#0D9488] text-white font-bold cursor-pointer'
+              : 'pr-speed-btn px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 cursor-pointer';
+            btn.addEventListener('click', () => {
+              audioEl.playbackRate = spd;
+              wireLeftPaneSpeedHighlight(spd);
+            });
+          });
+        }
+
+        document.getElementById('pr-toggle-transcript')?.addEventListener('click', () => {
+          showTranscriptPractice = !showTranscriptPractice;
+          renderLeftPane(unit, document.getElementById('ws-left-pane'));
+        });
+
+        document.getElementById('btn-font-dec')?.addEventListener('click', () => {
+          passageFontPx = Math.max(13, passageFontPx - 1);
+          renderLeftPane(unit, document.getElementById('ws-left-pane'));
+        });
+        document.getElementById('btn-font-inc')?.addEventListener('click', () => {
+          passageFontPx = Math.min(20, passageFontPx + 1);
+          renderLeftPane(unit, document.getElementById('ws-left-pane'));
+        });
+        document.getElementById('btn-toggle-paper')?.addEventListener('click', () => {
+          darkReadingInPractice = !darkReadingInPractice;
+          setupWorkspaceChrome();
+          renderCurrentUnit();
+        });
+      }
+
+      function wireLeftPaneSpeedHighlight(activeSpeed) {
+        document.querySelectorAll('.pr-speed-btn').forEach((b) => {
+          const spd = Number(b.getAttribute('data-spd') || '1');
+          const active = Math.abs(spd - activeSpeed) < 0.02;
+          b.className = active
+            ? 'pr-speed-btn px-2 py-0.5 rounded bg-[#0D9488] text-white font-bold cursor-pointer'
+            : 'pr-speed-btn px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 cursor-pointer';
+        });
+      }
+
+      function togglePracticePlay() {
+        if (appMode === 'exam' || !audioEl.src) return;
+        if (audioEl.paused) audioEl.play().catch(() => {});
+        else audioEl.pause();
+      }
+
+      function renderRightPane(unit) {
+        const inner = document.getElementById('ws-questions-inner');
+        inner.innerHTML = '';
+        const isExam = appMode === 'exam';
+        const isDarkUI = isExam || darkReadingInPractice;
+
+        if ((unit.part === 1 || unit.part === 2) && appMode === 'practice') {
+          const bar = document.createElement('div');
+          bar.className = 'flex items-center justify-between text-xs text-slate-500 pb-3';
+          bar.innerHTML = `
+            <span>Ẩn chữ đáp án trước khi chọn</span>
+            <button id="btn-toggle-p12-text" type="button" class="px-2.5 py-1 rounded bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-[#0D9488] cursor-pointer">
+              ${showP12TextInPractice ? 'Ẩn chữ A–D' : 'Hiện chữ A–D'}
+            </button>
+          `;
+          inner.appendChild(bar);
+          bar.querySelector('#btn-toggle-p12-text')?.addEventListener('click', () => {
+            showP12TextInPractice = !showP12TextInPractice;
+            renderRightPane(unit);
+          });
+        }
+
+        unit.questions.forEach((q, qIdx) => {
+          const qn = Number(q.questionNumber);
+          const rec = answers[qn] || null;
+          const isFlagged = flags.has(qn);
+          const isFocused = Number(focusedQNum) === qn;
+
+          // Flat hairline-separated question block (no card-inside-card bubble!)
+          const qBlock = document.createElement('div');
+          qBlock.id = `q-card-${qn}`;
+          qBlock.className = `${qIdx === 0 && !((unit.part === 1 || unit.part === 2) && appMode === 'practice') ? 'pb-5' : 'py-5'} space-y-3 ${
+            isFocused && unit.questions.length > 1
+              ? (isExam ? 'border-l-2 border-l-zinc-300 pl-3.5 -ml-3.5' : 'border-l-2 border-l-[#0D9488] pl-3.5 -ml-3.5')
+              : ''
+          }`;
+
+          let promptHtml = '';
+          if (q.part === 1) {
+            promptHtml = 'Select the statement that best describes what you see in the picture.';
+          } else if (q.part === 2) {
+            promptHtml = 'Listen to the question and choose the best response.';
+          } else {
+            promptHtml = escHtml(q.question || `Question ${qn}`);
+          }
+
+          const hideOptionText =
+            (q.part === 1 || q.part === 2) &&
+            (isExam || (appMode === 'practice' && !rec && !showP12TextInPractice));
+
+          const keys = Object.keys(q.options || {}).filter((k) => q.options[k]);
+          const showGrades = appMode === 'review' || (appMode === 'practice' && Boolean(rec));
+
+          const optsHtml = keys
+            .map((key) => {
+              const txt = hideOptionText ? `Mark answer (${key})` : escHtml(q.options[key]);
+              let rowCls = isDarkUI
+                ? 'bg-[#1A1A1E] border-[#27272A] hover:border-zinc-500 text-zinc-200'
+                : 'bg-white border-slate-200 hover:border-[#0D9488] hover:bg-teal-50/35 text-slate-900';
+              let badgeCls = isDarkUI
+                ? 'bg-[#111113] border border-zinc-700 text-zinc-300'
+                : 'bg-slate-100 border border-slate-200 text-slate-700';
+              let statusTag = '';
+
+              if (showGrades) {
+                if (key === q.correctAnswer) {
+                  rowCls = 'bg-emerald-50 border-emerald-500 text-emerald-950';
+                  badgeCls = 'bg-emerald-600 text-white font-extrabold border border-emerald-600';
+                  statusTag = '<span class="text-[11px] font-bold text-emerald-700 shrink-0">ĐÚNG ✓</span>';
+                } else if (rec && rec.chosen === key) {
+                  rowCls = 'bg-red-50 border-red-400 text-red-950';
+                  badgeCls = 'bg-red-600 text-white font-extrabold border border-red-600';
+                  statusTag = '<span class="text-[11px] font-bold text-red-700 shrink-0">SAI ✕</span>';
+                } else {
+                  rowCls = 'bg-slate-50/70 border-slate-200 text-slate-400';
+                  badgeCls = 'bg-slate-100 border border-slate-200 text-slate-400';
+                }
+              } else if (rec && rec.chosen === key) {
+                if (isExam) {
+                  rowCls = 'bg-zinc-800 border-zinc-200 text-white';
+                  badgeCls = 'bg-zinc-100 text-zinc-950 font-extrabold border border-zinc-100';
+                } else {
+                  rowCls = 'bg-teal-50 border-[#0D9488] text-slate-900';
+                  badgeCls = 'bg-[#0D9488] text-white font-extrabold border border-[#0D9488]';
+                }
+              }
+
+              return `
+                <button
+                  type="button"
+                  data-qn="${qn}"
+                  data-opt="${key}"
+                  class="opt-btn w-full text-left px-3.5 py-2.5 rounded-md border transition-colors flex items-center justify-between gap-3 cursor-pointer ${rowCls}"
+                >
+                  <span class="flex items-center gap-3 min-w-0">
+                    <span class="w-7 h-7 rounded font-mono-num text-xs font-bold flex items-center justify-center shrink-0 ${badgeCls}">${key}</span>
+                    <span class="text-sm font-medium leading-snug ${hideOptionText ? (isExam ? 'text-zinc-400 italic' : 'text-slate-400 italic') : ''}">${txt}</span>
+                  </span>
+                  ${statusTag}
+                </button>
+              `;
+            })
+            .join('');
+
+          let expHtml = '';
+          if (showGrades) {
+            const ok = rec ? rec.isCorrect : false;
+            const leftBorder = !rec
+              ? 'border-l-amber-500 bg-amber-50/70 border-amber-200'
+              : ok
+                ? 'border-l-emerald-600 bg-emerald-50/70 border-emerald-200'
+                : 'border-l-red-600 bg-red-50/70 border-red-200';
+            const titleTxt = !rec
+              ? `Chưa chọn đáp án · Đáp án đúng: (${q.correctAnswer})`
+              : ok
+                ? 'Chính xác'
+                : `Chưa đúng · Đáp án đúng là (${q.correctAnswer})`;
+            const titleColor = !rec ? 'text-amber-800' : ok ? 'text-emerald-800' : 'text-red-800';
+            const ft = q.free_tier || {};
+            const pt = q.premium_tier || {};
+            const pairs = Array.isArray(pt.paraphrase_golden_pairs) ? pt.paraphrase_golden_pairs : [];
+            const vocab = Array.isArray(pt.vocabulary_vault) ? pt.vocabulary_vault : [];
+            const db = pt.distractor_breakdown && typeof pt.distractor_breakdown === 'object' ? pt.distractor_breakdown : null;
+            const richHtml = [
+              ft.key_takeaway ? `<div class="text-[11px] text-slate-700 bg-white/80 border border-slate-200 rounded px-2.5 py-1.5"><b class="text-[#0D9488]">Quy tắc vàng:</b> ${escHtml(ft.key_takeaway)}</div>` : '',
+              pt.speed_hack_3s ? `<div class="text-[11px] text-slate-700"><b class="text-amber-700">Mẹo 3s:</b> ${escHtml(pt.speed_hack_3s)}</div>` : '',
+              pt.clue_locator ? `<div class="text-[11px] text-slate-700"><b class="text-emerald-700">Dẫn chứng:</b> ${escHtml(pt.clue_locator)}</div>` : '',
+              db ? `<div class="grid grid-cols-1 gap-1 pt-1">${Object.entries(db).map(([k, v]) => `<div class="text-[11px] leading-snug ${k === q.correctAnswer ? 'text-emerald-800 font-semibold' : 'text-slate-600'}"><b>(${escHtml(k)})</b> ${escHtml(v)}</div>`).join('')}</div>` : '',
+              pairs.length ? `<div class="flex flex-wrap gap-1.5 pt-1">${pairs.map((pr) => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-teal-50 border border-teal-200 text-[11px] text-teal-900">${escHtml(pr[0] || '')} ↔ <b>${escHtml(pr[1] || '')}</b></span>`).join('')}</div>` : '',
+              vocab.length ? `<div class="pt-1.5 border-t border-slate-200/80 space-y-1">${vocab.map((vc) => `<div class="text-[11px] text-slate-700"><b class="text-slate-900">${escHtml(vc.word || '')}</b> <span class="text-slate-500">${escHtml(vc.ipa || '')}</span> (${escHtml(vc.pos || '')}): ${escHtml(vc.meaning_vi || '')}</div>`).join('')}</div>` : '',
+            ].filter(Boolean).join('');
+            expHtml = `
+              <div class="mt-2 p-3.5 rounded-md border border-l-[3px] ${leftBorder} space-y-2">
+                <div class="text-xs font-bold ${titleColor}">${titleTxt}</div>
+                <div class="exp-prose text-xs text-slate-700 leading-relaxed">${q.explanationHtml || escHtml(ft.short_explanation || `Đáp án đúng là (${q.correctAnswer}).`)}</div>
+                ${richHtml ? `<div class="space-y-1.5 pt-1 border-t border-slate-200/70">${richHtml}</div>` : ''}
+              </div>
+            `;
+          }
+
+          const qBadgeCls = isExam
+            ? 'bg-zinc-900 border-zinc-700 text-zinc-200'
+            : 'bg-slate-100 border-slate-200 text-[#0D9488]';
+
+          const flagBtnCls = isFlagged
+            ? (isExam
+                ? 'bg-amber-500/20 text-amber-300 border-amber-500/50'
+                : 'bg-amber-50 text-amber-700 border-amber-300')
+            : (isExam
+                ? 'bg-zinc-900 text-zinc-400 border-zinc-700 hover:text-zinc-200'
+                : 'bg-white text-slate-500 border-slate-200 hover:text-slate-800');
+
+          qBlock.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded border font-mono-num text-xs font-bold ${qBadgeCls}">Question ${qn}</span>
+              <button
+                type="button"
+                data-flag-qn="${qn}"
+                class="flag-btn px-2.5 py-0.5 rounded text-xs font-semibold border cursor-pointer transition-colors ${flagBtnCls}"
+              >
+                ${isFlagged ? '🚩 Đã đánh dấu' : '⚑ Đánh dấu'}
+              </button>
+            </div>
+            <div class="text-sm sm:text-[15px] font-semibold leading-relaxed ws-text-primary">${promptHtml}</div>
+            <div class="space-y-2">${optsHtml}</div>
+            ${expHtml}
+          `;
+
+          qBlock.addEventListener('click', () => {
+            focusedQNum = qn;
+          });
+
+          inner.appendChild(qBlock);
+        });
+
+        inner.querySelectorAll('.opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qn = Number(btn.getAttribute('data-qn'));
+            const opt = btn.getAttribute('data-opt');
+            handleSelectOption(qn, opt);
+          });
+        });
+
+        inner.querySelectorAll('.flag-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const qn = Number(btn.getAttribute('data-flag-qn'));
+            toggleFlag(qn);
+          });
+        });
+      }
+
+      function handleSelectOption(qn, optKey) {
+        if (appMode === 'review') return;
+        const q = allSessionQuestions.find((x) => Number(x.questionNumber) === qn);
+        if (!q) return;
+        if (appMode === 'practice' && answers[qn]) return;
+
+        answers[qn] = {
+          chosen: optKey,
+          isCorrect: optKey === q.correctAnswer,
+        };
+        focusedQNum = qn;
+        updateAnsweredCounter();
+        renderRightPane(units[currentUnitIdx]);
+
+        const unit = units[currentUnitIdx];
+        if (unit && unit.questions.length > 1) {
+          const nextInUnit = unit.questions.find((mq) => Number(mq.questionNumber) > qn && !answers[Number(mq.questionNumber)]);
+          if (nextInUnit) focusedQNum = Number(nextInUnit.questionNumber);
+        }
+      }
+
+      function toggleFlag(qn) {
+        if (flags.has(qn)) flags.delete(qn);
+        else flags.add(qn);
+        renderRightPane(units[currentUnitIdx]);
+      }
+
+      function updateAnsweredCounter() {
+        const count = Object.keys(answers).length;
+        document.getElementById('ws-answered-count').textContent = `${count}/${allSessionQuestions.length}`;
+      }
+
+      function renderBottomBar(unit) {
+        const prevBtn = document.getElementById('btn-prev-unit');
+        const nextBtn = document.getElementById('btn-next-unit');
+        const switchReadingBtn = document.getElementById('btn-switch-reading');
+        const statusEl = document.getElementById('ws-unit-status');
+
+        statusEl.textContent =
+          unit.qStart === unit.qEnd ? `Part ${unit.part} · Câu ${unit.qStart}` : `Part ${unit.part} · Câu ${unit.qStart}–${unit.qEnd}`;
+
+        const isExamLC = appMode === 'exam' && Number(unit.part) <= 4;
+
+        let prevBlocked = currentUnitIdx <= 0;
+        if (appMode === 'exam' && examPhase === 'reading' && currentUnitIdx > 0 && units[currentUnitIdx - 1].part <= 4) {
+          prevBlocked = true;
+        }
+        prevBtn.disabled = prevBlocked;
+
+        const isLastListeningInFullExam =
+          appMode === 'exam' &&
+          examSection === 'full' &&
+          examPhase === 'listening' &&
+          unit.part <= 4 &&
+          (units[currentUnitIdx + 1]?.part >= 5);
+
+        if (isExamLC) {
+          prevBtn.classList.add('hidden');
+          nextBtn.classList.add('hidden');
+          if (isLastListeningInFullExam) {
+            switchReadingBtn.classList.remove('hidden');
+          } else {
+            switchReadingBtn.classList.add('hidden');
+          }
+        } else {
+          prevBtn.classList.remove('hidden');
+          switchReadingBtn.classList.add('hidden');
+          nextBtn.classList.remove('hidden');
+          const isLastUnit = currentUnitIdx >= units.length - 1;
+          nextBtn.innerHTML = isLastUnit ? '<span>Nộp bài</span><span>&rarr;</span>' : '<span>Tiếp theo</span><span>&rarr;</span>';
+        }
+      }
+
+      // ============ NAVIGATOR DRAWER ============
+      function styleNavFilterButtons() {
+        const isExam = appMode === 'exam';
+        const isDarkUI = isExam || darkReadingInPractice;
+        document.querySelectorAll('.nav-filter-btn').forEach((b) => {
+          const on = (b.getAttribute('data-navfilter') || 'all') === navFilter;
+          if (isExam) {
+            b.className = on
+              ? 'nav-filter-btn px-2.5 py-1 rounded text-xs font-bold bg-zinc-100 text-zinc-950 border border-zinc-100 cursor-pointer'
+              : 'nav-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-700 cursor-pointer';
+          } else {
+            b.className = on
+              ? 'nav-filter-btn px-2.5 py-1 rounded text-xs font-bold bg-[#0D9488] text-white border border-[#0D9488] cursor-pointer'
+              : 'nav-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-white text-slate-600 border border-slate-200 cursor-pointer';
+          }
+        });
+      }
+
+      function openNavigator() {
+        styleNavFilterButtons();
+        renderNavigatorGrid();
+        document.getElementById('review-drawer').classList.remove('hidden');
+      }
+
+      function closeNavigator() {
+        document.getElementById('review-drawer').classList.add('hidden');
+      }
+
+      function renderNavigatorGrid() {
+        const grid = document.getElementById('navigator-grid');
+        grid.innerHTML = '';
+        const isExam = appMode === 'exam';
+        const isDarkUI = isExam || darkReadingInPractice;
+
+        const byPart = new Map();
+        allSessionQuestions.forEach((q) => {
+          const p = Number(q.part);
+          if (!byPart.has(p)) byPart.set(p, []);
+          byPart.get(p).push(q);
+        });
+
+        byPart.forEach((qs, p) => {
+          const visible = qs.filter((q) => {
+            const qn = Number(q.questionNumber);
+            if (navFilter === 'unanswered') return !answers[qn];
+            if (navFilter === 'flagged') return flags.has(qn);
+            return true;
+          });
+          if (!visible.length) return;
+
+          const sec = document.createElement('div');
+          sec.innerHTML = `<div class="text-[11px] font-bold uppercase tracking-wider mb-2 ws-text-muted">Part ${p} (${qs.length} câu)</div>`;
+
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-7 gap-1.5';
+
+          visible.forEach((q) => {
+            const qn = Number(q.questionNumber);
+            const rec = answers[qn];
+            const isFlagged = flags.has(qn);
+            const unitIdx = units.findIndex((u) => u.questions.some((uq) => Number(uq.questionNumber) === qn));
+            const isCurrent = unitIdx === currentUnitIdx;
+
+            let cls = isExam
+              ? 'bg-zinc-900 text-zinc-300 border-zinc-700 hover:border-zinc-500'
+              : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-400';
+
+            if (rec) {
+              if (appMode === 'practice' || appMode === 'review') {
+                cls = rec.isCorrect
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-400'
+                  : 'bg-red-50 text-red-700 border-red-400';
+              } else {
+                cls = 'bg-zinc-200 text-zinc-950 border-zinc-200 font-extrabold';
+              }
+            }
+            if (isCurrent) {
+              cls += isExam ? ' ring-2 ring-white' : ' ring-2 ring-[#0D9488]';
+            }
+
+            const lockedLC = isExam && p <= 4;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.disabled = lockedLC;
+            btn.className = `relative h-8 rounded text-xs font-mono-num font-bold border flex items-center justify-center ${
+              lockedLC ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'
+            } ${cls}`;
+            btn.innerHTML = `${qn}${isFlagged ? '<span class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-500"></span>' : ''}`;
+
+            btn.addEventListener('click', () => {
+              if (lockedLC) return;
+              if (unitIdx >= 0) {
+                closeNavigator();
+                jumpToUnit(unitIdx, qn);
+              }
+            });
+            row.appendChild(btn);
+          });
+
+          sec.appendChild(row);
+          grid.appendChild(sec);
+        });
+
+        if (!grid.children.length) {
+          grid.innerHTML = `<div class="text-center text-xs ws-text-muted py-8">Không có câu nào khớp bộ lọc này.</div>`;
+        }
+      }
+
+      document.querySelectorAll('.nav-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          navFilter = btn.getAttribute('data-navfilter') || 'all';
+          styleNavFilterButtons();
+          renderNavigatorGrid();
+        });
       });
-      btn.classList.add('bg-white', 'font-bold', 'text-slate-900', 'shadow-sm');
-      btn.classList.remove('text-slate-500');
-      const speed = parseFloat(btn.getAttribute('data-speed') || '1.0');
-      audio.playbackRate = speed;
-    });
-  });
 
-  // Script Toggle
-  document.getElementById('toggle-t-script-btn')?.addEventListener('click', () => {
-    const drawer = document.getElementById('t-transcript-drawer');
-    drawer.classList.toggle('hidden');
-  });
+      // ============ SUBMIT & SCORE REPORT ============
+      function finishAndGrade() {
+        clearTimers();
+        stopAudio();
 
-  // Part Switcher
-  document.querySelectorAll('.toeic-part-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.toeic-part-btn').forEach(b => {
-        b.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
-        b.classList.add('text-slate-600');
+        if (document.fullscreenElement) {
+          try {
+            document.exitFullscreen?.().catch(() => {});
+          } catch {}
+        }
+
+        const timeUsedSec = Math.max(1, Math.round((Date.now() - examStartTimestamp) / 1000));
+        if (appMode === 'exam') elapsedSec = timeUsedSec;
+
+        let lcCorrect = 0;
+        let rcCorrect = 0;
+        const partStats = {};
+        for (let p = 1; p <= 7; p++) partStats[p] = { correct: 0, total: 0 };
+
+        allSessionQuestions.forEach((q) => {
+          const p = Number(q.part);
+          const qn = Number(q.questionNumber);
+          partStats[p].total++;
+          const r = answers[qn];
+          if (r && r.isCorrect) {
+            partStats[p].correct++;
+            if (p <= 4) lcCorrect++;
+            else rcCorrect++;
+          }
+        });
+
+        const lcTotal = partStats[1].total + partStats[2].total + partStats[3].total + partStats[4].total;
+        const rcTotal = partStats[5].total + partStats[6].total + partStats[7].total;
+
+        const lcScore = lcTotal > 0 ? scaleToeicScore(lcCorrect, lcTotal, 'lc') : 0;
+        const rcScore = rcTotal > 0 ? scaleToeicScore(rcCorrect, rcTotal, 'rc') : 0;
+        const totalScore = lcScore + rcScore;
+
+        document.getElementById('res-exam-title').textContent = loadedExam?.meta?.exam_title || selectedExamId;
+        document.getElementById('res-meta-line').textContent =
+          `Thời gian làm bài: ${formatMmSs(timeUsedSec)} · Đã trả lời ${Object.keys(answers).length}/${allSessionQuestions.length} câu`;
+        document.getElementById('res-total-score').textContent = String(totalScore);
+        document.getElementById('res-lc-score').textContent = String(lcScore);
+        document.getElementById('res-lc-raw').textContent = `${lcCorrect} / ${lcTotal}`;
+        document.getElementById('res-rc-score').textContent = String(rcScore);
+        document.getElementById('res-rc-raw').textContent = `${rcCorrect} / ${rcTotal}`;
+
+        const barsWrap = document.getElementById('res-part-bars');
+        barsWrap.innerHTML = '';
+        for (let p = 1; p <= 7; p++) {
+          const st = partStats[p];
+          if (!st.total) continue;
+          const pct = Math.round((st.correct / st.total) * 100);
+          const row = document.createElement('div');
+          row.className = 'flex items-center gap-3 text-xs';
+          row.innerHTML = `
+            <span class="w-14 font-bold text-slate-700 shrink-0">Part ${p}</span>
+            <div class="flex-1 h-2 bg-slate-100 border border-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-[#0D9488]" style="width:${pct}%"></div>
+            </div>
+            <span class="w-24 text-right font-mono-num font-semibold text-slate-700 shrink-0">${st.correct}/${st.total} (${pct}%)</span>
+          `;
+          barsWrap.appendChild(row);
+        }
+
+        showView('result');
+      }
+
+      // ============ CUSTOM CENTERED MODAL (THEME-ADAPTIVE) ============
+      let modalConfirmCb = null;
+
+      function closeCbtModal() {
+        document.getElementById('cbt-modal').classList.add('hidden');
+        modalConfirmCb = null;
+      }
+
+      function openCbtModal({ title, message, stats = null, confirmText = 'Xác nhận', cancelText = 'Hủy', tone = 'primary', onConfirm = null }) {
+        const modal = document.getElementById('cbt-modal');
+        const isExam = modal.getAttribute('data-theme') === 'exam';
+
+        document.getElementById('cbt-modal-title').textContent = title || 'Thông báo';
+        document.getElementById('cbt-modal-msg').textContent = message || '';
+
+        const statsEl = document.getElementById('cbt-modal-stats');
+        if (Array.isArray(stats) && stats.length) {
+          statsEl.classList.remove('hidden');
+          statsEl.innerHTML = stats
+            .map(
+              (st) => `
+              <div class="border rounded px-3 py-2 text-center ws-subtle-surface">
+                <div class="text-[10px] font-semibold uppercase tracking-wider ws-text-muted">${escHtml(st.label)}</div>
+                <div class="text-base font-extrabold font-mono-num mt-0.5 ${escHtml(st.color || 'ws-text-primary')}">${escHtml(st.value)}</div>
+              </div>
+            `,
+            )
+            .join('');
+        } else {
+          statsEl.classList.add('hidden');
+          statsEl.innerHTML = '';
+        }
+
+        const cancelBtn = document.getElementById('cbt-modal-cancel');
+        if (cancelText) {
+          cancelBtn.classList.remove('hidden');
+          cancelBtn.textContent = cancelText;
+        } else {
+          cancelBtn.classList.add('hidden');
+        }
+
+        const confirmBtn = document.getElementById('cbt-modal-confirm');
+        confirmBtn.textContent = confirmText || 'Xác nhận';
+        let toneCls = 'bg-[#0D9488] hover:bg-[#0F766E] text-white';
+        if (tone === 'danger') {
+          toneCls = 'bg-red-600 hover:bg-red-500 text-white';
+        } else if (isExam) {
+          toneCls = 'bg-zinc-100 hover:bg-white text-zinc-950';
+        }
+        confirmBtn.className = `px-4 py-2 rounded text-xs font-bold cursor-pointer transition-colors ${toneCls}`;
+
+        modalConfirmCb = typeof onConfirm === 'function' ? onConfirm : null;
+        modal.classList.remove('hidden');
+      }
+
+      document.getElementById('cbt-modal-backdrop')?.addEventListener('click', closeCbtModal);
+      document.getElementById('cbt-modal-x')?.addEventListener('click', closeCbtModal);
+      document.getElementById('cbt-modal-cancel')?.addEventListener('click', closeCbtModal);
+      document.getElementById('cbt-modal-confirm')?.addEventListener('click', () => {
+        const cb = modalConfirmCb;
+        closeCbtModal();
+        if (cb) cb();
       });
-      btn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
-      btn.classList.remove('text-slate-600');
 
-      currentPart = parseInt(btn.getAttribute('data-part') || '1');
-      currentIndex = 0;
-      updateScore();
-      renderQuestion();
-    });
-  });
+      // ============ WIRING ============
+      document.getElementById('btn-start-practice')?.addEventListener('click', () => startSession('practice'));
+      document.getElementById('btn-start-exam')?.addEventListener('click', () => startSession('exam'));
 
-  // Next / Prev Questions
-  document.getElementById('t-prev-btn')?.addEventListener('click', () => {
-    if (currentIndex > 0) {
-      currentIndex--;
-      renderQuestion();
-    }
-  });
+      function exitToLobbyNow() {
+        clearTimers();
+        stopAudio();
+        if (document.fullscreenElement) {
+          try {
+            document.exitFullscreen?.().catch(() => {});
+          } catch {}
+        }
+        document.getElementById('cbt-modal').setAttribute('data-theme', 'light');
+        showView('lobby');
+      }
 
-  document.getElementById('t-next-btn')?.addEventListener('click', () => {
-    const list = dataBank[currentPart] || [];
-    if (currentIndex < list.length - 1) {
-      currentIndex++;
-      renderQuestion();
-    }
-  });
+      document.getElementById('btn-exit-lobby')?.addEventListener('click', () => {
+        if (appMode === 'exam') {
+          openCbtModal({
+            title: 'Thoát khỏi bài thi hiện tại?',
+            message: 'Bài làm hiện tại sẽ không được lưu nếu bạn rời khỏi phòng thi lúc này.',
+            confirmText: 'Thoát về danh sách',
+            cancelText: 'Tiếp tục làm bài',
+            tone: 'danger',
+            onConfirm: exitToLobbyNow,
+          });
+          return;
+        }
+        exitToLobbyNow();
+      });
 
-  // Reset
-  document.getElementById('reset-toeic-btn')?.addEventListener('click', () => {
-    if (confirm('Làm lại phần thi TOEIC hiện tại?')) {
-      userAnswers = {};
-      currentIndex = 0;
-      timerSeconds = 0;
-      updateScore();
-      renderQuestion();
-    }
-  });
+      document.getElementById('btn-prev-unit')?.addEventListener('click', () => {
+        if (appMode === 'exam' && Number(units[currentUnitIdx]?.part) <= 4) return;
+        if (currentUnitIdx > 0) jumpToUnit(currentUnitIdx - 1);
+      });
 
-  // Keyboard shortcut listener
-  document.addEventListener('keydown', (e) => {
-    const key = e.key.toUpperCase();
-    if (['A', 'B', 'C', 'D'].includes(key)) {
-      const btns = document.querySelectorAll('#toeic-choices-container button');
-      const idx = ['A', 'B', 'C', 'D'].indexOf(key);
-      if (btns[idx]) btns[idx].click();
-    }
-    if (e.key === 'ArrowRight') document.getElementById('t-next-btn')?.click();
-    if (e.key === 'ArrowLeft') document.getElementById('t-prev-btn')?.click();
-  });
+      document.getElementById('btn-next-unit')?.addEventListener('click', () => {
+        if (appMode === 'exam' && Number(units[currentUnitIdx]?.part) <= 4) return;
+        if (currentUnitIdx < units.length - 1) {
+          jumpToUnit(currentUnitIdx + 1);
+        } else {
+          document.getElementById('btn-submit-exam')?.click();
+        }
+      });
 
-  // Init
-  renderQuestion();
-</script>
+      document.getElementById('btn-switch-reading')?.addEventListener('click', () => switchToReadingPhase(false));
+
+      document.getElementById('btn-submit-exam')?.addEventListener('click', () => {
+        if (appMode === 'review') {
+          showView('result');
+          return;
+        }
+        if (appMode === 'exam') {
+          const total = allSessionQuestions.length;
+          const answered = Object.keys(answers).length;
+          const unanswered = Math.max(0, total - answered);
+          const flaggedCount = flags.size;
+          openCbtModal({
+            title: 'Xác nhận nộp bài thi',
+            message: unanswered > 0
+              ? `Bạn vẫn còn ${unanswered} câu chưa chọn đáp án. Sau khi nộp bài, hệ thống sẽ chấm điểm và kết thúc lượt thi.`
+              : 'Bạn đã hoàn thành toàn bộ câu hỏi. Xác nhận nộp bài để xem kết quả chi tiết.',
+            stats: [
+              { label: 'Đã trả lời', value: `${answered}/${total}`, color: 'text-zinc-100' },
+              { label: 'Chưa trả lời', value: String(unanswered), color: unanswered > 0 ? 'text-red-400' : 'text-emerald-400' },
+              { label: 'Đã đánh dấu', value: String(flaggedCount), color: 'text-amber-300' },
+            ],
+            confirmText: 'Xác nhận nộp bài',
+            cancelText: 'Tiếp tục làm bài',
+            tone: 'primary',
+            onConfirm: finishAndGrade,
+          });
+          return;
+        }
+        finishAndGrade();
+      });
+
+      document.getElementById('btn-open-navigator')?.addEventListener('click', openNavigator);
+      document.getElementById('btn-close-navigator')?.addEventListener('click', closeNavigator);
+      document.getElementById('review-drawer-backdrop')?.addEventListener('click', closeNavigator);
+
+      document.getElementById('btn-ws-theme-toggle')?.addEventListener('click', () => {
+        darkReadingInPractice = !darkReadingInPractice;
+        setupWorkspaceChrome();
+        renderCurrentUnit();
+      });
+
+      document.getElementById('btn-fullscreen')?.addEventListener('click', () => {
+        try {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+          else document.exitFullscreen?.().catch(() => {});
+        } catch {}
+      });
+
+      document.getElementById('btn-result-lobby')?.addEventListener('click', () => {
+        document.getElementById('cbt-modal').setAttribute('data-theme', 'light');
+        showView('lobby');
+      });
+
+      document.getElementById('btn-enter-review')?.addEventListener('click', () => {
+        appMode = 'review';
+        currentUnitIdx = 0;
+        focusedQNum = units[0]?.questions[0]?.questionNumber || 1;
+        setupWorkspaceChrome();
+        showView('workspace');
+        renderCurrentUnit();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (appMode === 'lobby' || viewWorkspace.classList.contains('hidden')) return;
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+        if (e.key === 'Escape') {
+          if (!document.getElementById('cbt-modal').classList.contains('hidden')) {
+            closeCbtModal();
+            return;
+          }
+          if (!document.getElementById('review-drawer').classList.contains('hidden')) {
+            closeNavigator();
+          }
+          return;
+        }
+
+        if (e.code === 'Space' && appMode !== 'exam') {
+          if (audioEl.src) {
+            e.preventDefault();
+            togglePracticePlay();
+          }
+          return;
+        }
+
+        if (e.key === 'ArrowLeft') {
+          if (appMode === 'exam' && Number(units[currentUnitIdx]?.part) <= 4) return;
+          document.getElementById('btn-prev-unit')?.click();
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          if (appMode === 'exam' && Number(units[currentUnitIdx]?.part) <= 4) return;
+          if (!document.getElementById('btn-switch-reading').classList.contains('hidden')) return;
+          document.getElementById('btn-next-unit')?.click();
+          return;
+        }
+
+        const keyUpper = e.key.toUpperCase();
+        if (keyUpper === 'F' && focusedQNum) {
+          toggleFlag(focusedQNum);
+          return;
+        }
+
+        const letterMap = { A: 'A', '1': 'A', B: 'B', '2': 'B', C: 'C', '3': 'C', D: 'D', '4': 'D' };
+        const chosenOpt = letterMap[keyUpper];
+        if (chosenOpt && focusedQNum) {
+          const q = allSessionQuestions.find((x) => Number(x.questionNumber) === Number(focusedQNum));
+          if (q && q.options && q.options[chosenOpt]) {
+            handleSelectOption(Number(focusedQNum), chosenOpt);
+          }
+        }
+      });
+
+      // Init
+      renderLobbyCatalog();
+      updatePracticeSelectionUI();
+      if (selectedExamId) {
+        ensureExamLoaded()
+          .then((ok) => { if (ok) updatePracticeSelectionUI(); })
+          .catch(() => {});
+      }
+    </script>
+  </body>
+</html>

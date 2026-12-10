@@ -1,0 +1,886 @@
+{
+  "year": 2018,
+  "title": "Đề thi chính thức THPT Quốc gia 2018",
+  "source": "Bộ GD&ĐT (Tổng hợp & giải thích chi tiết)",
+  "examCode": "402",
+  "durationMinutes": 60,
+  "format": "Format 50 câu",
+  "totalQuestions": 50,
+  "questions": [
+    {
+      "questionNumber": 1,
+      "section": "",
+      "passage": "",
+      "question": "Nancy and James are talking about their school days. - Nancy : \"I think school days are the best time of our lives.\" - James : \"______. We had sweet memories together then.\"",
+      "options": {
+        "A": "I'm afraid so",
+        "B": "Absolutely",
+        "C": "That's nonsense",
+        "D": "I doubt it"
+      },
+      "correctAnswer": "B",
+      "explanation": "Trong câu hỏi trên, chúng ta sử dụng \"Absolutely\" như một câu trả lời tán thành với một câu nói của người đối thoại (câu nói mang tính chất tích cực). Vì vậy chúng ta chọn đáp án B.",
+      "patternId": "comm_exchange",
+      "patternName": "Chức năng giao tiếp",
+      "patternGroup": "Giao tiếp"
+    },
+    {
+      "questionNumber": 2,
+      "section": "",
+      "passage": "",
+      "question": "John and Mike are talking about Mike's new car. - John : \"______\" - Mike : \"Thanks. I'm glad to hear that.\"",
+      "options": {
+        "A": "Where did you buy your car?",
+        "B": "What a nice car!",
+        "C": "Your car is new, isn't it?",
+        "D": "My car is very expensive."
+      },
+      "correctAnswer": "B",
+      "explanation": "Trong câu trên, câu trả lời là một câu cảm ơn, vì vậy câu đối thoại đằng trước có thể mang ý nghĩa là một lời khen. Trong 4 đáp án trên, đáp án B: What a nice car! (Chiếc xe đẹp thật đấy!) hợp lý hơn những đáp án khác.",
+      "patternId": "comm_exchange",
+      "patternName": "Chức năng giao tiếp",
+      "patternGroup": "Giao tiếp"
+    },
+    {
+      "questionNumber": 3,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "apartment",
+        "B": "benefit",
+        "C": "argument",
+        "D": "vacancy"
+      },
+      "correctAnswer": "A",
+      "explanation": "Trong 4 đáp án, \"apartment\" có trọng âm nhấn ở âm tiết thứ 2 (đối với những từ có hậu tố -ment thì trọng âm nằm ở âm tiết liền trước hậu tố -ment), còn những đáp án còn lại có trọng âm nằm ở âm tiết đầu tiên.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 4,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "explain",
+        "B": "involve",
+        "C": "borrow",
+        "D": "discuss"
+      },
+      "correctAnswer": "C",
+      "explanation": "Trong cả 4 đáp an trên, \"borrow\" có trọng âm nằm ở âm tiết đầu tiên (/ˈbɔːroʊ/), còn những đáp án còn lại, trọng âm nằm ở âm tiết thứ hai: explain (/ɪkˈspleɪn/), involve (/ɪnˈvɑːlv/), discuss(/dɪˈskʌs/).",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 5,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "gr ea t",
+        "B": "ch ea p",
+        "C": "cl ea n",
+        "D": "m ea n"
+      },
+      "correctAnswer": "A",
+      "explanation": "Trong 4 đáp án trên, đáp án A (great) có cách phát âm khác với những từ còn lại. Kí tự \"ea\" trong \"great\" được phát âm là /eɪ/, \"ea\" trong những từ khác được phát âm là /i:/.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "optionsHtml": {
+        "A": "gr<u>ea</u>t",
+        "B": "ch<u>ea</u>p",
+        "C": "cl<u>ea</u>n",
+        "D": "m<u>ea</u>n"
+      }
+    },
+    {
+      "questionNumber": 6,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "improve s",
+        "B": "destroy s",
+        "C": "suggest s",
+        "D": "remind s"
+      },
+      "correctAnswer": "C",
+      "explanation": "Trong 4 đáp án trên, kí tự \"s\" được phát âm là /s/ trong từ \"suggests\", và \"s\" được phát âm là /z/ trong những từ còn lại. vì vậy chúng ta có thể chọn đáp án C.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "optionsHtml": {
+        "A": "improve<u>s</u>",
+        "B": "destroy<u>s</u>",
+        "C": "suggest<u>s</u>",
+        "D": "remind<u>s</u>"
+      }
+    },
+    {
+      "questionNumber": 7,
+      "section": "",
+      "passage": "",
+      "question": "The research findings were reliable since modern technology was used to increase the precision of the sampling procedure.",
+      "options": {
+        "A": "exactness",
+        "B": "inaccuracy",
+        "C": "insecurity",
+        "D": "flexibility"
+      },
+      "correctAnswer": "B",
+      "explanation": "Trong câu hỏi trên, chúng ta cần tìm danh từ có ý nghĩa trái ngược hoàn toàn với danh từ \"precision\" (tính chính xác, rõ ràng). Ý nghĩa của 4 đáp án: exactness (tính chính xác), inaccuracy (sự sai sót, không đúng), insecurity (tính không an toàn), flexibility (tính linh động). Trong 4 đáp án, B (inaccuracy) là đáp án đúng nhất.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi",
+      "questionHtml": "The research findings were reliable since modern technology was used to increase the <u>precision </u>of the sampling procedure."
+    },
+    {
+      "questionNumber": 8,
+      "section": "",
+      "passage": "",
+      "question": "Despite the traffic hold-ups, we were able to arrive at the airport in the nick of time just before the check-in counter closed.",
+      "options": {
+        "A": "with all our luggage",
+        "B": "in a terrible condition",
+        "C": "at the very last moment",
+        "D": "with much time to spare"
+      },
+      "correctAnswer": "D",
+      "explanation": "Trong câu trên, chúng ta cần một cụm từ có ý nghĩa trái ngược với cụm \"in the nick of time\" (vào phút chót). Trong 4 đáp án, đáp án D: with much time to spare (dư thời gian) là đáp án đúng.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "questionHtml": "Despite the traffic hold-ups, we were able to arrive at the airport <u>in the nick of time</u> just before the check-in counter closed."
+    },
+    {
+      "questionNumber": 9,
+      "section": "",
+      "passage": "",
+      "question": "There is an increase in the prevalence of electronic books as more people are turning to digitalised reading materials.",
+      "options": {
+        "A": "scarcity",
+        "B": "deficiency",
+        "C": "popularity",
+        "D": "intensity"
+      },
+      "correctAnswer": "C",
+      "explanation": "Trong câu trên, chúng ta cần một danh từ có ý nghĩa tương đương với ý nghĩa của từ được gạch chân: prevalence (sự phổ biến). Vì vậy chúng ta có thể chọn đáp án C: popularity (sự phố biến, thông dụng).",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi",
+      "questionHtml": "There is an increase in the <u>prevalence </u>of electronic books as more people are turning to digitalised reading materials."
+    },
+    {
+      "questionNumber": 10,
+      "section": "",
+      "passage": "",
+      "question": "Heavily contaminated with wastes from nearby factories, the water in this river is not suitable for daily use.",
+      "options": {
+        "A": "polluted",
+        "B": "pure",
+        "C": "cleaned",
+        "D": "deadly"
+      },
+      "correctAnswer": "A",
+      "explanation": "Trong câu trên, chúng ta cần một tính từ có ý nghĩa tương đương với tính từ \"contaminated\" (ô nhiễm, nhiễm bẩn). Vì vậy chúng ta có thể chọn đáp án A: polluted (ô nhiễm).",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi",
+      "questionHtml": "Heavily <u>contaminated</u> with wastes from nearby factories, the water in this river is not suitable for daily use."
+    },
+    {
+      "questionNumber": 11,
+      "section": "",
+      "passage": "",
+      "question": "If he didn't have to work today, he ______ his children to the zoo.",
+      "options": {
+        "A": "will take",
+        "B": "takes",
+        "C": "would take",
+        "D": "has taken"
+      },
+      "correctAnswer": "C",
+      "explanation": "Trong câu trên, chúng ta sử dụng cấu trúc câu điều kiện loại 2 (sự việc không thể xảy ra ở hiện tại), mệnh đề IF được chia ở thì quá khứ đơn và mệnh đề chính phải được chia ở dạng \"would + V bare\". Vì vậy chúng ta có thể chọn đáp án B: would take.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 12,
+      "section": "",
+      "passage": "",
+      "question": "Only after the bus ______ for a few miles did Jane realise she was on the wrong route.",
+      "options": {
+        "A": "was running",
+        "B": "had run",
+        "C": "has run",
+        "D": "runs"
+      },
+      "correctAnswer": "B",
+      "explanation": "Trong cấu trúc ngữ pháp tiếng Anh, chúng ta sử dụng thì quá khứ hoàn thành để thể hiện một hành động xảy ra trước một hành động khác trong quá khứ (hành động được chia ở quá khứ đơn). Vì vậy chúng ta chọn đáp án B (had run) cho câu hỏi trên: Only after the bus ______ for a few miles did Jane realise she was on the wrong route. (Chỉ khi xe buýt đã đi xa một vài dặm thì Jane mới nhận ra rằng mình đã đi nhầm đường).",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 13,
+      "section": "",
+      "passage": "",
+      "question": "Many people head for the countryside where the flat ______ of fields helps them escape from the hectic city life.",
+      "options": {
+        "A": "extension",
+        "B": "expansion",
+        "C": "extent",
+        "D": "expanse"
+      },
+      "correctAnswer": "D",
+      "explanation": "* (expanse of fields : những cánh đồng rộng lớn). Tạm dịch: Nhiều người đi đến vùng nông thôn, nơi những cánh đồng rộng mênh mông giúp họ thoát khỏi cuộc sống thành thị bận rộn.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 14,
+      "section": "",
+      "passage": "",
+      "question": "It is believed that travelling is a good way to expand our ______ of the world.",
+      "options": {
+        "A": "knowledgeable",
+        "B": "knowledgeably",
+        "C": "knowledge",
+        "D": "know"
+      },
+      "correctAnswer": "C",
+      "explanation": "Trong câu trên, chúng ta cần một từ được đứng sau một tính từ sở hữu, vì vậy chúng ta cần một danh từ trong trường hợp trên. Vậy đáp án của câu hỏi trên là C: knowledge (noun).",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 15,
+      "section": "",
+      "passage": "",
+      "question": "Maria decided ______ her education after a gap year.",
+      "options": {
+        "A": "to continue",
+        "B": "to continuing",
+        "C": "continue",
+        "D": "continuing"
+      },
+      "correctAnswer": "A",
+      "explanation": "Trong cấu trúc ngữ pháp tiếng Anh, động từ \"decide\" luôn được theo sau bởi động từ nguyên mẫu thêm -to. Vì vậy, chúng ta có thể chọn đáp án A; to continue.",
+      "patternId": "grammar_nonfinite",
+      "patternName": "V-ing / to-V (Gerund & Infinitive)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 16,
+      "section": "",
+      "passage": "",
+      "question": "We know that we are at fault for our third consecutive defeat, so there is no need to ______ salt into the wound.",
+      "options": {
+        "A": "spread",
+        "B": "rub",
+        "C": "apply",
+        "D": "put"
+      },
+      "correctAnswer": "B",
+      "explanation": "* rub salt into somebody’s wounds: xát muối vào vết thương của ai đó, làm ai đó đau khổ hơn. Tạm dịch: Chúng tôi biết rằng thua liên tiếp ba trận là lỗi ở chúng tôi, vậy nên không cần xát muối lên vết thương đó nữa đâu.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 17,
+      "section": "",
+      "passage": "",
+      "question": "Despacito, ______ over four billion times on YouTube, is one of the most favourite songs among teenagers worldwide.",
+      "options": {
+        "A": "is viewed",
+        "B": "which viewed",
+        "C": "viewing",
+        "D": "viewed"
+      },
+      "correctAnswer": "D",
+      "explanation": "Trong câu trên, chúng ta sử dụng cấu trúc mệnh đề quan hệ rút gọn. Despacito, which is viewed over four billion times on YouTube ... => Despacito, viewed over four billion times on YouTube ...",
+      "patternId": "grammar_reduced_rel",
+      "patternName": "Rút gọn mệnh đề quan hệ",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 18,
+      "section": "",
+      "passage": "",
+      "question": "The school drama club is ______ a play for the school's anniversary, which is due to take place next month.",
+      "options": {
+        "A": "turning up",
+        "B": "making off",
+        "C": "putting on",
+        "D": "bringing down"
+      },
+      "correctAnswer": "C",
+      "explanation": "A. turning up: đến, vang lên (âm thanh)...; B. making off: vội vã đi, chạy trốn C. putting on: làm ra hay biểu diễn một vở kịch; D. bringing down: đánh bại (ai), đáp cánh (máy bay), giảm (cái gì) Tạm dịch: Câu lạc bộ kịch của trường đang tạo ra 1 vở kịch cho lễ kỷ niệm của trường, dự kiến sẽ diễn ra vào tháng tới.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 19,
+      "section": "",
+      "passage": "",
+      "question": "The students' plan for a musical show to raise money for charity received ______ support from the school administrators.",
+      "options": {
+        "A": "light-hearted",
+        "B": "warm-hearted",
+        "C": "big-hearted",
+        "D": "whole-hearted"
+      },
+      "correctAnswer": "D",
+      "explanation": "A. light-hearted: vui vẻ, vô tư B. warm-hearted: lòng nhiệt tình, tốt bụng, giàu tình cảm C. big-hearted: hào hiệp, đại lượng D. whole-hearted: toàn tâm toàn ý, một lòng một dạ Tạm dịch: Kế hoạch của một sinh viên cho một chương trình âm nhạc để quyên góp tiền cho tổ chức từ thiện đã nhận được sự hỗ trợ toàn diện từ các quản trị viên trường học.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 20,
+      "section": "",
+      "passage": "",
+      "question": "Parents often advise their children to study hard in the hope that they will ______ success in the future",
+      "options": {
+        "A": "gather",
+        "B": "collect",
+        "C": "master",
+        "D": "achieve"
+      },
+      "correctAnswer": "D",
+      "explanation": "* to achieve success: thành công, đạt được thành công. Tạm dịch: Những bậc phụ huynh luôn khuyên nhủ con cái phải học hành chăm chỉ với hi vọng rằng chúng sẽ đạt được thành công trong tương lai.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 21,
+      "section": "",
+      "passage": "",
+      "question": "Adrian got surprisingly high grades in the final exam. He ______ his lessons very carefully.",
+      "options": {
+        "A": "would have revised",
+        "B": "needn't have revised",
+        "C": "can't have revised",
+        "D": "must have revised"
+      },
+      "correctAnswer": "D",
+      "explanation": "* neednꞌt have + Vp2: đáng lẽ nên; must have + Vp2: chắc hẳn là; can’t have + Vp2: không thể là; would have + Vp2: dùng để diễn tả điều bạn muốn làm nhưng không làm. Tạm dịch: Adrian đã đạt được điểm số cao đáng ngạc nhiên trong kỳ thi cuối khóa. Chắc chắn là anh ấy đã ôn lại bài học rất cẩn thận.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 22,
+      "section": "",
+      "passage": "",
+      "question": "Sue rarely misses a chance to do voluntary work, ______?",
+      "options": {
+        "A": "doesn't she",
+        "B": "does she",
+        "C": "is she",
+        "D": "isn't she"
+      },
+      "correctAnswer": "B",
+      "explanation": "Trong câu trên, chúng ta sử dụng cấu trúc câu hỏi đuôi (tag question). Trong mệnh đề chính chứa trạng từ mang nghĩa phủ định nên trong câu hỏi đuôi chúng ta mượn trợ động từ và chia ở thể khẳng định. Vì vậy chúng ta có thể chọn đáp án B: does she.",
+      "patternId": "grammar_tag_question",
+      "patternName": "Câu hỏi đuôi (Tag Question)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 23,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "take",
+        "B": "work",
+        "C": "put",
+        "D": "give"
+      },
+      "correctAnswer": "B",
+      "explanation": "Dựa vào dữ liệu được cho, đoạn văn có đề cập đến cụm từ \"Voluntary work\" ở đầu đoạn văn, vì vậy chúng ta có thể chọn động từ liên quan đến công việc => chúng ta có thể chọn B: work.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 24,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "but",
+        "B": "so",
+        "C": "or",
+        "D": "for"
+      },
+      "correctAnswer": "A",
+      "explanation": "Trong câu trên, chúng ta sử dụng liên từ liên kết hai mệnh đề có thông tin mang tính trái ngược nhau, vì vậy chúng ta có thể chọn đáp án A: but.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 25,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "under",
+        "B": "of",
+        "C": "on",
+        "D": "out"
+      },
+      "correctAnswer": "B",
+      "explanation": "Dựa vào nghĩa câu, ta có thể thấy giữa “the benefit” (lợi ích) và “their fellow human beings” (đồng loại của họ) có mối quan hệ sở hữu, nên chọn “of” (của). Nghĩa các câu còn lại: under (bên dưới), on (trên), out (bên ngoài).",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 26,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "impassable",
+        "B": "unattainable",
+        "C": "undetectable",
+        "D": "immeasurable"
+      },
+      "correctAnswer": "D",
+      "explanation": "* “Từ tất cả những điều này, lợi ích cho bất kỳ cộng đồng nào cho dù có bao nhiêu tình nguyện viên tham gia là vô lượng”. (“immeasurable” là không thể đo lường được, ý nói lợi ích rất lớn, không phụ thuộc số lượng tình nguyện viên tham gia. Các đáp án còn lại: impassable (không thể vượt qua được), unattainable (không để đạt được), undetectable (không thể khám phá được)",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 27,
+      "section": "",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "which",
+        "B": "what",
+        "C": "whose",
+        "D": "who"
+      },
+      "correctAnswer": "D",
+      "explanation": "Trong câu trên, chúng ta sử dụng cấu trúc mệnh đề quan hệ. Danh từ đứng trước cần được bổ nghĩa là danh từ chỉ người (people), nên chúng ta sử dụng đại từ quan hệ \"who\" trong trường hợp trên.",
+      "patternId": "grammar_reduced_rel",
+      "patternName": "Rút gọn mệnh đề quan hệ",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 28,
+      "section": "",
+      "passage": "",
+      "question": "What is the passage mainly about?",
+      "options": {
+        "A": "The ceremony that marks the beginning of Masai boys' adulthood",
+        "B": "The journey by Masai teenage boys to the festival of Eunoto",
+        "C": "The importance of Eunoto in African people's lives",
+        "D": "The reasons for the Masai's popularity over other African tribes"
+      },
+      "correctAnswer": "A",
+      "explanation": "Theo dữ liệu trong những đoạn đầu tiên, ta thấy xuất hiện nhiều câu mô tả một lễ hội có tên \"Eunoto\" (cuối đoạn 1 và đầu đoạn 2). Vì vậy, chúng ta có thể chọn đáp án A (Nghi lễ đánh dấu giai đoạn trưởng thành của những chàng trai Masai)",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 29,
+      "section": "",
+      "passage": "",
+      "question": "The word \" warriors \" in paragraph 2 mostly means ______.",
+      "options": {
+        "A": "dancers",
+        "B": "fighters",
+        "C": "musicians",
+        "D": "travellers"
+      },
+      "correctAnswer": "B",
+      "explanation": "Trong tiếng Anh, warrior = fighter: chiến binh, binh lính. Vì vậy chúng ta có thể chọn đáp án B: fighters.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "questionHtml": "The word \"<u>warriors</u>\" in paragraph 2 mostly means ______."
+    },
+    {
+      "questionNumber": 30,
+      "section": "",
+      "passage": "",
+      "question": "The word \" them \" in paragraph 3 refers to ______.",
+      "options": {
+        "A": "different tribes",
+        "B": "their mothers",
+        "C": "the boys",
+        "D": "the senior elders"
+      },
+      "correctAnswer": "D",
+      "explanation": "Trong câu trên, ta thấy trước đó có xuất hiện “the senior elders from different tribes” (những người lớn thâm niên từ các bộ lạc khác nhau) nên từ “them” ở đây thay cho những người đó.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "questionHtml": "The word \"<u>them</u>\" in paragraph 3 refers to ______."
+    },
+    {
+      "questionNumber": 31,
+      "section": "",
+      "passage": "",
+      "question": "According to paragraph 3, the Osingira is built by ______.",
+      "options": {
+        "A": "the Masai senior elders",
+        "B": "Masai teenagers",
+        "C": "the Masai teenage boys' mothers",
+        "D": "Masai men"
+      },
+      "correctAnswer": "C",
+      "explanation": "Dựa theo dữ liệu ở đầu đoạn 3, “At the beginning of the ceremony, the teenagers paint their bodies while their mothers start to build a place called the \"Osingira\". Vì vậy, đáp án đúng là C: the Masai teenage boys' mothers",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 32,
+      "section": "",
+      "passage": "",
+      "question": "The word \" alter \" in paragraph 4 is closest in meaning to ______.",
+      "options": {
+        "A": "differ",
+        "B": "change",
+        "C": "maintain",
+        "D": "distinguish"
+      },
+      "correctAnswer": "B",
+      "explanation": "Trong đáp án thấy có hai câu có nghĩa gần giống nhau là “differ” và “change”. Tuy nhiên “differ” lại là một động từ mang nghĩa là khác. Do đó, đáp án là “change”.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "questionHtml": "The word \"<u>alter</u>\" in paragraph 4 is closest in meaning to ______."
+    },
+    {
+      "questionNumber": 33,
+      "section": "",
+      "passage": "",
+      "question": "According to the passage, what do the teenage boys do at Eunoto?",
+      "options": {
+        "A": "Painting their bodies",
+        "B": "Receiving new names",
+        "C": "Changing their clothes",
+        "D": "Fighting with other tribes"
+      },
+      "correctAnswer": "A",
+      "explanation": "Dựa theo dữ liệu ở đầu đoạn 3: “At the beginning of the ceremony, the teenagers  paint their bodies” Có một lưu ý với đáp án C: “Changing their clothes” (thay quần áo) Tuy nhiên trong bài ta có thấy nhắc đến: “The teenagers also have to alter their appearance at Eunoto” (Các thanh thiếu niên cũng phải thay đổi diện mạo của họ tại Eunoto), tức là thay đổi về ngoại hình, như “hair” trong bài là một ví dụ, đó không ám chỉ việc thay trang phục.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 34,
+      "section": "",
+      "passage": "",
+      "question": "According to the passage, which of the following is TRUE?",
+      "options": {
+        "A": "The Masai teenage boys are given advice from senior elders before attending Eunoto.",
+        "B": "The Masai teenage boys will become adults and get married after attending Eunoto.",
+        "C": "Eunoto lasts for a day across the region between Kenya and Tanzania.",
+        "D": "Eunoto is the ceremony for both Masai teenage boys and girls."
+      },
+      "correctAnswer": "B",
+      "explanation": "Dẫn chứng ở đoạn cuối cùng, sau khi nghi lễ kết thúc: “The teenagers are no longer warriors. They are adult men and now they will get married and have children”",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 35,
+      "section": "",
+      "passage": "",
+      "question": "What does the passage mainly discuss?",
+      "options": {
+        "A": "The current public obsession with modern technology",
+        "B": "The ubiquity of cameras and ensuing problems",
+        "C": "Legal disputes fuelled by body-cam data",
+        "D": "Data overload experienced by social network users"
+      },
+      "correctAnswer": "B",
+      "explanation": "Dựa theo dữ liệu thu thập trong quá trình đọc và trả lời những câu hỏi, chúng ta có thể hiểu nội dung chính của đoạn văn là đáp án B.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 36,
+      "section": "",
+      "passage": "",
+      "question": "The word \" envisage \" in paragraph 1 is closest in meaning to ______.",
+      "options": {
+        "A": "envisage",
+        "B": "embrace",
+        "C": "fantasise",
+        "D": "visualise"
+      },
+      "correctAnswer": "D",
+      "explanation": "Ở đây xuất hiện hai từ gần nghĩa là “fantasise” (tưởng tượng) và “visualize” (hình dung). Trong ngữ cảnh này, ta nên chọn “visualize” vì nó chỉ hành động mường tượng, hình dung trước mắt việc gì đó xảy ra.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "questionHtml": "The word \"<u>envisage</u>\" in paragraph 1 is closest in meaning to ______."
+    },
+    {
+      "questionNumber": 37,
+      "section": "",
+      "passage": "",
+      "question": "As mentioned in paragraph 2, misbehaviour can be discouraged if potential offenders ______.",
+      "options": {
+        "A": "are aware of being filmed at the time",
+        "B": "know that they may be subjected to criticism",
+        "C": "realise that they may be publicly punished",
+        "D": "are employed in the public sector"
+      },
+      "correctAnswer": "A",
+      "explanation": "Từ “offenders” trong câu hỏi nghĩa là người phạm tội  Dẫn chứng “If people know they are on camera, especially when at work or using public services, they are surely less likely to misbehave.” , chọn A",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 38,
+      "section": "",
+      "passage": "",
+      "question": "The phrase \" a mixed blessing \" in paragraph 3 probably means ______.",
+      "options": {
+        "A": "something that is neither good nor bad",
+        "B": "something that produces unexpected results",
+        "C": "something that has both advantages and disadvantages",
+        "D": "something either negative or positive in nature"
+      },
+      "correctAnswer": "C",
+      "explanation": "Đây là cụm từ có nghĩa cố định: “something that has both advantages and  disadvantages” (điều mà có cả lợi ích lẫn tác hại)",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "questionHtml": "The phrase \"<u>a mixed blessing</u>\" in paragraph 3 probably means ______."
+    },
+    {
+      "questionNumber": 39,
+      "section": "",
+      "passage": "",
+      "question": "What does the author imply in paragraph 3?",
+      "options": {
+        "A": "Body-cam ownership could eventually give rise to information overload, which, in turn, raises public concern.",
+        "B": "Social networks provide their users with greater freedom of choice while depriving them of their privacy and anonymity.",
+        "C": "Companies like Facebook may have their own intentions behind their willingness to take care of their users' body-cam data.",
+        "D": "Google and similar enterprises tend to refrain from harvesting their customers' data for illicit purposes."
+      },
+      "correctAnswer": "C",
+      "explanation": "Dịch đoạn 3: Nhưng một thế giới trên máy ảnh có thể có những tác động tiêu cực nhạy cảm. Sự dồn dập dữ liệu mà chúng tôi đổ vào Google, Facebook và những nơi khác, đã chứng minh tính hai mặt của nó (vừa có ích vừa có hại). Những công ty này chắc chắn sẽ sẵn sàng tải lên và quản lý dữ liệu body-cam của chúng ta miễn phí, nhưng cái giá cho sự riêng tư và tự do lựa chọn thì sao? Dựa vào nội dung và câu hỏi gợi mở, ta chọn đáp án C: những công ty như Facebook sẽ có những ý định riêng của họ khi sẵn",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 40,
+      "section": "",
+      "passage": "",
+      "question": "It is stated in paragraph 4 that unrecorded events ______.",
+      "options": {
+        "A": "may go unnoticed or be ignored completely",
+        "B": "could be manipulated to charge innocent people",
+        "C": "should be kept open to interpretation",
+        "D": "could provoke legal disputes among media companies"
+      },
+      "correctAnswer": "A",
+      "explanation": "Dẫn chứng: “Eventually, events not caught on camera could be treated as if they didn't happen.” (Cuối cùng, các sự việc không bị bắt trên máy ảnh có thể được coi như là không xảy ra.) “unrecorded events” là những sự việc không được quay lại” Đáp án A: có thể hoàn toàn không được đê ý và bị lờ đi",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 41,
+      "section": "",
+      "passage": "",
+      "question": "According to paragraph 5, why do social media users already act more carefully online?",
+      "options": {
+        "A": "Because they regret doing something illegal.",
+        "B": "Because they disapprove of uncensored social media feeds.",
+        "C": "Because they want to avoid being recognised in public.",
+        "D": "Because they wish to protect their image."
+      },
+      "correctAnswer": "D",
+      "explanation": "Dẫn chứng: “But most people have done something embarrassing, or even illegal, that they regret and would prefer they hadn't been caught on film” (Nhưng hầu hết mọi người đã làm điều gì đó đáng xấu hổ, hoặc thậm chí bất hợp pháp, điều mà họ rất tiếc và muốn họ không bị bắt trong phim.) Đáp án C: vì họ muốn tránh bị nhận diện ở nơi công cộng (nếu bị cam quay lại thì sẽ bị nhận diện)",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 42,
+      "section": "",
+      "passage": "",
+      "question": "The word \" they \" in paragraph 6 refers to ______.",
+      "options": {
+        "A": "wheels",
+        "B": "social interactions",
+        "C": "desirable behaviours",
+        "D": "people"
+      },
+      "correctAnswer": "D",
+      "explanation": "“Once people assume they are being filmed, they are likely to clam up.” (Một khi mọi người cho rằng họ đang quay phim, họ có khả năng im thin thít (tức là sẽ không nói hay làm điều mà họ đang muốn lúc đó nữa) Ở đây “they” thay cho “people” đứng ngay trước đó.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "questionHtml": "The word \"<u>they</u>\" in paragraph 6 refers to ______."
+    },
+    {
+      "questionNumber": 43,
+      "section": "",
+      "passage": "",
+      "question": "Laura practised playing the instrument a lot. She could hardly improve her performance.",
+      "options": {
+        "A": "Hardly had Laura practised playing the instrument a lot when she could improve her performance.",
+        "B": "Had Laura practised playing the instrument a lot, she could have performed much better.",
+        "C": "However much Laura practised playing the instrument, she could hardly perform any better.",
+        "D": "As soon as Laura practised playing the instrument a lot, she could perform much better."
+      },
+      "correctAnswer": "C",
+      "explanation": "Trong câu trên, chúng ta cần nối hay câu đơn với ý nghĩa trái ngược nhau, vì vậy chúng ta cần một liên từ thể hiện sự trái ngược. Vì vậy chúng ta có thể chọn đáp án C.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 44,
+      "section": "",
+      "passage": "",
+      "question": "Lucy paid a visit to the local orphanage. She then decided to donate part of her savings to the children there.",
+      "options": {
+        "A": "Lucy had hardly decided to donate part of her savings to the children when she paid a visit to the local orphanage.",
+        "B": "It was only when Lucy had decided to donate part of her savings to the children that she paid a visit to the local orphanage.",
+        "C": "Before she paid a visit to the local orphanage, Lucy had decided to donate part of her savings to the children there.",
+        "D": "Having paid a visit to the local orphanage, Lucy decided to donate part of her savings to the children there."
+      },
+      "correctAnswer": "D",
+      "explanation": "Trong câu trên, chúng ta có thể sử dụng cấu trúc rút gọn của cấu trúc câu thời gian. Before + S + V_quá khứ đơn..., S + V_qkht - Rút gọn mệnh đề cùng chủ ngữ với ý nghĩa trước sau: Having + VPII..., S + Vqk.... Dựa theo cấu trúc trên, đáp án chính xác là D.",
+      "patternId": "grammar_reduced_rel",
+      "patternName": "Rút gọn mệnh đề quan hệ",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 45,
+      "section": "",
+      "passage": "",
+      "question": "My friend has stopped eating fast food.",
+      "options": {
+        "A": "My friend sometimes eats fast food.",
+        "B": "My friend doesn't like eating fast food",
+        "C": "My friend no longer eats fast food",
+        "D": "My friend has never eaten fast food."
+      },
+      "correctAnswer": "C",
+      "explanation": "Trong câu trên, chúng ta có thể sử dụng cấu trúc câu \"no longer\". * No longer: là một cụm trạng từ diễn tả hành động từng có, từng xảy ra mà nay không còn nữa. No longer = Not... any longer = not... any more.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 46,
+      "section": "",
+      "passage": "",
+      "question": "\"You should take better care of your health,\" said Tom's mother.",
+      "options": {
+        "A": "Tom's mother promised to take better care of his health.",
+        "B": "Tom's mother ordered him to take better care of his health.",
+        "C": "Tom's mother required him to take better care of his health.",
+        "D": "Tom's mother advised him to take better care of his health."
+      },
+      "correctAnswer": "D",
+      "explanation": "Câu trên có ý nghĩa như một lời khuyên. Chính vì vậy, đáp án D là đáp án chính xác.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 47,
+      "section": "",
+      "passage": "",
+      "question": "They report that soil pollution has seriously threatened the livelihood of many local farmers.",
+      "options": {
+        "A": "The livelihood of many local farmers was reported to be seriously endangered by soil pollution.",
+        "B": "It is reported that the livelihood of many local farmers has led to serious soil pollution.",
+        "C": "Soil pollution is reported to have posed a serious threat to the livelihood of many local farmers.",
+        "D": "It has been reported that soil pollution has actually put many local farmers' lives at risk."
+      },
+      "correctAnswer": "C",
+      "explanation": "Trong câu trên, chúng ta sử dụng cấu trúc ngữ pháp chuyển đổi câu chủ động thành câu bị động. Dựa theo quy tắc chuyển đổi từ câu chủ động thành câu bị động, đáp án chính xác là C.",
+      "patternId": "grammar_passive",
+      "patternName": "Câu bị động (Passive Voice)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 48,
+      "section": "",
+      "passage": "",
+      "question": "(A) The keynote speaker started with some (B) complementary remarks about the (C) organisers of the conference, and then (D) proceeded with her speech.",
+      "options": {
+        "A": "The keynote speaker",
+        "B": "complementary remarks",
+        "C": "organisers",
+        "D": "proceeded"
+      },
+      "correctAnswer": "B",
+      "explanation": "* Complementary (to sth): mang tính bổ sung/ bổ khuyết => Complimentary (about sth) {adj}: bày tỏ sự ngưỡng mộ, khen ngợi. Sửa: complimentary remarks",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "questionHtml": "(A) <u>The keynote speaker</u> started with some (B) <u>complementary remarks</u> about the (C) <u>organisers</u> of the conference, and then (D) <u>proceeded </u>with her speech."
+    },
+    {
+      "questionNumber": 49,
+      "section": "",
+      "passage": "",
+      "question": "It was (A) the year 2003 that Vietnam (B) hosted the Southeast Asian Games (SEA Games) (C) for the first (D) time .",
+      "options": {
+        "A": "the year 2003",
+        "B": "hosted",
+        "C": "for",
+        "D": "time"
+      },
+      "correctAnswer": "A",
+      "explanation": "Cấu trúc câu chẻ: It is/was + thành phần nhấn mạnh+that+ clause - “the year 2003” là một trạng ngữ chỉ thời gian nên cần có giời từ đứng trước nó. → in the year + năm = in + year: vào năm nào đó.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "questionHtml": "It was (A) <u>the year 2003</u> that Vietnam (B) <u>hosted </u>the Southeast Asian Games (SEA Games) (C) <u>for </u>the first (D) <u>time</u>."
+    },
+    {
+      "questionNumber": 50,
+      "section": "",
+      "passage": "",
+      "question": "(A) My classmates (B) is going on (C) a trip to Cuc Phuong National Park (D) this weekend .",
+      "options": {
+        "A": "My",
+        "B": "is",
+        "C": "a",
+        "D": "his weekend"
+      },
+      "correctAnswer": "B",
+      "explanation": "Câu trên sử dụng chủ ngữ ở dạng số nhiều nên động từ tobe nên sử dụng là \"are\" thay vì \"is\".",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt",
+      "questionHtml": "(A) <u>My </u>classmates (B) <u>is</u> going on (C) <u>a</u> trip to Cuc Phuong National Park (D) <u>this weekend</u>."
+    }
+  ]
+}

@@ -1,0 +1,882 @@
+{
+  "year": 2022,
+  "title": "Đề thi chính thức THPT Quốc gia 2022",
+  "source": "Bộ GD&ĐT (Tổng hợp & giải thích chi tiết)",
+  "examCode": "401",
+  "durationMinutes": 60,
+  "format": "Format 50 câu",
+  "totalQuestions": 50,
+  "questions": [
+    {
+      "questionNumber": 1,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "Young people should help the old ______ the bus.",
+      "options": {
+        "A": "put on",
+        "B": "turn in",
+        "C": "get on",
+        "D": "turn on"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nGet on (phrasal verb): lên xe.\nDịch: Người trẻ nên giúp người già lên xe buýt.",
+      "patternId": "vocab_phrasal_verb",
+      "patternName": "Cụm động từ (Phrasal Verbs)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 2,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "He has gone to the UK for further education since he ______ upper secondary school.",
+      "options": {
+        "A": "will finish",
+        "B": "is finishing",
+        "C": "finish",
+        "D": "finished"
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nĐằng sau trạng từ since thí sinh cần chia câu ở thì quá khứ, chỉ sự việc đã hoàn thành.\nDịch: Anh ấy đến nước Anh để học tiếp sau khi hoàn thành chương trình ở trung học.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 3,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "The mother tries hard to ______ sure that her children get the best of everything.",
+      "options": {
+        "A": "make",
+        "B": "go",
+        "C": "keep",
+        "D": "get"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nMake sure: đảm bảo.\nDịch: Người mẹ cố gắng đảm bảo rằng con cô ấy có được những gì tốt nhất.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 4,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "The more talkative she was, ______ uncomfortable we felt.",
+      "options": {
+        "A": "more than",
+        "B": "the more than",
+        "C": "the better than",
+        "D": "the more"
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nCâu sử dụng cấu trúc so sánh càng… càng…: The more + tính từ/trạng từ dài + S1 + V1…, the more + tính từ/trạng từ dài + S2 + V2…\nDịch: Cô ấy càng nói nhiều, cô càng cảm thấy khó chịu.",
+      "patternId": "grammar_comparison",
+      "patternName": "So sánh (Hơn / Nhất / Kép)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 5,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "Everyone at the Halloween party hid their faces by wearing different ______.",
+      "options": {
+        "A": "sleeves",
+        "B": "collars",
+        "C": "skirts",
+        "D": "masks"
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nMask: mặt nạ.\nDịch: Mọi người ở bữa tiệc Halloween giấu mặt mình bằng cách đeo những chiếc mặt nạ khác nhau.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 6,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "The project is so difficult, ______?",
+      "options": {
+        "A": "does it",
+        "B": "is it",
+        "C": "isn’t it",
+        "D": "doesn’t it"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nChỗ trống cần điền là câu hỏi đuôi, nên thí sinh cần chọn dạng phủ định của vế đằng trước.\nDịch: Dự án này khó nhỉ, đúng không?",
+      "patternId": "grammar_tag_question",
+      "patternName": "Câu hỏi đuôi (Tag Question)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 7,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "The meeting will begin ______.",
+      "options": {
+        "A": "when all the participants were arriving",
+        "B": "after all the participants had arrived",
+        "C": "by the time all the participants arrived",
+        "D": "as soon as all the participants arrive"
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nMệnh đề đầu tiên ở thì tương lai đơn (will), vì vậy mệnh đề cần điền sẽ ở thì hiện tại đơn. Sau khi loại trừ đáp án, thí sinh chọn đáp án D.\nDịch: Buổi họp sẽ bắt đầu ngay khi các thành viên đến.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 8,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "He hopes that she will be happy with this ______  ring.",
+      "options": {
+        "A": "small nice Indonesian",
+        "B": "nice small Indonesian",
+        "C": "Indonesian nice small",
+        "D": "nice Indonesian small"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nCụm từ cần điền cần tuân theo quy tắc trật tự của tính từ: ý kiến - kích cỡ - tuổi - hình dạng - màu sắc - xuất xứ - chất liệu - mục đích.",
+      "patternId": "grammar_word_form",
+      "patternName": "Từ loại (N / V / Adj / Adv)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 9,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "A new supermarket ______  in the centre of the town last week.",
+      "options": {
+        "A": "open",
+        "B": "opens",
+        "C": "was opened",
+        "D": "have opened"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nĐộng từ cần chia ở thì quá khứ đơn vì có trạng từ “last week”. Ngoài ra, chủ ngữ là “siêu thị” nên câu sẽ ở dạng bị động.\nDịch: Một siêu thị mới đã được mở ở trung tâm thị trấn tuần trước.",
+      "patternId": "grammar_passive",
+      "patternName": "Câu bị động (Passive Voice)",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 10,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "It is important that we should ______  the environment.",
+      "options": {
+        "A": "protect",
+        "B": "protectively",
+        "C": "protective",
+        "D": "protection"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nShould + Verb nguyên thể.\nDịch: Điều quan trọng là chúng ta nên bảo vệ môi trường.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 11,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "Most of the houses in the neighbourhood ______  terrible damage in the fire.",
+      "options": {
+        "A": "persevered",
+        "B": "perceived",
+        "C": "sustained",
+        "D": "conceived"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nSustain damage: bị hư hại.\nDịch: Phần lớn ngôi nhà trong vùng lân cận đã bị hư hại nặng nề sau vụ hỏa hoạn.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 12,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "We could tolerate your noisy parties time and again, but throwing bottles out of the window\nwas beyond the ______.",
+      "options": {
+        "A": "sick",
+        "B": "pale",
+        "C": "dull",
+        "D": "faint"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nBeyond the pale: quá sức chịu đựng, không thể chấp nhận.\nDịch: Chúng tôi có thể chịu đựng những bữa tiệc huyên náo của bạn thường xuyên, nhưng quẳng chai ra khỏi cửa sổ thì không thể chấp nhận.",
+      "patternId": "grammar_tense",
+      "patternName": "Thì động từ & Phối hợp thì",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 13,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "Mary lives in an old house ______  the countryside.",
+      "options": {
+        "A": "about",
+        "B": "to",
+        "C": "in",
+        "D": "with"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nIn the countryside: ở vùng nông thôn.\nDịch: Mary sống trong một ngôi nhà cũ ở vùng nông thôn.",
+      "patternId": "grammar_preposition",
+      "patternName": "Giới từ & Collocation giới từ",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 14,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "I picked up some holiday brochures ______  around the table at the travel agency.",
+      "options": {
+        "A": "were lying",
+        "B": "lain",
+        "C": "lied",
+        "D": "lying"
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nCâu sử dụng cấu trúc rút gọn của mệnh đề quan hệ, nên động từ cần điền cần chia ở dạng V-ing.\nDịch: Tôi nhặt một vài tờ rơi cho kỳ nghỉ nằm quanh cái bàn ở đại lý du lịch.",
+      "patternId": "grammar_reduced_rel",
+      "patternName": "Rút gọn mệnh đề quan hệ",
+      "patternGroup": "Ngữ pháp cốt lõi"
+    },
+    {
+      "questionNumber": 15,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.",
+      "passage": "",
+      "question": "She failed her driving test ______  she practiced a lot.",
+      "options": {
+        "A": "although",
+        "B": "despite",
+        "C": "because of",
+        "D": "in spite of"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nVế đằng sau của câu là một câu hoàn chỉnh (S-V) nên thí sinh cần chọn từ nối là although.\nDịch: Cô ấy trượt kỳ thi lái xe dù đã luyện tập rất nhiều.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 16,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "shouted",
+        "B": "stayed",
+        "C": "signed",
+        "D": "shared"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nÂm /ed/ trong từ “shouted” phát âm là /ed/, các từ còn lại phát âm là /d/.",
+      "patternId": "pron_ed_s",
+      "patternName": "Phát âm đuôi -ed / -s/-es",
+      "patternGroup": "Ngữ âm",
+      "optionsHtml": {
+        "A": "shout<u>ed</u>",
+        "B": "stay<u>ed</u>",
+        "C": "sign<u>ed</u>",
+        "D": "shar<u>ed</u>"
+      }
+    },
+    {
+      "questionNumber": 17,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "earth",
+        "B": "heat",
+        "C": "feast",
+        "D": "peace"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nÂm /ea/ trong từ earth phát âm là /ɜ/, các từ còn lại phát â là /iː/.",
+      "patternId": "pron_vowel_cons",
+      "patternName": "Phát âm nguyên âm / phụ âm",
+      "patternGroup": "Ngữ âm",
+      "optionsHtml": {
+        "A": "<u>ea</u>rth",
+        "B": "h<u>ea</u>t",
+        "C": "f<u>ea</u>st",
+        "D": "p<u>ea</u>ce"
+      }
+    },
+    {
+      "questionNumber": 18,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of stress in each of the following questions.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "festival",
+        "B": "impression",
+        "C": "industry",
+        "D": "passenger"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nTừ “impression” /ɪmˈpreʃ.ən/ có trọng âm 2, các từ còn lại là trọng âm 1.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 19,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of stress in each of the following questions.",
+      "passage": "",
+      "question": "",
+      "options": {
+        "A": "patient",
+        "B": "afraid",
+        "C": "careful",
+        "D": "active"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nTừ “afraid” /əˈfreɪd/ có trọng âm 2, các từ còn lại có trọng âm 1.",
+      "patternId": "vocab_collocation",
+      "patternName": "Từ vựng & Kết hợp từ (Collocations)",
+      "patternGroup": "Từ vựng & Diễn đạt"
+    },
+    {
+      "questionNumber": 20,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word CLOSEST in meaning to the underlined word in each of the following questions.",
+      "passage": "",
+      "question": "At last, he realised that he had made a mistake when he saw the correct answer on the board.",
+      "options": {
+        "A": "difficult",
+        "B": "easy",
+        "C": "wrong",
+        "D": "right"
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nCorrect và right đều có nghĩa là đúng.\nDịch: Cuối cùng, anh ấy nhận ra mình đã phạm sai lầm khi nhìn thấy đáp án đúng trên bảng.\nXem thêm\n:\nGiải đề minh họa tiếng Anh 2023\n.\nCâu 21-30",
+      "patternId": "synonym",
+      "patternName": "Từ đồng nghĩa (CLOSEST)",
+      "patternGroup": "Đồng / Trái nghĩa",
+      "questionHtml": "At last, he realised that he had made a mistake when he saw the <u>correct</u> answer on the board."
+    },
+    {
+      "questionNumber": 21,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word CLOSEST in meaning to the underlined word in each of the following questions.",
+      "passage": "",
+      "question": "You can trust David, your neighbour because he is a dependable person.",
+      "options": {
+        "A": "strict",
+        "B": "careless",
+        "C": "cheerful",
+        "D": "reliable"
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nDependable và reliable đều có nghĩa là đáng tin cây.\nDịch: Bạn có thể tin David, hàng xóm của bạn vì anh ấy là một người đáng tin cậy.",
+      "patternId": "synonym",
+      "patternName": "Từ đồng nghĩa (CLOSEST)",
+      "patternGroup": "Đồng / Trái nghĩa",
+      "questionHtml": "You can trust David, your neighbour because he is a <u>dependable</u> person."
+    },
+    {
+      "questionNumber": 22,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.",
+      "passage": "",
+      "question": "You need to have both talent and luck to become a famous singer.",
+      "options": {
+        "A": "outstanding",
+        "B": "unknown",
+        "C": "public",
+        "D": "well-known"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nTừ trái nghĩa với “famous” là “unknown” - không được biết đến.\nDịch: Bạn cần có cả tài năng và may mắn để trở thành ca sĩ nổi tiếng.",
+      "patternId": "antonym",
+      "patternName": "Từ trái nghĩa (OPPOSITE)",
+      "patternGroup": "Đồng / Trái nghĩa",
+      "questionHtml": "You need to have both talent and luck to become a <u>famous</u> singer."
+    },
+    {
+      "questionNumber": 23,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.",
+      "passage": "",
+      "question": "The arguments Prof. Parker made were controversial and some scholars were taking issue with\nhim.",
+      "options": {
+        "A": "expressing doubt",
+        "B": "showing agreement",
+        "C": "getting annoyed",
+        "D": "becoming aware"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nTừ trái nghĩa với “take issue” - phản đối là “showing agreement” - thể hiện sự đồng ý.\nDịch: Luận điểm giáo sư Parker đưa ra gây tranh cãi và một vài học giả khác đã phản đối anh ấy.",
+      "patternId": "antonym",
+      "patternName": "Từ trái nghĩa (OPPOSITE)",
+      "patternGroup": "Đồng / Trái nghĩa",
+      "questionHtml": "The arguments Prof. Parker made were controversial and some scholars were <u>taking issue</u> with\nhim."
+    },
+    {
+      "questionNumber": 24,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best completes each of the following exchanges.",
+      "passage": "",
+      "question": "Samuel is talking to Lan about volunteer work.\n- Samuel: “I think we should do some local volunteer work this summer.”\n- Lan: “______. Some people in our neighbourhood really need help.”",
+      "options": {
+        "A": "That’s not a good choice",
+        "B": "I quite agree with you",
+        "C": "I don’t agree with you",
+        "D": "You should think of it again"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nSamuel đang nói chuyện với Lan về công việc tình nguyện.\nSamuel: Tớ nghĩ chúng mình nên tham gia một vài hoạt động tình nguyện ở địa phương vào mùa hè.\nLan: Mình đồng ý với câu. Một vài người ở khu chúng ta sống rất cần giúp đỡ.",
+      "patternId": "comm_exchange",
+      "patternName": "Chức năng giao tiếp",
+      "patternGroup": "Giao tiếp"
+    },
+    {
+      "questionNumber": 25,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best completes each of the following exchanges.",
+      "passage": "",
+      "question": "Jennifer is giving Liz a house-warming present.\n- Liz: “Thanks for the nice gift you bought for us.”\n- Jennifer: “______”",
+      "options": {
+        "A": "Congratulations",
+        "B": "Good job!",
+        "C": "I’m sorry",
+        "D": "I’m glad you like it."
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nJennifer đưa cho Liz một món quà tân gia.\nLiz: Cảm ơn bạn vì món quá xinh xắn.\nJennifer: Mình mừng là bạn thích nó.",
+      "patternId": "comm_exchange",
+      "patternName": "Chức năng giao tiếp",
+      "patternGroup": "Giao tiếp"
+    },
+    {
+      "questionNumber": 26,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": "Imagine you are buying an apple in a supermarket. Which do you choose, one with a small brown mark,\nor one without? Be honest – you’d go for the apple (26)______ looks perfect. Supermarkets do this too, but\non a much larger scale when buying fruit and vegetables from farmers. And what (27)______ of the ones\nwith marks on them? They are thrown away. So are the ones that are a funny shape or size.\n(28)______ reason for waste is that people buy more food than they can eat and supermarkets do\neverything they can to encourage this, for example with offers like ‘Buy one, get one free’. Developed\ncountries waste about 650 million tons of food each year and so do developing countries. (29)______, the\nwaste happens for very different reasons. As the world’s population grows, this problem will only\n(30)______, so we need to take action urgently.\n(Adapted from Navigate)",
+      "question": "",
+      "options": {
+        "A": "when",
+        "B": "which",
+        "C": "who",
+        "D": "whose"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nTừ cần điền là đại từ quan hệ thay thế cho từ “apple”, vì vậy cần chọn đại từ “which”.\nDịch: Thú thật, bạn sẽ chọn quả táo mà nó trông hoàn hảo.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 27,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": "Imagine you are buying an apple in a supermarket. Which do you choose, one with a small brown mark,\nor one without? Be honest – you’d go for the apple (26)______ looks perfect. Supermarkets do this too, but\non a much larger scale when buying fruit and vegetables from farmers. And what (27)______ of the ones\nwith marks on them? They are thrown away. So are the ones that are a funny shape or size.\n(28)______ reason for waste is that people buy more food than they can eat and supermarkets do\neverything they can to encourage this, for example with offers like ‘Buy one, get one free’. Developed\ncountries waste about 650 million tons of food each year and so do developing countries. (29)______, the\nwaste happens for very different reasons. As the world’s population grows, this problem will only\n(30)______, so we need to take action urgently.\n(Adapted from Navigate)",
+      "question": "",
+      "options": {
+        "A": "becomes",
+        "B": "happens",
+        "C": "applies",
+        "D": "depends"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nBecome of: xảy đến với.\nDịch: Vậy điều gì sẽ xảy đến với những quả mà có vết ở ngoài?",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 28,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": "Imagine you are buying an apple in a supermarket. Which do you choose, one with a small brown mark,\nor one without? Be honest – you’d go for the apple (26)______ looks perfect. Supermarkets do this too, but\non a much larger scale when buying fruit and vegetables from farmers. And what (27)______ of the ones\nwith marks on them? They are thrown away. So are the ones that are a funny shape or size.\n(28)______ reason for waste is that people buy more food than they can eat and supermarkets do\neverything they can to encourage this, for example with offers like ‘Buy one, get one free’. Developed\ncountries waste about 650 million tons of food each year and so do developing countries. (29)______, the\nwaste happens for very different reasons. As the world’s population grows, this problem will only\n(30)______, so we need to take action urgently.\n(Adapted from Navigate)",
+      "question": "",
+      "options": {
+        "A": "Many",
+        "B": "Another",
+        "C": "Other",
+        "D": "Few"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nAnother + danh từ số ít: một cái nữa.\nDịch: Một lý do lãng phí khác nữa là mọi người mua thực phẩm nhiều hơn số họ có thể ăn và siêu thị thực hiện mọi cách để khuyến khích điều này, ví dụ như qua lời mời chào “mua 1 tặng 1”.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 29,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": "Imagine you are buying an apple in a supermarket. Which do you choose, one with a small brown mark,\nor one without? Be honest – you’d go for the apple (26)______ looks perfect. Supermarkets do this too, but\non a much larger scale when buying fruit and vegetables from farmers. And what (27)______ of the ones\nwith marks on them? They are thrown away. So are the ones that are a funny shape or size.\n(28)______ reason for waste is that people buy more food than they can eat and supermarkets do\neverything they can to encourage this, for example with offers like ‘Buy one, get one free’. Developed\ncountries waste about 650 million tons of food each year and so do developing countries. (29)______, the\nwaste happens for very different reasons. As the world’s population grows, this problem will only\n(30)______, so we need to take action urgently.\n(Adapted from Navigate)",
+      "question": "",
+      "options": {
+        "A": "However",
+        "B": "Although",
+        "C": "As a result",
+        "D": "For example"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nDịch: Tuy nhiên, việc lãng phí có rất nhiều lý do khác nhau.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 30,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": "Imagine you are buying an apple in a supermarket. Which do you choose, one with a small brown mark,\nor one without? Be honest – you’d go for the apple (26)______ looks perfect. Supermarkets do this too, but\non a much larger scale when buying fruit and vegetables from farmers. And what (27)______ of the ones\nwith marks on them? They are thrown away. So are the ones that are a funny shape or size.\n(28)______ reason for waste is that people buy more food than they can eat and supermarkets do\neverything they can to encourage this, for example with offers like ‘Buy one, get one free’. Developed\ncountries waste about 650 million tons of food each year and so do developing countries. (29)______, the\nwaste happens for very different reasons. As the world’s population grows, this problem will only\n(30)______, so we need to take action urgently.\n(Adapted from Navigate)",
+      "question": "",
+      "options": {
+        "A": "postpone",
+        "B": "worsen",
+        "C": "adjust",
+        "D": "improve"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nDịch: Khi dân số thế giới tăng lên, vấn đề này càng ngâm trọng hơn, vì vậy chúng ta cần hành động ngay lập tức.\nXem thêm:\nChinh phục\ndạng bài hoàn thành đoạn văn\ntiếng Anh THPT Quốc gia.\nCâu 31-41",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 31,
+      "section": "Read the following passage and mark the letter A, B, c, or D on your answer sheet to indicate the correct answer to each of the questions from 31 to 35.",
+      "passage": "The concept of traffic-free shopping areas goes back a long time. During the Middle Ages, traffic-free\nshopping areas were built in Middle Eastern countries to allow people to shop in comfort and, more\nimportantly, safety. As far back as 2000 years ago, road traffic was banned from central Rome during the day\nto allow for the free movement of pedestrians.\nThe modern, traffic-free shopping street was born in Europe in the 1960s, when both city populations\nand car ownership increased rapidly. Dirty exhaust from cars and the risks involved in crossing the road were\nbeginning to make shopping an unpleasant and dangerous experience. Many believed the time was right for\nexperimenting with car-free streets, and shopping areas seemed the best place to start.\nAt first, there was resistance from shopkeepers. They argued that people would avoid streets if they were\nunable to get to them in their cars. When the first streets in Europe were closed to traffic, there were even\nnoisy demonstrations, as many shopkeepers predicted they would lose customers.\nWith the arrival of the traffic-free shopping street, many shops, especially those selling things like\nclothes, food and smaller luxury items, prospered. Unfortunately, shops selling furniture and  larger electrical\nappliances actually saw their sales drop. Many of these were forced to move elsewhere, away from the city\ncentre.\n(Adapted from Complete IELTS)",
+      "question": "Which of the following can be the best title for the passage?",
+      "options": {
+        "A": "Shopkeepers",
+        "B": "Pedestrians Only",
+        "C": "A Need for Cashless Shopping",
+        "D": "A Need for Street Shopping"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nBài đọc nói về việc thiết lập các khu phố mua sắm dành cho người đi bộ, không có xe cộ qua lại: traffic-free shopping area, car-free streets…",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 32,
+      "section": "Read the following passage and mark the letter A, B, c, or D on your answer sheet to indicate the correct answer to each of the questions from 31 to 35.",
+      "passage": "The concept of traffic-free shopping areas goes back a long time. During the Middle Ages, traffic-free\nshopping areas were built in Middle Eastern countries to allow people to shop in comfort and, more\nimportantly, safety. As far back as 2000 years ago, road traffic was banned from central Rome during the day\nto allow for the free movement of pedestrians.\nThe modern, traffic-free shopping street was born in Europe in the 1960s, when both city populations\nand car ownership increased rapidly. Dirty exhaust from cars and the risks involved in crossing the road were\nbeginning to make shopping an unpleasant and dangerous experience. Many believed the time was right for\nexperimenting with car-free streets, and shopping areas seemed the best place to start.\nAt first, there was resistance from shopkeepers. They argued that people would avoid streets if they were\nunable to get to them in their cars. When the first streets in Europe were closed to traffic, there were even\nnoisy demonstrations, as many shopkeepers predicted they would lose customers.\nWith the arrival of the traffic-free shopping street, many shops, especially those selling things like\nclothes, food and smaller luxury items, prospered. Unfortunately, shops selling furniture and  larger electrical\nappliances actually saw their sales drop. Many of these were forced to move elsewhere, away from the city\ncentre.\n(Adapted from Complete IELTS)",
+      "question": "According to paragraph 2, shopping became an unpleasant and unsafe experience due to\npollution and ______.",
+      "options": {
+        "A": "the appearance of car-free shopping areas",
+        "B": "the risks involved in crossing roads",
+        "C": "the decrease in car ownership",
+        "D": "the experiment of car-free streets"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nThí sinh có thể tìm thấy thông tin ở dòng 2-3 của đoạn thứ 2: Khói bụi từ xe ô tô và nguy hiểm từ việc sang đường đã khiến mua sắm trở thành một trải nghiệm không dễ chịu và nguy hiểm.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 33,
+      "section": "Read the following passage and mark the letter A, B, c, or D on your answer sheet to indicate the correct answer to each of the questions from 31 to 35.",
+      "passage": "The concept of traffic-free shopping areas goes back a long time. During the Middle Ages, traffic-free\nshopping areas were built in Middle Eastern countries to allow people to shop in comfort and, more\nimportantly, safety. As far back as 2000 years ago, road traffic was banned from central Rome during the day\nto allow for the free movement of pedestrians.\nThe modern, traffic-free shopping street was born in Europe in the 1960s, when both city populations\nand car ownership increased rapidly. Dirty exhaust from cars and the risks involved in crossing the road were\nbeginning to make shopping an unpleasant and dangerous experience. Many believed the time was right for\nexperimenting with car-free streets, and shopping areas seemed the best place to start.\nAt first, there was resistance from shopkeepers. They argued that people would avoid streets if they were\nunable to get to them in their cars. When the first streets in Europe were closed to traffic, there were even\nnoisy demonstrations, as many shopkeepers predicted they would lose customers.\nWith the arrival of the traffic-free shopping street, many shops, especially those selling things like\nclothes, food and smaller luxury items, prospered. Unfortunately, shops selling furniture and  larger electrical\nappliances actually saw their sales drop. Many of these were forced to move elsewhere, away from the city\ncentre.\n(Adapted from Complete IELTS)",
+      "question": "The word they in paragraph 3 refers to ______.",
+      "options": {
+        "A": "shopkeepers",
+        "B": "streets",
+        "C": "cars",
+        "D": "demonstrations"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nTừ “they” thay thế cho “shopkeepers” - chủ các cửa hàng.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu",
+      "questionHtml": "The word <u>they</u> in paragraph 3 refers to ______."
+    },
+    {
+      "questionNumber": 34,
+      "section": "Read the following passage and mark the letter A, B, c, or D on your answer sheet to indicate the correct answer to each of the questions from 31 to 35.",
+      "passage": "The concept of traffic-free shopping areas goes back a long time. During the Middle Ages, traffic-free\nshopping areas were built in Middle Eastern countries to allow people to shop in comfort and, more\nimportantly, safety. As far back as 2000 years ago, road traffic was banned from central Rome during the day\nto allow for the free movement of pedestrians.\nThe modern, traffic-free shopping street was born in Europe in the 1960s, when both city populations\nand car ownership increased rapidly. Dirty exhaust from cars and the risks involved in crossing the road were\nbeginning to make shopping an unpleasant and dangerous experience. Many believed the time was right for\nexperimenting with car-free streets, and shopping areas seemed the best place to start.\nAt first, there was resistance from shopkeepers. They argued that people would avoid streets if they were\nunable to get to them in their cars. When the first streets in Europe were closed to traffic, there were even\nnoisy demonstrations, as many shopkeepers predicted they would lose customers.\nWith the arrival of the traffic-free shopping street, many shops, especially those selling things like\nclothes, food and smaller luxury items, prospered. Unfortunately, shops selling furniture and  larger electrical\nappliances actually saw their sales drop. Many of these were forced to move elsewhere, away from the city\ncentre.\n(Adapted from Complete IELTS)",
+      "question": "The word prospered in paragraph 4 is closest in meaning to ______.",
+      "options": {
+        "A": "widened",
+        "B": "constructed",
+        "C": "enriched",
+        "D": "succeeded"
+      },
+      "correctAnswer": "C",
+      "explanation": ".\nTừ “prosper” - phát triển đồng nghĩa với “enrich” - làm giàu thêm.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 35,
+      "section": "Read the following passage and mark the letter A, B, c, or D on your answer sheet to indicate the correct answer to each of the questions from 31 to 35.",
+      "passage": "The concept of traffic-free shopping areas goes back a long time. During the Middle Ages, traffic-free\nshopping areas were built in Middle Eastern countries to allow people to shop in comfort and, more\nimportantly, safety. As far back as 2000 years ago, road traffic was banned from central Rome during the day\nto allow for the free movement of pedestrians.\nThe modern, traffic-free shopping street was born in Europe in the 1960s, when both city populations\nand car ownership increased rapidly. Dirty exhaust from cars and the risks involved in crossing the road were\nbeginning to make shopping an unpleasant and dangerous experience. Many believed the time was right for\nexperimenting with car-free streets, and shopping areas seemed the best place to start.\nAt first, there was resistance from shopkeepers. They argued that people would avoid streets if they were\nunable to get to them in their cars. When the first streets in Europe were closed to traffic, there were even\nnoisy demonstrations, as many shopkeepers predicted they would lose customers.\nWith the arrival of the traffic-free shopping street, many shops, especially those selling things like\nclothes, food and smaller luxury items, prospered. Unfortunately, shops selling furniture and  larger electrical\nappliances actually saw their sales drop. Many of these were forced to move elsewhere, away from the city\ncentre.\n(Adapted from Complete IELTS)",
+      "question": "Which of the following statements is NOT true according to the passage?",
+      "options": {
+        "A": "The modern, traffic-free shopping street was first built in the Middle East in the 1960s.",
+        "B": "Shopkeepers were not happy with the construction of traffic-free shopping areas at first.",
+        "C": "The idea of constructing traffic-free shopping areas is not a new one.",
+        "D": "2000 years ago, central Rome banned road traffic during the day to allow for the free movement of pedestrians."
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nĐáp án A cho rằng những khu phố mua sắm hiện đại, không có xe cộ được xây dựng lần đầu ở vùng trung đông những năm 1960. Tuy nhiên, đây là thông tin sai vì những khu phố này lần đầu xuất hiện ở châu Âu.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 36,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 36 to 42.",
+      "passage": "Machines already perform a lot of tasks that were usually done by humans, such as building cars, doing\ncomplex calculations, and even marking exam papers. But now it seems that ever more intelligent machines\nare straying into areas where we never envisaged they would go. We have always taken pride in having a\nunique kind of intelligence that machines could never match, one which allows us to think of new ideas and\nproduce creative and artistic works. But it seems that even here, computers are lining up to compete with us.\nMachines can easily be trained to do the physical work of producing art. About ten years ago, a painting\nrobot known as e-David was created at a university in Germany. And recently in New York, the painting\n‘Portrait of Edmond de Belamy’ has been auctioned for nearly half a million dollars. What made it a bit\nunusual was that the idea, and the image itself, was produced entirely by a computer. A group of young\nFrench artists gave instructions to the computer, aiming simply to show that computers can be creative.\nSome artists are now working with computers to produce a new kind of art. Computergenerated works\nof art are certainly interesting, and make us think about the limits of what machines can and cannot do. But\nnot everyone would accept that they qualify as art. Some enthusiasts would argue they do, and the collectors\nwilling to pay high prices for these works would suggest there is definitely a market for computer art. Others,\nhowever, would disagree.\nMany ‘real’ artists would claim that art is an expression of human intelligence and human emotions.\nMore importantly, it is about a desire to communicate with other people. These things, they argue, are part\nof being human and can never be produced by a machine.\n(Adapted from Formula - Exam Trainer)",
+      "question": "Which of the following can be the best title for the passage?",
+      "options": {
+        "A": "Can Computers Become Artists?",
+        "B": "World Famous Computer Artists",
+        "C": "Artworks by Prominent Artists",
+        "D": "Can Human Brains Work like Machines?"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nBài đọc nói về việc máy tính có thể trở thành họa sĩ không. Thí sinh cần chú ý đến các chi tiết như: We have always taken pride in… produce creative and artistic work. But it seems that even here, computers are lining to compete with us; Machine can be easily trained to do the physical work of art; Some artists are now working with computers to produce a new kind of art…",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 37,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 36 to 42.",
+      "passage": "Machines already perform a lot of tasks that were usually done by humans, such as building cars, doing\ncomplex calculations, and even marking exam papers. But now it seems that ever more intelligent machines\nare straying into areas where we never envisaged they would go. We have always taken pride in having a\nunique kind of intelligence that machines could never match, one which allows us to think of new ideas and\nproduce creative and artistic works. But it seems that even here, computers are lining up to compete with us.\nMachines can easily be trained to do the physical work of producing art. About ten years ago, a painting\nrobot known as e-David was created at a university in Germany. And recently in New York, the painting\n‘Portrait of Edmond de Belamy’ has been auctioned for nearly half a million dollars. What made it a bit\nunusual was that the idea, and the image itself, was produced entirely by a computer. A group of young\nFrench artists gave instructions to the computer, aiming simply to show that computers can be creative.\nSome artists are now working with computers to produce a new kind of art. Computergenerated works\nof art are certainly interesting, and make us think about the limits of what machines can and cannot do. But\nnot everyone would accept that they qualify as art. Some enthusiasts would argue they do, and the collectors\nwilling to pay high prices for these works would suggest there is definitely a market for computer art. Others,\nhowever, would disagree.\nMany ‘real’ artists would claim that art is an expression of human intelligence and human emotions.\nMore importantly, it is about a desire to communicate with other people. These things, they argue, are part\nof being human and can never be produced by a machine.\n(Adapted from Formula - Exam Trainer)",
+      "question": "The word envisaged in paragraph 1 is closest in meaning to ______.",
+      "options": {
+        "A": "prepared",
+        "B": "experienced",
+        "C": "encouraged",
+        "D": "imagined"
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nTừ “envisage” đồng nghĩa với “imagine” - tưởng tượng.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 38,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 36 to 42.",
+      "passage": "Machines already perform a lot of tasks that were usually done by humans, such as building cars, doing\ncomplex calculations, and even marking exam papers. But now it seems that ever more intelligent machines\nare straying into areas where we never envisaged they would go. We have always taken pride in having a\nunique kind of intelligence that machines could never match, one which allows us to think of new ideas and\nproduce creative and artistic works. But it seems that even here, computers are lining up to compete with us.\nMachines can easily be trained to do the physical work of producing art. About ten years ago, a painting\nrobot known as e-David was created at a university in Germany. And recently in New York, the painting\n‘Portrait of Edmond de Belamy’ has been auctioned for nearly half a million dollars. What made it a bit\nunusual was that the idea, and the image itself, was produced entirely by a computer. A group of young\nFrench artists gave instructions to the computer, aiming simply to show that computers can be creative.\nSome artists are now working with computers to produce a new kind of art. Computergenerated works\nof art are certainly interesting, and make us think about the limits of what machines can and cannot do. But\nnot everyone would accept that they qualify as art. Some enthusiasts would argue they do, and the collectors\nwilling to pay high prices for these works would suggest there is definitely a market for computer art. Others,\nhowever, would disagree.\nMany ‘real’ artists would claim that art is an expression of human intelligence and human emotions.\nMore importantly, it is about a desire to communicate with other people. These things, they argue, are part\nof being human and can never be produced by a machine.\n(Adapted from Formula - Exam Trainer)",
+      "question": "According to paragraph 2, the painting ‘Portrait of Edmond de Belamy’______.",
+      "options": {
+        "A": "was created by a computer",
+        "B": "was painted ten years ago",
+        "C": "was created by e-David",
+        "D": "was painted by some French artists"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nThí sinh có thể tìm thông tin ở dòng 3-4 của đoạn thứ 2: The painting… was produced entirely by a computer.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 39,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 36 to 42.",
+      "passage": "Machines already perform a lot of tasks that were usually done by humans, such as building cars, doing\ncomplex calculations, and even marking exam papers. But now it seems that ever more intelligent machines\nare straying into areas where we never envisaged they would go. We have always taken pride in having a\nunique kind of intelligence that machines could never match, one which allows us to think of new ideas and\nproduce creative and artistic works. But it seems that even here, computers are lining up to compete with us.\nMachines can easily be trained to do the physical work of producing art. About ten years ago, a painting\nrobot known as e-David was created at a university in Germany. And recently in New York, the painting\n‘Portrait of Edmond de Belamy’ has been auctioned for nearly half a million dollars. What made it a bit\nunusual was that the idea, and the image itself, was produced entirely by a computer. A group of young\nFrench artists gave instructions to the computer, aiming simply to show that computers can be creative.\nSome artists are now working with computers to produce a new kind of art. Computergenerated works\nof art are certainly interesting, and make us think about the limits of what machines can and cannot do. But\nnot everyone would accept that they qualify as art. Some enthusiasts would argue they do, and the collectors\nwilling to pay high prices for these works would suggest there is definitely a market for computer art. Others,\nhowever, would disagree.\nMany ‘real’ artists would claim that art is an expression of human intelligence and human emotions.\nMore importantly, it is about a desire to communicate with other people. These things, they argue, are part\nof being human and can never be produced by a machine.\n(Adapted from Formula - Exam Trainer)",
+      "question": "The word unusual in paragraph 2 is closest in meaning to ______.",
+      "options": {
+        "A": "uneasy",
+        "B": "complicated",
+        "C": "simple",
+        "D": "strange"
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nTừ “unusual” đồng nghĩa với “strange” - kỳ quặc, lạ lùng.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 40,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 36 to 42.",
+      "passage": "Machines already perform a lot of tasks that were usually done by humans, such as building cars, doing\ncomplex calculations, and even marking exam papers. But now it seems that ever more intelligent machines\nare straying into areas where we never envisaged they would go. We have always taken pride in having a\nunique kind of intelligence that machines could never match, one which allows us to think of new ideas and\nproduce creative and artistic works. But it seems that even here, computers are lining up to compete with us.\nMachines can easily be trained to do the physical work of producing art. About ten years ago, a painting\nrobot known as e-David was created at a university in Germany. And recently in New York, the painting\n‘Portrait of Edmond de Belamy’ has been auctioned for nearly half a million dollars. What made it a bit\nunusual was that the idea, and the image itself, was produced entirely by a computer. A group of young\nFrench artists gave instructions to the computer, aiming simply to show that computers can be creative.\nSome artists are now working with computers to produce a new kind of art. Computergenerated works\nof art are certainly interesting, and make us think about the limits of what machines can and cannot do. But\nnot everyone would accept that they qualify as art. Some enthusiasts would argue they do, and the collectors\nwilling to pay high prices for these works would suggest there is definitely a market for computer art. Others,\nhowever, would disagree.\nMany ‘real’ artists would claim that art is an expression of human intelligence and human emotions.\nMore importantly, it is about a desire to communicate with other people. These things, they argue, are part\nof being human and can never be produced by a machine.\n(Adapted from Formula - Exam Trainer)",
+      "question": "The word they in paragraph 4 refers to ______.",
+      "options": {
+        "A": "human emotions",
+        "B": "these things",
+        "C": "other people",
+        "D": "‘real’ artists"
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nTừ “they” thay thế cho “real artists” ở câu đằng trước.",
+      "patternId": "cloze_traditional",
+      "patternName": "Đọc điền từ (Cloze 5 câu)",
+      "patternGroup": "Đọc điền & Đọc hiểu",
+      "questionHtml": "The word <u>they</u> in paragraph 4 refers to ______."
+    },
+    {
+      "questionNumber": 41,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 36 to 42.",
+      "passage": "Machines already perform a lot of tasks that were usually done by humans, such as building cars, doing\ncomplex calculations, and even marking exam papers. But now it seems that ever more intelligent machines\nare straying into areas where we never envisaged they would go. We have always taken pride in having a\nunique kind of intelligence that machines could never match, one which allows us to think of new ideas and\nproduce creative and artistic works. But it seems that even here, computers are lining up to compete with us.\nMachines can easily be trained to do the physical work of producing art. About ten years ago, a painting\nrobot known as e-David was created at a university in Germany. And recently in New York, the painting\n‘Portrait of Edmond de Belamy’ has been auctioned for nearly half a million dollars. What made it a bit\nunusual was that the idea, and the image itself, was produced entirely by a computer. A group of young\nFrench artists gave instructions to the computer, aiming simply to show that computers can be creative.\nSome artists are now working with computers to produce a new kind of art. Computergenerated works\nof art are certainly interesting, and make us think about the limits of what machines can and cannot do. But\nnot everyone would accept that they qualify as art. Some enthusiasts would argue they do, and the collectors\nwilling to pay high prices for these works would suggest there is definitely a market for computer art. Others,\nhowever, would disagree.\nMany ‘real’ artists would claim that art is an expression of human intelligence and human emotions.\nMore importantly, it is about a desire to communicate with other people. These things, they argue, are part\nof being human and can never be produced by a machine.\n(Adapted from Formula - Exam Trainer)",
+      "question": "Which of the following is NOT true according to the passage?",
+      "options": {
+        "A": "People’s opinions are divided on whether computer-generated artworks qualify as genuine art.",
+        "B": "Humans are proud of possessing a unique kind of intelligence that enables them to be creative.",
+        "C": "The physical work of producing art can be learned by the computer with ease.",
+        "D": "Computers have been competing with humans in the creation of a new kind of art."
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nMáy tính không cạnh tranh với con người trong việc sáng tạo ra một loại hình nghệ thuật mới. Ý đúng trong bài nằm ở đoạn 3, câu đầu tiên: Một vài nghệ sĩ đang làm việc cùng máy tính để sáng tạo ra một loại hình nghệ thuật mới.\nCâu 42-50",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 42,
+      "section": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 36 to 42.",
+      "passage": "Machines already perform a lot of tasks that were usually done by humans, such as building cars, doing\ncomplex calculations, and even marking exam papers. But now it seems that ever more intelligent machines\nare straying into areas where we never envisaged they would go. We have always taken pride in having a\nunique kind of intelligence that machines could never match, one which allows us to think of new ideas and\nproduce creative and artistic works. But it seems that even here, computers are lining up to compete with us.\nMachines can easily be trained to do the physical work of producing art. About ten years ago, a painting\nrobot known as e-David was created at a university in Germany. And recently in New York, the painting\n‘Portrait of Edmond de Belamy’ has been auctioned for nearly half a million dollars. What made it a bit\nunusual was that the idea, and the image itself, was produced entirely by a computer. A group of young\nFrench artists gave instructions to the computer, aiming simply to show that computers can be creative.\nSome artists are now working with computers to produce a new kind of art. Computergenerated works\nof art are certainly interesting, and make us think about the limits of what machines can and cannot do. But\nnot everyone would accept that they qualify as art. Some enthusiasts would argue they do, and the collectors\nwilling to pay high prices for these works would suggest there is definitely a market for computer art. Others,\nhowever, would disagree.\nMany ‘real’ artists would claim that art is an expression of human intelligence and human emotions.\nMore importantly, it is about a desire to communicate with other people. These things, they argue, are part\nof being human and can never be produced by a machine.\n(Adapted from Formula - Exam Trainer)",
+      "question": "Which of the following can be inferred from the passage?",
+      "options": {
+        "A": "Artworks generated by computers are regarded by some as incapable of conveying human feelings.",
+        "B": "Works of art created by computers have gradually satisfied humans’ desire to communicate with one another.",
+        "C": "The market for computer art proves to be more competitive and profitable than that for human art.",
+        "D": "It is a matter of time before human artists can outperform their computer counterparts."
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nTừ đoạn cuối, có thể hiểu rằng một số nghệ sĩ cho rằng nghệ thuật là phương thức biểu hiện trí tuệ và cảm xúc của con người, và máy móc không thể sáng tạo được điều này.\nXem thêm\n:\nCách làm dạng câu hỏi “what can be inferred from the passage”\n.",
+      "patternId": "reading_comprehension",
+      "patternName": "Đọc hiểu (Reading Comprehension)",
+      "patternGroup": "Đọc điền & Đọc hiểu"
+    },
+    {
+      "questionNumber": 43,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.",
+      "passage": "",
+      "question": "She last watched TV a long time ago.",
+      "options": {
+        "A": "She hasn’t watched TV for a long time.",
+        "B": "She didn’t watch TV for a long time.",
+        "C": "She won’t watch TV for a long time.",
+        "D": "She has watched TV for a long time."
+      },
+      "correctAnswer": "A",
+      "explanation": ".\n“She last watched TV a long time ago” - “Lần cuối cô ấy xem TV là rất lâu về trước”. Vì vậy, thí sinh cần chọn đáp án được chia ở thì hiện tại hoàn thành để nói về việc xảy ra trong khoảng thời gian nhất định.",
+      "patternId": "sentence_closest",
+      "patternName": "Câu đồng nghĩa (So sánh / Gián tiếp / Modal)",
+      "patternGroup": "Lỗi sai & Viết lại câu"
+    },
+    {
+      "questionNumber": 44,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.",
+      "passage": "",
+      "question": "“My friend gave me some candies,” said Tom.",
+      "options": {
+        "A": "Tom said that his friend had given him some candies.",
+        "B": "Tom said that my friend gives me some candies.",
+        "C": "Tom said that my friend gave me some candies.",
+        "D": "Tom said that his friend gives him some candies."
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nĐây là dạng chuyển từ trực tiếp về gián tiếp nên động từ trong câu cần lùi thì từ quá khứ về quá khứ hoàn thành.\nDịch: Tôm nói rằng bạn gái anh ấy đã đưa cho anh một vài chiếc kẹo.",
+      "patternId": "sentence_closest",
+      "patternName": "Câu đồng nghĩa (So sánh / Gián tiếp / Modal)",
+      "patternGroup": "Lỗi sai & Viết lại câu"
+    },
+    {
+      "questionNumber": 45,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.",
+      "passage": "",
+      "question": "It is possible that she will come with us.",
+      "options": {
+        "A": "She couldn’t come with us.",
+        "B": "She shouldn’t come with us.",
+        "C": "She must come with us.",
+        "D": "She may come with us."
+      },
+      "correctAnswer": "D",
+      "explanation": ".\n“It is possible that she will come with us”: từ “possible” diễn tả khả năng nên thí sinh cần chọn đáp án đúng là câu có từ “may”.",
+      "patternId": "sentence_closest",
+      "patternName": "Câu đồng nghĩa (So sánh / Gián tiếp / Modal)",
+      "patternGroup": "Lỗi sai & Viết lại câu"
+    },
+    {
+      "questionNumber": 46,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the underlined part that needs correction in each of the following questions.",
+      "passage": "",
+      "question": "The principle of comprehensive inputs states that the language provided for students should go only a little beyond their current experience and understanding.",
+      "options": {
+        "A": "comprehensive",
+        "B": "provided",
+        "C": "current",
+        "D": "understanding"
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nSửa lại: comprehensible: dễ hiểu, có thể hiểu được.\nDịch: Nguyên tắc của đầu vào dễ hiểu nói rằng ngôn ngữ được cung cấp cho sinh viên chỉ nên vượt xa kinh nghiệm và hiểu biết hiện tại của họ một chút.",
+      "patternId": "error_id",
+      "patternName": "Tìm lỗi sai (Thì / Đại từ / Từ dễ nhầm)",
+      "patternGroup": "Lỗi sai & Viết lại câu",
+      "questionHtml": "The principle of <u>comprehensive</u> <b>(A)</b> inputs states that the language <u>provided</u> <b>(B)</b> for students should go only a little beyond their <u>current</u> <b>(C)</b> experience and <u>understanding</u> <b>(D)</b>."
+    },
+    {
+      "questionNumber": 47,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the underlined part that needs correction in each of the following questions.",
+      "passage": "",
+      "question": "The book which you borrow from the city library yesterday is very interesting.",
+      "options": {
+        "A": "which",
+        "B": "borrow",
+        "C": "is",
+        "D": "interesting"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nVì câu có từ “yesterday” nên từ “borrow” chia ở thì quá khứ.\nSửa lại: borrowed.\nDịch: Cuốn sách cậu mượn ở thư viện thành phố hôm qua rất thú vị.",
+      "patternId": "error_id",
+      "patternName": "Tìm lỗi sai (Thì / Đại từ / Từ dễ nhầm)",
+      "patternGroup": "Lỗi sai & Viết lại câu",
+      "questionHtml": "The book <u>which</u> <b>(A)</b> you <u>borrow</u> <b>(B)</b> from the city library yesterday <u>is</u> <b>(C)</b> very <u>interesting</u> <b>(D)</b>."
+    },
+    {
+      "questionNumber": 48,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the underlined part that needs correction in each of the following questions.",
+      "passage": "",
+      "question": "Mrs. Lan and the boys want to spend the rest of his life living in the suburb.",
+      "options": {
+        "A": "to spend",
+        "B": "his",
+        "C": "living",
+        "D": "the"
+      },
+      "correctAnswer": "B",
+      "explanation": ".\nSửa lại: their.\nDịch: Bà Lan và những chàng trai muốn dành phần đời còn lại sống ở vùng ngoại ô.\nXem thêm\n:\nCách làm dạng bài tìm lỗi sai trong câu đề thi tiếng Anh THPT Quốc gia\n.",
+      "patternId": "error_id",
+      "patternName": "Tìm lỗi sai (Thì / Đại từ / Từ dễ nhầm)",
+      "patternGroup": "Lỗi sai & Viết lại câu",
+      "questionHtml": "Mrs. Lan and the boys want <u>to spend</u> <b>(A)</b> the rest of <u>his</u> <b>(B)</b> life <u>living</u> <b>(C)</b> in <u>the</u> <b>(D)</b> suburb."
+    },
+    {
+      "questionNumber": 49,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.",
+      "passage": "",
+      "question": "Jane has some work to do this weekend. She can’t attend her sister’s wedding.",
+      "options": {
+        "A": "If Jane didn’t have some work to do this weekend, she could attend her sister’s wedding.",
+        "B": "If only Jane had had some work to do this weekend, she could have attended her sister's wedding.",
+        "C": "Provided that Jane has some work to do this weekend, she can’t attend her sister’s wedding.",
+        "D": "If Jane had some work to do this weekend, she could attend her sister’s wedding."
+      },
+      "correctAnswer": "A",
+      "explanation": ".\nCâu nối sử dụng cấu trúc câu điều kiện loại 2: If + S + V-ed / V2, S + would / could / should + V-bare hoặc If + S + were / weren’t + O, S + would / could / should + V-bare.\nDịch: Nếu Jane không phải làm việc cuối tuần này, cô ấy có thể tham dự đám cưới của chị gái.",
+      "patternId": "sentence_combine",
+      "patternName": "Kết hợp câu (Đảo ngữ / Điều kiện - Ước)",
+      "patternGroup": "Lỗi sai & Viết lại câu"
+    },
+    {
+      "questionNumber": 50,
+      "section": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.",
+      "passage": "",
+      "question": "The newly advertised product had just been on sale. Customers realised that it had lots of\ndefects.",
+      "options": {
+        "A": "Hardly had the newly advertised product been on sale when did customers realise that it had lots of defects.",
+        "B": "Hardly had the newly advertised product been on sale when customers wouldn’t realise that it had lots of defects.",
+        "C": "Hardly had the newly advertised product been on sale when producers realised that it had lots of defects.",
+        "D": "Hardly had the newly advertised product been on sale when customers realised that it had lots of defects."
+      },
+      "correctAnswer": "D",
+      "explanation": ".\nCâu nối sử dụng cấu trúc đảo ngữ: hardly… when: Hardly + had + S + PII/V-ed + when + S + PI/Ved: vừa mới … thì …\nDịch: Ngay khi sản phẩm mới quảng cáo được bày bán thì khách hàng nhận ra nó có nhiều lỗi.\nTổng kết\nTrên đây, tác giả đã hướng người học cách\ngiải đề tiếng Anh THPT Quốc gia 2022\nchi tiết và chính xác nhất. Qua đây, người học sẽ có hình dung cụ thể nhất về các dạng bài trong đề thi tiếng THPT Quốc gia. Hy vọng đây sẽ là nguồn tài liệu tham khảo đáng tin cậy, có thể hỗ trợ người học trong quá trình ôn luyện thi.",
+      "patternId": "sentence_combine",
+      "patternName": "Kết hợp câu (Đảo ngữ / Điều kiện - Ước)",
+      "patternGroup": "Lỗi sai & Viết lại câu"
+    }
+  ]
+}

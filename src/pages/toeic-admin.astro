@@ -1,0 +1,1152 @@
+---
+import fs from 'fs';
+import path from 'path';
+import '../styles/global.css';
+
+export const prerender = false;
+
+const examsDir = path.join(process.cwd(), 'src', 'data', 'toeic_exams');
+const catalogPath = path.join(examsDir, 'catalog.json');
+const siteConfigPath = path.join(process.cwd(), 'src', 'data', 'site_config.json');
+
+let initialCatalog = [];
+if (fs.existsSync(catalogPath)) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+    if (Array.isArray(parsed)) initialCatalog = parsed;
+  } catch {
+    initialCatalog = [];
+  }
+}
+
+let initialSiteConfig = {};
+if (fs.existsSync(siteConfigPath)) {
+  try {
+    initialSiteConfig = JSON.parse(fs.readFileSync(siteConfigPath, 'utf8'));
+  } catch {
+    initialSiteConfig = {};
+  }
+}
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learn Lab Backend | Quản trị Toàn hệ thống</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style is:global>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f7f8fa;
+        color: #0f172a;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .tnum {
+        font-variant-numeric: tabular-nums;
+      }
+      .folder-accordion-body {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+        will-change: grid-template-rows, opacity;
+      }
+      .folder-accordion-body[data-open='true'] {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+      .folder-accordion-inner {
+        overflow: hidden;
+        min-height: 0;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- Top Admin Header -->
+    <header class="sticky top-0 z-40 border-b border-slate-200 bg-white px-4 sm:px-8">
+      <div class="max-w-6xl mx-auto h-14 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="px-2.5 py-0.5 rounded bg-[#0D9488] text-white text-[11px] font-bold uppercase tracking-wider shrink-0">Backend</span>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Learn Lab Admin Center</h1>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 text-xs font-semibold">
+          <a href="/" target="_blank" class="px-2.5 py-1.5 rounded border border-slate-200 bg-white hover:border-[#0D9488] hover:text-[#0D9488] text-slate-700 transition-colors">
+            Trang chủ ↗
+          </a>
+          <a href="/toeic" target="_blank" class="px-2.5 py-1.5 rounded border border-slate-200 bg-white hover:border-[#0D9488] hover:text-[#0D9488] text-slate-700 transition-colors">
+            TOEIC ↗
+          </a>
+          <a href="/thptqg" target="_blank" class="px-2.5 py-1.5 rounded border border-slate-200 bg-white hover:border-[#0D9488] hover:text-[#0D9488] text-slate-700 transition-colors">
+            THPTQG ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Main Admin Tabs -->
+      <div class="max-w-6xl mx-auto flex items-center gap-1 overflow-x-auto border-t border-slate-100 py-2">
+        <button type="button" data-admin-tab="home" class="adm-tab px-3.5 py-1.5 rounded-md text-xs font-bold bg-[#0D9488] text-white cursor-pointer shrink-0">
+          1. Trang chủ &amp; Công bố
+        </button>
+        <button type="button" data-admin-tab="toeic" class="adm-tab px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0">
+          2. Kho đề TOEIC
+        </button>
+        <button type="button" data-admin-tab="thptqg" class="adm-tab px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0">
+          3. Kho đề THPT Quốc gia
+        </button>
+        <button type="button" data-admin-tab="system" class="adm-tab px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0">
+          4. Hệ thống &amp; Sao lưu
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-6">
+
+      <!-- ==================== TAB 1: TRANG CHỦ & CÔNG BỐ ==================== -->
+      <div id="panel-home" class="adm-panel space-y-5">
+        <div class="bg-white border border-slate-200 rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Điều chỉnh Trang chủ &amp; Trạng thái Kỳ thi</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Bật/tắt "Đang mở", "Sắp ra mắt", "Ẩn", sửa câu chữ Hero và thanh Thông báo mà không cần sửa code.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="site-save-status" class="text-xs font-semibold text-slate-500"></span>
+            <button id="btn-save-site" type="button" class="px-4 py-2 rounded-md bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors">
+              Lưu cấu hình Trang chủ
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero & Announcement Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Nội dung Hero Banner</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Chữ nhấn xanh (Dòng 1)</label>
+                <input id="cfg-hero-p1" type="text" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Phần tiếp (Dòng 1)</label>
+                <input id="cfg-hero-r1" type="text" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-semibold" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Chữ nhấn vàng (Dòng 2)</label>
+                <input id="cfg-hero-l2" type="text" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Chữ nút CTA</label>
+                <input id="cfg-hero-cta" type="text" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-semibold" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mô tả ngắn dưới tiêu đề</label>
+              <textarea id="cfg-hero-sub" rows="2" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tiêu đề khối chọn mục tiêu</label>
+              <input id="cfg-sec-title" type="text" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-semibold" />
+            </div>
+          </section>
+
+          <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Thanh Thông báo đầu trang</h3>
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">
+                <input id="cfg-ann-enabled" type="checkbox" class="accent-[#0D9488] w-4 h-4" />
+                <span>Bật thanh thông báo</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Nhãn (Badge)</label>
+                <input id="cfg-ann-badge" type="text" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Chữ Link</label>
+                <input id="cfg-ann-ltxt" type="text" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Đường dẫn Link</label>
+                <input id="cfg-ann-lhref" type="text" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Nội dung thông báo</label>
+              <textarea id="cfg-ann-text" rows="2" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs"></textarea>
+            </div>
+          </section>
+        </div>
+
+        <!-- Exam Cards Publisher -->
+        <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Các thẻ Kỳ thi trên Trang chủ</h3>
+              <p class="text-[11px] text-slate-500">Chuyển đổi nhanh trạng thái: Công bố (Đang mở) ↔ Sắp ra mắt ↔ Ẩn hoàn toàn.</p>
+            </div>
+            <button id="btn-add-card" type="button" class="px-3 py-1.5 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer">
+              + Thêm thẻ kỳ thi
+            </button>
+          </div>
+          <div id="site-cards-list" class="space-y-3"></div>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 2: KHO ĐỀ TOEIC (EXISTING ACCORDION) ==================== -->
+      <div id="panel-toeic" class="adm-panel hidden space-y-5">
+        <section class="bg-white border border-slate-200 rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex-1 min-w-[240px] flex items-center gap-2">
+            <input
+              id="new-series-input"
+              type="text"
+              placeholder="Nhập tên thư mục Bộ đề mới (VD: ETS TOEIC 2026)..."
+              class="flex-1 px-3 py-2 rounded-md border border-slate-200 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#0D9488]"
+            />
+            <button
+              id="btn-add-series"
+              type="button"
+              class="px-3.5 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 cursor-pointer"
+            >
+              + Tạo thư mục
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span id="save-status" class="text-xs font-medium text-slate-500"></span>
+            <button
+              id="btn-save-catalog"
+              type="button"
+              class="px-4 py-2 rounded-md bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors"
+            >
+              Lưu lên Web
+            </button>
+          </div>
+        </section>
+
+        <section id="folder-list" class="space-y-3"></section>
+
+        <section id="trash-section" class="hidden bg-white border border-slate-200 rounded-lg overflow-hidden">
+          <div id="trash-header" class="px-4 py-3 bg-slate-50/80 flex items-center justify-between gap-3 cursor-pointer hover:bg-rose-50/40 transition-colors">
+            <div class="flex items-center gap-2.5">
+              <span id="trash-chevron" class="text-slate-400 text-xs inline-block transition-transform duration-200 ease-out">▶</span>
+              <span class="font-bold text-sm text-slate-800">Thùng rác (Khôi phục đề đã xóa)</span>
+            </div>
+            <span id="trash-count" class="tnum text-xs font-semibold text-slate-500">0 đề</span>
+          </div>
+          <div id="trash-body-wrap" class="folder-accordion-body" data-open="false">
+            <div class="folder-accordion-inner">
+              <div id="trash-rows" class="p-4 border-t border-slate-200 space-y-2"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 3: KHO ĐỀ THPT QUỐC GIA ==================== -->
+      <div id="panel-thptqg" class="adm-panel hidden space-y-5">
+        <div class="bg-white border border-slate-200 rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Quản lý Đề thi THPT Quốc gia (Chính thức &amp; Khảo sát)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Bật/tắt công bố, đổi phân nhóm (BGD&amp;ĐT / Khảo sát &amp; Minh họa), nhập file JSON đề mới hoặc khôi phục đề đã xóa.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="thpt-save-status" class="text-xs font-semibold text-slate-500"></span>
+            <button id="btn-save-thptqg" type="button" class="px-4 py-2 rounded-md bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors">
+              Lưu danh sách THPTQG
+            </button>
+          </div>
+        </div>
+
+        <!-- Import New THPTQG Exam JSON -->
+        <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Import nhanh Đề thi mới (JSON)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Mã file (ID)</label>
+              <input id="imp-id" type="text" placeholder="thptqg_mock_hn_2025" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Tên hiển thị</label>
+              <input id="imp-title" type="text" placeholder="Khảo sát Sở Hà Nội 2025" class="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-semibold" />
+            </div>
+            <div class="sm:col-span-1">
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Năm</label>
+              <input id="imp-year" type="number" value="2025" class="w-full px-2 py-1.5 rounded border border-slate-200 text-xs tnum" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Phân nhóm</label>
+              <select id="imp-cat" class="w-full px-2 py-1.5 rounded border border-slate-200 text-xs font-semibold">
+                <option value="mock">Đề khảo sát &amp; Minh họa</option>
+                <option value="official">Đề chính thức BGD&amp;ĐT</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Chọn file .json</label>
+              <input id="imp-file" type="file" accept=".json" class="w-full text-[11px] text-slate-600" />
+            </div>
+            <div class="sm:col-span-2">
+              <button id="btn-import-thptqg" type="button" class="w-full px-3 py-2 rounded bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold cursor-pointer">
+                + Nhập đề lên Web
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- THPTQG Exam List -->
+        <section id="thptqg-list" class="space-y-2.5"></section>
+
+        <!-- THPTQG Trash -->
+        <section id="thptqg-trash-section" class="hidden bg-white border border-slate-200 rounded-lg p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-rose-700">Thùng rác THPT Quốc gia</h3>
+            <span id="thptqg-trash-count" class="text-xs font-semibold text-slate-500">0 đề</span>
+          </div>
+          <div id="thptqg-trash-rows" class="space-y-2"></div>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 4: HỆ THỐNG & SAO LƯU ==================== -->
+      <div id="panel-system" class="adm-panel hidden space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div class="bg-white border border-slate-200 rounded-lg p-4">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Tổng đề TOEIC</div>
+            <div id="stat-toeic" class="text-2xl font-extrabold text-[#0D9488] mt-1 tnum">0</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-lg p-4">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Tổng đề THPTQG</div>
+            <div id="stat-thptqg" class="text-2xl font-extrabold text-slate-900 mt-1 tnum">0</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-lg p-4">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Thẻ kỳ thi Đang mở</div>
+            <div id="stat-cards-live" class="text-2xl font-extrabold text-emerald-700 mt-1 tnum">0</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-lg p-4">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Thẻ Sắp ra mắt</div>
+            <div id="stat-cards-soon" class="text-2xl font-extrabold text-amber-600 mt-1 tnum">0</div>
+          </div>
+        </div>
+
+        <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Chế độ Bảo trì Hệ thống</h3>
+              <p class="text-xs text-slate-500">Hiển thị dải cảnh báo bảo trì trên trang chủ khi cần cập nhật dữ liệu lớn.</p>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">
+              <input id="cfg-maint-enabled" type="checkbox" class="accent-rose-600 w-4 h-4" />
+              <span>Bật cảnh báo bảo trì</span>
+            </label>
+          </div>
+          <input id="cfg-maint-msg" type="text" class="w-full px-3 py-2 rounded border border-slate-200 text-xs" />
+          <div class="flex items-center gap-3">
+            <button id="btn-save-maint" type="button" class="px-4 py-2 rounded-md bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold cursor-pointer">
+              Lưu cài đặt hệ thống
+            </button>
+            <span id="maint-save-status" class="text-xs font-semibold text-slate-500"></span>
+          </div>
+        </section>
+
+        <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Sao lưu nhanh Dữ liệu Cấu hình (JSON)</h3>
+          <div class="flex flex-wrap gap-2.5">
+            <button id="dl-site-cfg" type="button" class="px-3.5 py-2 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer">
+              ↓ Tải site_config.json
+            </button>
+            <button id="dl-toeic-cat" type="button" class="px-3.5 py-2 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer">
+              ↓ Tải TOEIC catalog.json
+            </button>
+            <button id="dl-thptqg-cat" type="button" class="px-3.5 py-2 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer">
+              ↓ Tải THPTQG catalog.json
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script define:vars={{ initialCatalog, initialSiteConfig }}>
+      let siteCfg = initialSiteConfig || {};
+      let draft = Array.isArray(initialCatalog) ? initialCatalog.map((x) => ({ ...x })) : [];
+      let thptList = [];
+      let thptTrash = [];
+      let extraFolders = [];
+      let didInitFolders = false;
+      const openFolders = new Set();
+
+      function escHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ============ TAB NAVIGATION ============
+      document.querySelectorAll('.adm-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.adminTab;
+          document.querySelectorAll('.adm-tab').forEach((b) => {
+            const act = b.dataset.adminTab === t;
+            b.className = act
+              ? 'adm-tab px-3.5 py-1.5 rounded-md text-xs font-bold bg-[#0D9488] text-white cursor-pointer shrink-0'
+              : 'adm-tab px-3.5 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0';
+          });
+          document.querySelectorAll('.adm-panel').forEach((p) => {
+            p.classList.toggle('hidden', p.id !== `panel-${t}`);
+          });
+        });
+      });
+
+      // ============ TAB 1: SITE CONFIG & EXAM CARDS ============
+      function bindSiteConfigUI() {
+        const h = siteCfg.hero || {};
+        const a = siteCfg.announcement || {};
+        const es = siteCfg.examSettings || {};
+        document.getElementById('cfg-hero-p1').value = h.line1Prefix || '';
+        document.getElementById('cfg-hero-r1').value = h.line1Rest || '';
+        document.getElementById('cfg-hero-l2').value = h.line2Highlight || '';
+        document.getElementById('cfg-hero-cta').value = h.ctaText || '';
+        document.getElementById('cfg-hero-sub').value = h.subtitle || '';
+        document.getElementById('cfg-sec-title').value = siteCfg.sectionTitle || '';
+
+        document.getElementById('cfg-ann-enabled').checked = Boolean(a.enabled);
+        document.getElementById('cfg-ann-badge').value = a.badge || '';
+        document.getElementById('cfg-ann-ltxt').value = a.linkText || '';
+        document.getElementById('cfg-ann-lhref').value = a.linkHref || '';
+        document.getElementById('cfg-ann-text').value = a.text || '';
+
+        document.getElementById('cfg-maint-enabled').checked = Boolean(es.maintenanceMode);
+        document.getElementById('cfg-maint-msg').value = es.maintenanceMessage || '';
+
+        renderSiteCards();
+        updateStats();
+      }
+
+      function collectSiteInputs() {
+        siteCfg.hero = {
+          line1Prefix: document.getElementById('cfg-hero-p1').value.trim(),
+          line1Rest: document.getElementById('cfg-hero-r1').value.trim(),
+          line2Highlight: document.getElementById('cfg-hero-l2').value.trim(),
+          ctaText: document.getElementById('cfg-hero-cta').value.trim(),
+          subtitle: document.getElementById('cfg-hero-sub').value.trim(),
+        };
+        siteCfg.sectionTitle = document.getElementById('cfg-sec-title').value.trim();
+        siteCfg.announcement = {
+          enabled: document.getElementById('cfg-ann-enabled').checked,
+          badge: document.getElementById('cfg-ann-badge').value.trim(),
+          linkText: document.getElementById('cfg-ann-ltxt').value.trim(),
+          linkHref: document.getElementById('cfg-ann-lhref').value.trim(),
+          text: document.getElementById('cfg-ann-text').value.trim(),
+        };
+        siteCfg.examSettings = {
+          ...(siteCfg.examSettings || {}),
+          hideHeaderInExam: true,
+          maintenanceMode: document.getElementById('cfg-maint-enabled').checked,
+          maintenanceMessage: document.getElementById('cfg-maint-msg').value.trim(),
+        };
+      }
+
+      function renderSiteCards() {
+        const wrap = document.getElementById('site-cards-list');
+        if (!wrap) return;
+        const cards = Array.isArray(siteCfg.examCards) ? siteCfg.examCards : [];
+        wrap.innerHTML = cards
+          .map((c, idx) => {
+            const st = c.status || 'coming_soon';
+            return `
+              <div class="border border-slate-200 rounded-lg p-3.5 bg-slate-50/40 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800 text-[11px] font-bold">#${idx + 1}</span>
+                    <span class="font-bold text-sm text-slate-900">${escHtml(c.title || c.code)}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" data-c-idx="${idx}" data-c-st="live" class="sc-st px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer ${st === 'live' ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}">Đang mở</button>
+                    <button type="button" data-c-idx="${idx}" data-c-st="coming_soon" class="sc-st px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer ${st === 'coming_soon' ? 'bg-amber-400 text-slate-900' : 'bg-white border border-slate-200 text-slate-600'}">Sắp ra mắt</button>
+                    <button type="button" data-c-idx="${idx}" data-c-st="hidden" class="sc-st px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer ${st === 'hidden' ? 'bg-slate-800 text-white' : 'bg-white border border-slate-200 text-slate-600'}">Ẩn</button>
+                    <button type="button" data-c-move="-1" data-c-idx="${idx}" ${idx === 0 ? 'disabled' : ''} class="sc-mv px-2 py-1 rounded border border-slate-200 bg-white text-xs font-bold disabled:opacity-35 cursor-pointer">↑</button>
+                    <button type="button" data-c-move="1" data-c-idx="${idx}" ${idx === cards.length - 1 ? 'disabled' : ''} class="sc-mv px-2 py-1 rounded border border-slate-200 bg-white text-xs font-bold disabled:opacity-35 cursor-pointer">↓</button>
+                    <button type="button" data-c-del="${idx}" class="sc-del px-2 py-1 rounded border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold cursor-pointer">Xóa</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <div class="sm:col-span-2">
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Code nhỏ</label>
+                    <input data-c-idx="${idx}" data-c-field="code" value="${escHtml(c.code)}" class="sc-inp w-full px-2 py-1 rounded border border-slate-200 bg-white text-xs font-semibold" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Nhãn (Badge)</label>
+                    <input data-c-idx="${idx}" data-c-field="badge" value="${escHtml(c.badge)}" class="sc-inp w-full px-2 py-1 rounded border border-slate-200 bg-white text-xs font-semibold" />
+                  </div>
+                  <div class="sm:col-span-3">
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Tiêu đề thẻ</label>
+                    <input data-c-idx="${idx}" data-c-field="title" value="${escHtml(c.title)}" class="sc-inp w-full px-2 py-1 rounded border border-slate-200 bg-white text-xs font-bold" />
+                  </div>
+                  <div class="sm:col-span-3">
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Link (/toeic, /thptqg...)</label>
+                    <input data-c-idx="${idx}" data-c-field="href" value="${escHtml(c.href)}" class="sc-inp w-full px-2 py-1 rounded border border-slate-200 bg-white text-xs" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Màu thẻ</label>
+                    <select data-c-idx="${idx}" data-c-field="theme" class="sc-inp w-full px-2 py-1 rounded border border-slate-200 bg-white text-xs font-semibold">
+                      <option value="dark" ${c.theme === 'dark' ? 'selected' : ''}>Xanh ngọc đậm</option>
+                      <option value="mint" ${c.theme === 'mint' ? 'selected' : ''}>Xanh mint</option>
+                      <option value="yellow" ${c.theme === 'yellow' ? 'selected' : ''}>Vàng sáng</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input data-c-idx="${idx}" data-c-field="desc" value="${escHtml(c.desc)}" placeholder="Mô tả thẻ..." class="sc-inp w-full px-2 py-1 rounded border border-slate-200 bg-white text-xs" />
+                  <input data-c-idx="${idx}" data-c-field="comingSoonMessage" value="${escHtml(c.comingSoonMessage)}" placeholder="Thông báo khi ở trạng thái Sắp ra mắt..." class="sc-inp w-full px-2 py-1 rounded border border-slate-200 bg-white text-xs" />
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        wrap.querySelectorAll('.sc-st').forEach((b) => {
+          b.addEventListener('click', () => {
+            const i = Number(b.dataset.cIdx);
+            const st = b.dataset.cSt;
+            siteCfg.examCards[i].status = st;
+            if (st === 'live' && /sắp ra mắt/i.test(siteCfg.examCards[i].badge || '')) siteCfg.examCards[i].badge = 'Đang mở';
+            if (st === 'coming_soon' && /đang mở/i.test(siteCfg.examCards[i].badge || '')) siteCfg.examCards[i].badge = 'Sắp ra mắt';
+            renderSiteCards();
+            updateStats();
+          });
+        });
+        wrap.querySelectorAll('.sc-inp').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            const i = Number(e.target.dataset.cIdx);
+            const f = e.target.dataset.cField;
+            siteCfg.examCards[i][f] = e.target.value;
+          });
+        });
+        wrap.querySelectorAll('.sc-mv').forEach((b) => {
+          b.addEventListener('click', () => {
+            const i = Number(b.dataset.cIdx);
+            const j = i + Number(b.dataset.cMove);
+            if (j < 0 || j >= siteCfg.examCards.length) return;
+            const tmp = siteCfg.examCards[i];
+            siteCfg.examCards[i] = siteCfg.examCards[j];
+            siteCfg.examCards[j] = tmp;
+            renderSiteCards();
+          });
+        });
+        wrap.querySelectorAll('.sc-del').forEach((b) => {
+          b.addEventListener('click', () => {
+            siteCfg.examCards.splice(Number(b.dataset.cDel), 1);
+            renderSiteCards();
+            updateStats();
+          });
+        });
+      }
+
+      document.getElementById('btn-add-card')?.addEventListener('click', () => {
+        siteCfg.examCards = siteCfg.examCards || [];
+        siteCfg.examCards.push({
+          id: `exam_${Date.now()}`,
+          code: 'KỲ THI MỚI',
+          badge: 'Sắp ra mắt',
+          title: 'Khóa luyện thi mới',
+          desc: 'Mô tả ngắn gọn mục tiêu kỳ thi.',
+          href: '/',
+          status: 'coming_soon',
+          comingSoonMessage: 'Nội dung này đang được biên soạn và sẽ sớm ra mắt.',
+          theme: 'mint',
+        });
+        renderSiteCards();
+        updateStats();
+      });
+
+      async function saveSiteConfig(statusElId) {
+        collectSiteInputs();
+        const stEl = document.getElementById(statusElId);
+        if (stEl) stEl.textContent = 'Đang lưu...';
+        try {
+          const res = await fetch('/api/site-config', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ config: siteCfg }),
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            siteCfg = data.config;
+            if (stEl) stEl.textContent = 'Đã lưu & áp dụng lên Trang chủ ✓';
+            updateStats();
+          } else {
+            if (stEl) stEl.textContent = data.error || 'Lỗi lưu cấu hình';
+          }
+        } catch {
+          if (stEl) stEl.textContent = 'Lỗi kết nối server';
+        }
+      }
+
+      document.getElementById('btn-save-site')?.addEventListener('click', () => saveSiteConfig('site-save-status'));
+      document.getElementById('btn-save-maint')?.addEventListener('click', () => saveSiteConfig('maint-save-status'));
+
+      // ============ TAB 2: TOEIC CATALOG (EXISTING) ============
+      function getAllFolderNames() {
+        const set = new Set();
+        draft.forEach((x) => set.add(String(x.series_name || '').trim() || 'Bộ đề hiện hành'));
+        extraFolders.forEach((f) => {
+          if (f) set.add(f);
+        });
+        if (set.size === 0) set.add('Bộ đề hiện hành');
+        return Array.from(set);
+      }
+
+      function renderFolders() {
+        const wrap = document.getElementById('folder-list');
+        const folderNames = getAllFolderNames();
+        if (!didInitFolders && folderNames.length > 0) {
+          didInitFolders = true;
+          openFolders.add(folderNames[0]);
+        }
+
+        wrap.innerHTML = '';
+
+        folderNames.forEach((folderName) => {
+          const items = draft
+            .map((item, globalIdx) => ({ item, globalIdx }))
+            .filter(({ item }) => (String(item.series_name || '').trim() || 'Bộ đề hiện hành') === folderName);
+
+          const isOpen = openFolders.has(folderName);
+          const box = document.createElement('div');
+          box.className = 'bg-white border border-slate-200 rounded-lg overflow-hidden';
+
+          const header = document.createElement('div');
+          header.className = 'px-4 py-3 bg-slate-50/80 flex items-center justify-between gap-3 cursor-pointer hover:bg-teal-50/50 transition-colors';
+          header.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span data-chevron class="text-slate-400 text-xs inline-block transition-transform duration-200 ease-out ${isOpen ? 'rotate-90 text-[#0D9488]' : ''}">▶</span>
+              <svg data-ficon class="w-4 h-4 shrink-0 transition-colors duration-200 ${isOpen ? 'text-[#0D9488]' : 'text-slate-400'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+              </svg>
+              <span class="font-bold text-sm text-slate-900 truncate">${escHtml(folderName)}</span>
+            </div>
+            <span class="tnum text-xs font-semibold text-slate-500 shrink-0">${items.length} đề</span>
+          `;
+
+          const bodyWrap = document.createElement('div');
+          bodyWrap.className = 'folder-accordion-body';
+          bodyWrap.setAttribute('data-open', isOpen ? 'true' : 'false');
+
+          const bodyInner = document.createElement('div');
+          bodyInner.className = 'folder-accordion-inner';
+
+          const body = document.createElement('div');
+          body.className = 'p-4 border-t border-slate-200 space-y-2.5 bg-white';
+          if (!items.length) {
+            body.innerHTML = `<div class="text-xs text-slate-400 py-2">Thư mục trống. Hãy chọn thư mục này ở mục "Chuyển vào thư mục" của một đề bất kỳ.</div>`;
+          } else {
+            const folderOpts = folderNames
+              .map((f) => `<option value="${escHtml(f)}" ${f === folderName ? 'selected' : ''}>${escHtml(f)}</option>`)
+              .join('');
+
+            body.innerHTML = items
+              .map(({ item, globalIdx }) => `
+                <div class="border border-slate-200 rounded-md p-3 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center bg-slate-50/40">
+                  <div class="sm:col-span-4 space-y-1">
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Tên đề thi</label>
+                    <input type="text" data-idx="${globalIdx}" data-field="exam_title" value="${escHtml(item.exam_title || item.exam_id)}" class="adm-inp w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white text-xs font-semibold text-slate-900 focus:outline-none focus:border-[#0D9488]" />
+                  </div>
+                  <div class="sm:col-span-3 space-y-1">
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Mã đề</label>
+                    <input type="text" data-idx="${globalIdx}" data-field="exam_code" value="${escHtml(item.exam_code || item.exam_id)}" class="adm-inp tnum w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white text-xs text-slate-700 focus:outline-none focus:border-[#0D9488]" />
+                  </div>
+                  <div class="sm:col-span-3 space-y-1">
+                    <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Chuyển vào thư mục</label>
+                    <select data-idx="${globalIdx}" data-field="series_name" class="adm-inp w-full px-2 py-1.5 rounded border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#0D9488]">
+                      ${folderOpts}
+                    </select>
+                  </div>
+                  <div class="sm:col-span-2 flex items-end justify-end gap-1 pt-2 sm:pt-4">
+                    <button type="button" data-move="-1" data-idx="${globalIdx}" ${globalIdx === 0 ? 'disabled' : ''} class="adm-move px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-35 text-xs font-bold text-slate-700 cursor-pointer" title="Đưa lên">↑</button>
+                    <button type="button" data-move="1" data-idx="${globalIdx}" ${globalIdx === draft.length - 1 ? 'disabled' : ''} class="adm-move px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-35 text-xs font-bold text-slate-700 cursor-pointer" title="Đưa xuống">↓</button>
+                    <button type="button" data-del-init="${globalIdx}" class="adm-del-init px-2 py-1 rounded border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700 cursor-pointer">Xóa</button>
+                    <span data-del-confirm-wrap="${globalIdx}" class="hidden items-center gap-1">
+                      <button type="button" data-del-yes="${globalIdx}" class="adm-del-yes px-2 py-1 rounded bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">Xác nhận</button>
+                      <button type="button" data-del-no="${globalIdx}" class="adm-del-no px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-600 cursor-pointer">Hủy</button>
+                    </span>
+                  </div>
+                </div>
+              `)
+              .join('');
+
+            body.querySelectorAll('.adm-inp').forEach((el) => {
+              el.addEventListener('change', (e) => {
+                const i = Number(e.target.dataset.idx);
+                const f = e.target.dataset.field;
+                if (draft[i] && f) {
+                  draft[i][f] = e.target.value;
+                  if (f === 'series_name') {
+                    openFolders.add(e.target.value);
+                    renderFolders();
+                  }
+                }
+              });
+            });
+
+            body.querySelectorAll('.adm-move').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const i = Number(btn.dataset.idx);
+                const d = Number(btn.dataset.move);
+                const j = i + d;
+                if (j < 0 || j >= draft.length) return;
+                const tmp = draft[i];
+                draft[i] = draft[j];
+                draft[j] = tmp;
+                renderFolders();
+              });
+            });
+
+            body.querySelectorAll('.adm-del-init').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const i = btn.dataset.delInit;
+                btn.classList.add('hidden');
+                const wrap = body.querySelector(`[data-del-confirm-wrap="${i}"]`);
+                if (wrap) {
+                  wrap.classList.remove('hidden');
+                  wrap.classList.add('inline-flex');
+                }
+              });
+            });
+
+            body.querySelectorAll('.adm-del-no').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const i = btn.dataset.delNo;
+                const wrap = body.querySelector(`[data-del-confirm-wrap="${i}"]`);
+                const initBtn = body.querySelector(`[data-del-init="${i}"]`);
+                if (wrap) {
+                  wrap.classList.add('hidden');
+                  wrap.classList.remove('inline-flex');
+                }
+                if (initBtn) initBtn.classList.remove('hidden');
+              });
+            });
+
+            body.querySelectorAll('.adm-del-yes').forEach((btn) => {
+              btn.addEventListener('click', async () => {
+                const i = Number(btn.dataset.delYes);
+                const target = draft[i];
+                if (!target) return;
+                const statusEl = document.getElementById('save-status');
+                if (statusEl) statusEl.textContent = 'Đang chuyển vào thùng rác...';
+                try {
+                  const res = await fetch('/api/toeic-exams', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'delete_exam', exam_id: target.exam_id }),
+                  });
+                  const data = await res.json();
+                  if (res.ok && data.success && Array.isArray(data.exams)) {
+                    draft = data.exams.map((x) => ({ ...x }));
+                    renderFolders();
+                    updateStats();
+                    if (Array.isArray(data.trash)) renderTrash(data.trash);
+                    if (statusEl) statusEl.textContent = 'Đã chuyển vào thùng rác ✓';
+                  } else {
+                    if (statusEl) statusEl.textContent = data.error || 'Lỗi xóa đề';
+                  }
+                } catch {
+                  if (statusEl) statusEl.textContent = 'Không kết nối được server';
+                }
+              });
+            });
+          }
+
+          bodyInner.appendChild(body);
+          bodyWrap.appendChild(bodyInner);
+
+          header.addEventListener('click', () => {
+            const nextOpen = !openFolders.has(folderName);
+            if (nextOpen) openFolders.add(folderName);
+            else openFolders.delete(folderName);
+            bodyWrap.setAttribute('data-open', nextOpen ? 'true' : 'false');
+            const chev = header.querySelector('[data-chevron]');
+            const ficon = header.querySelector('[data-ficon]');
+            if (chev) {
+              chev.classList.toggle('rotate-90', nextOpen);
+              chev.classList.toggle('text-[#0D9488]', nextOpen);
+              chev.classList.toggle('text-slate-400', !nextOpen);
+            }
+            if (ficon) {
+              ficon.classList.toggle('text-[#0D9488]', nextOpen);
+              ficon.classList.toggle('text-slate-400', !nextOpen);
+            }
+          });
+
+          box.appendChild(header);
+          box.appendChild(bodyWrap);
+          wrap.appendChild(box);
+        });
+      }
+
+      document.getElementById('btn-add-series')?.addEventListener('click', () => {
+        const inp = document.getElementById('new-series-input');
+        const name = String(inp?.value || '').trim();
+        if (!name) return;
+        if (!extraFolders.includes(name)) extraFolders.push(name);
+        openFolders.add(name);
+        inp.value = '';
+        renderFolders();
+      });
+
+      document.getElementById('btn-save-catalog')?.addEventListener('click', async () => {
+        const statusEl = document.getElementById('save-status');
+        statusEl.textContent = 'Đang lưu...';
+        try {
+          const res = await fetch('/api/toeic-exams', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'update_catalog',
+              items: draft.map((x) => ({
+                exam_id: x.exam_id,
+                exam_title: x.exam_title,
+                exam_code: x.exam_code,
+                series_name: x.series_name,
+              })),
+            }),
+          });
+          const data = await res.json();
+          if (res.ok && data.success && Array.isArray(data.exams)) {
+            draft = data.exams.map((x) => ({ ...x }));
+            renderFolders();
+            updateStats();
+            statusEl.textContent = 'Đã lưu cấu trúc thư mục lên Web ✓';
+          } else {
+            statusEl.textContent = data.error || 'Lỗi lưu dữ liệu';
+          }
+        } catch {
+          statusEl.textContent = 'Không kết nối được server';
+        }
+      });
+
+      let trashOpen = false;
+      document.getElementById('trash-header')?.addEventListener('click', () => {
+        trashOpen = !trashOpen;
+        document.getElementById('trash-body-wrap')?.setAttribute('data-open', trashOpen ? 'true' : 'false');
+        document.getElementById('trash-chevron')?.classList.toggle('rotate-90', trashOpen);
+      });
+
+      function renderTrash(trashList) {
+        const sec = document.getElementById('trash-section');
+        const cnt = document.getElementById('trash-count');
+        const rows = document.getElementById('trash-rows');
+        if (!sec || !rows || !cnt) return;
+        if (!Array.isArray(trashList) || trashList.length === 0) {
+          sec.classList.add('hidden');
+          return;
+        }
+        sec.classList.remove('hidden');
+        cnt.textContent = `${trashList.length} đề`;
+        rows.innerHTML = trashList
+          .map((t) => `
+            <div class="flex flex-wrap items-center justify-between gap-3 border border-slate-200 rounded-md p-3 bg-slate-50/50">
+              <div class="min-w-0">
+                <div class="font-bold text-xs sm:text-sm text-slate-800 truncate">${escHtml(t.exam_title || t.exam_id)}</div>
+                <div class="tnum text-[11px] text-slate-500">${escHtml(t.exam_code || t.exam_id)} · ${escHtml(t.series_name || 'Bộ đề hiện hành')}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-restore-id="${escHtml(t.exam_id)}" class="tr-restore px-3 py-1 rounded bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold cursor-pointer">Khôi phục</button>
+                <button type="button" data-purge-id="${escHtml(t.exam_id)}" class="tr-purge px-2.5 py-1 rounded border border-rose-200 bg-white hover:bg-rose-50 text-rose-700 text-xs font-semibold cursor-pointer">Xóa hẳn</button>
+              </div>
+            </div>
+          `)
+          .join('');
+
+        rows.querySelectorAll('.tr-restore').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.restoreId;
+            const statusEl = document.getElementById('save-status');
+            if (statusEl) statusEl.textContent = 'Đang khôi phục...';
+            const res = await fetch('/api/toeic-exams', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'restore_trash', exam_id: id }),
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+              draft = (data.exams || []).map((x) => ({ ...x }));
+              renderFolders();
+              updateStats();
+              renderTrash(data.trash || []);
+              if (statusEl) statusEl.textContent = 'Đã khôi phục đề lên Web ✓';
+            }
+          });
+        });
+
+        rows.querySelectorAll('.tr-purge').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.purgeId;
+            const res = await fetch('/api/toeic-exams', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'purge_trash', exam_id: id }),
+            });
+            const data = await res.json();
+            if (res.ok && data.success) renderTrash(data.trash || []);
+          });
+        });
+      }
+
+      async function loadTrash() {
+        try {
+          const res = await fetch('/api/toeic-exams?trash=1');
+          const data = await res.json();
+          if (res.ok && data.success) renderTrash(data.trash || []);
+        } catch {}
+      }
+
+      // ============ TAB 3: THPT QUỐC GIA MANAGER ============
+      async function loadThptqgAdmin() {
+        try {
+          const res = await fetch('/api/thptqg-exams?admin=1');
+          const data = await res.json();
+          if (res.ok && data.success) {
+            thptList = data.catalog || [];
+            thptTrash = data.trash || [];
+            renderThptList();
+            renderThptTrash();
+            updateStats();
+          }
+        } catch {}
+      }
+
+      function renderThptList() {
+        const wrap = document.getElementById('thptqg-list');
+        if (!wrap) return;
+        if (!thptList.length) {
+          wrap.innerHTML = `<div class="bg-white border border-slate-200 rounded-lg p-6 text-center text-xs text-slate-400">Chưa có đề THPT Quốc gia nào.</div>`;
+          return;
+        }
+        wrap.innerHTML = thptList
+          .map((item, idx) => {
+            const isPub = item.published !== false;
+            return `
+              <div class="bg-white border border-slate-200 rounded-lg p-3 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+                <div class="sm:col-span-4 space-y-0.5">
+                  <label class="block text-[10px] font-bold uppercase text-slate-400">Tên đề (${escHtml(item.id)} · ${item.totalQuestions} câu)</label>
+                  <input data-t-idx="${idx}" data-t-field="title" value="${escHtml(item.title)}" class="th-inp w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs font-bold text-slate-900" />
+                </div>
+                <div class="sm:col-span-1 space-y-0.5">
+                  <label class="block text-[10px] font-bold uppercase text-slate-400">Năm</label>
+                  <input type="number" data-t-idx="${idx}" data-t-field="year" value="${item.year}" class="th-inp tnum w-full px-2 py-1.5 rounded border border-slate-200 text-xs" />
+                </div>
+                <div class="sm:col-span-1 space-y-0.5">
+                  <label class="block text-[10px] font-bold uppercase text-slate-400">Phút</label>
+                  <input type="number" data-t-idx="${idx}" data-t-field="durationMinutes" value="${item.durationMinutes || 50}" class="th-inp tnum w-full px-2 py-1.5 rounded border border-slate-200 text-xs" />
+                </div>
+                <div class="sm:col-span-3 space-y-0.5">
+                  <label class="block text-[10px] font-bold uppercase text-slate-400">Phân nhóm</label>
+                  <select data-t-idx="${idx}" data-t-field="category" class="th-inp w-full px-2 py-1.5 rounded border border-slate-200 text-xs font-semibold">
+                    <option value="official" ${item.category !== 'mock' ? 'selected' : ''}>Đề chính thức BGD&amp;ĐT</option>
+                    <option value="mock" ${item.category === 'mock' ? 'selected' : ''}>Đề khảo sát &amp; Minh họa</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-3 flex items-center justify-end gap-1.5 pt-2 sm:pt-4">
+                  <button type="button" data-t-pub="${idx}" class="th-pub px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer ${isPub ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">${isPub ? 'Công bố' : 'Nháp (Ẩn)'}</button>
+                  <button type="button" data-t-del-init="${idx}" class="th-del-init px-2 py-1 rounded border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold cursor-pointer">Xóa</button>
+                  <span data-t-del-wrap="${idx}" class="hidden items-center gap-1">
+                    <button type="button" data-t-del-yes="${idx}" class="th-del-yes px-2 py-1 rounded bg-rose-600 text-white text-xs font-bold cursor-pointer">Xác nhận</button>
+                    <button type="button" data-t-del-no="${idx}" class="th-del-no px-2 py-1 rounded border border-slate-200 bg-white text-xs cursor-pointer">Hủy</button>
+                  </span>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        wrap.querySelectorAll('.th-inp').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            const i = Number(e.target.dataset.tIdx);
+            const f = e.target.dataset.tField;
+            thptList[i][f] = f === 'year' || f === 'durationMinutes' ? Number(e.target.value) : e.target.value;
+          });
+        });
+        wrap.querySelectorAll('.th-pub').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.dataset.tPub);
+            thptList[i].published = thptList[i].published === false ? true : false;
+            renderThptList();
+          });
+        });
+        wrap.querySelectorAll('.th-del-init').forEach((b) => {
+          b.addEventListener('click', () => {
+            b.classList.add('hidden');
+            const w = wrap.querySelector(`[data-t-del-wrap="${b.dataset.tDelInit}"]`);
+            if (w) { w.classList.remove('hidden'); w.classList.add('inline-flex'); }
+          });
+        });
+        wrap.querySelectorAll('.th-del-no').forEach((b) => {
+          b.addEventListener('click', () => {
+            const i = b.dataset.tDelNo;
+            const w = wrap.querySelector(`[data-t-del-wrap="${i}"]`);
+            const init = wrap.querySelector(`[data-t-del-init="${i}"]`);
+            if (w) { w.classList.add('hidden'); w.classList.remove('inline-flex'); }
+            if (init) init.classList.remove('hidden');
+          });
+        });
+        wrap.querySelectorAll('.th-del-yes').forEach((b) => {
+          b.addEventListener('click', async () => {
+            const target = thptList[Number(b.dataset.tDelYes)];
+            if (!target) return;
+            const stEl = document.getElementById('thpt-save-status');
+            if (stEl) stEl.textContent = 'Đang chuyển vào thùng rác...';
+            const res = await fetch('/api/thptqg-exams', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'delete_exam', id: target.id }),
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+              thptList = data.catalog || [];
+              thptTrash = data.trash || [];
+              renderThptList();
+              renderThptTrash();
+              updateStats();
+              if (stEl) stEl.textContent = 'Đã chuyển vào thùng rác ✓';
+            }
+          });
+        });
+      }
+
+      function renderThptTrash() {
+        const sec = document.getElementById('thptqg-trash-section');
+        const cnt = document.getElementById('thptqg-trash-count');
+        const rows = document.getElementById('thptqg-trash-rows');
+        if (!sec || !cnt || !rows) return;
+        if (!thptTrash.length) {
+          sec.classList.add('hidden');
+          return;
+        }
+        sec.classList.remove('hidden');
+        cnt.textContent = `${thptTrash.length} đề`;
+        rows.innerHTML = thptTrash
+          .map((t) => `
+            <div class="flex items-center justify-between gap-2 border border-slate-200 rounded p-2.5 bg-slate-50">
+              <div class="text-xs font-bold text-slate-800">${escHtml(t.title || t.id)} <span class="text-slate-400 font-normal">(${escHtml(t.id)})</span></div>
+              <button type="button" data-th-res="${escHtml(t.id)}" class="th-res px-3 py-1 rounded bg-[#0D9488] text-white text-xs font-bold cursor-pointer">Khôi phục</button>
+            </div>
+          `)
+          .join('');
+        rows.querySelectorAll('.th-res').forEach((b) => {
+          b.addEventListener('click', async () => {
+            const res = await fetch('/api/thptqg-exams', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'restore_exam', id: b.dataset.thRes }),
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+              thptList = data.catalog || [];
+              thptTrash = data.trash || [];
+              renderThptList();
+              renderThptTrash();
+              updateStats();
+            }
+          });
+        });
+      }
+
+      document.getElementById('btn-save-thptqg')?.addEventListener('click', async () => {
+        const stEl = document.getElementById('thpt-save-status');
+        if (stEl) stEl.textContent = 'Đang lưu...';
+        const res = await fetch('/api/thptqg-exams', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'update_catalog', items: thptList }),
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          thptList = data.catalog || [];
+          renderThptList();
+          updateStats();
+          if (stEl) stEl.textContent = 'Đã lưu danh sách THPTQG ✓';
+        } else {
+          if (stEl) stEl.textContent = data.error || 'Lỗi lưu THPTQG';
+        }
+      });
+
+      document.getElementById('btn-import-thptqg')?.addEventListener('click', async () => {
+        const idVal = document.getElementById('imp-id').value.trim();
+        const titleVal = document.getElementById('imp-title').value.trim();
+        const yearVal = Number(document.getElementById('imp-year').value || 2025);
+        const catVal = document.getElementById('imp-cat').value;
+        const fileInp = document.getElementById('imp-file');
+        const stEl = document.getElementById('thpt-save-status');
+
+        if (!idVal || !fileInp?.files?.length) {
+          if (stEl) stEl.textContent = 'Vui lòng nhập Mã file (ID) và chọn file JSON!';
+          return;
+        }
+        try {
+          const txt = await fileInp.files[0].text();
+          const parsed = JSON.parse(txt);
+          const examObj = Array.isArray(parsed) ? { questions: parsed } : parsed;
+          const res = await fetch('/api/thptqg-exams', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'import_exam',
+              id: idVal,
+              title: titleVal || idVal,
+              year: yearVal,
+              category: catVal,
+              exam: examObj,
+            }),
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            thptList = data.catalog || [];
+            renderThptList();
+            updateStats();
+            document.getElementById('imp-id').value = '';
+            document.getElementById('imp-title').value = '';
+            fileInp.value = '';
+            if (stEl) stEl.textContent = 'Đã import đề mới thành công ✓';
+          } else {
+            if (stEl) stEl.textContent = data.error || 'Lỗi import JSON';
+          }
+        } catch {
+          if (stEl) stEl.textContent = 'File JSON không hợp lệ!';
+        }
+      });
+
+      // ============ TAB 4: STATS & BACKUP ============
+      function updateStats() {
+        const cards = siteCfg.examCards || [];
+        document.getElementById('stat-toeic').textContent = String(draft.length);
+        document.getElementById('stat-thptqg').textContent = String(thptList.length);
+        document.getElementById('stat-cards-live').textContent = String(cards.filter((c) => c.status === 'live').length);
+        document.getElementById('stat-cards-soon').textContent = String(cards.filter((c) => c.status === 'coming_soon').length);
+      }
+
+      function downloadJsonFile(filename, obj) {
+        const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }
+
+      document.getElementById('dl-site-cfg')?.addEventListener('click', () => downloadJsonFile('site_config.json', siteCfg));
+      document.getElementById('dl-toeic-cat')?.addEventListener('click', () => downloadJsonFile('toeic_catalog.json', draft));
+      document.getElementById('dl-thptqg-cat')?.addEventListener('click', () => downloadJsonFile('thptqg_catalog.json', thptList));
+
+      bindSiteConfigUI();
+      renderFolders();
+      loadTrash();
+      loadThptqgAdmin();
+    </script>
+  </body>
+</html>
