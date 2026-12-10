@@ -77,6 +77,20 @@ const isProd = import.meta.env.PROD;
       rel="stylesheet"
     />
     <style is:global>
+      .tr-drawer {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      }
+      .tr-drawer.is-open {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+      .tr-drawer-inner {
+        overflow: hidden;
+        min-height: 0;
+      }
       html,
       body {
         margin: 0;
@@ -1673,6 +1687,14 @@ const isProd = import.meta.env.PROD;
         }
 
         renderCurrentUnit();
+        if (mode === 'practice' && units[0]?.part <= 4 && units[0]?.audio) {
+          try {
+            if (audioEl.src !== units[0].audio) audioEl.src = units[0].audio;
+            audioEl.currentTime = 0;
+            const p0 = audioEl.play();
+            if (p0 && typeof p0.catch === 'function') p0.catch(() => {});
+          } catch {}
+        }
       }
 
       function setupWorkspaceChrome() {
@@ -2065,6 +2087,14 @@ const isProd = import.meta.env.PROD;
         }
 
         renderCurrentUnit();
+        if (appMode === 'practice' && units[idx]?.part <= 4 && units[idx]?.audio) {
+          try {
+            if (audioEl.src !== units[idx].audio) audioEl.src = units[idx].audio;
+            audioEl.currentTime = 0;
+            const playP = audioEl.play();
+            if (playP && typeof playP.catch === 'function') playP.catch(() => {});
+          } catch {}
+        }
         if (targetQNum) {
           requestAnimationFrame(() => {
             document.getElementById(`q-card-${targetQNum}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2118,54 +2148,37 @@ const isProd = import.meta.env.PROD;
       }
 
       function buildPracticePlayerHtml(unit) {
-        const partLabels = {
-          1: 'Part 1 · Photograph',
-          2: 'Part 2 · Question-Response',
-          3: `Part 3 · Conversation (${unit.qStart}–${unit.qEnd})`,
-          4: `Part 4 · Short Talk (${unit.qStart}–${unit.qEnd})`,
-        };
         const hasAudio = Boolean(unit.audio);
         return `
-          <div class="bg-white border border-slate-200 rounded-md p-4 sm:p-5 space-y-4">
-            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full ${hasAudio ? 'bg-emerald-600' : 'bg-slate-300'}"></span>
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-800">${partLabels[unit.part] || `Part ${unit.part}`}</span>
-              </div>
-              <div class="flex items-center gap-0.5 bg-slate-100 p-0.5 rounded border border-slate-200 text-[11px] font-mono-num">
-                <button data-spd="0.85" class="pr-speed-btn px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 cursor-pointer">0.85x</button>
-                <button data-spd="1.0" class="pr-speed-btn px-2 py-0.5 rounded bg-[#0D9488] text-white font-bold cursor-pointer">1.0x</button>
-                <button data-spd="1.15" class="pr-speed-btn px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 cursor-pointer">1.15x</button>
-              </div>
-            </div>
-
+          <div class="bg-white border border-slate-200 rounded-lg px-3 py-2">
             ${
               hasAudio
                 ? `
-              <div class="flex items-center gap-3.5">
-                <button id="pr-play-btn" type="button" class="w-11 h-11 rounded-md bg-[#0D9488] hover:bg-[#0F766E] text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors">
-                  <svg id="pr-play-svg" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                  <svg id="pr-pause-svg" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="pr-play-btn" type="button" aria-label="Phát hoặc tạm dừng" class="w-8 h-8 rounded-md bg-[#0D9488] hover:bg-[#0F766E] text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors">
+                  <svg id="pr-play-svg" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <svg id="pr-pause-svg" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
                 </button>
-                <div class="flex-1 min-w-0 space-y-1.5">
-                  <div class="flex items-center justify-between text-xs font-mono-num">
-                    <span class="text-slate-600 font-semibold truncate">Audio R2</span>
-                    <span id="pr-audio-time" class="text-[#0D9488] font-bold">00:00 / 00:00</span>
+                <div class="flex-1 min-w-[120px] flex items-center gap-2">
+                  <input id="pr-audio-scrubber" type="range" min="0" max="100" value="0" class="cbt-range flex-1 cursor-pointer" />
+                  <span id="pr-audio-time" class="text-[11px] font-mono-num text-[#0F766E] font-bold shrink-0">00:00 / 00:00</span>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button id="pr-seek-back" type="button" class="px-1.5 py-1 rounded bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[10px] font-mono-num font-semibold text-slate-600 cursor-pointer">-5s</button>
+                  <button id="pr-seek-fwd" type="button" class="px-1.5 py-1 rounded bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[10px] font-mono-num font-semibold text-slate-600 cursor-pointer">+5s</button>
+                  <div class="hidden sm:flex items-center gap-0.5 bg-slate-100 p-0.5 rounded border border-slate-200 text-[10px] font-mono-num">
+                    <button data-spd="0.85" class="pr-speed-btn px-1.5 py-0.5 rounded text-slate-600 hover:text-slate-900 cursor-pointer">0.85x</button>
+                    <button data-spd="1.0" class="pr-speed-btn px-1.5 py-0.5 rounded bg-[#0D9488] text-white font-bold cursor-pointer">1.0x</button>
+                    <button data-spd="1.15" class="pr-speed-btn px-1.5 py-0.5 rounded text-slate-600 hover:text-slate-900 cursor-pointer">1.15x</button>
                   </div>
-                  <input id="pr-audio-scrubber" type="range" min="0" max="100" value="0" class="cbt-range w-full cursor-pointer" />
+                  <button id="pr-toggle-transcript" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-teal-50 hover:bg-teal-100 border border-teal-200 text-[11px] font-bold text-[#0F766E] cursor-pointer">
+                    <span>Transcript</span>
+                    <span id="pr-tr-arrow" class="inline-block transition-transform duration-200 ${showTranscriptPractice ? 'rotate-180' : ''}">▾</span>
+                  </button>
                 </div>
-              </div>
-              <div class="flex items-center justify-between gap-2 pt-1">
-                <div class="flex items-center gap-1.5">
-                  <button id="pr-seek-back" type="button" class="px-2.5 py-1 rounded bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[11px] font-mono-num font-semibold text-slate-700 cursor-pointer">-5s</button>
-                  <button id="pr-seek-fwd" type="button" class="px-2.5 py-1 rounded bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[11px] font-mono-num font-semibold text-slate-700 cursor-pointer">+5s</button>
-                </div>
-                <button id="pr-toggle-transcript" type="button" class="px-3 py-1 rounded bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-bold text-[#0D9488] cursor-pointer">
-                  ${showTranscriptPractice ? 'Ẩn Transcript' : 'Xem Transcript'}
-                </button>
               </div>
             `
-                : `<div class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded px-3 py-2">Câu này chưa có file audio MP3. Hãy render trên TOEIC Audio Studio.</div>`
+                : `<div class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded px-3 py-1.5">Câu này chưa có file audio MP3.</div>`
             }
           </div>
         `;
@@ -2441,7 +2454,8 @@ const isProd = import.meta.env.PROD;
       }
 
       function buildTranscriptCardHtml(unit) {
-        if (appMode === 'exam' || (appMode === 'practice' && !showTranscriptPractice)) return '';
+        if (appMode === 'exam') return '';
+        const isOpen = appMode === 'review' || showTranscriptPractice;
         let body = '';
         if (unit.part === 3 && Array.isArray(unit.dialogue) && unit.dialogue.length) {
           body = unit.dialogue
@@ -2491,10 +2505,14 @@ const isProd = import.meta.env.PROD;
              </div>`
           : '';
         return `
-          <div class="ws-card-surface border ws-border-hair rounded-md p-4 sm:p-5 space-y-2.5">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-[#0D9488]">${label}</div>
-            <div class="text-[13px] sm:text-sm ws-text-primary leading-[1.7]">${body}</div>
-            ${viBlock}
+          <div id="pr-transcript-drawer" class="tr-drawer ${isOpen ? 'is-open' : ''}">
+            <div class="tr-drawer-inner">
+              <div class="ws-card-surface border ws-border-hair rounded-lg p-3.5 sm:p-4 space-y-2 mt-1">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#0D9488]">${label}</div>
+                <div id="pr-transcript-body" class="text-[13px] sm:text-sm ws-text-primary leading-[1.7]">${body}</div>
+                ${viBlock}
+              </div>
+            </div>
           </div>
         `;
       }
@@ -2634,9 +2652,45 @@ const isProd = import.meta.env.PROD;
           });
         }
 
-        document.getElementById('pr-toggle-transcript')?.addEventListener('click', () => {
+        document.getElementById('pr-toggle-transcript')?.addEventListener('click', async () => {
           showTranscriptPractice = !showTranscriptPractice;
-          renderLeftPane(unit, document.getElementById('ws-left-pane'));
+          const drawer = document.getElementById('pr-transcript-drawer');
+          const arrow = document.getElementById('pr-tr-arrow');
+          if (drawer) drawer.classList.toggle('is-open', showTranscriptPractice);
+          if (arrow) arrow.classList.toggle('rotate-180', showTranscriptPractice);
+
+          const needsFetch =
+            showTranscriptPractice &&
+            !(unit.transcript || unit.talkText || (Array.isArray(unit.dialogue) && unit.dialogue.length));
+          if (needsFetch && unit.questions?.[0]) {
+            const bodyEl = document.getElementById('pr-transcript-body');
+            if (bodyEl) bodyEl.innerHTML = '<span class="text-xs text-slate-400">Đang tải transcript...</span>';
+            try {
+              const res = await fetch('/api/check-question', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-LL-Client': '1' },
+                body: JSON.stringify({
+                  exam_type: 'toeic',
+                  exam_id: selectedExamId,
+                  question_number: Number(unit.questions[0].questionNumber),
+                  chosen: '',
+                }),
+              });
+              const data = await res.json();
+              if (res.ok && data.success) {
+                const tr = data.transcript || data.full_transcript || '';
+                if (tr) {
+                  unit.transcript = tr;
+                  unit.questions.forEach((uq) => { uq.transcript = tr; });
+                }
+              }
+            } catch {}
+            const freshDrawer = buildTranscriptCardHtml(unit);
+            const tmp = document.createElement('div');
+            tmp.innerHTML = freshDrawer;
+            const nextBody = tmp.querySelector('#pr-transcript-body');
+            if (bodyEl && nextBody) bodyEl.innerHTML = nextBody.innerHTML;
+          }
         });
 
         document.getElementById('btn-font-dec')?.addEventListener('click', () => {
@@ -3408,6 +3462,14 @@ const isProd = import.meta.env.PROD;
         darkReadingInPractice = !darkReadingInPractice;
         setupWorkspaceChrome();
         renderCurrentUnit();
+        if (mode === 'practice' && units[0]?.part <= 4 && units[0]?.audio) {
+          try {
+            if (audioEl.src !== units[0].audio) audioEl.src = units[0].audio;
+            audioEl.currentTime = 0;
+            const p0 = audioEl.play();
+            if (p0 && typeof p0.catch === 'function') p0.catch(() => {});
+          } catch {}
+        }
       });
 
       document.getElementById('btn-fullscreen')?.addEventListener('click', () => {
@@ -3429,6 +3491,14 @@ const isProd = import.meta.env.PROD;
         setupWorkspaceChrome();
         showView('workspace');
         renderCurrentUnit();
+        if (mode === 'practice' && units[0]?.part <= 4 && units[0]?.audio) {
+          try {
+            if (audioEl.src !== units[0].audio) audioEl.src = units[0].audio;
+            audioEl.currentTime = 0;
+            const p0 = audioEl.play();
+            if (p0 && typeof p0.catch === 'function') p0.catch(() => {});
+          } catch {}
+        }
       });
 
       document.getElementById('btn-toeic-share-card')?.addEventListener('click', () => {
@@ -3474,6 +3544,14 @@ const isProd = import.meta.env.PROD;
         showView('workspace');
         startSessionTimer();
         renderCurrentUnit();
+        if (mode === 'practice' && units[0]?.part <= 4 && units[0]?.audio) {
+          try {
+            if (audioEl.src !== units[0].audio) audioEl.src = units[0].audio;
+            audioEl.currentTime = 0;
+            const p0 = audioEl.play();
+            if (p0 && typeof p0.catch === 'function') p0.catch(() => {});
+          } catch {}
+        }
       });
 
       document.getElementById('btn-toeic-next-exam')?.addEventListener('click', async () => {
