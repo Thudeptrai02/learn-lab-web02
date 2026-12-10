@@ -758,6 +758,42 @@ const isProd = import.meta.env.PROD;
       </main>
     </div>
 
+    <!-- ==================== GUEST PRE-EXAM PROMPT MODAL ==================== -->
+    <div id="guest-gate-modal" class="hidden fixed inset-0 z-[90] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl p-6 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-50 text-[#0F766E] text-[11px] font-bold border border-teal-200">
+              Lưu ý trước khi vào thi
+            </span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-2">Bạn chưa đăng nhập tài khoản</h3>
+          </div>
+          <button id="guest-gate-close" type="button" aria-label="Đóng" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+            &times;
+          </button>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Bạn vẫn có thể làm bài thi ngay lập tức mà không cần tài khoản. Tuy nhiên, đăng ký tài khoản miễn phí giúp bạn <strong>lưu lại lịch sử làm bài, điểm số từng phần và đáp án chi tiết</strong> để theo dõi tiến bộ.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button
+            id="guest-gate-continue"
+            type="button"
+            class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer transition-colors"
+          >
+            Tiếp tục không cần đăng ký
+          </button>
+          <a
+            id="guest-gate-register"
+            href="/register?next=/toeic"
+            class="flex-1 px-4 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-xs font-bold text-white text-center cursor-pointer transition-colors"
+          >
+            Đăng ký để lưu lịch sử làm bài
+          </a>
+        </div>
+      </div>
+    </div>
+
     <!-- ==================== VIEW 2: DUAL-THEME FULL-VIEWPORT WORKSPACE ==================== -->
     <div id="view-workspace" data-theme="light" class="hidden fixed inset-0 h-[100dvh] w-screen flex flex-col overflow-hidden ws-themed">
       <!-- Top Bar (48px) -->
@@ -1523,7 +1559,37 @@ const isProd = import.meta.env.PROD;
         return false;
       }
 
+      let _pendingGuestMode = null;
+      const guestGateModal = document.getElementById('guest-gate-modal');
+      const guestGateContinue = document.getElementById('guest-gate-continue');
+      const guestGateRegister = document.getElementById('guest-gate-register');
+      const guestGateClose = document.getElementById('guest-gate-close');
+
+      guestGateClose?.addEventListener('click', () => {
+        _pendingGuestMode = null;
+        guestGateModal?.classList.add('hidden');
+      });
+
+      guestGateContinue?.addEventListener('click', () => {
+        try { sessionStorage.setItem('ll_guest_ack', '1'); } catch {}
+        guestGateModal?.classList.add('hidden');
+        const nextMode = _pendingGuestMode || 'exam';
+        _pendingGuestMode = null;
+        startSession(nextMode);
+      });
+
       async function startSession(mode) {
+        let isGuestAck = false;
+        try { isGuestAck = sessionStorage.getItem('ll_guest_ack') === '1'; } catch {}
+        if (!getSupabaseAccessToken() && !isGuestAck && guestGateModal) {
+          _pendingGuestMode = mode;
+          if (guestGateRegister) {
+            guestGateRegister.href = `/register?next=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+          }
+          guestGateModal.classList.remove('hidden');
+          return;
+        }
+
         if (mode === 'exam' && document.getElementById('chk-exam-fullscreen')?.checked) {
           try {
             if (!document.fullscreenElement) {

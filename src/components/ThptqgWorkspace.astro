@@ -23,6 +23,37 @@ const {
 
   <div id="thpt-root" data-initial-exam={initialExamId} class="h-[100dvh] flex flex-col bg-slate-50 overflow-hidden transition-colors">
 
+    <!-- Guest Pre-Exam Prompt Modal -->
+    <div id="thpt-guest-modal" class="hidden fixed inset-0 z-[90] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl p-6 space-y-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-50 text-[#0F766E] text-[11px] font-bold border border-teal-200">
+            Chuẩn bị vào phòng thi THPT Quốc gia
+          </span>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-2">Bạn chưa đăng nhập tài khoản</h3>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Bạn có thể làm bài ngay lập tức mà không cần đăng ký. Tuy nhiên, đăng ký tài khoản miễn phí giúp bạn <strong>lưu lịch sử làm bài, điểm số qua các năm và đáp án chi tiết</strong>.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button
+            id="thpt-guest-continue"
+            type="button"
+            class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer transition-colors"
+          >
+            Tiếp tục làm bài không cần đăng ký
+          </button>
+          <a
+            id="thpt-guest-register"
+            href="/register?next=/thptqg"
+            class="flex-1 px-4 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-xs font-bold text-white text-center cursor-pointer transition-colors"
+          >
+            Đăng ký để lưu lịch sử làm bài
+          </a>
+        </div>
+      </div>
+    </div>
+
     <!-- Compact Top Bar: Exit + Year Selector + Timer + Submit + Theme + Mode Tabs -->
     <div class="bg-[#0F766E] text-white border-b border-teal-800/50 shrink-0">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
@@ -360,6 +391,32 @@ const {
       });
     }
 
+    let waitingGuestGate = false;
+    const guestModalEl = el('thpt-guest-modal');
+    const guestContinueBtn = el('thpt-guest-continue');
+    const guestRegisterLink = el('thpt-guest-register');
+    try {
+      const tok = await getAccessToken();
+      const ack = sessionStorage.getItem('ll_guest_ack') === '1';
+      if (!tok && !ack && guestModalEl) {
+        waitingGuestGate = true;
+        if (guestRegisterLink) {
+          guestRegisterLink.href = `/register?next=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+        }
+        guestModalEl.classList.remove('hidden');
+      }
+    } catch {}
+
+    guestContinueBtn?.addEventListener('click', () => {
+      try { sessionStorage.setItem('ll_guest_ack', '1'); } catch {}
+      waitingGuestGate = false;
+      guestModalEl?.classList.add('hidden');
+      if (currentExam && !submitted) {
+        examStartedAt = Date.now();
+        startTimer(currentExam.durationMinutes, null);
+      }
+    });
+
     renderPatternSidebar();
     const initialExamId =
       el('thpt-root')?.getAttribute('data-initial-exam') ||
@@ -446,7 +503,9 @@ const {
     el('reset-exam-btn')?.classList.add('hidden');
     el('exam-meta-badge').textContent = `${currentExam.format} · Mã đề ${currentExam.examCode}`;
     updateHistoryBadge(currentExam.id);
-    startTimer(currentExam.durationMinutes, restoredTimer);
+    if (!waitingGuestGate) {
+      startTimer(currentExam.durationMinutes, restoredTimer);
+    }
     renderActiveGroup();
     renderPalette();
   }

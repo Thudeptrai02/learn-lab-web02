@@ -86,5 +86,10 @@
     "hideHeaderInExam": true,
     "maintenanceMode": false,
     "maintenanceMessage": "Hệ thống đang bảo trì nâng cấp trong ít phút. Mong bạn quay lại sau!"
+  },
+  "support": {
+    "zaloUrl": "https://zalo.me/",
+    "zaloDisplay": "Liên hệ Zalo hỗ trợ",
+    "upgradeNote": "Liên hệ trực tiếp qua Zalo để được hỗ trợ tài khoản và nâng cấp lộ trình học (không qua cổng thanh toán trung gian)."
   }
 }
