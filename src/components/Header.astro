@@ -232,6 +232,22 @@ const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
           }
         } catch {}
       }
+      if (role === 'student' && supabase) {
+        try {
+          const { data: prof } = await supabase
+            .from('profiles')
+            .select('role')
+            .eq('id', session.user.id)
+            .maybeSingle();
+          if (prof?.role) role = prof.role;
+        } catch {}
+      }
+      if (role === 'student' && supabase) {
+        try {
+          const { data: fresh } = await supabase.auth.getUser();
+          if (fresh?.user?.user_metadata?.plan) role = fresh.user.user_metadata.plan;
+        } catch {}
+      }
 
       const isProOrAdmin = role === 'pro' || role === 'admin';
       if (isProOrAdmin) {
