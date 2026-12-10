@@ -24,10 +24,8 @@ export const POST = async ({ request }) => {
   try {
     const body = await request.json();
     const examId = String(body?.exam_id || '').trim();
-    const qn = Number(body?.questionNumber ?? body?.question_number);
-    const chosen = String(body?.chosen || '').toUpperCase();
 
-    if (!examId || examId.includes('..') || /[\\/]/.test(examId) || !Number.isFinite(qn)) {
+    if (!examId || examId.includes('..') || /[\\/]/.test(examId)) {
       return new Response(JSON.stringify({ success: false, error: 'Yêu cầu không hợp lệ.' }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' },
@@ -43,6 +41,45 @@ export const POST = async ({ request }) => {
     }
 
     const exam = JSON.parse(fs.readFileSync(fp, 'utf8'));
+
+    if (Array.isArray(body?.questionNumbers) && body.questionNumbers.length > 0) {
+      const qNums = body.questionNumbers
+        .slice(0, 6)
+        .map((n) => Number(n))
+        .filter((n) => Number.isFinite(n));
+      const items = {};
+      qNums.forEach((n) => {
+        const item = (exam?.questions || []).find((x) => Number(x.questionNumber) === n);
+        if (item) {
+          items[n] = {
+            transcript: item.transcript || item.full_transcript || '',
+            full_transcript: item.full_transcript || item.transcript || '',
+            transcript_vi: item.transcript_vi || '',
+            dialogue: Array.isArray(item.dialogue) ? item.dialogue : null,
+            talkText: item.talkText || '',
+            clue_locator: item.premium_tier?.clue_locator || '',
+            paraphrase_golden_pairs: Array.isArray(item.premium_tier?.paraphrase_golden_pairs)
+              ? item.premium_tier.paraphrase_golden_pairs
+              : [],
+          };
+        }
+      });
+      return new Response(JSON.stringify({ success: true, items }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+      });
+    }
+
+    const qn = Number(body?.questionNumber ?? body?.question_number);
+    const chosen = String(body?.chosen || '').toUpperCase();
+
+    if (!Number.isFinite(qn)) {
+      return new Response(JSON.stringify({ success: false, error: 'Yêu cầu không hợp lệ.' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
     const q = (exam?.questions || []).find((x) => Number(x.questionNumber) === qn);
     if (!q) {
       return new Response(JSON.stringify({ success: false, error: 'Không tìm thấy câu hỏi.' }), {

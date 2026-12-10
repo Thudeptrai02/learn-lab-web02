@@ -2185,45 +2185,112 @@ const isProd = import.meta.env.PROD;
       }
 
       function highlightTranscriptKeys(rawText, unitQuestions) {
-        let html = escHtml(rawText || '');
-        if (!html || !Array.isArray(unitQuestions) || !unitQuestions.length) return html;
+        const raw = String(rawText || '');
+        if (!raw || !Array.isArray(unitQuestions) || !unitQuestions.length) return escHtml(raw);
+        if (Number(unitQuestions[0]?.part || 0) < 3) return escHtml(raw);
 
-        const keySnippets = [];
+        const norm = (s) =>
+          String(s || '')
+            .replace(/[\u2018\u2019]/g, "'")
+            .replace(/[\u201C\u201D]/g, '"')
+            .replace(/[\u2013\u2014]/g, '-');
+
+        const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const normRaw = norm(raw);
+        const normLow = normRaw.toLowerCase();
+        const spans = [];
+
         unitQuestions.forEach((q) => {
           const qn = Number(q.questionNumber);
-          const clue = String(q.premium_tier?.clue_locator || '');
-          const qText = String(q.question || '');
+          const clue = norm(q.premium_tier?.clue_locator || '');
+          const qText = norm(q.question || '');
           const cands = [];
-          const sq = clue.matchAll(/'([^']{8,140})'|"([^"]{8,140})"/g);
-          for (const m of sq) {
-            const val = (m[1] || m[2] || '').trim();
-            if (val.includes('...')) {
-              val.split('...').map((s) => s.trim()).filter((s) => s.length >= 8).forEach((s) => cands.push(s));
-            } else {
-              cands.push(val);
+
+          const pushChunk = (val) => {
+            const cleaned = String(val || '').trim();
+            if (!cleaned) return;
+            if (cleaned.includes('...') || cleaned.includes('…')) {
+              cleaned
+                .split(/\.{3}|…/)
+                .map((s) => s.trim())
+                .filter((s) => s.length >= 6)
+                .forEach((s) => cands.push(s));
+            } else if (cleaned.length >= 6) {
+              cands.push(cleaned);
+            }
+          };
+
+          for (const m of clue.matchAll(/(?:^|[^\w])'((?:\w'\w|[^']){6,240})'(?=[^\w]|$)/g)) {
+            pushChunk(m[1]);
+          }
+          for (const m of clue.matchAll(/"([^"]{6,240})"/g)) {
+            pushChunk(m[1]);
+          }
+          const qm = qText.match(/"([^"]{6,200})"/);
+          if (qm) pushChunk(qm[1]);
+
+          const pairs = Array.isArray(q.premium_tier?.paraphrase_golden_pairs)
+            ? q.premium_tier.paraphrase_golden_pairs
+            : [];
+          pairs.forEach((p) => {
+            if (Array.isArray(p) && p[0]) pushChunk(p[0]);
+          });
+
+          const uniqueCands = Array.from(new Set(cands)).sort((a, b) => b.length - a.length);
+          let matchedSpan = null;
+
+          for (const cand of uniqueCands) {
+            const idx = normLow.indexOf(cand.toLowerCase());
+            if (idx !== -1) {
+              matchedSpan = { qn, start: idx, end: idx + cand.length };
+              break;
             }
           }
-          const qm = qText.match(/"([^"]{8,140})"/);
-          if (qm) cands.push(qm[1].trim());
-          const pairs = Array.isArray(q.premium_tier?.paraphrase_golden_pairs) ? q.premium_tier.paraphrase_golden_pairs : [];
-          if (pairs.length && pairs[0] && pairs[0][0] && String(pairs[0][0]).length >= 6) {
-            cands.push(String(pairs[0][0]).trim());
+
+          if (!matchedSpan) {
+            for (const cand of uniqueCands) {
+              const words = cand.match(/[a-z0-9']+/gi) || [];
+              if (words.length < 4) continue;
+              const maxWin = Math.min(6, words.length);
+              for (let wLen = maxWin; wLen >= 4 && !matchedSpan; wLen--) {
+                for (let sIdx = 0; sIdx <= words.length - wLen; sIdx++) {
+                  const sliceWords = words.slice(sIdx, sIdx + wLen);
+                  const pat = sliceWords.map(escRe).join('[\\s,.;:\\-—–"\']+');
+                  const m = normRaw.match(new RegExp(pat, 'i'));
+                  if (m && m.index !== undefined) {
+                    matchedSpan = { qn, start: m.index, end: m.index + m[0].length };
+                    break;
+                  }
+                }
+              }
+              if (matchedSpan) break;
+            }
           }
-          const best = cands.find((c) => rawText.toLowerCase().includes(c.toLowerCase()));
-          if (best) keySnippets.push({ qn, phrase: best });
+
+          if (matchedSpan) spans.push(matchedSpan);
         });
 
-        keySnippets.forEach(({ qn, phrase }) => {
-          const escPhrase = escHtml(phrase).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          const re = new RegExp(`(${escPhrase})`, 'i');
-          if (re.test(html)) {
-            html = html.replace(
-              re,
-              `<mark class="bg-amber-100/90 text-slate-900 border-b-2 border-amber-400 px-1 py-0.5 rounded-xs font-medium"><span class="inline-flex items-center px-1.5 py-0 mr-1 rounded-xs bg-[#0D9488] text-white font-mono-num text-[10px] font-bold align-middle">Q${qn}</span>$1</mark>`
-            );
+        if (!spans.length) return escHtml(raw);
+        spans.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+
+        const chosen = [];
+        let lastEnd = 0;
+        for (const sp of spans) {
+          if (sp.start >= lastEnd) {
+            chosen.push(sp);
+            lastEnd = sp.end;
           }
-        });
-        return html;
+        }
+
+        let out = '';
+        let cursor = 0;
+        for (const sp of chosen) {
+          if (sp.start > cursor) out += escHtml(raw.slice(cursor, sp.start));
+          out += `<mark class="bg-teal-100/90 text-slate-950 border-b-2 border-[#0D9488] px-1 py-0.5 rounded-xs font-medium"><span class="inline-flex items-center px-1.5 py-0 mr-1 rounded-xs bg-[#0F766E] text-white font-mono-num text-[10px] font-bold align-middle">Q${sp.qn}</span>${escHtml(raw.slice(sp.start, sp.end))}</mark>`;
+          cursor = sp.end;
+        }
+        if (cursor < raw.length) out += escHtml(raw.slice(cursor));
+        return out;
       }
 
       function formatAccentTag(rawId, fallback = 'W_Am') {
@@ -2231,14 +2298,18 @@ const isProd = import.meta.env.PROD;
         return SPEAKER_LABELS[key] || SPEAKER_LABELS[key.toLowerCase()] || fallback;
       }
 
-      function styleTranscriptLine(lineText, unitQuestions) {
+      function styleTranscriptLine(lineText, unitQuestions, hasSpeakerCol = false) {
         const m = String(lineText || '').match(/^\s*(W_Am|W_Br|M_Au|M_Cn|Proctor)\s*:\s*(.*)$/i);
         if (m) {
           const tag = m[1];
           const rest = highlightTranscriptKeys(m[2] || '', unitQuestions);
-          return `<div class="py-1 flex items-baseline gap-2.5"><span class="font-mono-num text-[11px] font-bold text-[#0D9488] shrink-0 min-w-[46px]">${escHtml(tag)}:</span><span class="flex-1">${rest}</span></div>`;
+          return `<div class="py-1 flex items-baseline gap-2.5"><span class="font-mono-num text-[11px] font-bold text-[#0F766E] shrink-0 w-[54px] text-left">${escHtml(tag)}:</span><span class="flex-1 min-w-0">${rest}</span></div>`;
         }
-        return `<div class="py-0.5">${highlightTranscriptKeys(lineText || '', unitQuestions)}</div>`;
+        const rest = highlightTranscriptKeys(lineText || '', unitQuestions);
+        if (hasSpeakerCol) {
+          return `<div class="py-0.5 flex items-baseline gap-2.5"><span class="shrink-0 w-[54px]" aria-hidden="true"></span><span class="flex-1 min-w-0">${rest}</span></div>`;
+        }
+        return `<div class="py-0.5">${rest}</div>`;
       }
 
       function enhancePassageHtml(rawHtml) {
@@ -2462,12 +2533,15 @@ const isProd = import.meta.env.PROD;
             .map((t) => {
               const niceSpk = formatAccentTag(t.speaker || t.actorId, 'W_Am');
               const lineHtml = highlightTranscriptKeys(t.text || '', unit.questions);
-              return `<div class="py-1.5 flex items-baseline gap-2.5"><span class="font-mono-num text-[11px] font-bold text-[#0D9488] shrink-0 min-w-[46px]">${escHtml(niceSpk)}:</span><span class="flex-1">${lineHtml}</span></div>`;
+              return `<div class="py-1.5 flex items-baseline gap-2.5"><span class="font-mono-num text-[11px] font-bold text-[#0F766E] shrink-0 w-[54px] text-left">${escHtml(niceSpk)}:</span><span class="flex-1 min-w-0">${lineHtml}</span></div>`;
             })
             .join('');
         } else {
           let rawTr = normalizeSpeakerPrefixes(unit.talkText || unit.transcript || 'Chưa có transcript.');
-          const hasAnyPrefix = /\b(W_Am|W_Br|M_Au|M_Cn)\s*:/i.test(rawTr);
+          if ((unit.part === 1 || unit.part === 2) && rawTr !== 'Chưa có transcript.') {
+            rawTr = rawTr.replace(/([^\n])\s+(\([BCD]\)\s)/g, '$1\n$2');
+          }
+          const hasAnyPrefix = /\b(W_Am|W_Br|M_Au|M_Cn|Proctor)\s*:/i.test(rawTr);
           if (!hasAnyPrefix && rawTr !== 'Chưa có transcript.') {
             if (unit.part === 1) {
               const spk = formatAccentTag(unit.speakerId, 'W_Am');
@@ -2489,8 +2563,9 @@ const isProd = import.meta.env.PROD;
               rawTr = `${spk}: ${rawTr}`;
             }
           }
+          const hasSpeakerCol = /\b(W_Am|W_Br|M_Au|M_Cn|Proctor)\s*:/i.test(rawTr);
           const lines = rawTr.split(/\r?\n/).filter((l) => l.trim().length > 0);
-          body = lines.map((ln) => styleTranscriptLine(ln, unit.questions)).join('');
+          body = lines.map((ln) => styleTranscriptLine(ln, unit.questions, hasSpeakerCol)).join('');
         }
         const label =
           unit.part === 3
@@ -2659,12 +2734,18 @@ const isProd = import.meta.env.PROD;
           if (drawer) drawer.classList.toggle('is-open', showTranscriptPractice);
           if (arrow) arrow.classList.toggle('rotate-180', showTranscriptPractice);
 
-          const needsFetch =
-            showTranscriptPractice &&
-            !(unit.transcript || unit.talkText || (Array.isArray(unit.dialogue) && unit.dialogue.length));
-          if (needsFetch && unit.questions?.[0]) {
+          const hasTranscriptText = Boolean(
+            unit.transcript || unit.talkText || (Array.isArray(unit.dialogue) && unit.dialogue.length)
+          );
+          const missingClues =
+            unit.part >= 3 &&
+            (unit.questions || []).some((uq) => !uq.premium_tier?.clue_locator);
+          const needsFetch = showTranscriptPractice && (!hasTranscriptText || missingClues);
+          if (needsFetch && unit.questions?.length) {
             const bodyEl = document.getElementById('pr-transcript-body');
-            if (bodyEl) bodyEl.innerHTML = '<span class="text-xs text-slate-400">Đang tải transcript...</span>';
+            if (!hasTranscriptText && bodyEl) {
+              bodyEl.innerHTML = '<span class="text-xs text-slate-400">Đang tải transcript...</span>';
+            }
             try {
               const res = await fetch('/api/check-question', {
                 method: 'POST',
@@ -2672,20 +2753,36 @@ const isProd = import.meta.env.PROD;
                 body: JSON.stringify({
                   exam_type: 'toeic',
                   exam_id: selectedExamId,
-                  questionNumber: Number(unit.questions[0].questionNumber),
-                  chosen: '',
+                  questionNumbers: unit.questions.map((uq) => Number(uq.questionNumber)),
+                  mode: 'transcript',
                 }),
               });
               const data = await res.json();
-              if (res.ok && data.success) {
-                const tr = data.transcript || data.full_transcript || '';
-                if (tr) {
-                  unit.transcript = tr;
-                  unit.questions.forEach((uq) => { uq.transcript = tr; });
-                }
-                if (data.transcript_vi) unit.transcript_vi = data.transcript_vi;
-                if (Array.isArray(data.dialogue) && data.dialogue.length) unit.dialogue = data.dialogue;
-                if (data.talkText) unit.talkText = data.talkText;
+              if (res.ok && data.success && data.items) {
+                unit.questions.forEach((uq) => {
+                  const qn = Number(uq.questionNumber);
+                  const it = data.items[qn] || data.items[String(qn)];
+                  if (!it) return;
+                  const tr = it.transcript || it.full_transcript || '';
+                  if (tr) {
+                    uq.transcript = tr;
+                    if (!unit.transcript) unit.transcript = tr;
+                  }
+                  if (it.transcript_vi && !unit.transcript_vi) unit.transcript_vi = it.transcript_vi;
+                  if (Array.isArray(it.dialogue) && it.dialogue.length && (!Array.isArray(unit.dialogue) || !unit.dialogue.length)) {
+                    unit.dialogue = it.dialogue;
+                  }
+                  if (it.talkText && !unit.talkText) unit.talkText = it.talkText;
+                  if (it.clue_locator || (Array.isArray(it.paraphrase_golden_pairs) && it.paraphrase_golden_pairs.length)) {
+                    uq.premium_tier = {
+                      ...(uq.premium_tier || {}),
+                      ...(it.clue_locator ? { clue_locator: it.clue_locator } : {}),
+                      ...(Array.isArray(it.paraphrase_golden_pairs) && it.paraphrase_golden_pairs.length
+                        ? { paraphrase_golden_pairs: it.paraphrase_golden_pairs }
+                        : {}),
+                    };
+                  }
+                });
               }
             } catch {}
             const freshDrawer = buildTranscriptCardHtml(unit);
