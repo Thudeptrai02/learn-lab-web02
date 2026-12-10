@@ -51,11 +51,39 @@
         </div>
       </nav>
 
-      <!-- PRIMARY HEADER CTA -->
-      <div class="flex items-center gap-3">
-        <a href="/#muc-tieu" class="rounded-lg bg-[#0F766E] hover:bg-[#115E59] px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold text-white shadow-xs transition-all whitespace-nowrap">
-          Vào thi miễn phí &rarr;
-        </a>
+      <!-- AUTH ACTIONS -->
+      <div class="flex items-center gap-2.5">
+        <div id="auth-out" class="flex items-center gap-2">
+          <a href="/login" class="px-3 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F766E] transition-colors whitespace-nowrap">
+            Đăng nhập
+          </a>
+          <a href="/register" class="rounded-lg bg-[#0F766E] hover:bg-[#115E59] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-xs transition-all whitespace-nowrap">
+            Đăng ký
+          </a>
+        </div>
+
+        <div id="auth-in" class="hidden relative">
+          <button id="avatar-btn" type="button" class="flex items-center gap-2 rounded-full pl-1 pr-3 py-1 bg-teal-50 border border-teal-200/80 hover:bg-teal-100/70 transition-colors cursor-pointer">
+            <span id="user-initial" class="w-7 h-7 rounded-full bg-[#0F766E] text-white text-xs font-extrabold flex items-center justify-center">U</span>
+            <span id="user-short-name" class="hidden sm:inline text-xs font-bold text-[#0F766E] max-w-[110px] truncate">Học viên</span>
+          </button>
+
+          <div id="user-dropdown" class="hidden absolute right-0 mt-2.5 w-60 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50">
+            <div class="px-4 py-2.5 border-b border-slate-100 mb-1">
+              <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Tài khoản học viên</p>
+              <p id="user-name" class="text-sm font-bold text-slate-900 truncate">Học viên</p>
+              <p id="user-email" class="text-xs text-slate-500 truncate"></p>
+            </div>
+            <a href="/profile" class="flex items-center justify-between px-4 py-2 text-xs sm:text-sm text-slate-700 hover:bg-slate-50 font-semibold transition-colors">
+              <span>Hồ sơ & Lịch sử thi</span>
+              <span class="text-[#0F766E]">&rarr;</span>
+            </a>
+            <hr class="my-1 border-slate-100" />
+            <button id="logout-btn" type="button" class="w-full text-left px-4 py-2 text-xs sm:text-sm text-rose-600 hover:bg-rose-50 font-semibold transition-colors cursor-pointer">
+              Đăng xuất
+            </button>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -85,7 +113,56 @@
 </style>
 
 <script>
+  import { supabase } from '../lib/supabase.js';
+
+  const els = {
+    out: document.getElementById('auth-out'),
+    inBox: document.getElementById('auth-in'),
+    shortName: document.getElementById('user-short-name'),
+    name: document.getElementById('user-name'),
+    email: document.getElementById('user-email'),
+    initial: document.getElementById('user-initial'),
+    avatarBtn: document.getElementById('avatar-btn'),
+    dropdown: document.getElementById('user-dropdown'),
+    logoutBtn: document.getElementById('logout-btn'),
+  };
+
+  function updateAuthUI(session: any) {
+    if (session?.user) {
+      els.out?.classList.add('hidden');
+      els.inBox?.classList.remove('hidden');
+      const fullName =
+        session.user.user_metadata?.full_name ||
+        session.user.user_metadata?.fullname ||
+        session.user.email?.split('@')[0] ||
+        'Học viên';
+      if (els.shortName) els.shortName.textContent = fullName;
+      if (els.name) els.name.textContent = fullName;
+      if (els.initial) els.initial.textContent = String(fullName).charAt(0).toUpperCase();
+      if (els.email) els.email.textContent = session.user.email || '';
+    } else {
+      els.out?.classList.remove('hidden');
+      els.inBox?.classList.add('hidden');
+    }
+  }
+
+  if (supabase) {
+    supabase.auth.getSession().then(({ data: { session } }) => updateAuthUI(session));
+    supabase.auth.onAuthStateChange((_ev, session) => updateAuthUI(session));
+  }
+
+  els.avatarBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    els.dropdown?.classList.toggle('hidden');
+  });
+
+  els.logoutBtn?.addEventListener('click', async () => {
+    if (supabase) await supabase.auth.signOut();
+    window.location.reload();
+  });
+
   document.addEventListener('click', () => {
+    els.dropdown?.classList.add('hidden');
     document.getElementById('vn-menu-wrap')?.classList.remove('vn-open');
   });
 

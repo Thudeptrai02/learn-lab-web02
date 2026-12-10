@@ -2,61 +2,168 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Đăng ký | Learn Lab">
-  <main class="flex min-h-[calc(100vh-76px)] w-full bg-slate-50 justify-center items-center p-6">
-    
-    <div class="w-full max-w-[480px] bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 p-8 sm:p-10 relative overflow-hidden">
-      <div class="absolute -top-20 -left-20 w-40 h-40 bg-emerald-50 rounded-full blur-3xl"></div>
+<Layout
+  title="Đăng ký tài khoản | Learn Lab"
+  description="Tạo tài khoản Learn Lab miễn phí bằng email để lưu lịch sử làm bài TOEIC, THPT Quốc gia và theo dõi điểm số qua từng lần luyện đề."
+  hideFooter={true}
+  noindex={true}>
+  <main class="min-h-[calc(100dvh-64px)] bg-[#F8FAFC] flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-[460px] bg-white rounded-2xl border border-slate-200/90 border-t-[3px] border-t-[#0F766E] shadow-sm p-7 sm:p-9">
 
-      <div class="relative text-center mb-8">
-        <h1 class="text-3xl font-black text-slate-900 tracking-tight">Tạo tài khoản 🚀</h1>
-        <p class="mt-2 text-sm font-medium text-slate-500">Tham gia hệ thống học tập thông minh ngay hôm nay.</p>
-      </div>
-
-      <div class="relative mb-8">
-        <button id="btn-google" class="flex w-full items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-4 text-sm font-bold text-slate-700 shadow-sm transition-all hover:bg-slate-50 active:scale-[0.98]">
-          <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5" alt="Google" />
-          Đăng ký tự động với Google
-        </button>
-      </div>
-
-      <div class="relative mb-6">
-        <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-100"></div></div>
-        <div class="relative flex justify-center text-xs font-bold uppercase tracking-wider text-slate-400 bg-white px-4 mx-auto w-fit">Hoặc điền thông tin</div>
-      </div>
-
-      <div id="auth-message" class="hidden mb-5 p-3.5 rounded-xl text-sm font-bold text-center"></div>
-
-      <form id="register-form" class="relative space-y-4">
-        <div>
-          <label class="block text-sm font-bold text-slate-700 mb-1.5 ml-1">Họ và tên</label>
-          <input name="fullname" type="text" required placeholder="Ví dụ: Nguyễn Văn A" class="block w-full rounded-2xl border border-slate-200 px-4 py-3.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-50 transition-all font-medium bg-slate-50/50 focus:bg-white outline-none" />
+      <div class="mb-6">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200/80 text-[11px] font-bold uppercase tracking-wider text-[#0F766E] mb-3">
+          Miễn phí cho học viên
         </div>
-        
+        <h1 class="font-display text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-[-0.012em]">
+          Tạo tài khoản Learn Lab
+        </h1>
+        <p class="mt-1.5 text-sm text-slate-500 leading-relaxed">
+          Đăng ký bằng email và mật khẩu để lưu đồng bộ lịch sử thi, điểm số và thống kê kỹ năng.
+        </p>
+      </div>
+
+      <div id="auth-message" class="hidden mb-5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold"></div>
+
+      <!-- STEP 1: Registration Form -->
+      <form id="register-form" class="space-y-4">
         <div>
-          <label class="block text-sm font-bold text-slate-700 mb-1.5 ml-1">Email của bạn</label>
-          <input name="email" type="email" required placeholder="name@example.com" class="block w-full rounded-2xl border border-slate-200 px-4 py-3.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-50 transition-all font-medium bg-slate-50/50 focus:bg-white outline-none" />
+          <label for="reg-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            Họ và tên
+          </label>
+          <input
+            id="reg-name"
+            name="fullname"
+            type="text"
+            required
+            autocomplete="name"
+            placeholder="Ví dụ: Nguyễn Minh Anh"
+            class="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0F766E] focus:ring-2 focus:ring-teal-500/15 outline-none transition-all"
+          />
         </div>
 
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block text-sm font-bold text-slate-700 mb-1.5 ml-1">Mật khẩu</label>
-            <input name="password" type="password" required minlength="6" placeholder="••••••••" class="block w-full rounded-2xl border border-slate-200 px-4 py-3.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-50 transition-all font-medium bg-slate-50/50 focus:bg-white outline-none" />
+            <label for="reg-email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Email
+            </label>
+            <input
+              id="reg-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="hocvien@example.com"
+              class="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0F766E] focus:ring-2 focus:ring-teal-500/15 outline-none transition-all"
+            />
+          </div>
+
+          <div>
+            <label for="reg-goal" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Mục tiêu chính
+            </label>
+            <select
+              id="reg-goal"
+              name="target_exam"
+              class="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:border-[#0F766E] focus:ring-2 focus:ring-teal-500/15 outline-none transition-all">
+              <option value="TOEIC">TOEIC (ETS)</option>
+              <option value="THPTQG">THPT Quốc gia</option>
+              <option value="IELTS">IELTS</option>
+              <option value="Cambridge">Cambridge English</option>
+              <option value="VSTEP">VSTEP</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="reg-pw" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Mật khẩu
+            </label>
+            <input
+              id="reg-pw"
+              name="password"
+              type="password"
+              required
+              minlength="6"
+              autocomplete="new-password"
+              placeholder="Tối thiểu 6 ký tự"
+              class="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0F766E] focus:ring-2 focus:ring-teal-500/15 outline-none transition-all"
+            />
           </div>
           <div>
-            <label class="block text-sm font-bold text-slate-700 mb-1.5 ml-1">Nhập lại</label>
-            <input name="confirm-password" type="password" required minlength="6" placeholder="••••••••" class="block w-full rounded-2xl border border-slate-200 px-4 py-3.5 text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-50 transition-all font-medium bg-slate-50/50 focus:bg-white outline-none" />
+            <label for="reg-pw2" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Nhập lại mật khẩu
+            </label>
+            <input
+              id="reg-pw2"
+              name="confirm-password"
+              type="password"
+              required
+              minlength="6"
+              autocomplete="new-password"
+              placeholder="Nhập lại mật khẩu"
+              class="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0F766E] focus:ring-2 focus:ring-teal-500/15 outline-none transition-all"
+            />
           </div>
         </div>
 
-        <button id="submit-btn" type="submit" class="mt-4 w-full rounded-2xl bg-slate-900 px-4 py-4 text-sm font-bold text-white shadow-lg transition-all hover:bg-teal-600 hover:shadow-teal-200 hover:-translate-y-0.5 active:scale-[0.98] flex justify-center items-center">
-          Hoàn tất đăng ký
+        <button
+          id="submit-btn"
+          type="submit"
+          class="w-full rounded-xl bg-[#0F766E] hover:bg-[#115E59] px-4 py-3 text-sm font-bold text-white shadow-xs transition-all cursor-pointer">
+          Đăng ký & Gửi xác nhận email
         </button>
       </form>
 
-      <p class="mt-8 text-center text-sm font-medium text-slate-500">
-        Đã có tài khoản? <a href="/login" class="font-bold text-teal-600 hover:text-teal-700">Đăng nhập ngay</a>
-      </p>
+      <!-- STEP 2: Email Verification / Optional 6-digit OTP Panel -->
+      <div id="verify-panel" class="hidden space-y-4">
+        <div class="rounded-xl bg-[#F0FDFA] border border-teal-200 p-4 text-xs sm:text-sm text-slate-700 space-y-1.5">
+          <p class="font-bold text-[#0F766E]">Kiểm tra hộp thư của bạn</p>
+          <p>
+            Chúng tôi đã gửi thư xác nhận tới <strong id="verify-email-label" class="text-slate-900"></strong>.
+            Vui lòng mở email (kể cả mục Spam/Quảng cáo) và bấm nút <strong>Confirm email address</strong>, hoặc nhập mã 6 số nếu có bên dưới:
+          </p>
+        </div>
+
+        <form id="otp-form" class="space-y-3">
+          <div>
+            <label for="otp-code" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Mã xác nhận 6 số (nếu dùng mã OTP)
+            </label>
+            <input
+              id="otp-code"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              pattern="[0-9]{6}"
+              placeholder="000000"
+              class="w-full rounded-xl border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-center text-lg font-extrabold tracking-[0.4em] text-slate-900 focus:bg-white focus:border-[#0F766E] focus:ring-2 focus:ring-teal-500/15 outline-none"
+            />
+          </div>
+          <button
+            id="verify-otp-btn"
+            type="submit"
+            class="w-full rounded-xl bg-[#0F766E] hover:bg-[#115E59] px-4 py-2.5 text-sm font-bold text-white transition-all cursor-pointer">
+            Xác nhận mã & Kích hoạt
+          </button>
+        </form>
+
+        <div class="flex items-center justify-between pt-2 text-xs">
+          <button id="resend-btn" type="button" class="font-bold text-[#0F766E] hover:underline cursor-pointer">
+            Gửi lại email xác nhận
+          </button>
+          <a href="/login" class="font-semibold text-slate-600 hover:text-slate-900">
+            Đã bấm xác nhận? Đăng nhập &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
+        <span>Đã có tài khoản?</span>
+        <a href="/login" class="font-bold text-[#0F766E] hover:underline">
+          Đăng nhập ngay &rarr;
+        </a>
+      </div>
     </div>
   </main>
 </Layout>
@@ -64,54 +171,137 @@ import Layout from '../layouts/Layout.astro';
 <script>
   import { supabase } from '../lib/supabase.js';
 
-  supabase.auth.getSession().then(({ data: { session } }) => {
-    if (session) window.location.href = "/";
+  supabase?.auth.getSession().then(({ data: { session } }) => {
+    if (session) window.location.href = '/profile';
   });
 
-  const form = document.getElementById('register-form');
+  const form = document.getElementById('register-form') as HTMLFormElement | null;
+  const verifyPanel = document.getElementById('verify-panel');
+  const verifyEmailLabel = document.getElementById('verify-email-label');
+  const otpForm = document.getElementById('otp-form') as HTMLFormElement | null;
   const msgBox = document.getElementById('auth-message');
-  const submitBtn = document.getElementById('submit-btn');
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+  const resendBtn = document.getElementById('resend-btn') as HTMLButtonElement | null;
+  let pendingEmail = '';
+  let cooldownTimer: ReturnType<typeof setInterval> | null = null;
 
-  function showMsg(text, isErr) {
+  function showMsg(text: string, isErr: boolean) {
+    if (!msgBox) return;
     msgBox.textContent = text;
+    msgBox.className = `mb-5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border ${
+      isErr
+        ? 'bg-rose-50 text-rose-700 border-rose-200'
+        : 'bg-teal-50 text-[#0F766E] border-teal-200'
+    }`;
     msgBox.classList.remove('hidden');
-    msgBox.className = `mb-5 p-3.5 rounded-xl text-sm font-bold text-center ${isErr ? 'bg-rose-50 text-rose-600 border border-rose-100' : 'bg-emerald-50 text-emerald-600 border border-emerald-100'}`;
   }
 
-  document.getElementById('btn-google')?.addEventListener('click', async (e) => {
-    e.preventDefault();
-    await supabase.auth.signInWithOAuth({ provider: 'google' });
-  });
+  function startResendCooldown() {
+    if (!resendBtn) return;
+    let left = 60;
+    resendBtn.disabled = true;
+    resendBtn.textContent = `Gửi lại sau (${left}s)`;
+    if (cooldownTimer) clearInterval(cooldownTimer);
+    cooldownTimer = setInterval(() => {
+      left--;
+      if (left <= 0) {
+        if (cooldownTimer) clearInterval(cooldownTimer);
+        resendBtn.disabled = false;
+        resendBtn.textContent = 'Gửi lại email xác nhận';
+      } else {
+        resendBtn.textContent = `Gửi lại sau (${left}s)`;
+      }
+    }, 1000);
+  }
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    
-    const data = new FormData(form);
-    const fullname = data.get('fullname');
-    const email = data.get('email');
-    const pass = data.get('password');
-    const confirm = data.get('confirm-password');
-
-    if (pass !== confirm) {
-        return showMsg('Mật khẩu xác nhận không khớp. Sếp gõ lại nhé!', true);
+    if (!supabase) {
+      showMsg('Hệ thống xác thực chưa sẵn sàng.', true);
+      return;
     }
 
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = `<svg class="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+    const fd = new FormData(form);
+    const fullname = String(fd.get('fullname') || '').trim();
+    const email = String(fd.get('email') || '').trim();
+    const target_exam = String(fd.get('target_exam') || 'TOEIC');
+    const password = String(fd.get('password') || '');
+    const confirm = String(fd.get('confirm-password') || '');
 
-    const { error } = await supabase.auth.signUp({
-      email, 
-      password: pass,
-      options: { data: { fullname } }
+    if (password !== confirm) {
+      showMsg('Mật khẩu xác nhận không khớp. Vui lòng nhập lại.', true);
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang tạo tài khoản...';
+    }
+
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: `${window.location.origin}/profile`,
+        data: { fullname, full_name: fullname, target_exam },
+      },
     });
-    
+
     if (error) {
-      showMsg(error.message, true);
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = 'Hoàn tất đăng ký';
+      showMsg(error.message || 'Không thể tạo tài khoản. Vui lòng thử lại.', true);
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Đăng ký & Gửi xác nhận email';
+      }
+      return;
+    }
+
+    if (data?.session) {
+      showMsg('Đăng ký thành công! Đang chuyển tới hồ sơ của bạn...', false);
+      setTimeout(() => (window.location.href = '/profile'), 700);
     } else {
-      showMsg("Đăng ký thành công! Đang đưa sếp vào hệ thống...", false);
-      setTimeout(() => window.location.href = "/", 1000);
+      pendingEmail = email;
+      if (verifyEmailLabel) verifyEmailLabel.textContent = email;
+      form.classList.add('hidden');
+      verifyPanel?.classList.remove('hidden');
+      showMsg('Đã gửi email xác nhận thành công.', false);
+      startResendCooldown();
+    }
+  });
+
+  otpForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!supabase || !pendingEmail) return;
+    const token = ((document.getElementById('otp-code') as HTMLInputElement | null)?.value || '').trim();
+    if (!/^\d{6}$/.test(token)) {
+      showMsg('Vui lòng nhập đủ 6 chữ số.', true);
+      return;
+    }
+    const { data, error } = await supabase.auth.verifyOtp({
+      email: pendingEmail,
+      token,
+      type: 'signup',
+    });
+    if (error) {
+      showMsg('Mã xác nhận không đúng hoặc đã hết hạn.', true);
+    } else if (data?.session) {
+      showMsg('Kích hoạt tài khoản thành công! Đang chuyển trang...', false);
+      setTimeout(() => (window.location.href = '/profile'), 600);
+    }
+  });
+
+  resendBtn?.addEventListener('click', async () => {
+    if (!supabase || !pendingEmail) return;
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email: pendingEmail,
+      options: { emailRedirectTo: `${window.location.origin}/profile` },
+    });
+    if (error) {
+      showMsg('Không thể gửi lại: ' + error.message, true);
+    } else {
+      showMsg('Đã gửi lại email xác nhận tới ' + pendingEmail, false);
+      startResendCooldown();
     }
   });
 </script>

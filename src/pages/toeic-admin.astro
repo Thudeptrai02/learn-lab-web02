@@ -89,6 +89,9 @@ if (fs.existsSync(siteConfigPath)) {
           <a href="/thptqg" target="_blank" class="px-2.5 py-1.5 rounded border border-slate-200 bg-white hover:border-[#0D9488] hover:text-[#0D9488] text-slate-700 transition-colors">
             THPTQG ↗
           </a>
+          <a id="admin-login-link" href="/login?next=/toeic-admin" class="hidden px-2.5 py-1.5 rounded bg-[#0F766E] text-white">
+            Đăng nhập Admin
+          </a>
         </div>
       </div>
 
@@ -358,6 +361,24 @@ if (fs.existsSync(siteConfigPath)) {
         </section>
 
         <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Phân tích Dữ liệu Học viên (Python / CSV / JSON)</h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">Xuất toàn bộ lịch sử làm bài &amp; đáp án chi tiết từng câu từ Supabase để chạy phân tích với Python (`scripts/analyze_students.py`).</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button id="exp-csv-attempts" type="button" class="px-3.5 py-2 rounded border border-[#0F766E]/30 bg-teal-50 hover:bg-teal-100 text-xs font-bold text-[#0F766E] cursor-pointer">
+              ↓ CSV Theo lượt thi
+            </button>
+            <button id="exp-csv-questions" type="button" class="px-3.5 py-2 rounded border border-[#0F766E]/30 bg-teal-50 hover:bg-teal-100 text-xs font-bold text-[#0F766E] cursor-pointer">
+              ↓ CSV Chi tiết từng câu
+            </button>
+            <button id="exp-json-all" type="button" class="px-3.5 py-2 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer">
+              ↓ JSON Dữ liệu thô đầy đủ
+            </button>
+          </div>
+        </section>
+
+        <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
           <h3 class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Sao lưu nhanh Dữ liệu Cấu hình (JSON)</h3>
           <div class="flex flex-wrap gap-2.5">
             <button id="dl-site-cfg" type="button" class="px-3.5 py-2 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 cursor-pointer">
@@ -382,6 +403,31 @@ if (fs.existsSync(siteConfigPath)) {
       let extraFolders = [];
       let didInitFolders = false;
       const openFolders = new Set();
+
+      function getAdminToken() {
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i) || '';
+            if (k.startsWith('sb-') && k.endsWith('-auth-token')) {
+              const obj = JSON.parse(localStorage.getItem(k) || 'null');
+              const tok = obj?.access_token || obj?.currentSession?.access_token;
+              if (tok) return tok;
+            }
+          }
+        } catch {}
+        return '';
+      }
+
+      async function adminFetch(url, options = {}) {
+        const tok = getAdminToken();
+        const headers = { ...(options.headers || {}) };
+        if (tok) headers.Authorization = `Bearer ${tok}`;
+        const res = await fetch(url, { ...options, headers });
+        if (res.status === 401 || res.status === 403) {
+          document.getElementById('admin-login-link')?.classList.remove('hidden');
+        }
+        return res;
+      }
 
       function escHtml(s) {
         return String(s || '')
@@ -574,7 +620,7 @@ if (fs.existsSync(siteConfigPath)) {
         const stEl = document.getElementById(statusElId);
         if (stEl) stEl.textContent = 'Đang lưu...';
         try {
-          const res = await fetch('/api/site-config', {
+          const res = await adminFetch('/api/site-config', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ config: siteCfg }),
@@ -744,7 +790,7 @@ if (fs.existsSync(siteConfigPath)) {
                 const statusEl = document.getElementById('save-status');
                 if (statusEl) statusEl.textContent = 'Đang chuyển vào thùng rác...';
                 try {
-                  const res = await fetch('/api/toeic-exams', {
+                  const res = await adminFetch('/api/toeic-exams', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ action: 'delete_exam', exam_id: target.exam_id }),
@@ -807,7 +853,7 @@ if (fs.existsSync(siteConfigPath)) {
         const statusEl = document.getElementById('save-status');
         statusEl.textContent = 'Đang lưu...';
         try {
-          const res = await fetch('/api/toeic-exams', {
+          const res = await adminFetch('/api/toeic-exams', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -872,7 +918,7 @@ if (fs.existsSync(siteConfigPath)) {
             const id = btn.dataset.restoreId;
             const statusEl = document.getElementById('save-status');
             if (statusEl) statusEl.textContent = 'Đang khôi phục...';
-            const res = await fetch('/api/toeic-exams', {
+            const res = await adminFetch('/api/toeic-exams', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ action: 'restore_trash', exam_id: id }),
@@ -891,7 +937,7 @@ if (fs.existsSync(siteConfigPath)) {
         rows.querySelectorAll('.tr-purge').forEach((btn) => {
           btn.addEventListener('click', async () => {
             const id = btn.dataset.purgeId;
-            const res = await fetch('/api/toeic-exams', {
+            const res = await adminFetch('/api/toeic-exams', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ action: 'purge_trash', exam_id: id }),
@@ -904,7 +950,7 @@ if (fs.existsSync(siteConfigPath)) {
 
       async function loadTrash() {
         try {
-          const res = await fetch('/api/toeic-exams?trash=1');
+          const res = await adminFetch('/api/toeic-exams?trash=1');
           const data = await res.json();
           if (res.ok && data.success) renderTrash(data.trash || []);
         } catch {}
@@ -913,7 +959,7 @@ if (fs.existsSync(siteConfigPath)) {
       // ============ TAB 3: THPT QUỐC GIA MANAGER ============
       async function loadThptqgAdmin() {
         try {
-          const res = await fetch('/api/thptqg-exams?admin=1');
+          const res = await adminFetch('/api/thptqg-exams?admin=1');
           const data = await res.json();
           if (res.ok && data.success) {
             thptList = data.catalog || [];
@@ -1005,7 +1051,7 @@ if (fs.existsSync(siteConfigPath)) {
             if (!target) return;
             const stEl = document.getElementById('thpt-save-status');
             if (stEl) stEl.textContent = 'Đang chuyển vào thùng rác...';
-            const res = await fetch('/api/thptqg-exams', {
+            const res = await adminFetch('/api/thptqg-exams', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ action: 'delete_exam', id: target.id }),
@@ -1044,7 +1090,7 @@ if (fs.existsSync(siteConfigPath)) {
           .join('');
         rows.querySelectorAll('.th-res').forEach((b) => {
           b.addEventListener('click', async () => {
-            const res = await fetch('/api/thptqg-exams', {
+            const res = await adminFetch('/api/thptqg-exams', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ action: 'restore_exam', id: b.dataset.thRes }),
@@ -1064,7 +1110,7 @@ if (fs.existsSync(siteConfigPath)) {
       document.getElementById('btn-save-thptqg')?.addEventListener('click', async () => {
         const stEl = document.getElementById('thpt-save-status');
         if (stEl) stEl.textContent = 'Đang lưu...';
-        const res = await fetch('/api/thptqg-exams', {
+        const res = await adminFetch('/api/thptqg-exams', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'update_catalog', items: thptList }),
@@ -1096,7 +1142,7 @@ if (fs.existsSync(siteConfigPath)) {
           const txt = await fileInp.files[0].text();
           const parsed = JSON.parse(txt);
           const examObj = Array.isArray(parsed) ? { questions: parsed } : parsed;
-          const res = await fetch('/api/thptqg-exams', {
+          const res = await adminFetch('/api/thptqg-exams', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -1146,6 +1192,30 @@ if (fs.existsSync(siteConfigPath)) {
       document.getElementById('dl-site-cfg')?.addEventListener('click', () => downloadJsonFile('site_config.json', siteCfg));
       document.getElementById('dl-toeic-cat')?.addEventListener('click', () => downloadJsonFile('toeic_catalog.json', draft));
       document.getElementById('dl-thptqg-cat')?.addEventListener('click', () => downloadJsonFile('thptqg_catalog.json', thptList));
+
+      async function downloadAnalytics(url, filename) {
+        const res = await adminFetch(url);
+        if (res.status === 401 || res.status === 403) {
+          alert('Vui lòng đăng nhập bằng tài khoản Quản trị (Admin) trên Live để xuất dữ liệu.');
+          return;
+        }
+        const blob = await res.blob();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }
+
+      document.getElementById('exp-csv-attempts')?.addEventListener('click', () =>
+        downloadAnalytics('/api/export-analytics?format=csv&type=attempts', 'learnlab_attempts.csv')
+      );
+      document.getElementById('exp-csv-questions')?.addEventListener('click', () =>
+        downloadAnalytics('/api/export-analytics?format=csv&type=questions', 'learnlab_questions.csv')
+      );
+      document.getElementById('exp-json-all')?.addEventListener('click', () =>
+        downloadAnalytics('/api/export-analytics?format=json', 'learnlab_analytics.json')
+      );
 
       bindSiteConfigUI();
       renderFolders();

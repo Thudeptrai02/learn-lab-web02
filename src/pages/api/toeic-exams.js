@@ -1,5 +1,13 @@
 import fs from 'fs';
 import path from 'path';
+import {
+  verifyExamApiGate,
+  checkRateLimit,
+  getClientIp,
+  requireAdmin,
+  stripToeicSecrets,
+  rewriteExamMediaUrls,
+} from '../../lib/security.js';
 
 export const prerender = false;
 
@@ -16,10 +24,20 @@ function slugifyCode(str) {
 /**
  * Serves the dynamic TOEIC exam catalog and individual exam payloads synced from TOEIC Audio Studio.
  */
-export const GET = async ({ url }) => {
+export const GET = async ({ request, url }) => {
   try {
     const examsDir = path.join(process.cwd(), 'src', 'data', 'toeic_exams');
     const examId = url.searchParams.get('id');
+
+    if (url.searchParams.get('trash') === '1') {
+      const adminCheck = await requireAdmin(request);
+      if (!adminCheck.ok) {
+        return new Response(JSON.stringify({ success: false, error: adminCheck.error }), {
+          status: adminCheck.status,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+    }
 
     if (!fs.existsSync(examsDir)) {
       if (examId) {
@@ -35,6 +53,20 @@ export const GET = async ({ url }) => {
     }
 
     if (examId) {
+      const gate = verifyExamApiGate(request);
+      if (!gate.ok) {
+        return new Response(JSON.stringify({ success: false, error: gate.error }), {
+          status: gate.status,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      const ip = getClientIp(request);
+      if (!checkRateLimit(`toeic_get:${ip}`, 30, 600_000)) {
+        return new Response(JSON.stringify({ success: false, error: 'Quá nhiều yêu cầu tải đề. Vui lòng thử lại sau.' }), {
+          status: 429,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
       if (!examId || examId.includes('..') || /[\\/]/.test(examId)) {
         return new Response(JSON.stringify({ success: false, error: 'Mã đề thi không hợp lệ' }), {
           status: 400,
@@ -48,12 +80,13 @@ export const GET = async ({ url }) => {
           headers: { 'Content-Type': 'application/json' },
         });
       }
-      const exam = JSON.parse(fs.readFileSync(examPath, 'utf8'));
+      const rawExam = JSON.parse(fs.readFileSync(examPath, 'utf8'));
+      const exam = rewriteExamMediaUrls(stripToeicSecrets(rawExam));
       return new Response(JSON.stringify({ success: true, exam }), {
         status: 200,
         headers: {
           'Content-Type': 'application/json',
-          'Cache-Control': 'public, max-age=60, s-maxage=600, stale-while-revalidate=3600',
+          'Cache-Control': 'private, no-store, max-age=0',
         },
       });
     }
@@ -102,6 +135,13 @@ export const GET = async ({ url }) => {
 };
 
 export const POST = async ({ request }) => {
+  const adminCheck = await requireAdmin(request);
+  if (!adminCheck.ok) {
+    return new Response(JSON.stringify({ success: false, error: adminCheck.error }), {
+      status: adminCheck.status,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
   try {
     const body = await request.json();
     const examsDir = path.join(process.cwd(), 'src', 'data', 'toeic_exams');

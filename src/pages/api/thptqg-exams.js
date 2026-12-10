@@ -1,5 +1,12 @@
 import fs from 'fs';
 import path from 'path';
+import {
+  verifyExamApiGate,
+  checkRateLimit,
+  getClientIp,
+  requireAdmin,
+  stripThptqgSecrets,
+} from '../../lib/security.js';
 
 export const prerender = false;
 
@@ -24,15 +31,39 @@ const readJsonSafe = (fp, fallback) => {
   }
 };
 
-export const GET = async ({ url }) => {
+export const GET = async ({ request, url }) => {
   try {
     const { dir, catalogPath, matrixPath, trashCatalogPath } = getDirs();
     const examId = url.searchParams.get('id');
     const year = url.searchParams.get('year');
     const isAdmin = url.searchParams.get('admin') === '1';
 
+    if (isAdmin) {
+      const adminCheck = await requireAdmin(request);
+      if (!adminCheck.ok) {
+        return new Response(JSON.stringify({ success: false, error: adminCheck.error }), {
+          status: adminCheck.status,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+    }
+
     const targetId = examId || (year && /^\d{4}$/.test(year) ? `thptqg_${year}` : null);
     if (targetId) {
+      const gate = verifyExamApiGate(request);
+      if (!gate.ok) {
+        return new Response(JSON.stringify({ success: false, error: gate.error }), {
+          status: gate.status,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
+      const ip = getClientIp(request);
+      if (!checkRateLimit(`thpt_get:${ip}`, 35, 600_000)) {
+        return new Response(JSON.stringify({ success: false, error: 'Quá nhiều yêu cầu tải đề. Vui lòng thử lại sau.' }), {
+          status: 429,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      }
       if (!/^[a-zA-Z0-9_-]+$/.test(targetId)) {
         return new Response(JSON.stringify({ success: false, error: 'Mã đề không hợp lệ' }), {
           status: 400,
@@ -46,12 +77,13 @@ export const GET = async ({ url }) => {
           headers: { 'Content-Type': 'application/json' },
         });
       }
-      const exam = JSON.parse(fs.readFileSync(fp, 'utf8'));
+      const rawExam = JSON.parse(fs.readFileSync(fp, 'utf8'));
+      const exam = stripThptqgSecrets(rawExam);
       return new Response(JSON.stringify({ success: true, exam }), {
         status: 200,
         headers: {
           'Content-Type': 'application/json',
-          'Cache-Control': 'public, max-age=60, s-maxage=600, stale-while-revalidate=3600',
+          'Cache-Control': 'private, no-store, max-age=0',
         },
       });
     }
@@ -82,6 +114,13 @@ export const GET = async ({ url }) => {
 };
 
 export const POST = async ({ request }) => {
+  const adminCheck = await requireAdmin(request);
+  if (!adminCheck.ok) {
+    return new Response(JSON.stringify({ success: false, error: adminCheck.error }), {
+      status: adminCheck.status,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
   try {
     const { dir, trashDir, catalogPath, trashCatalogPath } = getDirs();
     fs.mkdirSync(dir, { recursive: true });

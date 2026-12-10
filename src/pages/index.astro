@@ -3,6 +3,7 @@
 import fs from 'fs';
 import path from 'path';
 import Layout from '../layouts/Layout.astro';
+import { supabaseAdmin } from '../lib/supabase-admin.js';
 
 export const prerender = false;
 
@@ -20,22 +21,39 @@ const defaultConfig = {
   examSettings: { hideHeaderInExam: true, maintenanceMode: false, maintenanceMessage: '' },
 };
 
-let siteConfig = defaultConfig;
-try {
-  const cfgPath = path.join(process.cwd(), 'src', 'data', 'site_config.json');
-  if (fs.existsSync(cfgPath)) {
-    const parsed = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
-    siteConfig = {
-      ...defaultConfig,
-      ...parsed,
-      hero: { ...defaultConfig.hero, ...(parsed.hero || {}) },
-      announcement: { ...defaultConfig.announcement, ...(parsed.announcement || {}) },
-      examSettings: { ...defaultConfig.examSettings, ...(parsed.examSettings || {}) },
-    };
+let parsedCfg = null;
+if (supabaseAdmin) {
+  try {
+    const { data } = await supabaseAdmin
+      .from('site_settings')
+      .select('value')
+      .eq('key', 'site_config')
+      .maybeSingle();
+    if (data?.value && typeof data.value === 'object') parsedCfg = data.value;
+  } catch {
+    parsedCfg = null;
   }
-} catch {
-  siteConfig = defaultConfig;
 }
+if (!parsedCfg) {
+  try {
+    const cfgPath = path.join(process.cwd(), 'src', 'data', 'site_config.json');
+    if (fs.existsSync(cfgPath)) {
+      parsedCfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+    }
+  } catch {
+    parsedCfg = null;
+  }
+}
+
+const siteConfig = parsedCfg
+  ? {
+      ...defaultConfig,
+      ...parsedCfg,
+      hero: { ...defaultConfig.hero, ...(parsedCfg.hero || {}) },
+      announcement: { ...defaultConfig.announcement, ...(parsedCfg.announcement || {}) },
+      examSettings: { ...defaultConfig.examSettings, ...(parsedCfg.examSettings || {}) },
+    }
+  : defaultConfig;
 
 const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : [])
   .filter((c) => c && c.status !== 'hidden')

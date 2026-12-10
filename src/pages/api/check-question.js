@@ -1,0 +1,87 @@
+import fs from 'fs';
+import path from 'path';
+import { verifyExamApiGate, checkRateLimit, getClientIp } from '../../lib/security.js';
+
+export const prerender = false;
+
+export const POST = async ({ request }) => {
+  const gate = verifyExamApiGate(request);
+  if (!gate.ok) {
+    return new Response(JSON.stringify({ success: false, error: gate.error }), {
+      status: gate.status,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
+  const ip = getClientIp(request);
+  if (!checkRateLimit(`chkq:${ip}`, 100, 600_000)) {
+    return new Response(JSON.stringify({ success: false, error: 'Quá nhiều yêu cầu kiểm tra câu.' }), {
+      status: 429,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
+  try {
+    const body = await request.json();
+    const examId = String(body?.exam_id || '').trim();
+    const qn = Number(body?.questionNumber);
+    const chosen = String(body?.chosen || '').toUpperCase();
+
+    if (!examId || examId.includes('..') || /[\\/]/.test(examId) || !Number.isFinite(qn)) {
+      return new Response(JSON.stringify({ success: false, error: 'Yêu cầu không hợp lệ.' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    const fp = path.join(process.cwd(), 'src', 'data', 'toeic_exams', `${examId}.json`);
+    if (!fs.existsSync(fp)) {
+      return new Response(JSON.stringify({ success: false, error: 'Không tìm thấy đề thi.' }), {
+        status: 404,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    const exam = JSON.parse(fs.readFileSync(fp, 'utf8'));
+    const q = (exam?.questions || []).find((x) => Number(x.questionNumber) === qn);
+    if (!q) {
+      return new Response(JSON.stringify({ success: false, error: 'Không tìm thấy câu hỏi.' }), {
+        status: 404,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    const ans = String(q.correctAnswer || q.answer || '').toUpperCase();
+    const ft = q.forensic_tags || null;
+    return new Response(
+      JSON.stringify({
+        success: true,
+        questionNumber: qn,
+        correctAnswer: ans,
+        isCorrect: Boolean(chosen && chosen === ans),
+        explanationHtml: q.explanationHtml || '',
+        explanation: q.explanation || '',
+        transcript: q.transcript || q.full_transcript || '',
+        full_transcript: q.full_transcript || q.transcript || '',
+        free_tier: q.free_tier || null,
+        premium_tier: q.premium_tier || null,
+        forensic_tags: ft
+          ? {
+              short_explanation: ft.short_explanation || '',
+              speed_hack_3s: ft.speed_hack_3s || '',
+              distractor_breakdown: ft.distractor_breakdown || null,
+            }
+          : null,
+      }),
+      {
+        status: 200,
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+      }
+    );
+  } catch (err) {
+    return new Response(JSON.stringify({ success: false, error: err.message }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+};

@@ -69,6 +69,7 @@ const isProd = import.meta.env.PROD;
       </Fragment>
     )}
     <script is:inline src="/js/score-card.js"></script>
+    <script is:inline src="/js/exam-guard.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -849,7 +850,7 @@ const isProd = import.meta.env.PROD;
       </header>
 
       <!-- Hidden global Audio Engine -->
-      <audio id="cbt-audio" preload="auto"></audio>
+      <audio id="cbt-audio" preload="auto" controlsList="nodownload noplaybackrate" oncontextmenu="return false"></audio>
 
       <!-- Full-Bleed Split Workspace -->
       <main id="ws-main" class="relative flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
@@ -1054,6 +1055,32 @@ const isProd = import.meta.env.PROD;
           ? candidateId
           : catalog[0]?.exam_id || '';
       let lastResultSummary = null;
+
+      function getGuestId() {
+        let gid = '';
+        try {
+          gid = localStorage.getItem('ll_guest_id') || '';
+          if (!gid) {
+            gid = 'g_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+            localStorage.setItem('ll_guest_id', gid);
+          }
+        } catch {}
+        return gid;
+      }
+
+      function getSupabaseAccessToken() {
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i) || '';
+            if (k.startsWith('sb-') && k.endsWith('-auth-token')) {
+              const obj = JSON.parse(localStorage.getItem(k) || 'null');
+              const tok = obj?.access_token || obj?.currentSession?.access_token;
+              if (tok) return tok;
+            }
+          }
+        } catch {}
+        return '';
+      }
 
       let selectedPracticeParts = new Set([1, 2, 3, 4, 5, 6, 7]);
       let examSection = 'full';
@@ -1311,7 +1338,9 @@ const isProd = import.meta.env.PROD;
         }
         renderLobbyCatalog();
         try {
-          const res = await fetch(`/api/toeic-exams?id=${encodeURIComponent(examId)}`);
+          const res = await fetch(`/api/toeic-exams?id=${encodeURIComponent(examId)}`, {
+            headers: { 'X-LL-Client': '1' },
+          });
           const data = await res.json();
           if (res.ok && data.success && data.exam) {
             loadedExam = data.exam;
@@ -1483,7 +1512,9 @@ const isProd = import.meta.env.PROD;
       async function ensureExamLoaded() {
         if (loadedExam && loadedExam.meta?.exam_id === selectedExamId) return true;
         if (!selectedExamId) return false;
-        const res = await fetch(`/api/toeic-exams?id=${encodeURIComponent(selectedExamId)}`);
+        const res = await fetch(`/api/toeic-exams?id=${encodeURIComponent(selectedExamId)}`, {
+          headers: { 'X-LL-Client': '1' },
+        });
         const data = await res.json();
         if (res.ok && data.success && data.exam) {
           loadedExam = data.exam;
@@ -2624,7 +2655,7 @@ const isProd = import.meta.env.PROD;
             (isExam || (appMode === 'practice' && !rec && !showP12TextInPractice));
 
           const keys = Object.keys(q.options || {}).filter((k) => q.options[k]);
-          const showGrades = appMode === 'review' || (appMode === 'practice' && Boolean(rec));
+          const showGrades = appMode === 'review' || (appMode === 'practice' && Boolean(rec && !rec.pending));
 
           const optsHtml = keys
             .map((key) => {
@@ -2765,7 +2796,7 @@ const isProd = import.meta.env.PROD;
         });
       }
 
-      function handleSelectOption(qn, optKey) {
+      async function handleSelectOption(qn, optKey) {
         if (appMode === 'review') return;
         const q = allSessionQuestions.find((x) => Number(x.questionNumber) === qn);
         if (!q) return;
@@ -2773,7 +2804,8 @@ const isProd = import.meta.env.PROD;
 
         answers[qn] = {
           chosen: optKey,
-          isCorrect: optKey === q.correctAnswer,
+          isCorrect: q.correctAnswer ? optKey === q.correctAnswer : false,
+          pending: appMode === 'practice' && !q.correctAnswer,
         };
         focusedQNum = qn;
         updateAnsweredCounter();
@@ -2783,6 +2815,48 @@ const isProd = import.meta.env.PROD;
         if (unit && unit.questions.length > 1) {
           const nextInUnit = unit.questions.find((mq) => Number(mq.questionNumber) > qn && !answers[Number(mq.questionNumber)]);
           if (nextInUnit) focusedQNum = Number(nextInUnit.questionNumber);
+        }
+
+        if (appMode === 'practice' && answers[qn]?.pending) {
+          try {
+            const res = await fetch('/api/check-question', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-LL-Client': '1',
+              },
+              body: JSON.stringify({
+                exam_id: selectedExamId,
+                questionNumber: qn,
+                chosen: optKey,
+              }),
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+              q.correctAnswer = data.correctAnswer;
+              q.explanationHtml = data.explanationHtml || '';
+              q.explanation = data.explanation || '';
+              if (data.transcript) q.transcript = data.transcript;
+              if (data.full_transcript) q.full_transcript = data.full_transcript;
+              if (data.free_tier) q.free_tier = data.free_tier;
+              if (data.premium_tier) q.premium_tier = data.premium_tier;
+              if (data.forensic_tags) q.forensic_tags = data.forensic_tags;
+              if (unit && !unit.transcript && data.transcript) unit.transcript = data.transcript;
+              answers[qn] = {
+                chosen: optKey,
+                isCorrect: Boolean(data.isCorrect),
+                pending: false,
+              };
+              renderRightPane(units[currentUnitIdx]);
+              if (Number(unit?.part) <= 4 && showTranscriptPractice) {
+                renderLeftPane(units[currentUnitIdx]);
+              }
+            } else {
+              answers[qn].pending = false;
+            }
+          } catch {
+            answers[qn].pending = false;
+          }
         }
       }
 
@@ -2955,7 +3029,7 @@ const isProd = import.meta.env.PROD;
       });
 
       // ============ SUBMIT & SCORE REPORT ============
-      function finishAndGrade() {
+      async function finishAndGrade() {
         clearTimers();
         stopAudio();
 
@@ -2968,29 +3042,96 @@ const isProd = import.meta.env.PROD;
         const timeUsedSec = Math.max(1, Math.round((Date.now() - examStartTimestamp) / 1000));
         if (appMode === 'exam') elapsedSec = timeUsedSec;
 
-        let lcCorrect = 0;
-        let rcCorrect = 0;
-        const partStats = {};
-        for (let p = 1; p <= 7; p++) partStats[p] = { correct: 0, total: 0 };
-
-        allSessionQuestions.forEach((q) => {
-          const p = Number(q.part);
-          const qn = Number(q.questionNumber);
-          partStats[p].total++;
-          const r = answers[qn];
-          if (r && r.isCorrect) {
-            partStats[p].correct++;
-            if (p <= 4) lcCorrect++;
-            else rcCorrect++;
-          }
+        const compactAnswers = {};
+        Object.entries(answers).forEach(([k, v]) => {
+          if (v && v.chosen) compactAnswers[k] = v.chosen;
         });
 
-        const lcTotal = partStats[1].total + partStats[2].total + partStats[3].total + partStats[4].total;
-        const rcTotal = partStats[5].total + partStats[6].total + partStats[7].total;
+        let partStats = {};
+        for (let p = 1; p <= 7; p++) partStats[p] = { correct: 0, total: 0 };
+        let lcCorrect = 0;
+        let rcCorrect = 0;
+        let lcTotal = 0;
+        let rcTotal = 0;
+        let lcScore = 0;
+        let rcScore = 0;
+        let totalScore = 0;
 
-        const lcScore = lcTotal > 0 ? scaleToeicScore(lcCorrect, lcTotal, 'lc') : 0;
-        const rcScore = rcTotal > 0 ? scaleToeicScore(rcCorrect, rcTotal, 'rc') : 0;
-        const totalScore = lcScore + rcScore;
+        try {
+          const tok = getSupabaseAccessToken();
+          const res = await fetch('/api/grade-exam', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-LL-Client': '1',
+              ...(tok ? { Authorization: `Bearer ${tok}` } : {}),
+            },
+            body: JSON.stringify({
+              exam_type: 'toeic',
+              exam_id: selectedExamId,
+              user_answers: compactAnswers,
+              question_numbers: allSessionQuestions.map((q) => Number(q.questionNumber)),
+              mode: appMode,
+              duration_sec: timeUsedSec,
+              guest_id: getGuestId(),
+            }),
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            const details = data.details || {};
+            allSessionQuestions.forEach((q) => {
+              const qn = Number(q.questionNumber);
+              const d = details[qn] || details[String(qn)];
+              if (d) {
+                q.correctAnswer = d.correctAnswer;
+                q.explanationHtml = d.explanationHtml || '';
+                q.explanation = d.explanation || '';
+                if (d.transcript) q.transcript = d.transcript;
+                if (d.full_transcript) q.full_transcript = d.full_transcript;
+                if (d.free_tier) q.free_tier = d.free_tier;
+                if (d.premium_tier) q.premium_tier = d.premium_tier;
+                if (d.forensic_tags) q.forensic_tags = d.forensic_tags;
+                if (answers[qn]) {
+                  answers[qn].isCorrect = Boolean(d.isCorrect);
+                  answers[qn].pending = false;
+                }
+              }
+            });
+            // Hydrate unit transcripts for Review Mode
+            units.forEach((u) => {
+              if (!u.transcript) {
+                const qWithTr = (u.questions || []).find((x) => x.transcript);
+                if (qWithTr) u.transcript = qWithTr.transcript;
+              }
+            });
+            partStats = data.partStats || partStats;
+            const sum = data.summary || {};
+            lcCorrect = Number(sum.lcCorrect || 0);
+            rcCorrect = Number(sum.rcCorrect || 0);
+            lcTotal = Number(sum.lcTotal || 0);
+            rcTotal = Number(sum.rcTotal || 0);
+            lcScore = Number(sum.scoreLc || 0);
+            rcScore = Number(sum.scoreRc || 0);
+            totalScore = Number(sum.scoreTotal || 0);
+          } else {
+            openCbtModal({
+              title: 'Không thể chấm bài',
+              message: data?.error || 'Lỗi máy chủ khi chấm điểm. Vui lòng thử lại.',
+              confirmText: 'Đóng',
+              cancelText: '',
+            });
+            return;
+          }
+        } catch {
+          openCbtModal({
+            title: 'Lỗi kết nối',
+            message: 'Không thể kết nối máy chủ chấm điểm. Vui lòng kiểm tra mạng và thử lại.',
+            confirmText: 'Đóng',
+            cancelText: '',
+          });
+          return;
+        }
+
         const wrongQuestions = allSessionQuestions.filter((q) => {
           const r = answers[Number(q.questionNumber)];
           return !r || !r.isCorrect;

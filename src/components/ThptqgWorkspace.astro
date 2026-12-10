@@ -167,8 +167,11 @@ const {
 </Layout>
 
 <script is:inline src="/js/score-card.js"></script>
+<script is:inline src="/js/exam-guard.js"></script>
 
 <script>
+  import { supabase } from '../lib/supabase.js';
+
   let categories = [];
   let catalog = [];
   let patterns = [];
@@ -177,6 +180,7 @@ const {
   let lastWrongQuestions = [];
   let lastScoreResult = null;
   let retryWrongMode = false;
+  let examStartedAt = Date.now();
   let groups = []; // [{ section, passage, questions: [...] }]
   let curGroupIdx = 0;
   let userAnswers = {};
@@ -379,8 +383,32 @@ const {
     if (patterns.length > 0) selectPattern(patterns[0].patternId);
   }
 
+  function getGuestId() {
+    let gid = '';
+    try {
+      gid = localStorage.getItem('ll_guest_id') || '';
+      if (!gid) {
+        gid = 'g_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem('ll_guest_id', gid);
+      }
+    } catch {}
+    return gid;
+  }
+
+  async function getAccessToken() {
+    if (!supabase) return '';
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      return session?.access_token || '';
+    } catch {
+      return '';
+    }
+  }
+
   async function loadExamById(examId, skipDraftRestore = false) {
-    const res = await fetch(`/api/thptqg-exams?id=${encodeURIComponent(examId)}`);
+    const res = await fetch(`/api/thptqg-exams?id=${encodeURIComponent(examId)}`, {
+      headers: { 'X-LL-Client': '1' },
+    });
     const data = await res.json();
     if (!data.success) return;
     currentExam = data.exam;
@@ -389,6 +417,7 @@ const {
     lastWrongQuestions = [];
     lastScoreResult = null;
     retryWrongMode = false;
+    examStartedAt = Date.now();
     el('retry-mode-badge')?.classList.add('hidden');
     if (window.location.pathname.startsWith('/thptqg')) {
       try {
@@ -629,54 +658,107 @@ const {
     if (pb) pb.style.fontSize = `${passageFontSize}px`;
   });
 
-  el('submit-exam-btn')?.addEventListener('click', () => {
+  el('submit-exam-btn')?.addEventListener('click', async () => {
     if (!currentExam || submitted) return;
-    submitted = true;
-    clearInterval(timerInterval);
+    const submitBtn = el('submit-exam-btn') as HTMLButtonElement | null;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang chấm...';
+    }
+
     const qsList = activeQuestions.length ? activeQuestions : currentExam.questions || [];
-    let correct = 0;
-    const wrongList = [];
-    const total = qsList.length;
-    qsList.forEach((q) => {
-      if (userAnswers[q.questionNumber] === q.correctAnswer) {
-        correct++;
-      } else {
-        wrongList.push(q);
+    const durationSec = Math.max(1, Math.round((Date.now() - examStartedAt) / 1000));
+    const token = await getAccessToken();
+
+    try {
+      const res = await fetch('/api/grade-exam', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-LL-Client': '1',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          exam_type: 'thptqg',
+          exam_id: currentExam.id,
+          user_answers: userAnswers,
+          question_numbers: qsList.map((q) => q.questionNumber),
+          mode: retryWrongMode ? 'retry_wrong' : 'exam',
+          duration_sec: durationSec,
+          guest_id: getGuestId(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        alert(data?.error || 'Không thể chấm bài lúc này. Vui lòng thử lại.');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Nộp bài';
+        }
+        return;
       }
-    });
-    lastWrongQuestions = wrongList;
-    const score = ((correct / Math.max(total, 1)) * 10).toFixed(2);
-    const pct = Math.round((correct / Math.max(total, 1)) * 100);
-    lastScoreResult = { score, correct, total, pct };
 
-    el('score-val').textContent = `${score} / 10`;
-    el('score-detail').textContent = `Đúng ${correct}/${total} câu (${pct}%)`;
-    el('score-banner')?.classList.remove('hidden');
-    el('submit-exam-btn')?.classList.add('hidden');
-    el('reset-exam-btn')?.classList.remove('hidden');
+      submitted = true;
+      clearInterval(timerInterval);
 
-    const retryBtn = el('btn-thpt-retry-wrong');
-    if (retryBtn) {
-      if (wrongList.length > 0) {
-        retryBtn.textContent = `Làm lại câu sai (${wrongList.length})`;
-        retryBtn.classList.remove('hidden');
-      } else {
-        retryBtn.classList.add('hidden');
+      const details = data.details || {};
+      const wrongList = [];
+      qsList.forEach((q) => {
+        const d = details[q.questionNumber] || details[String(q.questionNumber)];
+        if (d) {
+          q.correctAnswer = d.correctAnswer;
+          q.explanation = d.explanation || '';
+        }
+        if (userAnswers[q.questionNumber] !== q.correctAnswer) {
+          wrongList.push(q);
+        }
+      });
+
+      const sum = data.summary || {};
+      const correct = Number(sum.correctCount || 0);
+      const total = Number(sum.totalQuestions || qsList.length || 1);
+      const score = Number(sum.scoreTotal || 0).toFixed(2);
+      const pct = Math.round(Number(sum.accuracyPct || 0));
+
+      lastWrongQuestions = wrongList;
+      lastScoreResult = { score, correct, total, pct };
+
+      el('score-val').textContent = `${score} / 10`;
+      el('score-detail').textContent = `Đúng ${correct}/${total} câu (${pct}%)`;
+      el('score-banner')?.classList.remove('hidden');
+      el('submit-exam-btn')?.classList.add('hidden');
+      el('reset-exam-btn')?.classList.remove('hidden');
+
+      const retryBtn = el('btn-thpt-retry-wrong');
+      if (retryBtn) {
+        if (wrongList.length > 0) {
+          retryBtn.textContent = `Làm lại câu sai (${wrongList.length})`;
+          retryBtn.classList.remove('hidden');
+        } else {
+          retryBtn.classList.add('hidden');
+        }
+      }
+
+      if (!retryWrongMode) {
+        clearDraft(currentExam.id);
+        try {
+          const hKey = `ll_thptqg_history_${currentExam.id}`;
+          const hist = JSON.parse(localStorage.getItem(hKey) || '[]');
+          hist.unshift({ date: new Date().toLocaleDateString('vi-VN'), score, correct, total });
+          localStorage.setItem(hKey, JSON.stringify(hist.slice(0, 10)));
+          updateHistoryBadge(currentExam.id);
+        } catch {}
+      }
+      renderActiveGroup();
+      renderPalette();
+    } catch {
+      alert('Lỗi kết nối khi nộp bài. Vui lòng thử lại.');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Nộp bài';
       }
     }
-
-    if (!retryWrongMode) {
-      clearDraft(currentExam.id);
-      try {
-        const hKey = `ll_thptqg_history_${currentExam.id}`;
-        const hist = JSON.parse(localStorage.getItem(hKey) || '[]');
-        hist.unshift({ date: new Date().toLocaleDateString('vi-VN'), score, correct, total });
-        localStorage.setItem(hKey, JSON.stringify(hist.slice(0, 10)));
-        updateHistoryBadge(currentExam.id);
-      } catch {}
-    }
-    renderActiveGroup();
-    renderPalette();
   });
 
   el('btn-thpt-share')?.addEventListener('click', () => {

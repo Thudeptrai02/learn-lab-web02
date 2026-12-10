@@ -25,3 +25,4 @@ pnpm-debug.log*
 .vercel
 assets_archive/
 **/.trash/
+scripts/*.csv
