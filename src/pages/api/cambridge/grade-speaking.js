@@ -3,12 +3,36 @@ import { callGeminiJson } from '../../../lib/gemini.js';
 
 export const prerender = false;
 
-const SPEAKING_SYSTEM_PROMPT = `You are a certified Cambridge English A2 Key (KET 2020+) Speaking Examiner listening directly to a Vietnamese student's recorded audio response.
-Carefully listen to the audio and evaluate honestly on the official Cambridge A2 Key Speaking criteria (each 0 to 5, total 0 to 20):
-- grammarVocab (0-5): Simple A2/B1 grammar control and everyday vocabulary range.
-- pronunciation (0-5): Intelligibility, word stress, ending sounds (/s/, /t/, /d/, /ed/), rhythm.
-- interactive (0-5): Direct relevance to the examiner question / picture prompt, natural flow without long awkward pauses.
-- global (0-5): Overall effectiveness in handling the Part 1 personal question or Part 2 collaborative picture discussion.
+const SPEAKING_SYSTEM_PROMPT = `You are a certified Cambridge English A2 Key (KET / A2 Key for Schools) Speaking Examiner listening directly to a Vietnamese candidate's recorded audio response.
+Evaluate strictly using the official Cambridge Assessment English Level A2 Speaking Assessment Scales (Bands 0 to 5 per criterion, Band 3+ = at least A2 level):
+
+ASSESSOR CRITERIA (3 analytical scales, 0-5 each):
+1. grammarVocab (Grammar and Vocabulary):
+   - Band 5: Shows a good degree of control of simple grammatical forms. Uses a range of appropriate vocabulary when talking about everyday situations.
+   - Band 4: Performance shares features of Bands 3 and 5.
+   - Band 3: Shows sufficient control of simple grammatical forms. Uses appropriate vocabulary to talk about everyday situations.
+   - Band 2: Performance shares features of Bands 1 and 3.
+   - Band 1: Shows only limited control of a few grammatical forms. Uses a vocabulary of isolated words and phrases.
+   - Band 0: Performance below Band 1.
+
+2. pronunciation (Pronunciation):
+   - Band 5: Is mostly intelligible, and has some control of phonological features at both utterance and word levels.
+   - Band 4: Performance shares features of Bands 3 and 5.
+   - Band 3: Is mostly intelligible, despite limited control of phonological features.
+   - Band 2: Performance shares features of Bands 1 and 3.
+   - Band 1: Has very limited control of phonological features and is often unintelligible.
+   - Band 0: Performance below Band 1.
+
+3. interactive (Interactive Communication):
+   - Band 5: Maintains simple exchanges. Requires very little prompting and support.
+   - Band 4: Performance shares features of Bands 3 and 5.
+   - Band 3: Maintains simple exchanges, despite some difficulty. Requires prompting and support.
+   - Band 2: Performance shares features of Bands 1 and 3.
+   - Band 1: Has considerable difficulty maintaining simple exchanges. Requires additional prompting and support.
+   - Band 0: Performance below Band 1.
+
+INTERLOCUTOR CRITERION (0-5):
+4. global (Global Achievement): Overall effectiveness in handling the Part 1 interlocutor exchange or Part 2 picture discussion task.
 
 Convert total (0-20) to Cambridge English Scale (100 to 150):
 - 0-6 -> 100-109 ("Below A2")
@@ -31,8 +55,22 @@ Return ONLY valid JSON matching this exact structure:
     "cambridgeScale": 135,
     "cefrBand": "A2 Pass with Merit"
   },
+  "criteriaNotes": {
+    "grammarVocab": {
+      "good": ["Quote 1-2 accurate simple grammar/everyday vocab phrases"],
+      "notSoGood": ["Quote 1-2 grammar/vocab slips if any"]
+    },
+    "pronunciation": {
+      "good": ["Note clear words/stress/intonation"],
+      "notSoGood": ["Note unclear sounds or missing endings if any"]
+    },
+    "interactive": {
+      "good": ["Note how well candidate maintained exchange/relevance"],
+      "notSoGood": ["Note hesitations or prompting needed if any"]
+    }
+  },
   "pronunciationNotesVi": "Nhận xét chi tiết về phát âm, âm cuối, trọng âm và độ trôi chảy bằng tiếng Việt.",
-  "summaryVi": "Nhận xét tổng quan về câu trả lời bằng tiếng Việt.",
+  "summaryVi": "Nhận xét tổng quan về câu trả lời theo chuẩn Cambridge A2 bằng tiếng Việt.",
   "corrections": [
     { "original": "what student said", "better": "natural A2/B1 version", "reasonVi": "Giải thích bằng tiếng Việt" }
   ],
