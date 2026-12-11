@@ -688,14 +688,19 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
             </button>
           </div>
           <p class="text-base sm:text-lg font-extrabold text-slate-900">“${esc(p2.centralQuestion)}”</p>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            ${p2.options.map((opt: any) => `
-              <div class="rounded-xl border border-slate-200 bg-[#F8FAFC] p-2.5 flex flex-col items-center text-center gap-1.5">
-                ${opt.imageUrl ? `<img src="${esc(opt.imageUrl)}" alt="${esc(opt.label)}" class="w-full h-24 object-cover rounded-lg" loading="lazy" />` : sceneSvg(opt.iconKey)}
-                <span class="text-xs font-bold text-slate-800">${esc(opt.label)}</span>
-              </div>
-            `).join('')}
-          </div>
+          ${p2.sheetImageUrl ? `
+            <div class="rounded-xl border-2 border-slate-800 bg-white p-2">
+              <img src="${esc(p2.sheetImageUrl)}" alt="Speaking Part 2 prompt sheet" class="w-full h-auto grayscale contrast-125" loading="lazy" />
+            </div>
+          ` : `
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              ${p2.options.map((opt: any) => `
+                <div class="rounded-xl border border-slate-200 bg-[#F8FAFC] p-2.5 flex flex-col items-center text-center gap-1.5">
+                  ${opt.imageUrl ? `<img src="${esc(opt.imageUrl)}" alt="" class="w-full h-24 object-cover rounded-lg grayscale contrast-125" loading="lazy" />` : sceneSvg(opt.iconKey)}
+                </div>
+              `).join('')}
+            </div>
+          `}
           <p class="text-xs text-slate-600">${esc(p2.phase1Prompt)}</p>
           <div class="pt-2 border-t border-slate-100 space-y-1">
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Câu hỏi mở rộng sau khi nói tranh:</div>
