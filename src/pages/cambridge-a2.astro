@@ -188,9 +188,10 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
               <div id="s-exam-phase-pill" class="hidden rounded-xl border border-teal-200 bg-teal-50/70 px-3.5 py-2 text-xs font-bold text-[#0F766E] flex items-center justify-between gap-2">
                 <span id="s-exam-phase-text">Đang chuẩn bị phòng thi...</span>
                 <button id="s-next-turn-btn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white text-[11px] font-bold cursor-pointer">
-                  Xong câu trả lời &rarr;
+                  Xong lượt nói &rarr;
                 </button>
               </div>
+              <div id="s-live-chat" class="hidden rounded-xl border border-slate-200 bg-[#F8FAFC] p-3 space-y-2 max-h-52 overflow-y-auto text-xs"></div>
 
               <div class="flex flex-wrap items-center gap-2.5">
                 <button id="s-auto-exam-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer">
@@ -445,7 +446,7 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
                 <div class="px-2.5 py-1.5 bg-slate-50 border-b border-slate-200 text-[10px] font-extrabold uppercase text-[#0F766E]">
                   Tranh ${p.panelNum} · ${esc(p.sceneTitle)}
                 </div>
-                <div class="p-2 bg-white">${sceneSvg(p.visualKey)}</div>
+                <div class="p-2 bg-white">${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.sceneTitle)}" class="w-full h-36 object-cover rounded-lg" loading="lazy" />` : sceneSvg(p.visualKey)}</div>
                 <p class="px-2.5 pb-2.5 text-[11px] text-slate-600 leading-snug">${esc(p.captionHint)}</p>
               </div>
             `).join('')}
@@ -693,8 +694,8 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
           <p class="text-base sm:text-lg font-extrabold text-slate-900">“${esc(p2.centralQuestion)}”</p>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             ${p2.options.map((opt: any) => `
-              <div class="rounded-xl border border-slate-200 bg-[#F8FAFC] p-3 flex flex-col items-center text-center gap-1.5">
-                ${sceneSvg(opt.iconKey)}
+              <div class="rounded-xl border border-slate-200 bg-[#F8FAFC] p-2.5 flex flex-col items-center text-center gap-1.5">
+                ${opt.imageUrl ? `<img src="${esc(opt.imageUrl)}" alt="${esc(opt.label)}" class="w-full h-24 object-cover rounded-lg" loading="lazy" />` : sceneSvg(opt.iconKey)}
                 <span class="text-xs font-bold text-slate-800">${esc(opt.label)}</span>
               </div>
             `).join('')}
@@ -908,6 +909,107 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     }
   });
 
+  function appendLiveChat(speaker: 'AI' | 'You', text: string) {
+    const box = el('s-live-chat');
+    if (!box || !text) return;
+    box.classList.remove('hidden');
+    const row = document.createElement('div');
+    row.className = speaker === 'AI'
+      ? 'rounded-lg bg-white border border-teal-200 px-3 py-2 text-slate-800'
+      : 'rounded-lg bg-teal-50 border border-teal-200/80 px-3 py-2 text-[#0F766E] font-medium';
+    row.innerHTML = `<strong class="uppercase text-[10px] mr-1.5">${speaker === 'AI' ? 'Giám khảo / Bạn thi AI:' : 'Bạn:'}</strong>${esc(text)}`;
+    box.appendChild(row);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function recordOneTurnWithVad(maxSpeakSec: number): Promise<Blob | null> {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    updateMicUI('granted');
+    audioChunks = [];
+    const mime = pickSupportedAudioMime();
+    mediaRecorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+    mediaRecorder.ondataavailable = (ev) => {
+      if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
+    };
+
+    let audioCtx: AudioContext | null = null;
+    let vadInt: ReturnType<typeof setInterval> | null = null;
+
+    const stoppedPromise = new Promise<Blob>((resolve) => {
+      mediaRecorder!.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        clearInterval(recTimerInt);
+        recTimerInt = null;
+        if (vadInt) { clearInterval(vadInt); vadInt = null; }
+        if (audioCtx) { audioCtx.close().catch(() => {}); audioCtx = null; }
+        const blob = new Blob(audioChunks, { type: mediaRecorder?.mimeType || mime || 'audio/webm' });
+        recordedBlob = blob;
+        const player = el('s-audio-player') as HTMLAudioElement | null;
+        if (player) player.src = URL.createObjectURL(blob);
+        el('s-audio-preview-wrap')?.classList.remove('hidden');
+        el('s-reset-rec-btn')?.classList.remove('hidden');
+        if (el('s-rec-label')) el('s-rec-label')!.textContent = 'Thu thủ công';
+        el('s-rec-dot')?.classList.remove('bg-rose-400', 'animate-pulse');
+        resolve(blob);
+      };
+    });
+
+    // Web Audio VAD: detect speech start then ~1.8s silence to auto-advance naturally
+    try {
+      const Ctx = window.AudioContext || (window as any).webkitAudioContext;
+      if (Ctx) {
+        audioCtx = new Ctx();
+        const src = audioCtx.createMediaStreamSource(stream);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 512;
+        src.connect(analyser);
+        const buf = new Uint8Array(analyser.frequencyBinCount);
+        let heardSpeech = false;
+        let silentMs = 0;
+        vadInt = setInterval(() => {
+          if (autoExamAborted) return;
+          analyser.getByteFrequencyData(buf);
+          let sum = 0;
+          for (let i = 0; i < buf.length; i++) sum += buf[i];
+          const avg = sum / buf.length;
+          if (avg > 14) {
+            heardSpeech = true;
+            silentMs = 0;
+          } else if (heardSpeech) {
+            silentMs += 200;
+            if (silentMs >= 1800 && autoFinishTurnResolver) {
+              autoFinishTurnResolver();
+              autoFinishTurnResolver = null;
+            }
+          }
+        }, 200);
+      }
+    } catch {}
+
+    recSec = 0;
+    if (el('s-rec-timer')) el('s-rec-timer')!.textContent = `00:${String(maxSpeakSec).padStart(2, '0')}`;
+    mediaRecorder.start();
+
+    await new Promise<void>((resolve) => {
+      autoFinishTurnResolver = resolve;
+      recTimerInt = setInterval(() => {
+        recSec += 1;
+        const rem = Math.max(0, maxSpeakSec - recSec);
+        setExamPhase(`Đang nghe bạn nói (còn ${rem}s · tự ngắt khi ngừng nói)...`, true);
+        if (el('s-rec-timer')) el('s-rec-timer')!.textContent = `00:${String(rem).padStart(2, '0')}`;
+        if (rem <= 0 || autoExamAborted) {
+          clearInterval(recTimerInt);
+          recTimerInt = null;
+          resolve();
+        }
+      }, 1000);
+    });
+
+    autoFinishTurnResolver = null;
+    if (mediaRecorder.state === 'recording') mediaRecorder.stop();
+    return await stoppedPromise;
+  }
+
   async function runAutoSpeakingExam() {
     if (autoExamRunning) return;
     const ok = await ensureMicPermission(true);
@@ -916,85 +1018,75 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     autoExamAborted = false;
     autoExamRunning = true;
     resetRecording();
+    const chatBox = el('s-live-chat');
+    if (chatBox) { chatBox.innerHTML = ''; chatBox.classList.add('hidden'); }
     el('s-auto-exam-btn')?.classList.add('hidden');
     el('s-stop-exam-btn')?.classList.remove('hidden');
 
     const set = KET.speakingSets[setIdx] || KET.speakingSets[0];
     const firstOpt = set.part2?.options?.[0]?.label || 'the first activity';
-    const promptToSpeak = sPart === 1
-      ? `Part 1. ${set.part1[sP1Idx]?.question || ''}`
-      : `Part 2. ${set.part2.centralQuestion} Let's talk together! I really like ${firstOpt}. What about you? Do you like it, and why?`;
+    const openingText = sPart === 1
+      ? (set.part1[sP1Idx]?.question || 'Tell me about your free time.')
+      : `${set.part2.centralQuestion} Let's talk together! I really like ${firstOpt}. What about you? Do you like it, and why?`;
 
-    setExamPhase(sPart === 1
-      ? `Giám khảo đang hỏi: "${set.part1[sP1Idx]?.question || ''}"`
-      : `Bạn thi AI đang hỏi: "I really like ${firstOpt}. What about you? Do you like it, and why?"`);
-    await speakEnglishAsync(promptToSpeak);
+    appendLiveChat('AI', openingText);
+    setExamPhase(sPart === 1 ? 'Giám khảo đang hỏi...' : 'Bạn thi AI đang mở lời...');
+    await speakEnglishAsync(openingText);
     if (autoExamAborted) return;
 
-    const prepSec = sPart === 1 ? 3 : 10;
-    for (let s = prepSec; s > 0; s--) {
-      if (autoExamAborted) return;
-      setExamPhase(`Chuẩn bị câu trả lời: ${s}s...`);
-      await new Promise((r) => setTimeout(r, 1000));
-    }
-    if (autoExamAborted) return;
+    const maxTurns = sPart === 1 ? 2 : 3;
+    let historyText = `AI: ${openingText}\n`;
+    const topicContext = sPart === 1
+      ? openingText
+      : `${set.part2.centralQuestion} (${set.part2.options.map((o: any) => o.label).join(', ')})`;
 
-    playExamBeep();
-    const maxSpeakSec = sPart === 1 ? 25 : 45;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      updateMicUI('granted');
-      audioChunks = [];
-      const mime = pickSupportedAudioMime();
-      mediaRecorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
-      mediaRecorder.ondataavailable = (ev) => {
-        if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
-      };
+      for (let turn = 1; turn <= maxTurns; turn++) {
+        if (autoExamAborted) return;
+        playExamBeep();
+        const blob = await recordOneTurnWithVad(sPart === 1 ? 22 : 30);
+        if (autoExamAborted || !blob || blob.size < 500) break;
 
-      const stoppedPromise = new Promise<void>((resolve) => {
-        mediaRecorder!.onstop = () => {
-          stream.getTracks().forEach((t) => t.stop());
-          clearInterval(recTimerInt);
-          recTimerInt = null;
-          recordedBlob = new Blob(audioChunks, { type: mediaRecorder?.mimeType || mime || 'audio/webm' });
-          const player = el('s-audio-player') as HTMLAudioElement | null;
-          if (player) player.src = URL.createObjectURL(recordedBlob);
-          el('s-audio-preview-wrap')?.classList.remove('hidden');
-          el('s-reset-rec-btn')?.classList.remove('hidden');
-          if (el('s-rec-label')) el('s-rec-label')!.textContent = 'Thu thủ công';
-          el('s-rec-dot')?.classList.remove('bg-rose-400', 'animate-pulse');
-          resolve();
-        };
-      });
-
-      recSec = 0;
-      if (el('s-rec-timer')) el('s-rec-timer')!.textContent = `00:${String(maxSpeakSec).padStart(2, '0')}`;
-      mediaRecorder.start();
-
-      await new Promise<void>((resolve) => {
-        autoFinishTurnResolver = resolve;
-        recTimerInt = setInterval(() => {
-          recSec += 1;
-          const rem = Math.max(0, maxSpeakSec - recSec);
-          setExamPhase(`Đang thu âm câu trả lời (còn ${rem}s)...`, true);
-          if (el('s-rec-timer')) el('s-rec-timer')!.textContent = `00:${String(rem).padStart(2, '0')}`;
-          if (rem <= 0 || autoExamAborted) {
-            clearInterval(recTimerInt);
-            recTimerInt = null;
-            resolve();
-          }
-        }, 1000);
-      });
-
-      autoFinishTurnResolver = null;
-      if (mediaRecorder.state === 'recording') mediaRecorder.stop();
-      await stoppedPromise;
-
-      if (!autoExamAborted) {
-        setExamPhase('Đã thu xong! Đang hoàn tất...');
-        if (isProOrAdmin) {
-          el('s-grade-btn')?.click();
+        if (!isProOrAdmin) {
+          appendLiveChat('You', '(Đã thu âm xong — Nâng cấp Pro để AI đối thoại Live & chấm điểm chuẩn Cambridge)');
+          break;
         }
+
+        setExamPhase('AI đang nghe và phản hồi tự nhiên...');
+        const audioBase64 = await blobToBase64(blob);
+        const res = await fetch('/api/cambridge/live-turn', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${accessToken}`,
+          },
+          body: JSON.stringify({
+            part: sPart,
+            turnIndex: turn,
+            maxTurns,
+            topicContext,
+            historyText,
+            audioBase64,
+            mimeType: blob.type || 'audio/webm',
+          }),
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success || !json.result) break;
+
+        const candText = json.result.candidateTranscript || '(Đã trả lời)';
+        const aiReply = json.result.aiReply || 'Thank you!';
+        appendLiveChat('You', candText);
+        appendLiveChat('AI', aiReply);
+        historyText += `Candidate: ${candText}\nAI: ${aiReply}\n`;
+
+        setExamPhase('Giám khảo / Bạn thi AI đang phản hồi...');
+        await speakEnglishAsync(aiReply);
+        if (json.result.shouldEnd || turn >= maxTurns) break;
+      }
+
+      if (!autoExamAborted && isProOrAdmin && recordedBlob && recordedBlob.size >= 500) {
+        setExamPhase('Đang xuất phiếu chấm chuẩn Cambridge A2...');
+        el('s-grade-btn')?.click();
       }
     } catch (err) {
       updateMicUI('denied');

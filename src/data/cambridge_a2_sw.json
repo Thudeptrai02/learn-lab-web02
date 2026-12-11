@@ -19,11 +19,26 @@
           "Suggest what you both can do after visiting the book fair"
         ],
         "vocabHints": [
-          { "phrase": "Why don't we meet at...", "meaningVi": "Tại sao chúng ta không gặp nhau lúc..." },
-          { "phrase": "city centre / town hall", "meaningVi": "trung tâm thành phố" },
-          { "phrase": "catch the morning bus", "meaningVi": "bắt xe buýt buổi sáng" },
-          { "phrase": "grab a hot chocolate", "meaningVi": "uống sô-cô-la nóng cùng nhau" },
-          { "phrase": "Looking forward to seeing you", "meaningVi": "Mong được gặp bạn" }
+          {
+            "phrase": "Why don't we meet at...",
+            "meaningVi": "Tại sao chúng ta không gặp nhau lúc..."
+          },
+          {
+            "phrase": "city centre / town hall",
+            "meaningVi": "trung tâm thành phố"
+          },
+          {
+            "phrase": "catch the morning bus",
+            "meaningVi": "bắt xe buýt buổi sáng"
+          },
+          {
+            "phrase": "grab a hot chocolate",
+            "meaningVi": "uống sô-cô-la nóng cùng nhau"
+          },
+          {
+            "phrase": "Looking forward to seeing you",
+            "meaningVi": "Mong được gặp bạn"
+          }
         ],
         "modelAnswer": "Hi Sam,\n\nI'd love to go to the book fair with you on Saturday! Let's meet outside Central Station at 10:30 a.m. I'm going to take the number 14 bus because it stops right next to the hall. After we look at the books, why don't we have lunch at that new café nearby?\n\nSee you soon,\nLinh"
       },
@@ -37,27 +52,45 @@
             "panelNum": 1,
             "sceneTitle": "Sáng sớm trời mưa",
             "visualKey": "rain_backpack",
-            "captionHint": "Hai bạn nhỏ chuẩn bị ba lô đi cắm trại nhưng nhìn qua cửa sổ thấy trời mưa."
+            "captionHint": "Hai bạn nhỏ chuẩn bị ba lô đi cắm trại nhưng nhìn qua cửa sổ thấy trời mưa.",
+            "imageUrl": "/images/cambridge-a2/w-set1-p1.webp"
           },
           {
             "panelNum": 2,
             "sceneTitle": "Đến công viên nắng đẹp",
             "visualKey": "sunny_park",
-            "captionHint": "Khi tới công viên, mây tan và mặt trời ló rạng rất rực rỡ."
+            "captionHint": "Khi tới công viên, mây tan và mặt trời ló rạng rất rực rỡ.",
+            "imageUrl": "/images/cambridge-a2/w-set1-p2.webp"
           },
           {
             "panelNum": 3,
             "sceneTitle": "Dã ngoại vui vẻ",
             "visualKey": "picnic_rug",
-            "captionHint": "Hai bạn trải khăn dưới gốc cây, ăn bánh mì kẹp và cười nói vui vẻ."
+            "captionHint": "Hai bạn trải khăn dưới gốc cây, ăn bánh mì kẹp và cười nói vui vẻ.",
+            "imageUrl": "/images/cambridge-a2/w-set1-p3.webp"
           }
         ],
         "vocabHints": [
-          { "phrase": "packed their backpacks", "meaningVi": "xếp đồ vào ba lô" },
-          { "phrase": "looked out the window", "meaningVi": "nhìn ra ngoài cửa sổ" },
-          { "phrase": "luckily / suddenly", "meaningVi": "may mắn thay / bất chợt" },
-          { "phrase": "the sun came out", "meaningVi": "mặt trời ló rạng" },
-          { "phrase": "spread a blanket under a tree", "meaningVi": "trải thảm dưới gốc cây" }
+          {
+            "phrase": "packed their backpacks",
+            "meaningVi": "xếp đồ vào ba lô"
+          },
+          {
+            "phrase": "looked out the window",
+            "meaningVi": "nhìn ra ngoài cửa sổ"
+          },
+          {
+            "phrase": "luckily / suddenly",
+            "meaningVi": "may mắn thay / bất chợt"
+          },
+          {
+            "phrase": "the sun came out",
+            "meaningVi": "mặt trời ló rạng"
+          },
+          {
+            "phrase": "spread a blanket under a tree",
+            "meaningVi": "trải thảm dưới gốc cây"
+          }
         ],
         "modelAnswer": "Last Sunday morning, Mia and Ben packed their backpacks for a park picnic, but when they looked out the window, it was raining heavily. They put on their raincoats and took the bus anyway. Luckily, when they arrived at the park, the dark clouds disappeared and the warm sun came out. They spread a blanket under a big tree, shared delicious sandwiches, and had a wonderful afternoon."
       }
@@ -81,10 +114,22 @@
           "Say what time you expect to get back home"
         ],
         "vocabHints": [
-          { "phrase": "along the river path", "meaningVi": "dọc theo lối đi ven sông" },
-          { "phrase": "bring a bottle of water", "meaningVi": "mang theo một chai nước" },
-          { "phrase": "wear a cycling helmet", "meaningVi": "đội mũ bảo hiểm xe đạp" },
-          { "phrase": "return around 4 p.m.", "meaningVi": "quay về vào khoảng 4 giờ chiều" }
+          {
+            "phrase": "along the river path",
+            "meaningVi": "dọc theo lối đi ven sông"
+          },
+          {
+            "phrase": "bring a bottle of water",
+            "meaningVi": "mang theo một chai nước"
+          },
+          {
+            "phrase": "wear a cycling helmet",
+            "meaningVi": "đội mũ bảo hiểm xe đạp"
+          },
+          {
+            "phrase": "return around 4 p.m.",
+            "meaningVi": "quay về vào khoảng 4 giờ chiều"
+          }
         ],
         "modelAnswer": "Hi Alex,\n\nI'm so glad you can join! We're planning to cycle along the green river path to Oak Village, which is very flat and quiet. Remember to wear your helmet and bring a large bottle of water and some fruit snacks. We should be back in town by 4:30 p.m.\n\nBest,\nMinh"
       },
@@ -98,26 +143,41 @@
             "panelNum": 1,
             "sceneTitle": "Tìm công thức làm bánh",
             "visualKey": "kitchen_prep",
-            "captionHint": "Cậu bé trộn bột, trứng và sữa trong bếp để làm bánh sinh nhật cho mẹ."
+            "captionHint": "Cậu bé trộn bột, trứng và sữa trong bếp để làm bánh sinh nhật cho mẹ.",
+            "imageUrl": "/images/cambridge-a2/w-set2-p1.webp"
           },
           {
             "panelNum": 2,
             "sceneTitle": "Bánh nướng bị xẹp",
             "visualKey": "kitchen_mishap",
-            "captionHint": "Khi lấy bánh ra khỏi lò, mặt bánh bị cháy nhẹ và hơi méo."
+            "captionHint": "Khi lấy bánh ra khỏi lò, mặt bánh bị cháy nhẹ và hơi méo.",
+            "imageUrl": "/images/cambridge-a2/w-set2-p2.webp"
           },
           {
             "panelNum": 3,
             "sceneTitle": "Trang trí dâu tây & mẹ mỉm cười",
             "visualKey": "cake_celebration",
-            "captionHint": "Cậu bé phủ kem tươi và dâu tây lên trên, mẹ rất cảm động khi thổi nến."
+            "captionHint": "Cậu bé phủ kem tươi và dâu tây lên trên, mẹ rất cảm động khi thổi nến.",
+            "imageUrl": "/images/cambridge-a2/w-set2-p3.webp"
           }
         ],
         "vocabHints": [
-          { "phrase": "wanted to surprise his mum", "meaningVi": "muốn làm mẹ bất ngờ" },
-          { "phrase": "mixed flour and eggs", "meaningVi": "trộn bột và trứng" },
-          { "phrase": "a bit burnt on top", "meaningVi": "hơi cháy một chút ở mặt trên" },
-          { "phrase": "covered it with fresh cream", "meaningVi": "phủ kem tươi lên" }
+          {
+            "phrase": "wanted to surprise his mum",
+            "meaningVi": "muốn làm mẹ bất ngờ"
+          },
+          {
+            "phrase": "mixed flour and eggs",
+            "meaningVi": "trộn bột và trứng"
+          },
+          {
+            "phrase": "a bit burnt on top",
+            "meaningVi": "hơi cháy một chút ở mặt trên"
+          },
+          {
+            "phrase": "covered it with fresh cream",
+            "meaningVi": "phủ kem tươi lên"
+          }
         ],
         "modelAnswer": "Yesterday, Tom wanted to surprise his mum for her birthday, so he decided to bake a cake. He carefully mixed eggs, flour, and sugar in a big bowl. Unfortunately, when he took the cake out of the oven, it looked a little flat and burnt on top. However, Tom didn't give up. He covered the cake with sweet white cream and fresh strawberries. His mum smiled brightly when she saw his kind gift."
       }
@@ -141,10 +201,22 @@
           "Explain when you can come to pick it up"
         ],
         "vocabHints": [
-          { "phrase": "dark blue with a white zip", "meaningVi": "màu xanh đậm có khóa kéo trắng" },
-          { "phrase": "my swimming goggles and student card", "meaningVi": "kính bơi và thẻ học sinh của tôi" },
-          { "phrase": "pick it up after school", "meaningVi": "ghé lấy sau giờ học" },
-          { "phrase": "Thanks so much for checking", "meaningVi": "Cảm ơn bạn rất nhiều vì đã kiểm tra giúp" }
+          {
+            "phrase": "dark blue with a white zip",
+            "meaningVi": "màu xanh đậm có khóa kéo trắng"
+          },
+          {
+            "phrase": "my swimming goggles and student card",
+            "meaningVi": "kính bơi và thẻ học sinh của tôi"
+          },
+          {
+            "phrase": "pick it up after school",
+            "meaningVi": "ghé lấy sau giờ học"
+          },
+          {
+            "phrase": "Thanks so much for checking",
+            "meaningVi": "Cảm ơn bạn rất nhiều vì đã kiểm tra giúp"
+          }
         ],
         "modelAnswer": "Hi Chris,\n\nYes, thank you so much! That's definitely my sports bag. It's dark blue with two white stripes on the pocket. My swimming goggles and my school library card are inside, so I really need it back. Can I come by your house at 5:15 p.m. today right after school?\n\nThanks again,\nAn"
       },
@@ -158,26 +230,41 @@
             "panelNum": 1,
             "sceneTitle": "Chạy lỡ xe buýt",
             "visualKey": "missed_bus",
-            "captionHint": "Cô gái chạy vội tới bến nhưng chiếc xe buýt vừa lăn bánh rời đi."
+            "captionHint": "Cô gái chạy vội tới bến nhưng chiếc xe buýt vừa lăn bánh rời đi.",
+            "imageUrl": "/images/cambridge-a2/w-set3-p1.webp"
           },
           {
             "panelNum": 2,
             "sceneTitle": "Gặp hàng xóm đi ngang",
             "visualKey": "neighbor_car",
-            "captionHint": "Bác hàng xóm tốt bụng dừng xe hỏi thăm và mời cô đi nhờ."
+            "captionHint": "Bác hàng xóm tốt bụng dừng xe hỏi thăm và mời cô đi nhờ.",
+            "imageUrl": "/images/cambridge-a2/w-set3-p2.webp"
           },
           {
             "panelNum": 3,
             "sceneTitle": "Đến lớp đúng giờ",
             "visualKey": "school_gate",
-            "captionHint": "Cô gái kịp bước vào cổng trường trước khi chuông reo lúc 8 giờ."
+            "captionHint": "Cô gái kịp bước vào cổng trường trước khi chuông reo lúc 8 giờ.",
+            "imageUrl": "/images/cambridge-a2/w-set3-p3.webp"
           }
         ],
         "vocabHints": [
-          { "phrase": "overslept and ran fast", "meaningVi": "ngủ quên và chạy vội" },
-          { "phrase": "the bus drove away", "meaningVi": "xe buýt vừa chạy mất" },
-          { "phrase": "offered her a lift", "meaningVi": "cho cô ấy đi nhờ xe" },
-          { "phrase": "arrived just in time", "meaningVi": "đến nơi vừa kịp lúc" }
+          {
+            "phrase": "overslept and ran fast",
+            "meaningVi": "ngủ quên và chạy vội"
+          },
+          {
+            "phrase": "the bus drove away",
+            "meaningVi": "xe buýt vừa chạy mất"
+          },
+          {
+            "phrase": "offered her a lift",
+            "meaningVi": "cho cô ấy đi nhờ xe"
+          },
+          {
+            "phrase": "arrived just in time",
+            "meaningVi": "đến nơi vừa kịp lúc"
+          }
         ],
         "modelAnswer": "On Monday morning, Sara overslept and ran quickly toward the bus stop. Sadly, she arrived just as the 7:30 bus drove away down the street, leaving her worried about being late for her exam. A few minutes later, her friendly neighbour Mr. Brown stopped his car and offered Sara a lift to school. Thanks to his help, she reached the school gate at 7:55 a.m., right before the bell rang."
       }
@@ -193,7 +280,11 @@
           "topic": "Free time & Weekends",
           "question": "What do you usually do in your free time at weekends?",
           "tipVi": "Trả lời 2–3 câu: nêu 1–2 hoạt động quen thuộc + lý do ngắn hoặc đi cùng ai.",
-          "vocabHints": ["hang out with my friends", "play badminton at the local park", "helps me relax after school"],
+          "vocabHints": [
+            "hang out with my friends",
+            "play badminton at the local park",
+            "helps me relax after school"
+          ],
           "modelAnswer": "At weekends, I usually play badminton with my younger brother at a park near my house. Sometimes we also watch a comedy film at home because it helps us relax after a busy week."
         },
         {
@@ -201,7 +292,11 @@
           "topic": "School & Subjects",
           "question": "Which school subject do you enjoy studying the most, and why?",
           "tipVi": "Nêu tên môn học + 1 lý do cụ thể (giáo viên vui tính, thích làm thí nghiệm, hữu ích cho tương lai).",
-          "vocabHints": ["my favourite subject is", "easy to follow", "useful for my future"],
+          "vocabHints": [
+            "my favourite subject is",
+            "easy to follow",
+            "useful for my future"
+          ],
           "modelAnswer": "My favourite subject is English because I enjoy learning new words and talking with students from different countries online. Our teacher also plays fun games in class, so lessons are never boring."
         },
         {
@@ -209,7 +304,11 @@
           "topic": "Food & Meals",
           "question": "Tell me about something you like eating for breakfast.",
           "tipVi": "Mô tả món ăn sáng yêu thích + đồ uống kèm + ai thường chuẩn bị.",
-          "vocabHints": ["a warm bowl of noodles", "quick and delicious", "gives me plenty of energy"],
+          "vocabHints": [
+            "a warm bowl of noodles",
+            "quick and delicious",
+            "gives me plenty of energy"
+          ],
           "modelAnswer": "In the morning, I really like eating a warm bowl of chicken noodle soup with fresh herbs. My mum often makes it before work, and it gives me plenty of energy for my morning classes."
         },
         {
@@ -217,7 +316,11 @@
           "topic": "Daily Travel",
           "question": "How do you usually travel to school or work every day?",
           "tipVi": "Nêu phương tiện + mất bao nhiêu phút + cảm nhận về quãng đường.",
-          "vocabHints": ["ride my bicycle", "takes about fifteen minutes", "avoid the morning traffic"],
+          "vocabHints": [
+            "ride my bicycle",
+            "takes about fifteen minutes",
+            "avoid the morning traffic"
+          ],
           "modelAnswer": "I usually ride my bicycle to school every morning. It only takes about fifteen minutes along the quiet side streets, and I really enjoy the fresh air before lessons start."
         }
       ],
@@ -226,11 +329,31 @@
         "centralQuestion": "Do you like doing these different sports?",
         "phase1Prompt": "Talk for about 45–60 seconds about which of these sports you like or dislike, and say why.",
         "options": [
-          { "label": "Swimming", "iconKey": "swim" },
-          { "label": "Cycling", "iconKey": "bike" },
-          { "label": "Table Tennis", "iconKey": "tennis" },
-          { "label": "Football", "iconKey": "football" },
-          { "label": "Running", "iconKey": "run" }
+          {
+            "label": "Swimming",
+            "iconKey": "swim",
+            "imageUrl": "/images/cambridge-a2/s-set1-opt1.webp"
+          },
+          {
+            "label": "Cycling",
+            "iconKey": "bike",
+            "imageUrl": "/images/cambridge-a2/s-set1-opt2.webp"
+          },
+          {
+            "label": "Table Tennis",
+            "iconKey": "tennis",
+            "imageUrl": "/images/cambridge-a2/s-set1-opt3.webp"
+          },
+          {
+            "label": "Football",
+            "iconKey": "football",
+            "imageUrl": "/images/cambridge-a2/s-set1-opt4.webp"
+          },
+          {
+            "label": "Running",
+            "iconKey": "run",
+            "imageUrl": "/images/cambridge-a2/s-set1-opt5.webp"
+          }
         ],
         "followUpQuestions": [
           "Which of these sports is the most popular with young people in your country?",
@@ -255,7 +378,11 @@
           "topic": "Home & Neighbourhood",
           "question": "What do you like most about the area where you live?",
           "tipVi": "Chọn 1 điểm cộng rõ ràng (yên tĩnh, gần công viên, nhiều quán ăn ngon, hàng xóm thân thiện).",
-          "vocabHints": ["quiet and friendly neighbourhood", "within walking distance", "plenty of green trees"],
+          "vocabHints": [
+            "quiet and friendly neighbourhood",
+            "within walking distance",
+            "plenty of green trees"
+          ],
           "modelAnswer": "I really like that my neighbourhood is quiet and safe, with a small park just five minutes away on foot. There are also several nice bakeries and shops nearby, so everything is very convenient."
         },
         {
@@ -263,7 +390,11 @@
           "topic": "Music",
           "question": "How often do you listen to music, and what kind do you prefer?",
           "tipVi": "Nêu tần suất + lúc nào nghe + thể loại nhạc thích nhất.",
-          "vocabHints": ["almost every evening", "pop and acoustic songs", "helps me concentrate"],
+          "vocabHints": [
+            "almost every evening",
+            "pop and acoustic songs",
+            "helps me concentrate"
+          ],
           "modelAnswer": "I listen to music almost every evening while I'm tidying my room or riding the bus. I prefer soft acoustic songs and pop music because the melodies are cheerful and help me feel calm."
         },
         {
@@ -271,7 +402,11 @@
           "topic": "Holidays",
           "question": "Tell me about a place you would like to visit on your next holiday.",
           "tipVi": "Nêu 1 địa điểm + lý do muốn đi + hoạt động định làm ở đó.",
-          "vocabHints": ["by the coast", "take lots of photos", "try fresh seafood"],
+          "vocabHints": [
+            "by the coast",
+            "take lots of photos",
+            "try fresh seafood"
+          ],
           "modelAnswer": "On my next holiday, I would love to visit Da Nang by the coast. I want to walk along the sandy beach at sunrise, take lots of photos on the bridges, and try fresh seafood with my family."
         },
         {
@@ -279,7 +414,11 @@
           "topic": "Technology",
           "question": "What do you mostly use your mobile phone or computer for?",
           "tipVi": "Chia 2 mục đích: học tập + giải trí nhẹ nhàng.",
-          "vocabHints": ["look up new vocabulary", "keep in touch with relatives", "limit my screen time"],
+          "vocabHints": [
+            "look up new vocabulary",
+            "keep in touch with relatives",
+            "limit my screen time"
+          ],
           "modelAnswer": "I mostly use my phone to study English apps and send messages to my classmates about homework. In the evening, I also use my computer to watch short science videos and chat with my cousins."
         }
       ],
@@ -288,11 +427,31 @@
         "centralQuestion": "Do you like visiting these places with your friends?",
         "phase1Prompt": "Say which places you enjoy going to with friends and which ones you prefer less, giving reasons.",
         "options": [
-          { "label": "Shopping Mall", "iconKey": "mall" },
-          { "label": "Cinema", "iconKey": "cinema" },
-          { "label": "Art Museum", "iconKey": "museum" },
-          { "label": "City Park", "iconKey": "park" },
-          { "label": "Book Café", "iconKey": "cafe" }
+          {
+            "label": "Shopping Mall",
+            "iconKey": "mall",
+            "imageUrl": "/images/cambridge-a2/s-set2-opt1.webp"
+          },
+          {
+            "label": "Cinema",
+            "iconKey": "cinema",
+            "imageUrl": "/images/cambridge-a2/s-set2-opt2.webp"
+          },
+          {
+            "label": "Art Museum",
+            "iconKey": "museum",
+            "imageUrl": "/images/cambridge-a2/s-set2-opt3.webp"
+          },
+          {
+            "label": "City Park",
+            "iconKey": "park",
+            "imageUrl": "/images/cambridge-a2/s-set2-opt4.webp"
+          },
+          {
+            "label": "Book Café",
+            "iconKey": "cafe",
+            "imageUrl": "/images/cambridge-a2/s-set2-opt5.webp"
+          }
         ],
         "followUpQuestions": [
           "Which of these places is best for celebrating a friend's birthday?",
@@ -317,7 +476,11 @@
           "topic": "Clothes & Shopping",
           "question": "What kind of clothes do you like wearing when you aren't at school or work?",
           "tipVi": "Mô tả trang phục thoải mái (T-shirt, jeans, sneakers) + lý do thích.",
-          "vocabHints": ["casual and comfortable clothes", "a cotton T-shirt", "easy to move around in"],
+          "vocabHints": [
+            "casual and comfortable clothes",
+            "a cotton T-shirt",
+            "easy to move around in"
+          ],
           "modelAnswer": "When I'm not at school, I love wearing casual and comfortable clothes like a loose cotton T-shirt, jeans, and white trainers. They look neat and are super easy to move around in."
         },
         {
@@ -325,7 +488,11 @@
           "topic": "Films & Reading",
           "question": "Tell me about a good film you watched or a book you read recently.",
           "tipVi": "Nêu tên phim/sách (hoặc thể loại), nội dung ngắn gọn 1 câu và cảm nhận.",
-          "vocabHints": ["an adventure story", "really exciting plot", "would recommend it to friends"],
+          "vocabHints": [
+            "an adventure story",
+            "really exciting plot",
+            "would recommend it to friends"
+          ],
           "modelAnswer": "Last month I watched a wonderful animated film about a young chef in Paris. The story was funny and inspiring, and the music was lovely. I even watched it a second time with my sister."
         },
         {
@@ -333,7 +500,11 @@
           "topic": "Animals & Pets",
           "question": "Do you have any pets at home, or would you like to have one?",
           "tipVi": "Trả lời có hoặc không + giải thích ngắn về loại thú cưng thích.",
-          "vocabHints": ["look after a puppy", "playful and loyal", "need plenty of time"],
+          "vocabHints": [
+            "look after a puppy",
+            "playful and loyal",
+            "need plenty of time"
+          ],
           "modelAnswer": "We don't have a pet right now because our flat is quite small, but I would love to have a friendly cat one day. Cats are quiet, clean, and very cute to play with after studying."
         },
         {
@@ -341,7 +512,11 @@
           "topic": "Evenings",
           "question": "What do you usually do in the evening before you go to bed?",
           "tipVi": "Kể 2 việc buổi tối theo trình tự đơn giản (ăn tối, ôn bài, đọc sách/ngủ sớm).",
-          "vocabHints": ["finish my homework by nine", "pack my school bag", "get a good night's sleep"],
+          "vocabHints": [
+            "finish my homework by nine",
+            "pack my school bag",
+            "get a good night's sleep"
+          ],
           "modelAnswer": "In the evening, I usually eat dinner with my family at seven and finish my homework by nine o'clock. Then I pack my school bag for the next day and read a few pages of a comic book before sleeping."
         }
       ],
@@ -350,11 +525,31 @@
         "centralQuestion": "Do you think these school clubs are interesting?",
         "phase1Prompt": "Talk about each school club shown here. Say which clubs you would join and which ones sound less interesting to you.",
         "options": [
-          { "label": "Cooking Club", "iconKey": "cook" },
-          { "label": "Photography Club", "iconKey": "photo" },
-          { "label": "Chess Club", "iconKey": "chess" },
-          { "label": "Drama Club", "iconKey": "drama" },
-          { "label": "Gardening Club", "iconKey": "garden" }
+          {
+            "label": "Cooking Club",
+            "iconKey": "cook",
+            "imageUrl": "/images/cambridge-a2/s-set3-opt1.webp"
+          },
+          {
+            "label": "Photography Club",
+            "iconKey": "photo",
+            "imageUrl": "/images/cambridge-a2/s-set3-opt2.webp"
+          },
+          {
+            "label": "Chess Club",
+            "iconKey": "chess",
+            "imageUrl": "/images/cambridge-a2/s-set3-opt3.webp"
+          },
+          {
+            "label": "Drama Club",
+            "iconKey": "drama",
+            "imageUrl": "/images/cambridge-a2/s-set3-opt4.webp"
+          },
+          {
+            "label": "Gardening Club",
+            "iconKey": "garden",
+            "imageUrl": "/images/cambridge-a2/s-set3-opt5.webp"
+          }
         ],
         "followUpQuestions": [
           "Which club teaches the most useful life skill for students?",
