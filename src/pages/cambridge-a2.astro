@@ -442,12 +442,8 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
           <p class="text-sm font-semibold text-slate-800">${esc(task.instruction)}</p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             ${task.panels.map((p: any) => `
-              <div class="rounded-xl border border-slate-200 bg-white overflow-hidden">
-                <div class="px-2.5 py-1.5 bg-slate-50 border-b border-slate-200 text-[10px] font-extrabold uppercase text-[#0F766E]">
-                  Tranh ${p.panelNum} · ${esc(p.sceneTitle)}
-                </div>
-                <div class="p-2 bg-white">${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.sceneTitle)}" class="w-full h-36 object-cover rounded-lg" loading="lazy" />` : sceneSvg(p.visualKey)}</div>
-                <p class="px-2.5 pb-2.5 text-[11px] text-slate-600 leading-snug">${esc(p.captionHint)}</p>
+              <div class="rounded-lg border-2 border-slate-800 bg-white overflow-hidden">
+                <div class="p-1.5 bg-white">${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="Picture ${p.panelNum}" class="w-full h-36 object-cover grayscale contrast-125" loading="lazy" />` : sceneSvg(p.visualKey)}</div>
               </div>
             `).join('')}
           </div>
