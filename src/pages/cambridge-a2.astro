@@ -157,13 +157,13 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
               <div id="s-phrases-box" class="px-5 pb-4 pt-2 border-t border-slate-100 space-y-2 text-xs sm:text-sm text-slate-700"></div>
             </details>
 
-            <!-- Free Model Speaking Answer -->
-            <details class="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs">
-              <summary class="px-5 py-3.5 flex items-center justify-between cursor-pointer text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors list-none">
-                <span>Xem bài nói mẫu chuẩn Distinction (Miễn phí)</span>
+            <!-- Free Model Speaking Answer (Open by default so user can read & test AI grading) -->
+            <details open class="group bg-white border border-teal-200 rounded-2xl overflow-hidden shadow-2xs">
+              <summary class="px-5 py-3.5 flex items-center justify-between cursor-pointer text-xs sm:text-sm font-bold text-[#0F766E] bg-teal-50/60 hover:bg-teal-50 transition-colors list-none">
+                <span>Bài nói mẫu chuẩn Distinction (Mở sẵn để đọc thử &amp; test chấm AI)</span>
                 <span class="transition-transform group-open:rotate-180">▾</span>
               </summary>
-              <div id="s-model-box" class="px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50/50 space-y-2"></div>
+              <div id="s-model-box" class="px-5 pb-4 pt-3 border-t border-teal-100 text-xs sm:text-sm text-slate-800 leading-relaxed bg-white space-y-2.5"></div>
             </details>
           </div>
 
@@ -920,11 +920,14 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     el('s-stop-exam-btn')?.classList.remove('hidden');
 
     const set = KET.speakingSets[setIdx] || KET.speakingSets[0];
+    const firstOpt = set.part2?.options?.[0]?.label || 'the first activity';
     const promptToSpeak = sPart === 1
       ? `Part 1. ${set.part1[sP1Idx]?.question || ''}`
-      : `Part 2. ${set.part2.centralQuestion}. ${set.part2.phase1Prompt}`;
+      : `Part 2. ${set.part2.centralQuestion} Let's talk together! I really like ${firstOpt}. What about you? Do you like it, and why?`;
 
-    setExamPhase('Giám khảo đang đọc câu hỏi...');
+    setExamPhase(sPart === 1
+      ? `Giám khảo đang hỏi: "${set.part1[sP1Idx]?.question || ''}"`
+      : `Bạn thi AI đang hỏi: "I really like ${firstOpt}. What about you? Do you like it, and why?"`);
     await speakEnglishAsync(promptToSpeak);
     if (autoExamAborted) return;
 
