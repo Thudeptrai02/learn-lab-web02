@@ -1,6 +1,6 @@
 {
   "hero": {
-    "eyebrow": "Nền tảng luyện thi chuẩn phòng thi",
+    "eyebrow": "Nền tảng luyện thi số",
     "line1Prefix": "Chinh phục",
     "line1Rest": "chứng chỉ",
     "line2Highlight": "Tiếng Anh Quốc tế",
@@ -14,13 +14,34 @@
     "slideIntervalMs": 5500,
     "enableGlow": true,
     "slides": [
-      { "url": "/images/hero/grad_tw_ntu.webp", "position": "55% 14%" },
-      { "url": "/images/hero/grad_uk_bigben.webp", "position": "50% 20%" },
-      { "url": "/images/hero/grad_us_harvard.webp", "position": "50% 20%" },
-      { "url": "/images/hero/grad_uk_oxford.webp", "position": "50% 20%" },
-      { "url": "/images/hero/grad_au_sydney.webp", "position": "50% 20%" },
-      { "url": "/images/hero/grad_us_stanford.webp", "position": "50% 20%" },
-      { "url": "/images/hero/grad_us_nyc.webp", "position": "50% 22%" }
+      {
+        "url": "/images/hero/grad_tw_ntu.webp",
+        "position": "55% 14%"
+      },
+      {
+        "url": "/images/hero/grad_uk_bigben.webp",
+        "position": "50% 20%"
+      },
+      {
+        "url": "/images/hero/grad_us_harvard.webp",
+        "position": "50% 20%"
+      },
+      {
+        "url": "/images/hero/grad_uk_oxford.webp",
+        "position": "50% 20%"
+      },
+      {
+        "url": "/images/hero/grad_au_sydney.webp",
+        "position": "50% 20%"
+      },
+      {
+        "url": "/images/hero/grad_us_stanford.webp",
+        "position": "50% 20%"
+      },
+      {
+        "url": "/images/hero/grad_us_nyc.webp",
+        "position": "50% 22%"
+      }
     ]
   },
   "showExamCards": false,

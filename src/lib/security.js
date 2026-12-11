@@ -172,6 +172,38 @@ export async function requireAdmin(request) {
   return { ok: true, user, mode: 'jwt' };
 }
 
+export async function requireProOrAdmin(request) {
+  const user = await getAuthUserFromRequest(request);
+  if (!user || !supabaseAdmin) {
+    return {
+      ok: false,
+      status: 401,
+      error: 'Vui lòng đăng nhập tài khoản Pro để sử dụng tính năng Chấm điểm AI.',
+    };
+  }
+
+  const { data: prof } = await supabaseAdmin
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  const metaPlan = user.user_metadata?.plan;
+  let role = 'student';
+  if (prof?.role === 'admin' || metaPlan === 'admin') role = 'admin';
+  else if (prof?.role === 'pro' || metaPlan === 'pro') role = 'pro';
+
+  if (role !== 'pro' && role !== 'admin') {
+    return {
+      ok: false,
+      status: 403,
+      error: 'Tính năng Chấm điểm AI chỉ dành cho tài khoản Pro. Liên hệ Zalo 0965 124 913 để nâng cấp.',
+    };
+  }
+
+  return { ok: true, user, role };
+}
+
 export function isAllowedMediaUrl(url) {
   return typeof url === 'string' && url.startsWith(ALLOWED_R2_PREFIX);
 }
