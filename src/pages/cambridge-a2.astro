@@ -175,15 +175,23 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
                   <h2 class="text-sm font-extrabold text-slate-900">Phòng thu âm câu trả lời</h2>
                   <p class="text-xs text-slate-500">Tự ghi âm &amp; nghe lại miễn phí không giới hạn.</p>
                 </div>
-                <span id="s-rec-timer" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-mono-num text-xs font-bold">
-                  00:00
-                </span>
+                <div class="flex items-center gap-2">
+                  <span id="s-mic-ready-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[#0F766E] text-[11px] font-bold">
+                    Mic sẵn sàng
+                  </span>
+                  <span id="s-rec-timer" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-mono-num text-xs font-bold">
+                    00:00
+                  </span>
+                </div>
               </div>
 
               <div class="flex flex-wrap items-center gap-3">
                 <button id="s-record-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer">
                   <span id="s-rec-dot" class="w-2.5 h-2.5 rounded-full bg-white"></span>
                   <span id="s-rec-label">Bắt đầu ghi âm</span>
+                </button>
+                <button id="s-mic-perm-btn" type="button" class="hidden px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-xs font-bold text-amber-800 cursor-pointer">
+                  Cấp quyền Micro
                 </button>
                 <button id="s-reset-rec-btn" type="button" class="hidden px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer">
                   Thu lại
@@ -715,6 +723,94 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     el('s-rec-dot')?.classList.remove('bg-rose-400', 'animate-pulse');
   }
 
+  function pickSupportedAudioMime(): string {
+    if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+    const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+    return candidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+  }
+
+  function describeMicError(err: any): string {
+    const name = String(err?.name || '');
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+      return 'Trình duyệt đang chặn quyền Microphone. Hãy bấm biểu tượng ổ khóa trên thanh địa chỉ, bật Micro thành Cho phép (Allow) rồi tải lại hoặc bấm "Cấp quyền Micro".';
+    }
+    if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+      return 'Không tìm thấy thiết bị Microphone nào đang kết nối trên máy của bạn.';
+    }
+    if (name === 'NotReadableError' || name === 'TrackStartError') {
+      return 'Microphone đang được một ứng dụng khác (Zoom/Meet/Teams...) sử dụng hoặc bị khóa.';
+    }
+    return `Không thể truy cập Microphone (${name || 'lỗi thiết bị'}). Vui lòng kiểm tra quyền Micro trong trình duyệt.`;
+  }
+
+  function updateMicUI(state: 'granted' | 'prompt' | 'denied') {
+    if (state === 'granted') {
+      el('s-mic-ready-badge')?.classList.remove('hidden');
+      el('s-mic-perm-btn')?.classList.add('hidden');
+    } else if (state === 'denied') {
+      el('s-mic-ready-badge')?.classList.add('hidden');
+      el('s-mic-perm-btn')?.classList.remove('hidden');
+    } else {
+      el('s-mic-ready-badge')?.classList.add('hidden');
+      el('s-mic-perm-btn')?.classList.add('hidden');
+    }
+  }
+
+  async function ensureMicPermission(autoPrompt = true): Promise<boolean> {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      showInlineStatus('s-status', 'Trình duyệt của bạn không hỗ trợ thu âm Microphone.', true);
+      return false;
+    }
+    try {
+      if (navigator.permissions?.query) {
+        const perm = await navigator.permissions.query({ name: 'microphone' as PermissionName });
+        perm.onchange = () => {
+          if (perm.state === 'granted') {
+            updateMicUI('granted');
+            el('s-status')?.classList.add('hidden');
+          } else if (perm.state === 'denied') {
+            updateMicUI('denied');
+          } else {
+            updateMicUI('prompt');
+          }
+        };
+        if (perm.state === 'granted') {
+          updateMicUI('granted');
+          el('s-status')?.classList.add('hidden');
+          return true;
+        }
+        if (perm.state === 'denied') {
+          updateMicUI('denied');
+          showInlineStatus('s-status', describeMicError({ name: 'NotAllowedError' }), true);
+          return false;
+        }
+      }
+    } catch {
+      // Safari / browsers without Permissions API for microphone continue to getUserMedia directly
+    }
+
+    if (!autoPrompt) {
+      updateMicUI('prompt');
+      return false;
+    }
+
+    try {
+      const probe = await navigator.mediaDevices.getUserMedia({ audio: true });
+      probe.getTracks().forEach((t) => t.stop());
+      updateMicUI('granted');
+      el('s-status')?.classList.add('hidden');
+      return true;
+    } catch (err) {
+      updateMicUI('denied');
+      showInlineStatus('s-status', describeMicError(err), true);
+      return false;
+    }
+  }
+
+  el('s-mic-perm-btn')?.addEventListener('click', () => {
+    void ensureMicPermission(true);
+  });
+
   el('s-reset-rec-btn')?.addEventListener('click', resetRecording);
 
   el('s-record-btn')?.addEventListener('click', async () => {
@@ -728,8 +824,10 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      updateMicUI('granted');
       audioChunks = [];
-      mediaRecorder = new MediaRecorder(stream);
+      const mime = pickSupportedAudioMime();
+      mediaRecorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
       mediaRecorder.ondataavailable = (ev) => {
         if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
       };
@@ -737,7 +835,7 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
         stream.getTracks().forEach((t) => t.stop());
         clearInterval(recTimerInt);
         recTimerInt = null;
-        recordedBlob = new Blob(audioChunks, { type: mediaRecorder?.mimeType || 'audio/webm' });
+        recordedBlob = new Blob(audioChunks, { type: mediaRecorder?.mimeType || mime || 'audio/webm' });
         const player = el('s-audio-player') as HTMLAudioElement | null;
         if (player) player.src = URL.createObjectURL(recordedBlob);
         el('s-audio-preview-wrap')?.classList.remove('hidden');
@@ -760,8 +858,9 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
       el('s-status')?.classList.add('hidden');
       if (el('s-rec-label')) el('s-rec-label')!.textContent = 'Dừng ghi âm';
       el('s-rec-dot')?.classList.add('bg-rose-400', 'animate-pulse');
-    } catch {
-      showInlineStatus('s-status', 'Không thể truy cập Microphone. Vui lòng cấp quyền Micro trong trình duyệt.', true);
+    } catch (err) {
+      updateMicUI('denied');
+      showInlineStatus('s-status', describeMicError(err), true);
     }
   });
 
@@ -891,6 +990,7 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     el('panel-writing')?.classList.add('hidden');
     populateSetSelect();
     renderSpeaking();
+    void ensureMicPermission(true);
   });
 
   el('cam-set-select')?.addEventListener('change', (e) => {
