@@ -7,7 +7,7 @@
     "exam_code": "2018_10",
     "file_prefix": "mo_phong_2018__2018_10",
     "r2_prefix": "exams/mo_phong_2018/2018_10",
-    "listening_full_audio": "",
+    "listening_full_audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/mo_phong_2018__2018_10__FULL_100Q_LISTENING.mp3",
     "listening_direction": "Listening Test. In the Listening test, you will be asked to demonstrate how well you understand spoken English. The entire Listening test will last approximately forty-five minutes. There are four parts, and directions are given for each part. You must mark your answers on the separate answer sheet. Do not write your answers in your test book.",
     "listening_timeline": [
       {
@@ -558,8 +558,8 @@
     },
     "total_questions": 200,
     "listening_audio_ready": 100,
-    "has_full_listening": false,
-    "updated_at": "2026-12-13T21:48:53"
+    "has_full_listening": true,
+    "updated_at": "2026-12-13T21:50:09"
   },
   {
     "exam_id": "FULL_TOEIC_2018_09",

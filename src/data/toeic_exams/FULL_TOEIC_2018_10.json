@@ -7,7 +7,7 @@
     "exam_code": "2018_10",
     "file_prefix": "mo_phong_2018__2018_10",
     "r2_prefix": "exams/mo_phong_2018/2018_10",
-    "listening_full_audio": "",
+    "listening_full_audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/mo_phong_2018__2018_10__FULL_100Q_LISTENING.mp3",
     "listening_direction": "Listening Test. In the Listening test, you will be asked to demonstrate how well you understand spoken English. The entire Listening test will last approximately forty-five minutes. There are four parts, and directions are given for each part. You must mark your answers on the separate answer sheet. Do not write your answers in your test book.",
     "listening_timeline": [
       {
@@ -558,8 +558,8 @@
     },
     "total_questions": 200,
     "listening_audio_ready": 100,
-    "has_full_listening": false,
-    "updated_at": "2026-12-13T21:48:53"
+    "has_full_listening": true,
+    "updated_at": "2026-12-13T21:50:09"
   },
   "questions": [
     {
@@ -585,11 +585,11 @@
       "askerId": "",
       "respId": "",
       "image_prompt": "Full-bleed edge-to-edge realistic everyday black-and-white candid photograph, eye-level, natural flat lighting, f/9 deep sharp focus foreground and background, NO border, NO frame, NO white margin, NO film border, NO AI gloss, NO bokeh, NO text. Inside a brightly lit aircraft maintenance hangar, a female aviation technician wearing safety goggles and a reflective vest is kneeling beside a wide-body jet's landing gear assembly, holding a torque wrench against a wheel hub bolt. Rolling tool cabinets stand closed along the concrete bay wall in the background.",
-      "image": "/outputs/FULL_TOEIC_2018_10/images/p1_q1.webp",
+      "image": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p1_q1.webp",
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p1_q01.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p1_q01.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "(A) Một kỹ thuật viên đang kiểm tra cánh tà máy bay từ trên thang. (B) Một công nhân đang dùng dụng cụ gần bánh máy bay. (C) Nhiều thợ máy đang kéo một chiếc phản lực ra khỏi nhà chứa. (D) Các tủ dụng cụ đang được chất lên xe tải chở hàng.",
@@ -679,11 +679,11 @@
       "askerId": "",
       "respId": "",
       "image_prompt": "Full-bleed edge-to-edge realistic everyday black-and-white candid photograph, eye-level, natural flat lighting, f/9 deep sharp focus foreground and background, NO border, NO frame, NO white margin, NO film border, NO AI gloss, NO bokeh, NO text. At a wooden jeweler's bench, a craftsman wearing a magnifying visor is leaning forward over a velvet-lined tray, using fine tweezers to set a small gemstone into a ring mount. Metal files and pliers rest neatly in a rack to his right.",
-      "image": "/outputs/FULL_TOEIC_2018_10/images/p1_q2.webp",
+      "image": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p1_q2.webp",
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p1_q02.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p1_q02.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "(A) Một thợ kim hoàn đang lau tủ trưng bày bằng khăn. (B) Những chiếc kìm đang được treo lên tường phía trên bàn thợ. (C) Một nghệ nhân đang thao tác với vật nhỏ tại bàn làm việc. (D) Khách hàng đang thử nhẫn tại quầy cửa hàng.",
@@ -773,11 +773,11 @@
       "askerId": "",
       "respId": "",
       "image_prompt": "Full-bleed edge-to-edge realistic everyday black-and-white candid photograph, eye-level, natural flat lighting, f/9 deep sharp focus foreground and background, NO border, NO frame, NO white margin, NO film border, NO AI gloss, NO bokeh, NO text. On a covered metro station platform, two transit supervisors in uniform vests are standing side by side, looking down at a clipboard held by one of them. A commuter train is stopped along the platform edge with its doors closed, and digital arrival screens hang overhead.",
-      "image": "/outputs/FULL_TOEIC_2018_10/images/p1_q3.webp",
+      "image": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p1_q3.webp",
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p1_q03.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p1_q03.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "(A) Hai nhân viên quản lý đang xem tài liệu trên sân ga. (B) Hành khách đang lên tàu qua các cửa mở. (C) Một công nhân đang lau biển điện tử treo trên cao. (D) Ghế băng đã được xếp chồng dựa vào cột nhà ga.",
@@ -867,11 +867,11 @@
       "askerId": "",
       "respId": "",
       "image_prompt": "Full-bleed edge-to-edge realistic everyday black-and-white candid photograph, eye-level, natural flat lighting, f/9 deep sharp focus foreground and background, NO border, NO frame, NO white margin, NO film border, NO AI gloss, NO bokeh, NO text. Inside a quiet corporate audit room, rows of labeled archival binder boxes are stacked neatly on steel shelving units against the back wall. A long conference table in the foreground holds an open laptop and a stack of bound financial reports, with all leather chairs pushed neatly under the table.",
-      "image": "/outputs/FULL_TOEIC_2018_10/images/p1_q4.webp",
+      "image": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p1_q4.webp",
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p1_q04.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p1_q04.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "(A) Các kiểm toán viên đang ngồi quanh bàn thảo luận báo cáo. (B) Hồ sơ đang được lấy ra khỏi giá thép. (C) Ghế được đẩy gọn dưới chiếc bàn họp trống. (D) Một chiếc laptop đã được cất vào trong cặp.",
@@ -961,11 +961,11 @@
       "askerId": "",
       "respId": "",
       "image_prompt": "Full-bleed edge-to-edge realistic everyday black-and-white candid photograph, eye-level, natural flat lighting, f/9 deep sharp focus foreground and background, NO border, NO frame, NO white margin, NO film border, NO AI gloss, NO bokeh, NO text. In a commercial training kitchen, three culinary students in white chef jackets are standing around a stainless-steel prep island. One student is whisking sauce in a metal bowl while the other two watch and take notes on clipboards. Copper pots hang from an overhead rack.",
-      "image": "/outputs/FULL_TOEIC_2018_10/images/p1_q5.webp",
+      "image": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p1_q5.webp",
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p1_q05.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p1_q05.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "(A) Các học viên đang rửa nồi đồng trong bồn rửa sâu. (B) Một đầu bếp đang lau sạch quầy thép không gỉ. (C) Một nhóm người đang quây quanh bàn đảo bếp. (D) Thức ăn đang được bày lên khay gốm phục vụ.",
@@ -1055,11 +1055,11 @@
       "askerId": "",
       "respId": "",
       "image_prompt": "Full-bleed edge-to-edge realistic everyday black-and-white candid photograph, eye-level, natural flat lighting, f/9 deep sharp focus foreground and background, NO border, NO frame, NO white margin, NO film border, NO AI gloss, NO bokeh, NO text. Inside a security operations center, a male engineer is seated in front of a curved multi-monitor workstation, pointing with a stylus at a network traffic graph on the center screen. Server racks behind a glass partition are illuminated by small status lights.",
-      "image": "/outputs/FULL_TOEIC_2018_10/images/p1_q6.webp",
+      "image": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p1_q6.webp",
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p1_q06.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p1_q06.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "(A) Một kỹ thuật viên đang lắp dây cáp bên trong tủ máy chủ. (B) Một kỹ sư đang chỉ tay về phía màn hình máy tính. (C) Các màn hình đang được đóng thùng để vận chuyển. (D) Hai chuyên viên phân tích đang đứng cạnh vách kính.",
@@ -1152,7 +1152,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q07.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q07.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Ai sẽ ký duyệt nhật ký kiểm tra cánh tuabin? — (A) Thanh tra trưởng vẫn chưa từ Nhà chứa số 4 quay lại.",
@@ -1240,7 +1240,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q08.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q08.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Khi nào các ổ nhẫn bạch kim đặt riêng sẽ sẵn sàng để nhận? — (B) Trước bốn giờ chiều mai.",
@@ -1328,7 +1328,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q09.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q09.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao xe buýt nhanh lại bỏ qua trạm Chợ Trung Tâm? — (C) Đội thi công đường đang trải lại nhựa ở ngã tư đó.",
@@ -1416,7 +1416,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q10.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q10.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tôi nên lưu trữ các bản đối chiếu sổ cái quý ba ở đâu? — (A) Hãy tải chúng lên thư mục tuân thủ đã mã hóa.",
@@ -1504,7 +1504,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q11.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q11.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Chẳng phải Bếp trưởng Laurent đã trình diễn kỹ thuật gấp bột ngàn lớp rồi sao? — (B) Ông ấy đã dời sang buổi thực hành ngày mai rồi.",
@@ -1592,7 +1592,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q12.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q12.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Chúng ta nên xoay vòng khóa truy cập API tối nay hay đợi đến cuối tuần? — (C) Hãy làm tối nay trong khung giờ bảo trì.",
@@ -1680,7 +1680,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q13.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q13.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Van áp suất khoang máy bay được hiệu chuẩn bao lâu một lần? — (A) Nhật ký bảo trì được đăng trên mạng nội bộ.",
@@ -1768,7 +1768,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q14.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q14.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Đèn khò hàn cần nạp thêm nhiên liệu trước khi chúng ta đúc vòng tay phải không? — (B) Thực ra sáng nay tôi đã nạp đầy rồi.",
@@ -1856,7 +1856,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q15.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q15.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Anh có thể phê duyệt làm thêm giờ cho tổ tín hiệu đường sắt ca đêm không? — (C) Chỉ giám đốc vận hành mới có thẩm quyền đó.",
@@ -1944,7 +1944,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q16.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q16.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Công ty bên ngoài nào đang thực hiện đánh giá tuân thủ thuế hằng năm của chúng ta? — (A) Chúng ta lại thuê công ty Mercer and Associates.",
@@ -2032,7 +2032,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q17.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q17.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao lại có thêm hai bếp từ trong phòng thực hành bánh ngọt vậy? — (B) Chúng ta đã mở rộng chỉ tiêu tuyển sinh cho kỳ mùa thu.",
@@ -2120,7 +2120,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q18.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q18.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Chúng ta vẫn đang thấy độ trễ bất thường trên cụm máy chủ đám mây ở Frankfurt. — (C) Bạn đã kiểm tra xem bản vá tường lửa triển khai xong chưa?",
@@ -2208,7 +2208,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q19.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q19.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Mô-đun điện tử hàng không thay thế đã thông quan chưa? — (A) Bộ phận hậu cần hứa sẽ cập nhật trước trưa.",
@@ -2296,7 +2296,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q20.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q20.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Viên ngọc lục bảo ở viền ổ giữa nặng bao nhiêu carat? — (B) Chỉ dưới hai carat rưỡi.",
@@ -2384,7 +2384,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q21.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q21.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Bạn có muốn tôi in thời gian biểu xe điện mới cho quầy thông tin không? — (C) Vâng, làm ơn đặt năm mươi bản lên giá nhé.",
@@ -2472,7 +2472,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q22.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q22.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao khoản chênh lệch chi phí công tác của công ty con không được đánh dấu sớm hơn? — (A) Văn phòng khu vực của họ nộp hóa đơn muộn.",
@@ -2560,7 +2560,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q23.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q23.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Ai sẽ chấm bài thi bày đĩa cuối khóa cho nhóm học viên nấu ăn năm cuối? — (B) Hai đầu bếp khách mời từ các nhà hàng trung tâm.",
@@ -2648,7 +2648,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q24.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q24.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Chẳng phải đợt triển khai xác thực không tin cậy mặc định được lên lịch lúc nửa đêm sao? — (C) Hãy kiểm tra lịch phát hành trên Jira.",
@@ -2736,7 +2736,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q25.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q25.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Chúng ta đang cất các thùng dung dịch chống đóng băng cho Cửa 12 ở đâu? — (A) Trong khoang có sưởi bên cạnh kho nhiên liệu.",
@@ -2824,7 +2824,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q26.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q26.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Chúng ta có thể khắc xong cả mười hai chiếc khuy măng sét kỷ niệm trước năm giờ không? — (B) Chỉ khi máy laser thứ hai hoạt động trở lại thôi.",
@@ -2912,7 +2912,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q27.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q27.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Hành khách sẽ chuyển tuyến bằng cách nào trong lúc đường ray Cầu Bắc đóng cửa? — (C) Xe buýt trung chuyển sẽ chạy giữa hai nhà ga.",
@@ -3000,7 +3000,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q28.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q28.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tôi vẫn chưa nhận được bản công bố xung đột lợi ích có chữ ký từ giám đốc mới. — (A) Trợ lý của cô ấy nói nó nằm trong thư nội bộ hôm nay.",
@@ -3088,7 +3088,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q29.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q29.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Chúng ta nên đặt quả vani hữu cơ hay tinh chất vani cho học phần làm kem trứng? — (B) Giáo trình quy định dùng nguyên quả.",
@@ -3176,7 +3176,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q30.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q30.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao cảnh báo phát hiện xâm nhập lại kích hoạt lúc ba giờ sáng? — (C) Bộ phận bảo mật vẫn đang phân tích nhật ký gói tin.",
@@ -3264,7 +3264,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p2_q31.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p2_q31.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Ai đang phụ trách đại tu hệ thống phanh thủy lực trên máy bay số hiệu 408? — (C) David Park bên tổ ca đêm.",
@@ -3374,7 +3374,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q32_34.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q32_34.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Tariq, đội ca đêm đã hiệu chỉnh xong cảm biến áp suất khoang trên máy bay 408 chưa?\nM_Cn: Gần xong rồi. Họ đã thay van chính, nhưng máy tính bảng chẩn đoán báo một vết rò nhẹ ở gioăng gần cửa khoang hàng.\nW_Am: Chuyện đó có thể làm trễ chuyến 9 giờ 30 đi Vancouver đấy. Họ đã đặt gioăng thay thế từ Nhà chứa B chưa?\nM_Cn: Rồi, một kỹ thuật viên đã đi bộ sang lấy rồi. Lắp đặt chỉ mất khoảng hai mươi phút thôi.\nW_Am: Tốt. Hãy ký xác nhận sổ nhật ký ngay khi bài kiểm tra áp suất đạt để Cửa 12 giữ đúng lịch.",
@@ -3486,7 +3486,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q32_34.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q32_34.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Tariq, đội ca đêm đã hiệu chỉnh xong cảm biến áp suất khoang trên máy bay 408 chưa?\nM_Cn: Gần xong rồi. Họ đã thay van chính, nhưng máy tính bảng chẩn đoán báo một vết rò nhẹ ở gioăng gần cửa khoang hàng.\nW_Am: Chuyện đó có thể làm trễ chuyến 9 giờ 30 đi Vancouver đấy. Họ đã đặt gioăng thay thế từ Nhà chứa B chưa?\nM_Cn: Rồi, một kỹ thuật viên đã đi bộ sang lấy rồi. Lắp đặt chỉ mất khoảng hai mươi phút thôi.\nW_Am: Tốt. Hãy ký xác nhận sổ nhật ký ngay khi bài kiểm tra áp suất đạt để Cửa 12 giữ đúng lịch.",
@@ -3598,7 +3598,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q32_34.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q32_34.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Tariq, đội ca đêm đã hiệu chỉnh xong cảm biến áp suất khoang trên máy bay 408 chưa?\nM_Cn: Gần xong rồi. Họ đã thay van chính, nhưng máy tính bảng chẩn đoán báo một vết rò nhẹ ở gioăng gần cửa khoang hàng.\nW_Am: Chuyện đó có thể làm trễ chuyến 9 giờ 30 đi Vancouver đấy. Họ đã đặt gioăng thay thế từ Nhà chứa B chưa?\nM_Cn: Rồi, một kỹ thuật viên đã đi bộ sang lấy rồi. Lắp đặt chỉ mất khoảng hai mươi phút thôi.\nW_Am: Tốt. Hãy ký xác nhận sổ nhật ký ngay khi bài kiểm tra áp suất đạt để Cửa 12 giữ đúng lịch.",
@@ -3710,7 +3710,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q35_37.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q35_37.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Au: Elena, khách đặt mặt dây chuyền sapphire riêng vừa gọi hỏi có khắc chữ cái đầu lên móc khóa được không.\nW_Br: Được đấy, dù mình chưa đánh bóng chấu vàng. Cô ấy có chọn kiểu chữ nào không?\nM_Au: Cô ấy gửi email hai mẫu chữ tới lễ tân, và tôi đã chuyển tiếp sang máy của cô rồi.\nW_Br: Tuyệt, tôi sẽ kiểm tra hộp thư ngay sau khi gắn xong viền đá này.\nM_Au: Cảm ơn nhé. Ta cố gắng gói xong vào chiều thứ Năm vì sáng thứ Sáu cô ấy đến lấy.",
@@ -3822,7 +3822,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q35_37.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q35_37.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Au: Elena, khách đặt mặt dây chuyền sapphire riêng vừa gọi hỏi có khắc chữ cái đầu lên móc khóa được không.\nW_Br: Được đấy, dù mình chưa đánh bóng chấu vàng. Cô ấy có chọn kiểu chữ nào không?\nM_Au: Cô ấy gửi email hai mẫu chữ tới lễ tân, và tôi đã chuyển tiếp sang máy của cô rồi.\nW_Br: Tuyệt, tôi sẽ kiểm tra hộp thư ngay sau khi gắn xong viền đá này.\nM_Au: Cảm ơn nhé. Ta cố gắng gói xong vào chiều thứ Năm vì sáng thứ Sáu cô ấy đến lấy.",
@@ -3934,7 +3934,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q35_37.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q35_37.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Au: Elena, khách đặt mặt dây chuyền sapphire riêng vừa gọi hỏi có khắc chữ cái đầu lên móc khóa được không.\nW_Br: Được đấy, dù mình chưa đánh bóng chấu vàng. Cô ấy có chọn kiểu chữ nào không?\nM_Au: Cô ấy gửi email hai mẫu chữ tới lễ tân, và tôi đã chuyển tiếp sang máy của cô rồi.\nW_Br: Tuyệt, tôi sẽ kiểm tra hộp thư ngay sau khi gắn xong viền đá này.\nM_Au: Cảm ơn nhé. Ta cố gắng gói xong vào chiều thứ Năm vì sáng thứ Sáu cô ấy đến lấy.",
@@ -4046,7 +4046,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q38_40.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q38_40.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Cảm ơn Kenji và Priya đã tham gia cuộc họp điều hành. Lượng khách tuyến Eastside Tram tăng 18% tháng này.\nM_Cn: Thảo nào sân ga 4 Ga Trung tâm đông nghẹt từ 7h30 đến 9h.\nW_Br: Tôi đã xem nhật ký điều phối, thêm hai chuyến tàu nhanh giờ cao điểm sáng sẽ giảm nút thắt đó.\nW_Am: Mình có đủ tài xế có chứng chỉ mà không rút người tuyến sân bay không?\nM_Cn: Ba tài xế bán thời gian vừa xong huấn luyện tuyến hôm qua, ta phân công ngay hai người được.",
@@ -4158,7 +4158,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q38_40.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q38_40.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Cảm ơn Kenji và Priya đã tham gia cuộc họp điều hành. Lượng khách tuyến Eastside Tram tăng 18% tháng này.\nM_Cn: Thảo nào sân ga 4 Ga Trung tâm đông nghẹt từ 7h30 đến 9h.\nW_Br: Tôi đã xem nhật ký điều phối, thêm hai chuyến tàu nhanh giờ cao điểm sáng sẽ giảm nút thắt đó.\nW_Am: Mình có đủ tài xế có chứng chỉ mà không rút người tuyến sân bay không?\nM_Cn: Ba tài xế bán thời gian vừa xong huấn luyện tuyến hôm qua, ta phân công ngay hai người được.",
@@ -4270,7 +4270,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q38_40.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q38_40.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Cảm ơn Kenji và Priya đã tham gia cuộc họp điều hành. Lượng khách tuyến Eastside Tram tăng 18% tháng này.\nM_Cn: Thảo nào sân ga 4 Ga Trung tâm đông nghẹt từ 7h30 đến 9h.\nW_Br: Tôi đã xem nhật ký điều phối, thêm hai chuyến tàu nhanh giờ cao điểm sáng sẽ giảm nút thắt đó.\nW_Am: Mình có đủ tài xế có chứng chỉ mà không rút người tuyến sân bay không?\nM_Cn: Ba tài xế bán thời gian vừa xong huấn luyện tuyến hôm qua, ta phân công ngay hai người được.",
@@ -4382,7 +4382,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q41_43.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q41_43.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Br: Arthur, bên kiểm toán độc lập đã yêu cầu hóa đơn nhà cung cấp quý ba chưa?\nM_Cn: Rồi, họ xin toàn bộ biên lai tiếp khách trên 500 đô cùng sổ quãng đường đã ký.\nW_Br: Tôi hơi lo vì hai giám đốc khu vực vẫn chưa tải lên biên lai tháng Chín.\nM_Cn: Đừng chờ cổng thông tin. Hôm nay tôi sẽ gọi cả hai bảo họ gửi thẳng PDF vào email cho tôi.\nW_Br: Hợp lý đấy. Tổng hợp xong thì thả thư mục vào ổ tuân thủ trước 5 giờ nhé.",
@@ -4494,7 +4494,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q41_43.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q41_43.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Br: Arthur, bên kiểm toán độc lập đã yêu cầu hóa đơn nhà cung cấp quý ba chưa?\nM_Cn: Rồi, họ xin toàn bộ biên lai tiếp khách trên 500 đô cùng sổ quãng đường đã ký.\nW_Br: Tôi hơi lo vì hai giám đốc khu vực vẫn chưa tải lên biên lai tháng Chín.\nM_Cn: Đừng chờ cổng thông tin. Hôm nay tôi sẽ gọi cả hai bảo họ gửi thẳng PDF vào email cho tôi.\nW_Br: Hợp lý đấy. Tổng hợp xong thì thả thư mục vào ổ tuân thủ trước 5 giờ nhé.",
@@ -4606,7 +4606,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q41_43.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q41_43.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Br: Arthur, bên kiểm toán độc lập đã yêu cầu hóa đơn nhà cung cấp quý ba chưa?\nM_Cn: Rồi, họ xin toàn bộ biên lai tiếp khách trên 500 đô cùng sổ quãng đường đã ký.\nW_Br: Tôi hơi lo vì hai giám đốc khu vực vẫn chưa tải lên biên lai tháng Chín.\nM_Cn: Đừng chờ cổng thông tin. Hôm nay tôi sẽ gọi cả hai bảo họ gửi thẳng PDF vào email cho tôi.\nW_Br: Hợp lý đấy. Tổng hợp xong thì thả thư mục vào ổ tuân thủ trước 5 giờ nhé.",
@@ -4718,7 +4718,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q44_46.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q44_46.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Bếp trưởng Leo, 32 học viên đăng ký lớp làm bánh mì thủ công thứ Bảy, vượt quá sức chứa bếp chính rồi.\nM_Au: Tôi cũng lo vậy. Bếp Một chỉ có 24 bàn ủ bột.\nW_Am: Hay mình tách thành ca sáng và ca chiều thay vì từ chối bớt người?\nM_Au: Hợp lý đấy, nhưng trợ giảng của tôi nghỉ thứ Bảy. Ta cần người khác chuẩn bị bột cái.\nW_Am: Tôi có thể điều một nghiên cứu sinh làm bánh năm cuối phụ chuẩn bị sáng nếu anh dạy được cả hai ca.",
@@ -4830,7 +4830,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q44_46.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q44_46.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Bếp trưởng Leo, 32 học viên đăng ký lớp làm bánh mì thủ công thứ Bảy, vượt quá sức chứa bếp chính rồi.\nM_Au: Tôi cũng lo vậy. Bếp Một chỉ có 24 bàn ủ bột.\nW_Am: Hay mình tách thành ca sáng và ca chiều thay vì từ chối bớt người?\nM_Au: Hợp lý đấy, nhưng trợ giảng của tôi nghỉ thứ Bảy. Ta cần người khác chuẩn bị bột cái.\nW_Am: Tôi có thể điều một nghiên cứu sinh làm bánh năm cuối phụ chuẩn bị sáng nếu anh dạy được cả hai ca.",
@@ -4942,7 +4942,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q44_46.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q44_46.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Bếp trưởng Leo, 32 học viên đăng ký lớp làm bánh mì thủ công thứ Bảy, vượt quá sức chứa bếp chính rồi.\nM_Au: Tôi cũng lo vậy. Bếp Một chỉ có 24 bàn ủ bột.\nW_Am: Hay mình tách thành ca sáng và ca chiều thay vì từ chối bớt người?\nM_Au: Hợp lý đấy, nhưng trợ giảng của tôi nghỉ thứ Bảy. Ta cần người khác chuẩn bị bột cái.\nW_Am: Tôi có thể điều một nghiên cứu sinh làm bánh năm cuối phụ chuẩn bị sáng nếu anh dạy được cả hai ca.",
@@ -5054,7 +5054,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q47_49.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q47_49.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Cn: Maya, công cụ giám sát đã khoanh vùng được vì sao độ trễ đăng nhập tăng vọt trên cổng châu Âu sáng nay chưa?\nW_Am: Rồi. Một trình thu thập tự động từ dải IP lạ đã dội tải vào cổng xác thực lúc khoảng 6 giờ sáng.\nM_Cn: Có thông tin đăng nhập nào bị lộ trước khi tường lửa chặn không?\nW_Am: Không—giới hạn tốc độ kích hoạt trong 40 giây, và không token nào bị xâm phạm. Tôi vẫn muốn siết chặt quy tắc ngưỡng chặn.\nM_Cn: Nhất trí. Ta soạn tóm tắt sự cố ngắn gửi cán bộ tuân thủ trước bữa trưa nhé.",
@@ -5166,7 +5166,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q47_49.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q47_49.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Cn: Maya, công cụ giám sát đã khoanh vùng được vì sao độ trễ đăng nhập tăng vọt trên cổng châu Âu sáng nay chưa?\nW_Am: Rồi. Một trình thu thập tự động từ dải IP lạ đã dội tải vào cổng xác thực lúc khoảng 6 giờ sáng.\nM_Cn: Có thông tin đăng nhập nào bị lộ trước khi tường lửa chặn không?\nW_Am: Không—giới hạn tốc độ kích hoạt trong 40 giây, và không token nào bị xâm phạm. Tôi vẫn muốn siết chặt quy tắc ngưỡng chặn.\nM_Cn: Nhất trí. Ta soạn tóm tắt sự cố ngắn gửi cán bộ tuân thủ trước bữa trưa nhé.",
@@ -5278,7 +5278,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q47_49.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q47_49.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Cn: Maya, công cụ giám sát đã khoanh vùng được vì sao độ trễ đăng nhập tăng vọt trên cổng châu Âu sáng nay chưa?\nW_Am: Rồi. Một trình thu thập tự động từ dải IP lạ đã dội tải vào cổng xác thực lúc khoảng 6 giờ sáng.\nM_Cn: Có thông tin đăng nhập nào bị lộ trước khi tường lửa chặn không?\nW_Am: Không—giới hạn tốc độ kích hoạt trong 40 giây, và không token nào bị xâm phạm. Tôi vẫn muốn siết chặt quy tắc ngưỡng chặn.\nM_Cn: Nhất trí. Ta soạn tóm tắt sự cố ngắn gửi cán bộ tuân thủ trước bữa trưa nhé.",
@@ -5390,7 +5390,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q50_52.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q50_52.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Au: Nadia, Carlos, ta đã chốt hợp đồng dung dịch chống đóng băng mùa đông cho Đường băng Số 3 chưa?\nW_Br: Chưa ạ. NorthStar giảm giá 6% theo sản lượng, nhưng thời gian giao tới 10 ngày.\nM_Cn: Chậm quá nếu tuần tới có sương muối sớm. PolarGuard cam kết xuất kho trong 48 giờ từ kho khu vực.\nW_Br: Đúng, dù đơn giá PolarGuard nhỉnh hơn chút. Hay mình chia đơn—10.000 lít từ PolarGuard ngay, phần còn lại lấy NorthStar?\nM_Au: Phương án dung hòa hay đấy. Carlos, chiều nay gửi đơn đặt hàng gấp cho PolarGuard nhé.",
@@ -5502,7 +5502,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q50_52.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q50_52.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Au: Nadia, Carlos, ta đã chốt hợp đồng dung dịch chống đóng băng mùa đông cho Đường băng Số 3 chưa?\nW_Br: Chưa ạ. NorthStar giảm giá 6% theo sản lượng, nhưng thời gian giao tới 10 ngày.\nM_Cn: Chậm quá nếu tuần tới có sương muối sớm. PolarGuard cam kết xuất kho trong 48 giờ từ kho khu vực.\nW_Br: Đúng, dù đơn giá PolarGuard nhỉnh hơn chút. Hay mình chia đơn—10.000 lít từ PolarGuard ngay, phần còn lại lấy NorthStar?\nM_Au: Phương án dung hòa hay đấy. Carlos, chiều nay gửi đơn đặt hàng gấp cho PolarGuard nhé.",
@@ -5614,7 +5614,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q50_52.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q50_52.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Au: Nadia, Carlos, ta đã chốt hợp đồng dung dịch chống đóng băng mùa đông cho Đường băng Số 3 chưa?\nW_Br: Chưa ạ. NorthStar giảm giá 6% theo sản lượng, nhưng thời gian giao tới 10 ngày.\nM_Cn: Chậm quá nếu tuần tới có sương muối sớm. PolarGuard cam kết xuất kho trong 48 giờ từ kho khu vực.\nW_Br: Đúng, dù đơn giá PolarGuard nhỉnh hơn chút. Hay mình chia đơn—10.000 lít từ PolarGuard ngay, phần còn lại lấy NorthStar?\nM_Au: Phương án dung hòa hay đấy. Carlos, chiều nay gửi đơn đặt hàng gấp cho PolarGuard nhé.",
@@ -5726,7 +5726,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q53_55.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q53_55.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Owen, mấy khay nhung trưng bày đặt cho buổi ra mắt trang sức cưới tuần tới vừa về, mà một nửa lại màu xanh navy thay vì màu ngà.\nM_Cn: Ôi không. Thế thì chọi với hệ thống đèn lắm. Cô gọi VelvetCraft chưa?\nW_Am: Rồi, quản lý kho xin lỗi và đề nghị gửi qua đêm 20 khay màu ngà miễn phí.\nM_Cn: Ông ấy muốn mình xử lý đám khay xanh navy thế nào?\nW_Am: Giữ lại đến khi shipper mang đồ thay thế tới ngày mai—rồi mình giao lại thùng hàng trả.",
@@ -5838,7 +5838,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q53_55.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q53_55.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Owen, mấy khay nhung trưng bày đặt cho buổi ra mắt trang sức cưới tuần tới vừa về, mà một nửa lại màu xanh navy thay vì màu ngà.\nM_Cn: Ôi không. Thế thì chọi với hệ thống đèn lắm. Cô gọi VelvetCraft chưa?\nW_Am: Rồi, quản lý kho xin lỗi và đề nghị gửi qua đêm 20 khay màu ngà miễn phí.\nM_Cn: Ông ấy muốn mình xử lý đám khay xanh navy thế nào?\nW_Am: Giữ lại đến khi shipper mang đồ thay thế tới ngày mai—rồi mình giao lại thùng hàng trả.",
@@ -5950,7 +5950,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q53_55.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q53_55.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Owen, mấy khay nhung trưng bày đặt cho buổi ra mắt trang sức cưới tuần tới vừa về, mà một nửa lại màu xanh navy thay vì màu ngà.\nM_Cn: Ôi không. Thế thì chọi với hệ thống đèn lắm. Cô gọi VelvetCraft chưa?\nW_Am: Rồi, quản lý kho xin lỗi và đề nghị gửi qua đêm 20 khay màu ngà miễn phí.\nM_Cn: Ông ấy muốn mình xử lý đám khay xanh navy thế nào?\nW_Am: Giữ lại đến khi shipper mang đồ thay thế tới ngày mai—rồi mình giao lại thùng hàng trả.",
@@ -6058,7 +6058,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q56_58.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q56_58.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Au: Claire, cô có để ý nhiệt độ tủ đông đứng dao động giữa âm 12 và âm 6 độ từ thứ Ba không?\nW_Br: Có, hôm qua tôi đã tạo phiếu bảo trì rồi. Nhà cung cấp quen báo lịch sớm nhất là thứ Sáu.\nM_Au: Thứ Sáu rủi ro quá cho kho hải sản. Khoan—chẳng phải thu năm ngoái ta từng thuê ArcticLine sửa máy nén khẩn cấp sao?\nW_Br: Ồ, trí nhớ tốt đấy! Để tôi mở hóa đơn trong thư mục kế toán rồi gọi điều phối.",
@@ -6166,7 +6166,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q56_58.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q56_58.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Au: Claire, cô có để ý nhiệt độ tủ đông đứng dao động giữa âm 12 và âm 6 độ từ thứ Ba không?\nW_Br: Có, hôm qua tôi đã tạo phiếu bảo trì rồi. Nhà cung cấp quen báo lịch sớm nhất là thứ Sáu.\nM_Au: Thứ Sáu rủi ro quá cho kho hải sản. Khoan—chẳng phải thu năm ngoái ta từng thuê ArcticLine sửa máy nén khẩn cấp sao?\nW_Br: Ồ, trí nhớ tốt đấy! Để tôi mở hóa đơn trong thư mục kế toán rồi gọi điều phối.",
@@ -6274,7 +6274,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q56_58.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q56_58.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Au: Claire, cô có để ý nhiệt độ tủ đông đứng dao động giữa âm 12 và âm 6 độ từ thứ Ba không?\nW_Br: Có, hôm qua tôi đã tạo phiếu bảo trì rồi. Nhà cung cấp quen báo lịch sớm nhất là thứ Sáu.\nM_Au: Thứ Sáu rủi ro quá cho kho hải sản. Khoan—chẳng phải thu năm ngoái ta từng thuê ArcticLine sửa máy nén khẩn cấp sao?\nW_Br: Ồ, trí nhớ tốt đấy! Để tôi mở hóa đơn trong thư mục kế toán rồi gọi điều phối.",
@@ -6386,7 +6386,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q59_61.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q59_61.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: David, Lin, trước khi chốt nâng cấp nhà chờ xe buýt tháng tới, ta kiểm tra ngân sách lắp đặt nhé.\nM_Au: Đủ tiền làm 12 nhà chờ đèn năng lượng mặt trời, nhưng kính cường lực tuyến trung tâm đắt hơn 15% so với mica chuẩn.\nW_Br: Mica dễ trầy ở khu đông người. Tôi khuyên dùng kính cường lực trung tâm và mica cho trạm ngoại ô.\nW_Am: Thế là cân bằng chi phí và độ bền. Lin, cô cập nhật báo giá theo 8 bộ kính và 4 bộ mica nhé?\nW_Br: Được, tôi sẽ sửa bảng chi tiết và gửi trước 3 giờ.",
@@ -6498,7 +6498,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q59_61.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q59_61.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: David, Lin, trước khi chốt nâng cấp nhà chờ xe buýt tháng tới, ta kiểm tra ngân sách lắp đặt nhé.\nM_Au: Đủ tiền làm 12 nhà chờ đèn năng lượng mặt trời, nhưng kính cường lực tuyến trung tâm đắt hơn 15% so với mica chuẩn.\nW_Br: Mica dễ trầy ở khu đông người. Tôi khuyên dùng kính cường lực trung tâm và mica cho trạm ngoại ô.\nW_Am: Thế là cân bằng chi phí và độ bền. Lin, cô cập nhật báo giá theo 8 bộ kính và 4 bộ mica nhé?\nW_Br: Được, tôi sẽ sửa bảng chi tiết và gửi trước 3 giờ.",
@@ -6610,7 +6610,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q59_61.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q59_61.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: David, Lin, trước khi chốt nâng cấp nhà chờ xe buýt tháng tới, ta kiểm tra ngân sách lắp đặt nhé.\nM_Au: Đủ tiền làm 12 nhà chờ đèn năng lượng mặt trời, nhưng kính cường lực tuyến trung tâm đắt hơn 15% so với mica chuẩn.\nW_Br: Mica dễ trầy ở khu đông người. Tôi khuyên dùng kính cường lực trung tâm và mica cho trạm ngoại ô.\nW_Am: Thế là cân bằng chi phí và độ bền. Lin, cô cập nhật báo giá theo 8 bộ kính và 4 bộ mica nhé?\nW_Br: Được, tôi sẽ sửa bảng chi tiết và gửi trước 3 giờ.",
@@ -6716,9 +6716,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D schedule table: Annual Compliance Training Schedule with 4 sessions.",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p3_q62_64.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p3_q62_64.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q62_64.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q62_64.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Daniel, anh đã đăng ký tập huấn tuân thủ thứ Sáu chưa? Mọi chuyên viên cấp cao phải học buổi chiều ngay sau giờ trưa.\nM_Cn: Tôi định dự buổi đó, nhưng 1h30 có cuộc gọi với khách. Tôi chuyển sang buổi thuế buổi sáng được không?\nW_Am: Được, miễn là anh xem lại bản ghi học phần ở Lab B trước thứ Hai.\nM_Cn: Không vấn đề—tôi đăng ký hội thảo lúc 10h30 ngay đây và xem bản ghi cuối tuần.",
@@ -6824,9 +6824,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D schedule table: Annual Compliance Training Schedule with 4 sessions.",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p3_q62_64.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p3_q62_64.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q62_64.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q62_64.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Daniel, anh đã đăng ký tập huấn tuân thủ thứ Sáu chưa? Mọi chuyên viên cấp cao phải học buổi chiều ngay sau giờ trưa.\nM_Cn: Tôi định dự buổi đó, nhưng 1h30 có cuộc gọi với khách. Tôi chuyển sang buổi thuế buổi sáng được không?\nW_Am: Được, miễn là anh xem lại bản ghi học phần ở Lab B trước thứ Hai.\nM_Cn: Không vấn đề—tôi đăng ký hội thảo lúc 10h30 ngay đây và xem bản ghi cuối tuần.",
@@ -6932,9 +6932,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D schedule table: Annual Compliance Training Schedule with 4 sessions.",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p3_q62_64.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p3_q62_64.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q62_64.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q62_64.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Daniel, anh đã đăng ký tập huấn tuân thủ thứ Sáu chưa? Mọi chuyên viên cấp cao phải học buổi chiều ngay sau giờ trưa.\nM_Cn: Tôi định dự buổi đó, nhưng 1h30 có cuộc gọi với khách. Tôi chuyển sang buổi thuế buổi sáng được không?\nW_Am: Được, miễn là anh xem lại bản ghi học phần ở Lab B trước thứ Hai.\nM_Cn: Không vấn đề—tôi đăng ký hội thảo lúc 10h30 ngay đây và xem bản ghi cuối tuần.",
@@ -7040,9 +7040,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D receipt: AeroParts Supply Order Receipt #AP-772 with 4 items.",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p3_q65_67.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p3_q65_67.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q65_67.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q65_67.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Br: Ben, tôi đang đối chiếu hóa đơn AeroParts với thùng hàng hôm qua. Mọi thứ ổn trừ món giá 85 đô la.\nM_Au: Để tôi xem. Chẳng phải mình đã nhận hai hộp lọc gió khoang và bộ dây đai an toàn rồi sao?\nW_Br: Đúng, mấy thứ đó lên kệ rồi, bộ cờ lê ở Khoang Bốn. Chỉ thiếu đúng chiếc đèn sạc trong thùng thôi.\nM_Au: Để tôi gọi ngay AeroParts bảo họ xếp lên xe giao sáng mai.",
@@ -7148,9 +7148,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D receipt: AeroParts Supply Order Receipt #AP-772 with 4 items.",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p3_q65_67.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p3_q65_67.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q65_67.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q65_67.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Br: Ben, tôi đang đối chiếu hóa đơn AeroParts với thùng hàng hôm qua. Mọi thứ ổn trừ món giá 85 đô la.\nM_Au: Để tôi xem. Chẳng phải mình đã nhận hai hộp lọc gió khoang và bộ dây đai an toàn rồi sao?\nW_Br: Đúng, mấy thứ đó lên kệ rồi, bộ cờ lê ở Khoang Bốn. Chỉ thiếu đúng chiếc đèn sạc trong thùng thôi.\nM_Au: Để tôi gọi ngay AeroParts bảo họ xếp lên xe giao sáng mai.",
@@ -7256,9 +7256,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D receipt: AeroParts Supply Order Receipt #AP-772 with 4 items.",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p3_q65_67.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p3_q65_67.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q65_67.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q65_67.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Br: Ben, tôi đang đối chiếu hóa đơn AeroParts với thùng hàng hôm qua. Mọi thứ ổn trừ món giá 85 đô la.\nM_Au: Để tôi xem. Chẳng phải mình đã nhận hai hộp lọc gió khoang và bộ dây đai an toàn rồi sao?\nW_Br: Đúng, mấy thứ đó lên kệ rồi, bộ cờ lê ở Khoang Bốn. Chỉ thiếu đúng chiếc đèn sạc trong thùng thôi.\nM_Au: Để tôi gọi ngay AeroParts bảo họ xếp lên xe giao sáng mai.",
@@ -7368,9 +7368,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D building directory: CyberShield Plaza Directory showing 4 floors.",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p3_q68_70.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p3_q68_70.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q68_70.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q68_70.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Cn: Chào mừng cô Sato tới CyberShield Plaza. Cô đến dự đánh giá bảo mật quý với ban điều hành phải không?\nW_Am: Thực ra tôi gặp Marcus Vance trước để kiểm thử dashboard phát hiện mối đe dọa trước bài thuyết trình chiều.\nM_Cn: Hiểu rồi. Cô cần thẻ khách tạm—tôi in ngay đây. Cô mang laptop theo chứ?\nW_Am: Có, trong túi đây. Tôi đi thẳng thang máy đông lên hay ghé Tầng 2 trước?\nM_Cn: Cô lên thẳng luôn nhé—Marcus đang đợi ngay trong phòng lab rồi.",
@@ -7480,9 +7480,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D building directory: CyberShield Plaza Directory showing 4 floors.",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p3_q68_70.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p3_q68_70.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q68_70.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q68_70.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Cn: Chào mừng cô Sato tới CyberShield Plaza. Cô đến dự đánh giá bảo mật quý với ban điều hành phải không?\nW_Am: Thực ra tôi gặp Marcus Vance trước để kiểm thử dashboard phát hiện mối đe dọa trước bài thuyết trình chiều.\nM_Cn: Hiểu rồi. Cô cần thẻ khách tạm—tôi in ngay đây. Cô mang laptop theo chứ?\nW_Am: Có, trong túi đây. Tôi đi thẳng thang máy đông lên hay ghé Tầng 2 trước?\nM_Cn: Cô lên thẳng luôn nhé—Marcus đang đợi ngay trong phòng lab rồi.",
@@ -7592,9 +7592,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D building directory: CyberShield Plaza Directory showing 4 floors.",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p3_q68_70.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p3_q68_70.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p3_q68_70.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p3_q68_70.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Cn: Chào mừng cô Sato tới CyberShield Plaza. Cô đến dự đánh giá bảo mật quý với ban điều hành phải không?\nW_Am: Thực ra tôi gặp Marcus Vance trước để kiểm thử dashboard phát hiện mối đe dọa trước bài thuyết trình chiều.\nM_Cn: Hiểu rồi. Cô cần thẻ khách tạm—tôi in ngay đây. Cô mang laptop theo chứ?\nW_Am: Có, trong túi đây. Tôi đi thẳng thang máy đông lên hay ghé Tầng 2 trước?\nM_Cn: Cô lên thẳng luôn nhé—Marcus đang đợi ngay trong phòng lab rồi.",
@@ -7685,7 +7685,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q71_73.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q71_73.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Cn: Lưu ý toàn bộ thợ máy nhà chứa ca đêm. Bắt đầu từ thứ Hai, mọi bộ dụng cụ mượn từ kho trung tâm phải quét thẻ nhân viên trước khi rời Khoang Hai. Tuần trước có hai đồng hồ đo lực bị thất lạc qua đêm, làm trễ kiểm tra trước chuyến bay sáng. Nếu tem hiệu chỉnh trên thiết bị nào bị mờ, vui lòng đặt lên kệ kiểm định màu đỏ thay vì trả về kho chung. Cuộc họp giao ca sẽ bắt đầu lúc 11 giờ 10 tối nay.",
@@ -7777,7 +7777,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q71_73.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q71_73.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Cn: Lưu ý toàn bộ thợ máy nhà chứa ca đêm. Bắt đầu từ thứ Hai, mọi bộ dụng cụ mượn từ kho trung tâm phải quét thẻ nhân viên trước khi rời Khoang Hai. Tuần trước có hai đồng hồ đo lực bị thất lạc qua đêm, làm trễ kiểm tra trước chuyến bay sáng. Nếu tem hiệu chỉnh trên thiết bị nào bị mờ, vui lòng đặt lên kệ kiểm định màu đỏ thay vì trả về kho chung. Cuộc họp giao ca sẽ bắt đầu lúc 11 giờ 10 tối nay.",
@@ -7868,7 +7868,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q71_73.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q71_73.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Cn: Lưu ý toàn bộ thợ máy nhà chứa ca đêm. Bắt đầu từ thứ Hai, mọi bộ dụng cụ mượn từ kho trung tâm phải quét thẻ nhân viên trước khi rời Khoang Hai. Tuần trước có hai đồng hồ đo lực bị thất lạc qua đêm, làm trễ kiểm tra trước chuyến bay sáng. Nếu tem hiệu chỉnh trên thiết bị nào bị mờ, vui lòng đặt lên kệ kiểm định màu đỏ thay vì trả về kho chung. Cuộc họp giao ca sẽ bắt đầu lúc 11 giờ 10 tối nay.",
@@ -7959,7 +7959,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q74_76.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q74_76.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Xin chào cô Lindqvist, tôi là Tessa gọi từ Trang sức Cao cấp Aurelia về chiếc trâm ngọc lục bảo cổ của bà cô. Thợ gắn đá chính đã soi các chấu sáng nay và thấy một góc ngàm đã yếu theo thời gian. Trước khi làm sạch bằng sóng siêu âm, chúng tôi khuyên nên gia cố chấu đó để tránh đá bị lỏng. Phần công thêm tốn 65 đô và mất thêm hai ngày làm việc. Vui lòng gọi lại số máy lẻ 214 để chúng tôi có sự đồng ý trước khi tiến hành.",
@@ -8050,7 +8050,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q74_76.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q74_76.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Xin chào cô Lindqvist, tôi là Tessa gọi từ Trang sức Cao cấp Aurelia về chiếc trâm ngọc lục bảo cổ của bà cô. Thợ gắn đá chính đã soi các chấu sáng nay và thấy một góc ngàm đã yếu theo thời gian. Trước khi làm sạch bằng sóng siêu âm, chúng tôi khuyên nên gia cố chấu đó để tránh đá bị lỏng. Phần công thêm tốn 65 đô và mất thêm hai ngày làm việc. Vui lòng gọi lại số máy lẻ 214 để chúng tôi có sự đồng ý trước khi tiến hành.",
@@ -8141,7 +8141,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q74_76.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q74_76.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Xin chào cô Lindqvist, tôi là Tessa gọi từ Trang sức Cao cấp Aurelia về chiếc trâm ngọc lục bảo cổ của bà cô. Thợ gắn đá chính đã soi các chấu sáng nay và thấy một góc ngàm đã yếu theo thời gian. Trước khi làm sạch bằng sóng siêu âm, chúng tôi khuyên nên gia cố chấu đó để tránh đá bị lỏng. Phần công thêm tốn 65 đô và mất thêm hai ngày làm việc. Vui lòng gọi lại số máy lẻ 214 để chúng tôi có sự đồng ý trước khi tiến hành.",
@@ -8232,7 +8232,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q77_79.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q77_79.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Br: Chào buổi sáng quý hành khách. Đây là bản tin giao thông Metro Transit ngày thứ Ba, 14 tháng 10. Do đội tiện ích đang sửa đường ống nước chính dọc đường Fourth, toàn bộ xe buýt hướng đông tuyến 12 và 19 được chuyển hướng qua Đại lộ Maple tới 6 giờ chiều. Biển đón khách tạm đã được cắm tại mỗi ngã tư Đại lộ Maple. Tàu Tuyến Xanh không bị ảnh hưởng và chạy 8 phút một chuyến. Chúng tôi xin lỗi vì sự bất tiện và khuyến khích hành khách dự trù thêm 10 phút cho các chặng nối trung tâm.",
@@ -8323,7 +8323,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q77_79.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q77_79.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Br: Chào buổi sáng quý hành khách. Đây là bản tin giao thông Metro Transit ngày thứ Ba, 14 tháng 10. Do đội tiện ích đang sửa đường ống nước chính dọc đường Fourth, toàn bộ xe buýt hướng đông tuyến 12 và 19 được chuyển hướng qua Đại lộ Maple tới 6 giờ chiều. Biển đón khách tạm đã được cắm tại mỗi ngã tư Đại lộ Maple. Tàu Tuyến Xanh không bị ảnh hưởng và chạy 8 phút một chuyến. Chúng tôi xin lỗi vì sự bất tiện và khuyến khích hành khách dự trù thêm 10 phút cho các chặng nối trung tâm.",
@@ -8414,7 +8414,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q77_79.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q77_79.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Br: Chào buổi sáng quý hành khách. Đây là bản tin giao thông Metro Transit ngày thứ Ba, 14 tháng 10. Do đội tiện ích đang sửa đường ống nước chính dọc đường Fourth, toàn bộ xe buýt hướng đông tuyến 12 và 19 được chuyển hướng qua Đại lộ Maple tới 6 giờ chiều. Biển đón khách tạm đã được cắm tại mỗi ngã tư Đại lộ Maple. Tàu Tuyến Xanh không bị ảnh hưởng và chạy 8 phút một chuyến. Chúng tôi xin lỗi vì sự bất tiện và khuyến khích hành khách dự trù thêm 10 phút cho các chặng nối trung tâm.",
@@ -8505,7 +8505,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q80_82.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q80_82.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Au: Trước khi kết thúc buổi phổ biến tuân thủ thuế hôm nay, ta nói về thay đổi trong chính sách hoàn chi phí có hiệu lực từ mùng 1 tháng 7. Từ nay trở đi, mọi hóa đơn khách sạn và ăn uống chi tiết phải tải lên Expensify trong vòng 10 ngày làm việc sau chuyến công tác. Trước đây nhân viên có 30 ngày lịch, gây ùn ứ mỗi kỳ chốt sổ quý. Xin nhớ bản sao kê thẻ tín dụng đơn lẻ không còn được chấp nhận—bảng kê chi tiết của nhà cung cấp phải đọc rõ. Nếu đi công tác nước ngoài, chỉ cần đính kèm ảnh chụp tỷ giá quy đổi của ngân hàng.",
@@ -8596,7 +8596,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q80_82.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q80_82.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Au: Trước khi kết thúc buổi phổ biến tuân thủ thuế hôm nay, ta nói về thay đổi trong chính sách hoàn chi phí có hiệu lực từ mùng 1 tháng 7. Từ nay trở đi, mọi hóa đơn khách sạn và ăn uống chi tiết phải tải lên Expensify trong vòng 10 ngày làm việc sau chuyến công tác. Trước đây nhân viên có 30 ngày lịch, gây ùn ứ mỗi kỳ chốt sổ quý. Xin nhớ bản sao kê thẻ tín dụng đơn lẻ không còn được chấp nhận—bảng kê chi tiết của nhà cung cấp phải đọc rõ. Nếu đi công tác nước ngoài, chỉ cần đính kèm ảnh chụp tỷ giá quy đổi của ngân hàng.",
@@ -8687,7 +8687,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q80_82.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q80_82.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Au: Trước khi kết thúc buổi phổ biến tuân thủ thuế hôm nay, ta nói về thay đổi trong chính sách hoàn chi phí có hiệu lực từ mùng 1 tháng 7. Từ nay trở đi, mọi hóa đơn khách sạn và ăn uống chi tiết phải tải lên Expensify trong vòng 10 ngày làm việc sau chuyến công tác. Trước đây nhân viên có 30 ngày lịch, gây ùn ứ mỗi kỳ chốt sổ quý. Xin nhớ bản sao kê thẻ tín dụng đơn lẻ không còn được chấp nhận—bảng kê chi tiết của nhà cung cấp phải đọc rõ. Nếu đi công tác nước ngoài, chỉ cần đính kèm ảnh chụp tỷ giá quy đổi của ngân hàng.",
@@ -8778,7 +8778,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q83_85.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q83_85.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Chào mừng mọi người tới buổi nói chuyện khách mời tối nay tại Học viện Ẩm thực Harbor. Xin nhắc nhanh buổi ký tặng sách làm bánh sẽ diễn ra ở sảnh chính ngay sau phần hỏi đáp. Tối nay chúng ta đón tiếp Bếp trưởng Naomi Takahashi, người từng 12 năm dẫn dắt các bếp Michelin ở Kyoto trước khi mở quán hải sản bền vững tại đây mùa xuân vừa rồi. Cô vừa được vinh danh Nhà Đổi Mới Khu Vực của Năm nhờ mô hình bếp không rác thải. Tối nay cô sẽ trình diễn cách tận dụng rau củ cắt thừa và xương cá thành nước dùng chuẩn nhà hàng.",
@@ -8869,7 +8869,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q83_85.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q83_85.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Chào mừng mọi người tới buổi nói chuyện khách mời tối nay tại Học viện Ẩm thực Harbor. Xin nhắc nhanh buổi ký tặng sách làm bánh sẽ diễn ra ở sảnh chính ngay sau phần hỏi đáp. Tối nay chúng ta đón tiếp Bếp trưởng Naomi Takahashi, người từng 12 năm dẫn dắt các bếp Michelin ở Kyoto trước khi mở quán hải sản bền vững tại đây mùa xuân vừa rồi. Cô vừa được vinh danh Nhà Đổi Mới Khu Vực của Năm nhờ mô hình bếp không rác thải. Tối nay cô sẽ trình diễn cách tận dụng rau củ cắt thừa và xương cá thành nước dùng chuẩn nhà hàng.",
@@ -8960,7 +8960,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q83_85.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q83_85.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Chào mừng mọi người tới buổi nói chuyện khách mời tối nay tại Học viện Ẩm thực Harbor. Xin nhắc nhanh buổi ký tặng sách làm bánh sẽ diễn ra ở sảnh chính ngay sau phần hỏi đáp. Tối nay chúng ta đón tiếp Bếp trưởng Naomi Takahashi, người từng 12 năm dẫn dắt các bếp Michelin ở Kyoto trước khi mở quán hải sản bền vững tại đây mùa xuân vừa rồi. Cô vừa được vinh danh Nhà Đổi Mới Khu Vực của Năm nhờ mô hình bếp không rác thải. Tối nay cô sẽ trình diễn cách tận dụng rau củ cắt thừa và xương cá thành nước dùng chuẩn nhà hàng.",
@@ -9051,7 +9051,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q86_88.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q86_88.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Br: Cảm ơn mọi người đã tham gia cuộc gọi triển khai an ninh mạng. Từ thứ Tư tới, mọi nhân viên từ xa phải chuyển từ mã SMS sang khóa cứng Sentinel. Tin nhắn SMS có thể bị chặn thu, còn khóa vật lý tự động ngăn truy cập trái phép. Điều phối viên đã đặt sẵn một khóa vào hộp thư nội bộ của bạn, cài đặt mất chưa tới ba phút. Chỉ cần cắm vào cổng USB-C và làm theo hướng dẫn. Nếu laptop chỉ có cổng USB cũ, hãy ghé quầy IT ở Tầng 3 nhận đầu chuyển miễn phí.",
@@ -9142,7 +9142,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q86_88.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q86_88.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Br: Cảm ơn mọi người đã tham gia cuộc gọi triển khai an ninh mạng. Từ thứ Tư tới, mọi nhân viên từ xa phải chuyển từ mã SMS sang khóa cứng Sentinel. Tin nhắn SMS có thể bị chặn thu, còn khóa vật lý tự động ngăn truy cập trái phép. Điều phối viên đã đặt sẵn một khóa vào hộp thư nội bộ của bạn, cài đặt mất chưa tới ba phút. Chỉ cần cắm vào cổng USB-C và làm theo hướng dẫn. Nếu laptop chỉ có cổng USB cũ, hãy ghé quầy IT ở Tầng 3 nhận đầu chuyển miễn phí.",
@@ -9233,7 +9233,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q86_88.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q86_88.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Br: Cảm ơn mọi người đã tham gia cuộc gọi triển khai an ninh mạng. Từ thứ Tư tới, mọi nhân viên từ xa phải chuyển từ mã SMS sang khóa cứng Sentinel. Tin nhắn SMS có thể bị chặn thu, còn khóa vật lý tự động ngăn truy cập trái phép. Điều phối viên đã đặt sẵn một khóa vào hộp thư nội bộ của bạn, cài đặt mất chưa tới ba phút. Chỉ cần cắm vào cổng USB-C và làm theo hướng dẫn. Nếu laptop chỉ có cổng USB cũ, hãy ghé quầy IT ở Tầng 3 nhận đầu chuyển miễn phí.",
@@ -9324,7 +9324,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q89_91.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q89_91.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Cn: Bạn đã gọi tới Bộ phận Học nghề Hàng không Northern Sky. Hồ sơ khóa kết cấu máy bay mùa thu mở tới 31 tháng 5. Chương trình trả lương 18 tháng này kết hợp lý thuyết với thực hành sửa chữa kim loại tấm và composite trong Nhà chứa Bốn. Ứng viên cần bằng trung học và qua bài đánh giá năng khiếu cơ khí—không yêu cầu kinh nghiệm hàng không trước đó. Để nộp học bạ và đặt lịch thi, truy cập northernsky.com/careers và chọn \"Apprenticeship Track.\"",
@@ -9415,7 +9415,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q89_91.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q89_91.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Cn: Bạn đã gọi tới Bộ phận Học nghề Hàng không Northern Sky. Hồ sơ khóa kết cấu máy bay mùa thu mở tới 31 tháng 5. Chương trình trả lương 18 tháng này kết hợp lý thuyết với thực hành sửa chữa kim loại tấm và composite trong Nhà chứa Bốn. Ứng viên cần bằng trung học và qua bài đánh giá năng khiếu cơ khí—không yêu cầu kinh nghiệm hàng không trước đó. Để nộp học bạ và đặt lịch thi, truy cập northernsky.com/careers và chọn \"Apprenticeship Track.\"",
@@ -9506,7 +9506,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q89_91.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q89_91.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Cn: Bạn đã gọi tới Bộ phận Học nghề Hàng không Northern Sky. Hồ sơ khóa kết cấu máy bay mùa thu mở tới 31 tháng 5. Chương trình trả lương 18 tháng này kết hợp lý thuyết với thực hành sửa chữa kim loại tấm và composite trong Nhà chứa Bốn. Ứng viên cần bằng trung học và qua bài đánh giá năng khiếu cơ khí—không yêu cầu kinh nghiệm hàng không trước đó. Để nộp học bạ và đặt lịch thi, truy cập northernsky.com/careers và chọn \"Apprenticeship Track.\"",
@@ -9595,9 +9595,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D bar chart: Quarterly Commuter Pass Sales by Type (Q3).",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p4_q92_94.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p4_q92_94.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q92_94.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q92_94.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Au: Ta hãy xem lại số liệu vé tháng quý ba trước khi chốt ngân sách tiếp thị năm tới. Tổng doanh số vé tăng 9% so với mùa hè ngoái, chủ yếu nhờ sinh viên quay lại trường vào tháng Chín. Nhìn vào biểu đồ, hạng vé bán chạy thứ hai đã vượt dự báo gần bốn nghìn thẻ sau khi ta thêm thanh toán qua ví điện tử. Trong khi đó, loại vé bán thấp nhất giảm nhẹ do nhiều người cao tuổi gia hạn trực tuyến theo gói gia đình gộp. Tháng tới ta sẽ thử nghiệm ưu đãi cuối tuần nhắm vào khách đi lẻ.",
@@ -9686,9 +9686,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D bar chart: Quarterly Commuter Pass Sales by Type (Q3).",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p4_q92_94.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p4_q92_94.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q92_94.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q92_94.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Au: Ta hãy xem lại số liệu vé tháng quý ba trước khi chốt ngân sách tiếp thị năm tới. Tổng doanh số vé tăng 9% so với mùa hè ngoái, chủ yếu nhờ sinh viên quay lại trường vào tháng Chín. Nhìn vào biểu đồ, hạng vé bán chạy thứ hai đã vượt dự báo gần bốn nghìn thẻ sau khi ta thêm thanh toán qua ví điện tử. Trong khi đó, loại vé bán thấp nhất giảm nhẹ do nhiều người cao tuổi gia hạn trực tuyến theo gói gia đình gộp. Tháng tới ta sẽ thử nghiệm ưu đãi cuối tuần nhắm vào khách đi lẻ.",
@@ -9777,9 +9777,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D bar chart: Quarterly Commuter Pass Sales by Type (Q3).",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p4_q92_94.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p4_q92_94.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q92_94.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q92_94.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "M_Au: Ta hãy xem lại số liệu vé tháng quý ba trước khi chốt ngân sách tiếp thị năm tới. Tổng doanh số vé tăng 9% so với mùa hè ngoái, chủ yếu nhờ sinh viên quay lại trường vào tháng Chín. Nhìn vào biểu đồ, hạng vé bán chạy thứ hai đã vượt dự báo gần bốn nghìn thẻ sau khi ta thêm thanh toán qua ví điện tử. Trong khi đó, loại vé bán thấp nhất giảm nhẹ do nhiều người cao tuổi gia hạn trực tuyến theo gói gia đình gộp. Tháng tới ta sẽ thử nghiệm ưu đãi cuối tuần nhắm vào khách đi lẻ.",
@@ -9868,9 +9868,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D pie chart: Aurelia Studio Annual Revenue Breakdown (%) across 4 jewelry categories.",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p4_q95_97.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p4_q95_97.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q95_97.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q95_97.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Cảm ơn mọi người đã dự buổi tổng kết xưởng thường niên. Tổng doanh thu xưởng tăng 11% năm nay. Như trên biểu đồ, phần doanh thu lớn nhất—trang sức cưới thiết kế riêng—khiến các thợ gắn đá bận rộn suốt mùa xuân. Tuy nhiên, phân khúc tăng trưởng nhanh nhất thực ra là mảng chiếm 26% doanh số, nhờ dòng vòng tay tối giản. Vì nhu cầu chỉnh size nhẫn và phục chế cũng tăng, ta dự định tuyển thêm một thợ kim hoàn trước đợt cao điểm lễ hội.",
@@ -9959,9 +9959,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D pie chart: Aurelia Studio Annual Revenue Breakdown (%) across 4 jewelry categories.",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p4_q95_97.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p4_q95_97.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q95_97.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q95_97.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Cảm ơn mọi người đã dự buổi tổng kết xưởng thường niên. Tổng doanh thu xưởng tăng 11% năm nay. Như trên biểu đồ, phần doanh thu lớn nhất—trang sức cưới thiết kế riêng—khiến các thợ gắn đá bận rộn suốt mùa xuân. Tuy nhiên, phân khúc tăng trưởng nhanh nhất thực ra là mảng chiếm 26% doanh số, nhờ dòng vòng tay tối giản. Vì nhu cầu chỉnh size nhẫn và phục chế cũng tăng, ta dự định tuyển thêm một thợ kim hoàn trước đợt cao điểm lễ hội.",
@@ -10050,9 +10050,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D pie chart: Aurelia Studio Annual Revenue Breakdown (%) across 4 jewelry categories.",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p4_q95_97.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p4_q95_97.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q95_97.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q95_97.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Am: Cảm ơn mọi người đã dự buổi tổng kết xưởng thường niên. Tổng doanh thu xưởng tăng 11% năm nay. Như trên biểu đồ, phần doanh thu lớn nhất—trang sức cưới thiết kế riêng—khiến các thợ gắn đá bận rộn suốt mùa xuân. Tuy nhiên, phân khúc tăng trưởng nhanh nhất thực ra là mảng chiếm 26% doanh số, nhờ dòng vòng tay tối giản. Vì nhu cầu chỉnh size nhẫn và phục chế cũng tăng, ta dự định tuyển thêm một thợ kim hoàn trước đợt cao điểm lễ hội.",
@@ -10141,9 +10141,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D table: Q4 External Audit Milestones showing 4 audit stages and deadlines.",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p4_q98_100.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p4_q98_100.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q98_100.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q98_100.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Br: Chào buổi chiều các trưởng nhóm tài chính. Trước khi đoàn kiểm toán độc lập tới tháng sau, ta chốt bảng mốc tiến độ quý bốn nhé. Mọi thứ giữ nguyên trừ đợt kiểm kê kho thực tế. Vì đối tác logistics nâng cấp máy quét mã vạch vào ngày 19, ta đẩy sớm đợt kiểm kê kho lên trước hai ngày thành 17 tháng 11. Nhắc kế toán trưởng chi nhánh đối soát xong mọi hóa đơn nhà cung cấp trước mốc khóa sổ ngày 12. Khi bản khai thuế nháp thông qua, ta sẽ gửi bộ hồ sơ cuối cùng để hội đồng quản trị duyệt.",
@@ -10232,9 +10232,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D table: Q4 External Audit Milestones showing 4 audit stages and deadlines.",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p4_q98_100.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p4_q98_100.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q98_100.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q98_100.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Br: Chào buổi chiều các trưởng nhóm tài chính. Trước khi đoàn kiểm toán độc lập tới tháng sau, ta chốt bảng mốc tiến độ quý bốn nhé. Mọi thứ giữ nguyên trừ đợt kiểm kê kho thực tế. Vì đối tác logistics nâng cấp máy quét mã vạch vào ngày 19, ta đẩy sớm đợt kiểm kê kho lên trước hai ngày thành 17 tháng 11. Nhắc kế toán trưởng chi nhánh đối soát xong mọi hóa đơn nhà cung cấp trước mốc khóa sổ ngày 12. Khi bản khai thuế nháp thông qua, ta sẽ gửi bộ hồ sơ cuối cùng để hội đồng quản trị duyệt.",
@@ -10323,9 +10323,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "ETS 2D table: Q4 External Audit Milestones showing 4 audit stages and deadlines.",
-      "graphic_url": "/outputs/FULL_TOEIC_2018_10/images/p4_q98_100.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/images/p4_q98_100.webp",
       "passageHtml": "",
-      "audio": "/outputs/FULL_TOEIC_2018_10/items/mo_phong_2018__2018_10__p4_q98_100.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2018/2018_10/items/mo_phong_2018__2018_10__p4_q98_100.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "W_Br: Chào buổi chiều các trưởng nhóm tài chính. Trước khi đoàn kiểm toán độc lập tới tháng sau, ta chốt bảng mốc tiến độ quý bốn nhé. Mọi thứ giữ nguyên trừ đợt kiểm kê kho thực tế. Vì đối tác logistics nâng cấp máy quét mã vạch vào ngày 19, ta đẩy sớm đợt kiểm kê kho lên trước hai ngày thành 17 tháng 11. Nhắc kế toán trưởng chi nhánh đối soát xong mọi hóa đơn nhà cung cấp trước mốc khóa sổ ngày 12. Khi bản khai thuế nháp thông qua, ta sẽ gửi bộ hồ sơ cuối cùng để hội đồng quản trị duyệt.",
