@@ -655,13 +655,13 @@ const isProd = import.meta.env.PROD;
             <div class="flex items-center justify-between gap-2.5">
               <div class="flex items-center gap-2">
                 <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">1. Kho bộ đề</h2>
-                <span id="lobby-catalog-count" class="text-xs font-mono-num font-bold text-[#0F766E] bg-gradient-to-r from-teal-50 to-emerald-50 border border-teal-200/80 px-2.5 py-0.5 rounded-full shadow-2xs"></span>
+                <span id="lobby-catalog-count" class="text-xs font-mono-num font-bold text-[#0F766E] bg-white/80 backdrop-blur-sm border border-teal-200/80 px-2.5 py-0.5 rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"></span>
               </div>
               <input
                 id="lobby-search-input"
                 type="search"
                 placeholder="Tìm tên đề hoặc mã đề..."
-                class="w-48 sm:w-64 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0D9488] focus:ring-2 focus:ring-teal-500/15 shadow-2xs transition-all"
+                class="w-48 sm:w-64 px-3.5 py-2 rounded-xl border border-slate-200/90 bg-white/80 backdrop-blur-sm text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0D9488] focus:bg-white focus:ring-2 focus:ring-teal-500/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] transition-all"
               />
             </div>
 
@@ -670,8 +670,8 @@ const isProd = import.meta.env.PROD;
             </div>
           </section>
 
-          <!-- Right 5 Cols: Crisp Sticky 2-Tab Mode Launch Panel -->
-          <section class="lg:col-span-5 lg:sticky lg:top-20 bg-white border border-slate-200/90 rounded-2xl shadow-lg shadow-slate-200/60 overflow-hidden">
+          <!-- Right 5 Cols: Crisp Frosted Glass 2-Tab Mode Launch Panel -->
+          <section class="lg:col-span-5 lg:sticky lg:top-20 bg-white/80 backdrop-blur-xl border border-slate-200/90 rounded-2xl shadow-[0_10px_32px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.95)] overflow-hidden">
             <!-- Segmented Tabs -->
             <div class="grid grid-cols-2 border-b border-slate-200 bg-white">
               <button
@@ -708,15 +708,15 @@ const isProd = import.meta.env.PROD;
                 </div>
                 <div id="practice-part-pills" class="space-y-2">
                   <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    <button type="button" data-part="1" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm shadow-teal-500/20 cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 1</span><span class="p-cnt font-mono-num text-[10px] opacity-90">6</span></button>
-                    <button type="button" data-part="2" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm shadow-teal-500/20 cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 2</span><span class="p-cnt font-mono-num text-[10px] opacity-90">25</span></button>
-                    <button type="button" data-part="3" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm shadow-teal-500/20 cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 3</span><span class="p-cnt font-mono-num text-[10px] opacity-90">39</span></button>
-                    <button type="button" data-part="4" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm shadow-teal-500/20 cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 4</span><span class="p-cnt font-mono-num text-[10px] opacity-90">30</span></button>
+                    <button type="button" data-part="1" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-[#0D9488]/95 backdrop-blur-sm border border-[#0F766E]/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_2px_8px_rgba(13,148,136,0.20)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 1</span><span class="p-cnt font-mono-num text-[10px] opacity-90">6</span></button>
+                    <button type="button" data-part="2" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-[#0D9488]/95 backdrop-blur-sm border border-[#0F766E]/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_2px_8px_rgba(13,148,136,0.20)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 2</span><span class="p-cnt font-mono-num text-[10px] opacity-90">25</span></button>
+                    <button type="button" data-part="3" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-[#0D9488]/95 backdrop-blur-sm border border-[#0F766E]/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_2px_8px_rgba(13,148,136,0.20)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 3</span><span class="p-cnt font-mono-num text-[10px] opacity-90">39</span></button>
+                    <button type="button" data-part="4" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-[#0D9488]/95 backdrop-blur-sm border border-[#0F766E]/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_2px_8px_rgba(13,148,136,0.20)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 4</span><span class="p-cnt font-mono-num text-[10px] opacity-90">30</span></button>
                   </div>
                   <div class="grid grid-cols-3 gap-2">
-                    <button type="button" data-part="5" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-sm shadow-indigo-500/20 cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 5</span><span class="p-cnt font-mono-num text-[10px] opacity-90">30</span></button>
-                    <button type="button" data-part="6" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-sm shadow-indigo-500/20 cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 6</span><span class="p-cnt font-mono-num text-[10px] opacity-90">16</span></button>
-                    <button type="button" data-part="7" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-sm shadow-indigo-500/20 cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 7</span><span class="p-cnt font-mono-num text-[10px] opacity-90">54</span></button>
+                    <button type="button" data-part="5" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-slate-800/95 backdrop-blur-sm border border-slate-900/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_2px_8px_rgba(15,23,42,0.16)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 5</span><span class="p-cnt font-mono-num text-[10px] opacity-90">30</span></button>
+                    <button type="button" data-part="6" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-slate-800/95 backdrop-blur-sm border border-slate-900/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_2px_8px_rgba(15,23,42,0.16)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 6</span><span class="p-cnt font-mono-num text-[10px] opacity-90">16</span></button>
+                    <button type="button" data-part="7" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-slate-800/95 backdrop-blur-sm border border-slate-900/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_2px_8px_rgba(15,23,42,0.16)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 7</span><span class="p-cnt font-mono-num text-[10px] opacity-90">54</span></button>
                   </div>
                 </div>
               </div>
@@ -724,7 +724,7 @@ const isProd = import.meta.env.PROD;
               <button
                 id="btn-start-practice"
                 type="button"
-                class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#0D9488] to-[#10B981] hover:from-[#0F766E] hover:to-[#059669] shadow-md shadow-teal-500/25 hover:shadow-lg hover:-translate-y-0.5 disabled:from-slate-200 disabled:to-slate-200 disabled:shadow-none disabled:translate-y-0 disabled:text-slate-500 disabled:cursor-not-allowed text-white text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-2"
+                class="w-full py-3 px-4 rounded-xl bg-[#0F766E] hover:bg-[#115E59] border border-[#0D9488]/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_6px_18px_rgba(15,118,110,0.22)] hover:-translate-y-0.5 disabled:bg-slate-200 disabled:border-slate-200 disabled:shadow-none disabled:translate-y-0 disabled:text-slate-500 disabled:cursor-not-allowed text-white text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-2"
               >
                 <span id="btn-start-practice-label">Bắt đầu Ôn luyện (200 câu)</span>
                 <span id="btn-start-practice-arrow">&rarr;</span>
@@ -765,7 +765,7 @@ const isProd = import.meta.env.PROD;
               <button
                 id="btn-start-exam"
                 type="button"
-                class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#0D9488] to-[#10B981] hover:from-[#0F766E] hover:to-[#059669] shadow-md shadow-teal-500/25 hover:shadow-lg hover:-translate-y-0.5 text-white text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-2"
+                class="w-full py-3 px-4 rounded-xl bg-[#0F766E] hover:bg-[#115E59] border border-[#0D9488]/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_6px_18px_rgba(15,118,110,0.22)] hover:-translate-y-0.5 text-white text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>Bắt đầu thi</span>
                 <span>&rarr;</span>
@@ -1470,11 +1470,11 @@ const isProd = import.meta.env.PROD;
         groups.forEach((items, groupName) => {
           const isOpen = Boolean(lobbySearchQuery) || expandedSeries.has(groupName);
           const folder = document.createElement('div');
-          folder.className = 'bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden';
+          folder.className = 'bg-white/80 backdrop-blur-md border border-slate-200/90 rounded-2xl shadow-[0_4px_16px_rgba(15,23,42,0.04),inset_0_1px_0_rgba(255,255,255,0.95)] overflow-hidden';
 
           const folderHeader = document.createElement('button');
           folderHeader.type = 'button';
-          folderHeader.className = 'w-full px-4 py-3.5 flex items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-teal-50/40 hover:from-teal-50/70 hover:to-emerald-50/50 transition-colors cursor-pointer text-left';
+          folderHeader.className = 'w-full px-4 py-3.5 flex items-center justify-between gap-3 bg-slate-50/70 backdrop-blur-sm hover:bg-teal-50/50 transition-colors cursor-pointer text-left';
           folderHeader.innerHTML = `
             <div class="flex items-center gap-2.5 min-w-0">
               <span data-chevron class="text-slate-400 text-xs inline-block transition-transform duration-200 ease-out ${isOpen ? 'rotate-90 text-[#0D9488]' : ''}">▶</span>
@@ -1500,10 +1500,10 @@ const isProd = import.meta.env.PROD;
             const active = item.exam_id === selectedExamId;
             const card = document.createElement('button');
             card.type = 'button';
-            card.className = `cbt-press text-left rounded-xl border p-4 transition-all cursor-pointer flex flex-col justify-between gap-3 ${
+            card.className = `cbt-press text-left rounded-xl border p-4 backdrop-blur-md transition-all cursor-pointer flex flex-col justify-between gap-3 ${
               active
-                ? 'border-teal-500 ring-2 ring-teal-500/20 bg-gradient-to-br from-teal-50/80 via-white to-emerald-50/60 shadow-sm'
-                : 'border-slate-200/90 bg-white hover:border-teal-300 hover:shadow-sm hover:-translate-y-0.5'
+                ? 'border-[#0D9488] ring-1 ring-[#0D9488]/30 bg-teal-50/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_14px_rgba(13,148,136,0.10)]'
+                : 'border-slate-200/90 bg-white/75 hover:bg-white hover:border-teal-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] hover:shadow-sm hover:-translate-y-0.5'
             }`;
             card.innerHTML = `
               <div class="space-y-1.5 w-full">
@@ -1604,11 +1604,9 @@ const isProd = import.meta.env.PROD;
           const isListening = p <= 4;
           btn.className = on
             ? (isListening
-                ? 'p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm shadow-teal-500/20 cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap transition-all'
-                : 'p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-sm shadow-indigo-500/20 cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap transition-all')
-            : (isListening
-                ? 'p-part-toggle py-2 px-2.5 rounded-xl text-xs font-semibold bg-teal-50/40 text-slate-700 border border-teal-200/70 hover:border-teal-400 cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap transition-all'
-                : 'p-part-toggle py-2 px-2.5 rounded-xl text-xs font-semibold bg-indigo-50/40 text-slate-700 border border-indigo-200/70 hover:border-indigo-400 cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap transition-all');
+                ? 'p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-[#0D9488]/95 backdrop-blur-sm border border-[#0F766E]/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_2px_8px_rgba(13,148,136,0.20)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap transition-all'
+                : 'p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-slate-800/95 backdrop-blur-sm border border-slate-900/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_2px_8px_rgba(15,23,42,0.16)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap transition-all')
+            : 'p-part-toggle py-2 px-2.5 rounded-xl text-xs font-semibold bg-white/75 backdrop-blur-sm text-slate-700 border border-slate-200/90 hover:border-[#0D9488] hover:bg-white shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap transition-all';
 
           const lblSpan = btn.querySelector('span:first-child');
           const cntSpan = btn.querySelector('.p-cnt');
