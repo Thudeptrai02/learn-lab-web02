@@ -40,7 +40,7 @@ const isVnExam = pathname.startsWith('/thptqg');
           </a>
         </li>
 
-        <!-- 2. Luyện thi TOEIC (3-Column Mega Menu) -->
+        <!-- 2. Luyện thi TOEIC (Clean 3-Item Flyout) -->
         <li class="ed-menu-item relative h-full flex items-center">
           <a href="/toeic" class={`ed-nav-link ${isToeic ? 'is-active' : ''}`}>
             <span>Luyện thi TOEIC</span>
@@ -48,39 +48,10 @@ const isVnExam = pathname.startsWith('/thptqg');
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </a>
-          <div class="ed-dropdown ed-mega w-[690px] left-0 p-6">
-            <div class="grid grid-cols-3 gap-6">
-              <div>
-                <h4 class="text-[13px] font-extrabold uppercase tracking-wide text-[#0F766E] pb-2 mb-2.5 border-b border-slate-100">
-                  Đề thi ETS Mô phỏng
-                </h4>
-                <ul class="space-y-1">
-                  <li><a href="/toeic" class="ed-sub-link">Mô phỏng ETS 2017 (10 đề)</a></li>
-                  <li><a href="/toeic" class="ed-sub-link">Mô phỏng ETS 2018 (10 đề)</a></li>
-                  <li><a href="/toeic" class="ed-sub-link">Phòng thi chuẩn 120 phút</a></li>
-                </ul>
-              </div>
-              <div>
-                <h4 class="text-[13px] font-extrabold uppercase tracking-wide text-[#0F766E] pb-2 mb-2.5 border-b border-slate-100">
-                  Ôn luyện kỹ năng
-                </h4>
-                <ul class="space-y-1">
-                  <li><a href="/toeic" class="ed-sub-link">Listening (Part 1 – Part 4)</a></li>
-                  <li><a href="/toeic" class="ed-sub-link">Reading (Part 5 – Part 7)</a></li>
-                  <li><a href="/toeic" class="ed-sub-link">Từ vựng &amp; Paraphrase</a></li>
-                </ul>
-              </div>
-              <div>
-                <h4 class="text-[13px] font-extrabold uppercase tracking-wide text-[#0F766E] pb-2 mb-2.5 border-b border-slate-100">
-                  Chứng chỉ quốc tế
-                </h4>
-                <ul class="space-y-1">
-                  <li><a href="/#muc-tieu" class="ed-sub-link">IELTS Academic (Sắp mở)</a></li>
-                  <li><a href="/#muc-tieu" class="ed-sub-link">IELTS General (Sắp mở)</a></li>
-                  <li><a href="/#muc-tieu" class="ed-sub-link">Lộ trình luyện thi</a></li>
-                </ul>
-              </div>
-            </div>
+          <div class="ed-dropdown ed-flyout w-60 left-0 py-2">
+            <a href="/toeic" class="ed-fly-link">Đề TOEIC mô phỏng</a>
+            <a href="/#muc-tieu" class="ed-fly-link">Lộ trình học TOEIC</a>
+            <a href="/toeic" class="ed-fly-link">Khoá học TOEIC</a>
           </div>
         </li>
 
@@ -208,9 +179,9 @@ const isVnExam = pathname.startsWith('/thptqg');
           <span class="mob-chev text-xs transition-transform duration-200">▾</span>
         </button>
         <div class="mob-acc-body hidden pl-4 pr-2 pb-1 space-y-1 text-[13px] font-medium text-slate-600">
-          <a href="/toeic" class="block py-1.5 hover:text-[#0F766E]">Mô phỏng ETS 2017 (10 đề)</a>
-          <a href="/toeic" class="block py-1.5 hover:text-[#0F766E]">Mô phỏng ETS 2018 (10 đề)</a>
-          <a href="/toeic" class="block py-1.5 hover:text-[#0F766E]">Listening &amp; Reading theo Part</a>
+          <a href="/toeic" class="block py-1.5 hover:text-[#0F766E]">Đề TOEIC mô phỏng</a>
+          <a href="/#muc-tieu" class="block py-1.5 hover:text-[#0F766E]">Lộ trình học TOEIC</a>
+          <a href="/toeic" class="block py-1.5 hover:text-[#0F766E]">Khoá học TOEIC</a>
         </div>
       </div>
 
