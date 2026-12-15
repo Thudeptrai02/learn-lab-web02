@@ -41,14 +41,6 @@ export const POST = async ({ request }) => {
     });
   }
 
-  const ip = getClientIp(request);
-  if (!checkRateLimit(`grade:${ip}`, 40, 600_000)) {
-    return new Response(JSON.stringify({ success: false, error: 'Quá nhiều yêu cầu chấm bài. Vui lòng thử lại sau.' }), {
-      status: 429,
-      headers: { 'Content-Type': 'application/json' },
-    });
-  }
-
   try {
     const body = await request.json();
     const examType = body?.exam_type;
@@ -62,6 +54,18 @@ export const POST = async ({ request }) => {
     if (!['thptqg', 'toeic'].includes(examType) || !examId || examId.includes('..') || /[\\/]/.test(examId)) {
       return new Response(JSON.stringify({ success: false, error: 'Tham số chấm bài không hợp lệ.' }), {
         status: 400,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    const authUser = await getAuthUserFromRequest(request);
+    // Rate limit theo danh tính (user > guest_id > IP) thay vì chỉ IP,
+    // để khó xoay vòng IP khi cố cào đáp án.
+    const ip = getClientIp(request);
+    const rateKey = authUser?.id ? `grade_u:${authUser.id}` : guestId ? `grade_g:${guestId}` : `grade:${ip}`;
+    if (!checkRateLimit(rateKey, 20, 600_000)) {
+      return new Response(JSON.stringify({ success: false, error: 'Quá nhiều yêu cầu chấm bài. Vui lòng thử lại sau.' }), {
+        status: 429,
         headers: { 'Content-Type': 'application/json' },
       });
     }
@@ -81,7 +85,6 @@ export const POST = async ({ request }) => {
       ? allQs.filter((q) => questionNumbers.includes(Number(q.questionNumber)))
       : allQs;
 
-    const authUser = await getAuthUserFromRequest(request);
     const details = {};
     const compactAnswers = [];
 
@@ -103,11 +106,15 @@ export const POST = async ({ request }) => {
         partStats[pat].total++;
         if (ok) partStats[pat].correct++;
 
-        details[qn] = {
-          correctAnswer: ans,
-          isCorrect: ok,
-          explanation: q.explanation || '',
-        };
+        // Bảo mật: chỉ tiết lộ đáp án cho người dùng ĐÃ ĐĂNG NHẬP và câu ĐÃ trả lời.
+        // Guest không nhận details (chặn cào đáp án bằng đáp án giả); chỉ nhận summary điểm số.
+        if (sel && authUser) {
+          details[qn] = {
+            correctAnswer: ans,
+            isCorrect: ok,
+            explanation: q.explanation || '',
+          };
+        }
         compactAnswers.push({ q: qn, tag: pat, sel, ans, ok: ok ? 1 : 0 });
       });
 
@@ -146,27 +153,31 @@ export const POST = async ({ request }) => {
           if (ok) partStats[p].correct++;
         }
 
-        const ft = q.forensic_tags || null;
-        details[qn] = {
-          correctAnswer: ans,
-          isCorrect: ok,
-          explanationHtml: q.explanationHtml || '',
-          explanation: q.explanation || '',
-          transcript: q.transcript || q.full_transcript || '',
-          full_transcript: q.full_transcript || q.transcript || '',
-          transcript_vi: q.transcript_vi || '',
-          dialogue: Array.isArray(q.dialogue) ? q.dialogue : null,
-          talkText: q.talkText || '',
-          free_tier: q.free_tier || null,
-          premium_tier: q.premium_tier || null,
-          forensic_tags: ft
-            ? {
-                short_explanation: ft.short_explanation || '',
-                speed_hack_3s: ft.speed_hack_3s || '',
-                distractor_breakdown: ft.distractor_breakdown || null,
-              }
-            : null,
-        };
+        // Bảo mật: chỉ tiết lộ đáp án/giải thích/transcript cho người dùng ĐÃ ĐĂNG NHẬP
+        // và câu ĐÃ trả lời. Guest → details rỗng (detailsLocked), frontend mời đăng nhập.
+        if (sel && authUser) {
+          const ft = q.forensic_tags || null;
+          details[qn] = {
+            correctAnswer: ans,
+            isCorrect: ok,
+            explanationHtml: q.explanationHtml || '',
+            explanation: q.explanation || '',
+            transcript: q.transcript || q.full_transcript || '',
+            full_transcript: q.full_transcript || q.transcript || '',
+            transcript_vi: q.transcript_vi || '',
+            dialogue: Array.isArray(q.dialogue) ? q.dialogue : null,
+            talkText: q.talkText || '',
+            free_tier: q.free_tier || null,
+            premium_tier: q.premium_tier || null,
+            forensic_tags: ft
+              ? {
+                  short_explanation: ft.short_explanation || '',
+                  speed_hack_3s: ft.speed_hack_3s || '',
+                  distractor_breakdown: ft.distractor_breakdown || null,
+                }
+              : null,
+          };
+        }
         compactAnswers.push({ q: qn, tag: `part${p}`, sel, ans, ok: ok ? 1 : 0 });
       });
 
@@ -232,6 +243,8 @@ export const POST = async ({ request }) => {
         summary,
         partStats,
         details,
+        // Guest: khóa đáp án chi tiết → frontend hiển thị lời mời đăng nhập để mở khóa.
+        detailsLocked: !authUser,
       }),
       {
         status: 200,

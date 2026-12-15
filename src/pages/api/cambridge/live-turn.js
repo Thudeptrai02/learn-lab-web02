@@ -46,9 +46,18 @@ export const POST = async ({ request }) => {
   const part = Number(body?.part || 2);
   const turnIndex = Number(body?.turnIndex || 1);
   const maxTurns = Number(body?.maxTurns || 2);
-  const topicContext = String(body?.topicContext || '').trim();
-  const historyText = String(body?.historyText || '').trim();
+  // Giới hạn độ dài context để chặn payload bất thường.
+  const topicContext = String(body?.topicContext || '').slice(0, 2000);
+  const historyText = String(body?.historyText || '').slice(0, 8000);
   const audioBase64 = String(body?.audioBase64 || '').replace(/^data:[^;]+;base64,/, '').trim();
+  // Giới hạn kích thước audio (~4.5MB binary ≈ 6.3M ký tự base64), đồng bộ với grade-speaking.
+  const MAX_AUDIO_B64 = 6_300_000;
+  if (audioBase64.length > MAX_AUDIO_B64) {
+    return new Response(JSON.stringify({ success: false, error: 'Audio quá lớn, vui lòng nói ngắn hơn.' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
   const rawMime = String(body?.mimeType || 'audio/webm').split(';')[0].trim().toLowerCase();
   const cleanMime = ['audio/webm', 'audio/mp4', 'audio/ogg', 'audio/wav', 'audio/mpeg', 'audio/aac'].includes(rawMime)
     ? rawMime

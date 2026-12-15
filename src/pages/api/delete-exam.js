@@ -1,14 +1,24 @@
 import fs from 'fs';
 import path from 'path';
+import { requireAdmin, isSafeId } from '../../lib/security.js';
 
 export const prerender = false;
 
 export const POST = async ({ request }) => {
+  // Endpoint CMS riêng của Studio — bắt buộc quyền quản trị.
+  const adminCheck = await requireAdmin(request);
+  if (!adminCheck.ok) {
+    return new Response(JSON.stringify({ error: adminCheck.error }), {
+      status: adminCheck.status,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
   try {
     const { id } = await request.json();
 
-    if (!id) {
-      return new Response(JSON.stringify({ error: 'Thiếu mã đề thi (examId)' }), {
+    // Chống path traversal khi xóa file: chỉ chấp nhận mã đề an toàn [a-zA-Z0-9_-].
+    if (!id || !isSafeId(id)) {
+      return new Response(JSON.stringify({ error: 'Mã đề thi không hợp lệ' }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' }
       });

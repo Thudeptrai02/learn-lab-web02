@@ -28,12 +28,18 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const contentType = headers.get('content-type') || '';
   if (request.method === 'GET' && !pathname.startsWith('/api/') && contentType.includes('text/html')) {
     if (!hasValidGateCookie(request)) {
-      const token = createGateCookieValue();
-      const secureFlag = import.meta.env.PROD ? '; Secure' : '';
-      headers.append(
-        'Set-Cookie',
-        `${GATE_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=7200${secureFlag}`
-      );
+      try {
+        const token = createGateCookieValue();
+        const secureFlag = import.meta.env.PROD ? '; Secure' : '';
+        headers.append(
+          'Set-Cookie',
+          `${GATE_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=7200${secureFlag}`
+        );
+      } catch (err) {
+        // Fail-closed: nếu thiếu secret trên production, không cấp cookie (API có gate sẽ từ chối)
+        // thay vì làm sập toàn bộ trang HTML.
+        console.error('Gate cookie issuance skipped:', err.message);
+      }
     }
   }
 

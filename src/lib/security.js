@@ -5,13 +5,46 @@ export const GATE_COOKIE = 'll_gate';
 const ALLOWED_R2_PREFIX = 'https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/';
 
 function getSecret() {
-  return (
+  const secret =
     import.meta.env?.APP_SIGNING_SECRET ??
     process.env?.APP_SIGNING_SECRET ??
     import.meta.env?.SUPABASE_SERVICE_ROLE_KEY ??
     process.env?.SUPABASE_SERVICE_ROLE_KEY ??
-    'learnlab-local-fallback-secret-2026'
-  );
+    '';
+  // Fail-closed: trên production bắt buộc có secret thật, không cho dùng giá trị hardcode
+  // (nếu thiếu, mọi chữ ký/verify sẽ throw hoặc trả null thay vì âm thầm insecure).
+  if (!secret) {
+    if (import.meta.env?.PROD) {
+      throw new Error('SIGNING_SECRET_MISSING: cấu hình APP_SIGNING_SECRET hoặc SUPABASE_SERVICE_ROLE_KEY trên production.');
+    }
+    return 'learnlab-local-fallback-secret-2026';
+  }
+  return secret;
+}
+
+// Chuẩn hoá kiểm tra mã định danh (exam id, topic, ...) chống path traversal.
+const SAFE_ID_RE = /^[a-zA-Z0-9_-]+$/;
+export function isSafeId(id) {
+  return typeof id === 'string' && SAFE_ID_RE.test(id);
+}
+
+// Loại bỏ URL tài nguyên thô (R2) và metadata hỗ trợ enumerate khỏi danh mục đề
+// trước khi nhúng vào HTML hoặc trả về public. Chỉ giữ lại metadata hiển thị.
+const CATALOG_MEDIA_FIELDS = [
+  'listening_full_audio',
+  'direction_audios',
+  'r2_prefix',
+  'file_prefix',
+  'listening_timeline',
+];
+export function stripCatalogMedia(entries) {
+  if (!Array.isArray(entries)) return entries;
+  return entries.map((e) => {
+    if (!e || typeof e !== 'object') return e;
+    const clean = { ...e };
+    for (const f of CATALOG_MEDIA_FIELDS) delete clean[f];
+    return clean;
+  });
 }
 
 export function getClientIp(request) {
@@ -51,8 +84,9 @@ export function verifySignedToken(token) {
   const parts = token.split('.');
   if (parts.length !== 2) return null;
   const [dataB64, sig] = parts;
-  const expected = hmacSign(dataB64);
   try {
+    // hmacSign có thể throw khi thiếu secret trên production → fail-closed (return null).
+    const expected = hmacSign(dataB64);
     const a = Buffer.from(sig);
     const b = Buffer.from(expected);
     if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;

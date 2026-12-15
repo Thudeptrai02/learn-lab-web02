@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { isSafeId } from '../../lib/security.js';
 
 export const prerender = false;
 
@@ -9,6 +10,14 @@ export const POST = async ({ request }) => {
 
     if (!topic || !passageData) {
       return new Response(JSON.stringify({ error: 'Missing topic or passageData' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    // Chống path traversal: topic phải là mã an toàn [a-zA-Z0-9_-].
+    if (!isSafeId(topic)) {
+      return new Response(JSON.stringify({ error: 'Topic không hợp lệ.' }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' }
       });

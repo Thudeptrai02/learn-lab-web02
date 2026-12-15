@@ -26,3 +26,6 @@ pnpm-debug.log*
 assets_archive/
 **/.trash/
 scripts/*.csv
+
+# Audio đề TOEIC (pipeline nội bộ — KHÔNG commit, tránh lộ audio ra production)
+public/audio/

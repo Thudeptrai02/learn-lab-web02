@@ -1,9 +1,18 @@
 import fs from 'fs';
 import path from 'path';
+import { requireAdmin, isSafeId } from '../../lib/security.js';
 
 export const prerender = false;
 
 export const POST = async ({ request }) => {
+  // Endpoint CMS riêng của Studio — bắt buộc quyền quản trị.
+  const adminCheck = await requireAdmin(request);
+  if (!adminCheck.ok) {
+    return new Response(JSON.stringify({ error: adminCheck.error }), {
+      status: adminCheck.status,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
   try {
     const examData = await request.json();
 
@@ -15,6 +24,13 @@ export const POST = async ({ request }) => {
     }
 
     const examId = examData.id || `exam_${Date.now()}`;
+    // Chống path traversal khi ghi file: chỉ chấp nhận mã đề an toàn.
+    if (!isSafeId(examId)) {
+      return new Response(JSON.stringify({ error: 'Mã đề thi không hợp lệ (chỉ cho phép a-zA-Z0-9_-)' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
     examData.id = examId;
     examData.updatedAt = new Date().toISOString();
 

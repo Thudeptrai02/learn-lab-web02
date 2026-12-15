@@ -7,6 +7,7 @@ import {
   requireAdmin,
   stripToeicSecrets,
   rewriteExamMediaUrls,
+  stripCatalogMedia,
 } from '../../lib/security.js';
 
 export const prerender = false;
@@ -91,6 +92,23 @@ export const GET = async ({ request, url }) => {
       });
     }
 
+    // Danh mục công khai + thùng rác: yêu cầu gate cookie + cùng tên miền, kèm rate limit.
+    // (allowMedia: bỏ qua x-ll-client vì toeic-admin không gửi header này khi gọi trash.)
+    const catalogGate = verifyExamApiGate(request, { allowMedia: true });
+    if (!catalogGate.ok) {
+      return new Response(JSON.stringify({ success: false, error: catalogGate.error }), {
+        status: catalogGate.status,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    const catalogIp = getClientIp(request);
+    if (!checkRateLimit(`toeic_catalog:${catalogIp}`, 60, 600_000)) {
+      return new Response(JSON.stringify({ success: false, error: 'Quá nhiều yêu cầu tải danh mục. Vui lòng thử lại sau.' }), {
+        status: 429,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
     const catalogPath = path.join(examsDir, 'catalog.json');
     let exams = [];
     if (fs.existsSync(catalogPath)) {
@@ -101,6 +119,8 @@ export const GET = async ({ request, url }) => {
         exams = [];
       }
     }
+    // Bảo mật: không bao giờ trả URL audio R2 thô / prefix enumerate ra public.
+    exams = stripCatalogMedia(exams);
 
     if (url.searchParams.get('trash') === '1') {
       const trashCatalogPath = path.join(examsDir, '.trash', 'trash_catalog.json');
@@ -123,7 +143,7 @@ export const GET = async ({ request, url }) => {
       status: 200,
       headers: {
         'Content-Type': 'application/json',
-        'Cache-Control': 'public, max-age=60, s-maxage=600, stale-while-revalidate=3600',
+        'Cache-Control': 'private, no-store, max-age=0',
       },
     });
   } catch (error) {

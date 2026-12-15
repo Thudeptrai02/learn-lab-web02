@@ -42,6 +42,12 @@ export const GET = async () => {
       });
     }
 
+    // Bảo mật: không trả template chiến dịch email ra public (chỉ admin quản lý qua POST).
+    if (config && typeof config === 'object' && 'emailCampaign' in config) {
+      const { emailCampaign: _omitCampaign, ...publicConfig } = config;
+      config = publicConfig;
+    }
+
     return new Response(JSON.stringify({ success: true, config }), {
       status: 200,
       headers: {

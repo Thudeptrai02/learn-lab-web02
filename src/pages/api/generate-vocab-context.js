@@ -1,14 +1,37 @@
+import { verifyExamApiGate, checkRateLimit, getClientIp } from '../../lib/security.js';
+
 export const prerender = false;
 
 export const POST = async ({ request }) => {
+  // Gate + rate limit: endpoint gọi Gemini (tốn phí) → không để lộ ra công khai.
+  const gate = verifyExamApiGate(request, { allowMedia: true });
+  if (!gate.ok) {
+    return new Response(JSON.stringify({ error: gate.error }), {
+      status: gate.status,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+  const ip = getClientIp(request);
+  if (!checkRateLimit(`vocab:${ip}`, 10, 600_000)) {
+    return new Response(JSON.stringify({ error: 'Quá nhiều yêu cầu sinh nội dung. Vui lòng thử lại sau.' }), {
+      status: 429,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
   try {
     const { vocabList } = await request.json();
     if (!vocabList || !Array.isArray(vocabList) || vocabList.length === 0) {
       return new Response(JSON.stringify({ error: "Danh sách từ vựng không hợp lệ hoặc trống." }), { status: 400 });
     }
+    // Giới hạn số từ + độ dài từng từ — chặn prompt abuse / đốt credit.
+    const words = vocabList.slice(0, 30).map((w) => String(w || '').slice(0, 60)).filter(Boolean);
+    if (!words.length) {
+      return new Response(JSON.stringify({ error: "Danh sách từ vựng không hợp lệ." }), { status: 400 });
+    }
 
     const apiKey = import.meta.env.GEMINI_API_KEY;
-    const wordString = vocabList.join(", ");
+    const wordString = words.join(", ");
 
     const prompt = `Bạn là một chuyên gia ra đề thi TOEIC. 
     Nhiệm vụ:
@@ -45,9 +68,10 @@ export const POST = async ({ request }) => {
       ]
     }`;
 
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+    // Đưa API key lên header (x-goog-api-key) thay vì gắn vào URL — tránh lộ qua log proxy.
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
     });
 

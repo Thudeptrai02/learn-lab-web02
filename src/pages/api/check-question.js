@@ -80,6 +80,15 @@ export const POST = async ({ request }) => {
       });
     }
 
+    // Bảo mật: bắt buộc có đáp án đã chọn mới được tiết lộ đáp án/giải thích/transcript.
+    // Chặn gọi không tham số để dò đáp án từng câu (answer-key enumeration).
+    if (!chosen) {
+      return new Response(JSON.stringify({ success: false, error: 'Chưa chọn đáp án.' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
     const q = (exam?.questions || []).find((x) => Number(x.questionNumber) === qn);
     if (!q) {
       return new Response(JSON.stringify({ success: false, error: 'Không tìm thấy câu hỏi.' }), {
