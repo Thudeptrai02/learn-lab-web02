@@ -3,138 +3,349 @@
 import BrandLogo from './BrandLogo.astro';
 import siteConfig from '../data/site_config.json';
 const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/';
+const isToeic = pathname.startsWith('/toeic');
+const isCambridge = pathname.startsWith('/cambridge');
+const isVnExam = pathname.startsWith('/thptqg');
 ---
-<header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur border-b border-slate-200/90">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-      
-      <!-- BRAND LOGO -->
-      <a href="/" class="inline-flex items-center shrink-0">
-        <BrandLogo size="md" />
-      </a>
+<header id="site-header" class="sticky top-0 z-50 w-full bg-white border-b border-slate-100 transition-shadow duration-200">
+  <div class="max-w-[1270px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
 
-      <!-- MAIN NAVIGATION -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
-        <a href="/" class="transition-colors hover:text-[#0F766E] whitespace-nowrap">Trang chủ</a>
-        <a href="/toeic" class="transition-colors hover:text-[#0F766E] whitespace-nowrap">TOEIC</a>
-        <a href="/#muc-tieu" class="transition-colors hover:text-[#0F766E] whitespace-nowrap">IELTS</a>
-        <a href="/cambridge-a2" class="transition-colors hover:text-[#0F766E] whitespace-nowrap">Cambridge English</a>
+    <!-- MOBILE LEFT: HAMBURGER -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      aria-label="Mở menu điều hướng"
+      aria-expanded="false"
+      class="lg:hidden inline-flex items-center justify-center w-10 h-10 -ml-2 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-[#0F766E] transition-colors cursor-pointer shrink-0"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
 
-        <!-- Smooth Right-Expanding Submenu -->
-        <div id="vn-menu-wrap" class="relative flex items-center">
-          <button
-            id="vn-menu-btn"
-            type="button"
-            aria-expanded="false"
-            class="inline-flex items-center gap-1 transition-colors hover:text-[#0F766E] whitespace-nowrap cursor-pointer"
-          >
-            <span>Kỳ thi Việt Nam</span>
-            <span class="vn-arrow inline-block text-[#0D9488] transition-transform duration-300 ease-out">›</span>
-          </button>
+    <!-- BRAND LOGO (Centered on mobile, Left-aligned on desktop) -->
+    <a href="/" class="inline-flex items-center shrink-0 lg:mr-6">
+      <BrandLogo size="md" />
+    </a>
 
-          <div class="vn-sub-tray">
-            <div class="vn-sub-inner flex items-center gap-1 ml-2 px-1.5 py-1 rounded-full bg-teal-50/90 border border-teal-200/80 whitespace-nowrap">
-              <a href="/thptqg" class="px-2.5 py-1 rounded-full text-xs font-semibold text-[#0F766E] hover:bg-teal-100/80 transition-colors">
-                THPT Quốc gia
-              </a>
-              <a href="/#muc-tieu" class="px-2.5 py-1 rounded-full text-xs font-medium text-slate-600 hover:bg-teal-100/80 hover:text-[#0F766E] transition-colors">
-                VSTEP
-              </a>
-              <a href="/#muc-tieu" class="px-2.5 py-1 rounded-full text-xs font-medium text-slate-600 hover:bg-teal-100/80 hover:text-[#0F766E] transition-colors">
-                Chuyển cấp
-              </a>
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      <!-- AUTH ACTIONS -->
-      <div class="flex items-center gap-2.5">
-        <div id="auth-out" class="flex items-center gap-2">
-          <a href="/login" class="px-3 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F766E] transition-colors whitespace-nowrap">
-            Đăng nhập
+    <!-- DESKTOP EDULIFE-STYLE MENUBAR -->
+    <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center flex-1 h-full">
+      <ul class="flex items-center h-full gap-1">
+        <!-- 1. Trang chủ -->
+        <li class="h-full flex items-center">
+          <a href="/" class={`ed-nav-link ${isHome ? 'is-active' : ''}`}>
+            Trang chủ
           </a>
-          <a href="/register" class="rounded-lg bg-[#0F766E] hover:bg-[#115E59] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-xs transition-all whitespace-nowrap">
-            Đăng ký
-          </a>
-        </div>
+        </li>
 
-        <div id="auth-in" class="hidden relative items-center gap-3">
-          <div id="user-greeting" class="hidden sm:flex items-center gap-1 text-xs text-slate-500 font-medium whitespace-nowrap">
-            <span id="greeting-prefix">Chào buổi sáng</span>,
-            <span id="user-short-name" class="font-bold text-slate-900 max-w-[140px] truncate">Học viên</span>
-          </div>
-
-          <button id="avatar-btn" type="button" aria-label="Menu tài khoản" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-teal-50 border border-teal-200/80 hover:ring-2 hover:ring-[#0D9488]/25 transition-all cursor-pointer shrink-0">
-            <!-- Premier League Trophy Crown (shown for Pro & Admin) -->
-            <svg id="user-crown" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 22" class="hidden absolute -top-3 left-1/2 -translate-x-1/2 w-5 h-4 pointer-events-none pro-crown-glint" aria-hidden="true">
-              <defs>
-                <linearGradient id="plCrownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#CCFBF1" />
-                  <stop offset="45%" stop-color="#0D9488" />
-                  <stop offset="100%" stop-color="#0F766E" />
-                </linearGradient>
-              </defs>
-              <path fill="url(#plCrownGrad)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round" d="M4 16L2 7l5.5 3.5L11 4l3 5.5L17 4l3.5 6.5L26 7l-2 9H4z"/>
-              <rect x="4" y="17.5" width="20" height="2.4" rx="1.2" fill="#0F766E" stroke="#FFFFFF" stroke-width="0.9"/>
-              <circle cx="14" cy="12" r="1.2" fill="#FFFFFF"/>
+        <!-- 2. Luyện thi TOEIC (3-Column Mega Menu) -->
+        <li class="ed-menu-item relative h-full flex items-center">
+          <a href="/toeic" class={`ed-nav-link ${isToeic ? 'is-active' : ''}`}>
+            <span>Luyện thi TOEIC</span>
+            <svg class="ed-chev w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
-            <img id="user-avatar-img" src="" alt="Avatar" class="hidden w-9 h-9 rounded-full object-cover bg-white relative z-10" />
-            <span id="user-initial" class="w-9 h-9 rounded-full bg-[#0F766E] text-white text-sm font-extrabold flex items-center justify-center relative z-10">U</span>
-          </button>
-
-          <div id="user-dropdown" class="hidden absolute top-full right-0 mt-2.5 w-64 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50">
-            <div class="px-4 py-2.5 border-b border-slate-100 mb-1">
-              <div class="flex items-center justify-between gap-2 mb-0.5">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tài khoản</p>
-                <span id="user-tier-badge" class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-slate-100 text-slate-600">FREE</span>
+          </a>
+          <div class="ed-dropdown ed-mega w-[690px] left-0 p-6">
+            <div class="grid grid-cols-3 gap-6">
+              <div>
+                <h4 class="text-[13px] font-extrabold uppercase tracking-wide text-[#0F766E] pb-2 mb-2.5 border-b border-slate-100">
+                  Đề thi ETS Mô phỏng
+                </h4>
+                <ul class="space-y-1">
+                  <li><a href="/toeic" class="ed-sub-link">Mô phỏng ETS 2017 (10 đề)</a></li>
+                  <li><a href="/toeic" class="ed-sub-link">Mô phỏng ETS 2018 (10 đề)</a></li>
+                  <li><a href="/toeic" class="ed-sub-link">Phòng thi chuẩn 120 phút</a></li>
+                </ul>
               </div>
-              <p id="user-name" class="text-sm font-bold text-slate-900 truncate">Học viên</p>
-              <p id="user-email" class="text-xs text-slate-500 truncate"></p>
+              <div>
+                <h4 class="text-[13px] font-extrabold uppercase tracking-wide text-[#0F766E] pb-2 mb-2.5 border-b border-slate-100">
+                  Ôn luyện kỹ năng
+                </h4>
+                <ul class="space-y-1">
+                  <li><a href="/toeic" class="ed-sub-link">Listening (Part 1 – Part 4)</a></li>
+                  <li><a href="/toeic" class="ed-sub-link">Reading (Part 5 – Part 7)</a></li>
+                  <li><a href="/toeic" class="ed-sub-link">Từ vựng &amp; Paraphrase</a></li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="text-[13px] font-extrabold uppercase tracking-wide text-[#0F766E] pb-2 mb-2.5 border-b border-slate-100">
+                  Chứng chỉ quốc tế
+                </h4>
+                <ul class="space-y-1">
+                  <li><a href="/#muc-tieu" class="ed-sub-link">IELTS Academic (Sắp mở)</a></li>
+                  <li><a href="/#muc-tieu" class="ed-sub-link">IELTS General (Sắp mở)</a></li>
+                  <li><a href="/#muc-tieu" class="ed-sub-link">Lộ trình luyện thi</a></li>
+                </ul>
+              </div>
             </div>
-            <a href="/profile" class="flex items-center justify-between px-4 py-2 text-xs sm:text-sm text-slate-700 hover:bg-slate-50 font-semibold transition-colors">
-              <span>Hồ sơ, Avatar &amp; Lịch sử</span>
-              <span class="text-[#0F766E]">&rarr;</span>
-            </a>
-            <a id="admin-panel-link" href="/toeic-admin" class="hidden items-center justify-between px-4 py-2 text-xs sm:text-sm text-[#0F766E] hover:bg-teal-50 font-bold transition-colors">
-              <span>Trang Quản trị (Admin)</span>
-              <span>&rarr;</span>
-            </a>
-            <a id="upgrade-zalo-link" href={zaloUrl} target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-2 text-xs sm:text-sm text-[#0F766E] hover:bg-teal-50 font-semibold transition-colors">
-              <span>Nâng cấp Pro qua Zalo</span>
-              <span>&rarr;</span>
-            </a>
-            <hr class="my-1 border-slate-100" />
-            <button id="logout-btn" type="button" class="w-full text-left px-4 py-2 text-xs sm:text-sm text-rose-600 hover:bg-rose-50 font-semibold transition-colors cursor-pointer">
-              Đăng xuất
-            </button>
           </div>
+        </li>
+
+        <!-- 3. Cambridge English (Flyout Dropdown) -->
+        <li class="ed-menu-item relative h-full flex items-center">
+          <a href="/cambridge-a2" class={`ed-nav-link ${isCambridge ? 'is-active' : ''}`}>
+            <span>Cambridge English</span>
+            <svg class="ed-chev w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <div class="ed-dropdown ed-flyout w-72 left-0 py-2">
+            <a href="/cambridge-a2" class="ed-fly-link">A2 Key (KET) — Writing &amp; Speaking</a>
+            <a href="/cambridge-a2" class="ed-fly-link">Phòng thi Speaking Live 2 chiều AI</a>
+            <a href="/#muc-tieu" class="ed-fly-link">Starters · Movers · Flyers (Sắp mở)</a>
+          </div>
+        </li>
+
+        <!-- 4. Kỳ thi Việt Nam (Flyout Dropdown) -->
+        <li class="ed-menu-item relative h-full flex items-center">
+          <a href="/thptqg" class={`ed-nav-link ${isVnExam ? 'is-active' : ''}`}>
+            <span>Kỳ thi Việt Nam</span>
+            <svg class="ed-chev w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <div class="ed-dropdown ed-flyout w-64 left-0 py-2">
+            <a href="/thptqg" class="ed-fly-link">THPT Quốc gia (2018–2026)</a>
+            <a href="/#muc-tieu" class="ed-fly-link">Chứng chỉ VSTEP (A1–C2)</a>
+            <a href="/#muc-tieu" class="ed-fly-link">Tiếng Anh Chuyển cấp (6 &amp; 10)</a>
+          </div>
+        </li>
+
+        <!-- 5. Hỗ trợ / Liên hệ -->
+        <li class="h-full flex items-center">
+          <a href={zaloUrl} target="_blank" rel="noopener noreferrer" class="ed-nav-link">
+            Liên hệ
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- AUTH ACTIONS (Preserved 100%) -->
+    <div class="flex items-center gap-2.5 shrink-0">
+      <div id="auth-out" class="flex items-center gap-1.5 sm:gap-2">
+        <a href="/login" class="px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F766E] transition-colors whitespace-nowrap">
+          Đăng nhập
+        </a>
+        <a href="/register" class="rounded-lg bg-[#0F766E] hover:bg-[#115E59] px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-xs transition-all whitespace-nowrap">
+          Đăng ký
+        </a>
+      </div>
+
+      <div id="auth-in" class="hidden relative items-center gap-3">
+        <div id="user-greeting" class="hidden sm:flex items-center gap-1 text-xs text-slate-500 font-medium whitespace-nowrap">
+          <span id="greeting-prefix">Chào buổi sáng</span>,
+          <span id="user-short-name" class="font-bold text-slate-900 max-w-[140px] truncate">Học viên</span>
+        </div>
+
+        <button id="avatar-btn" type="button" aria-label="Menu tài khoản" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-teal-50 border border-teal-200/80 hover:ring-2 hover:ring-[#0D9488]/25 transition-all cursor-pointer shrink-0">
+          <svg id="user-crown" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 22" class="hidden absolute -top-3 left-1/2 -translate-x-1/2 w-5 h-4 pointer-events-none pro-crown-glint" aria-hidden="true">
+            <defs>
+              <linearGradient id="plCrownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#CCFBF1" />
+                <stop offset="45%" stop-color="#0D9488" />
+                <stop offset="100%" stop-color="#0F766E" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#plCrownGrad)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round" d="M4 16L2 7l5.5 3.5L11 4l3 5.5L17 4l3.5 6.5L26 7l-2 9H4z"/>
+            <rect x="4" y="17.5" width="20" height="2.4" rx="1.2" fill="#0F766E" stroke="#FFFFFF" stroke-width="0.9"/>
+            <circle cx="14" cy="12" r="1.2" fill="#FFFFFF"/>
+          </svg>
+          <img id="user-avatar-img" src="" alt="Avatar" class="hidden w-9 h-9 rounded-full object-cover bg-white relative z-10" />
+          <span id="user-initial" class="w-9 h-9 rounded-full bg-[#0F766E] text-white text-sm font-extrabold flex items-center justify-center relative z-10">U</span>
+        </button>
+
+        <div id="user-dropdown" class="hidden absolute top-full right-0 mt-2.5 w-64 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50">
+          <div class="px-4 py-2.5 border-b border-slate-100 mb-1">
+            <div class="flex items-center justify-between gap-2 mb-0.5">
+              <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tài khoản</p>
+              <span id="user-tier-badge" class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-slate-100 text-slate-600">FREE</span>
+            </div>
+            <p id="user-name" class="text-sm font-bold text-slate-900 truncate">Học viên</p>
+            <p id="user-email" class="text-xs text-slate-500 truncate"></p>
+          </div>
+          <a href="/profile" class="flex items-center justify-between px-4 py-2 text-xs sm:text-sm text-slate-700 hover:bg-slate-50 font-semibold transition-colors">
+            <span>Hồ sơ, Avatar &amp; Lịch sử</span>
+            <span class="text-[#0F766E]">&rarr;</span>
+          </a>
+          <a id="admin-panel-link" href="/toeic-admin" class="hidden items-center justify-between px-4 py-2 text-xs sm:text-sm text-[#0F766E] hover:bg-teal-50 font-bold transition-colors">
+            <span>Trang Quản trị (Admin)</span>
+            <span>&rarr;</span>
+          </a>
+          <a id="upgrade-zalo-link" href={zaloUrl} target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-2 text-xs sm:text-sm text-[#0F766E] hover:bg-teal-50 font-semibold transition-colors">
+            <span>Nâng cấp Pro qua Zalo</span>
+            <span>&rarr;</span>
+          </a>
+          <hr class="my-1 border-slate-100" />
+          <button id="logout-btn" type="button" class="w-full text-left px-4 py-2 text-xs sm:text-sm text-rose-600 hover:bg-rose-50 font-semibold transition-colors cursor-pointer">
+            Đăng xuất
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- MOBILE OFF-CANVAS DRAWER (Edulife accordion style) -->
+<div id="mobile-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-[1px] lg:hidden">
+  <aside id="mobile-drawer" class="w-72 max-w-[85vw] h-full bg-white shadow-2xl flex flex-col overflow-y-auto">
+    <div class="h-16 px-5 flex items-center justify-between border-b border-slate-100">
+      <BrandLogo size="sm" />
+      <button id="mobile-drawer-close" type="button" aria-label="Đóng menu" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-100 cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <nav class="p-3 space-y-1 text-sm font-semibold text-slate-800">
+      <a href="/" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-[#0F766E]">Trang chủ</a>
+
+      <div class="mob-acc">
+        <button type="button" class="mob-acc-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-[#0F766E] cursor-pointer">
+          <span>Luyện thi TOEIC</span>
+          <span class="mob-chev text-xs transition-transform duration-200">▾</span>
+        </button>
+        <div class="mob-acc-body hidden pl-4 pr-2 pb-1 space-y-1 text-[13px] font-medium text-slate-600">
+          <a href="/toeic" class="block py-1.5 hover:text-[#0F766E]">Mô phỏng ETS 2017 (10 đề)</a>
+          <a href="/toeic" class="block py-1.5 hover:text-[#0F766E]">Mô phỏng ETS 2018 (10 đề)</a>
+          <a href="/toeic" class="block py-1.5 hover:text-[#0F766E]">Listening &amp; Reading theo Part</a>
         </div>
       </div>
 
-    </div>
-</header>
+      <div class="mob-acc">
+        <button type="button" class="mob-acc-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-[#0F766E] cursor-pointer">
+          <span>Cambridge English</span>
+          <span class="mob-chev text-xs transition-transform duration-200">▾</span>
+        </button>
+        <div class="mob-acc-body hidden pl-4 pr-2 pb-1 space-y-1 text-[13px] font-medium text-slate-600">
+          <a href="/cambridge-a2" class="block py-1.5 hover:text-[#0F766E]">A2 Key (KET) — Writing &amp; Speaking</a>
+          <a href="/cambridge-a2" class="block py-1.5 hover:text-[#0F766E]">Speaking Live 2 chiều AI</a>
+          <a href="/#muc-tieu" class="block py-1.5 hover:text-[#0F766E]">Starters · Movers · Flyers</a>
+        </div>
+      </div>
+
+      <div class="mob-acc">
+        <button type="button" class="mob-acc-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-[#0F766E] cursor-pointer">
+          <span>Kỳ thi Việt Nam</span>
+          <span class="mob-chev text-xs transition-transform duration-200">▾</span>
+        </button>
+        <div class="mob-acc-body hidden pl-4 pr-2 pb-1 space-y-1 text-[13px] font-medium text-slate-600">
+          <a href="/thptqg" class="block py-1.5 hover:text-[#0F766E]">THPT Quốc gia (2018–2026)</a>
+          <a href="/#muc-tieu" class="block py-1.5 hover:text-[#0F766E]">Chứng chỉ VSTEP (A1–C2)</a>
+          <a href="/#muc-tieu" class="block py-1.5 hover:text-[#0F766E]">Tiếng Anh Chuyển cấp</a>
+        </div>
+      </div>
+
+      <a href={zaloUrl} target="_blank" rel="noopener noreferrer" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-[#0F766E]">
+        Liên hệ hỗ trợ (Zalo)
+      </a>
+    </nav>
+  </aside>
+</div>
 
 <style>
-  .vn-sub-tray {
-    display: inline-grid;
-    grid-template-columns: 0fr;
+  #site-header.is-scrolled {
+    box-shadow: 0 2px 14px rgba(15, 23, 42, 0.08);
+    border-bottom-color: transparent;
+  }
+
+  .ed-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 64px;
+    padding: 0 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #242938;
+    white-space: nowrap;
+    transition: color 180ms ease;
+  }
+
+  .ed-nav-link::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 0;
+    height: 2.5px;
+    background: #0F766E;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 200ms ease;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .ed-menu-item:hover > .ed-nav-link,
+  .ed-nav-link:hover,
+  .ed-nav-link.is-active {
+    color: #0F766E;
+  }
+
+  .ed-menu-item:hover > .ed-nav-link::after,
+  .ed-nav-link:hover::after,
+  .ed-nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .ed-chev {
+    transition: transform 200ms ease;
+  }
+  .ed-menu-item:hover .ed-chev {
+    transform: rotate(180deg);
+  }
+
+  .ed-dropdown {
+    position: absolute;
+    top: 100%;
+    background: #ffffff;
+    border-radius: 0 0 12px 12px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10);
     opacity: 0;
-    transition: grid-template-columns 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
-    will-change: grid-template-columns, opacity;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 200ms ease, transform 200ms ease, visibility 200ms ease;
+    z-index: 60;
   }
-  .vn-sub-inner {
-    overflow: hidden;
-    min-width: 0;
-  }
-  #vn-menu-wrap:hover .vn-sub-tray,
-  #vn-menu-wrap.vn-open .vn-sub-tray {
-    grid-template-columns: 1fr;
+
+  .ed-menu-item:hover > .ed-dropdown,
+  .ed-menu-item:focus-within > .ed-dropdown {
     opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
   }
-  #vn-menu-wrap:hover .vn-arrow,
-  #vn-menu-wrap.vn-open .vn-arrow {
-    transform: translateX(3px);
+
+  .ed-sub-link {
+    display: block;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #334155;
+    transition: background-color 150ms ease, color 150ms ease;
   }
+  .ed-sub-link:hover {
+    background: #f4f4f6;
+    color: #0F766E;
+  }
+
+  .ed-fly-link {
+    display: block;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #334155;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .ed-fly-link:hover {
+    background: #f4f4f6;
+    color: #0F766E;
+  }
+
   @keyframes proAuraPulse {
     0%, 100% {
       box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.35), 0 0 12px rgba(20, 184, 166, 0.45);
@@ -155,6 +366,40 @@ const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
 <script>
   import { supabase } from '../lib/supabase.js';
 
+  // Sticky shadow on scroll
+  const headerEl = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    if (!headerEl) return;
+    headerEl.classList.toggle('is-scrolled', window.scrollY > 8);
+  }, { passive: true });
+
+  // Mobile drawer + accordions
+  const mobBtn = document.getElementById('mobile-menu-btn');
+  const mobBackdrop = document.getElementById('mobile-drawer-backdrop');
+  const mobClose = document.getElementById('mobile-drawer-close');
+  function closeDrawer() {
+    mobBackdrop?.classList.add('hidden');
+    mobBtn?.setAttribute('aria-expanded', 'false');
+  }
+  mobBtn?.addEventListener('click', () => {
+    mobBackdrop?.classList.remove('hidden');
+    mobBtn.setAttribute('aria-expanded', 'true');
+  });
+  mobClose?.addEventListener('click', closeDrawer);
+  mobBackdrop?.addEventListener('click', (e) => {
+    if (e.target === mobBackdrop) closeDrawer();
+  });
+  document.querySelectorAll('.mob-acc-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling as HTMLElement | null;
+      const chev = btn.querySelector('.mob-chev') as HTMLElement | null;
+      if (!body) return;
+      const isHidden = body.classList.toggle('hidden');
+      if (chev) chev.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+  });
+
+  // Auth UI
   const els = {
     out: document.getElementById('auth-out'),
     inBox: document.getElementById('auth-in'),
@@ -298,14 +543,5 @@ const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
 
   document.addEventListener('click', () => {
     els.dropdown?.classList.add('hidden');
-    document.getElementById('vn-menu-wrap')?.classList.remove('vn-open');
-  });
-
-  const vnWrap = document.getElementById('vn-menu-wrap');
-  const vnBtn = document.getElementById('vn-menu-btn');
-  vnBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isOpen = vnWrap?.classList.toggle('vn-open');
-    vnBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   });
 </script>
