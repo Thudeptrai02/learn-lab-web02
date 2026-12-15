@@ -70,7 +70,7 @@ const {
 
         <!-- Compact Top Bar: Exit + Year Selector + Timer + Submit + Theme + Mode Tabs -->
         <div class="thpt-topbar text-white shrink-0">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <div class="flex flex-wrap items-center gap-2">
                     <a
                         href="/"
@@ -158,7 +158,7 @@ const {
                 id="score-banner"
                 class="thpt-score-banner hidden px-4 sm:px-6 py-2.5 shrink-0"
             >
-                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
                     <div class="flex flex-wrap items-center gap-3">
                         <span class="font-extrabold text-emerald-900">
                             Kết quả:{" "}
@@ -203,7 +203,7 @@ const {
             </div>
 
             <!-- Main Split Container -->
-            <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0 max-w-7xl w-full mx-auto">
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0 w-full">
                 <!-- LEFT PANE: Direction + Passage (or Sentence Stem) -->
                 <div
                     id="left-pane"
@@ -244,7 +244,7 @@ const {
 
             <!-- Fixed Bottom Navigation Bar (TOEIC Style: Question Palette + Bottom-Right Prev/Next) -->
             <div class="thpt-bottombar px-4 sm:px-6 py-2.5 shrink-0">
-                <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+                <div class="flex items-center justify-between gap-3">
                     <div
                         id="q-palette"
                         class="flex-1 flex items-center gap-1 overflow-x-auto py-0.5"
@@ -1295,17 +1295,16 @@ const {
 
     /* ---------- Top bar: gradient sâu slate → teal → cyan + glow ---------- */
     .thpt-topbar {
-        background:
-            radial-gradient(
-                600px 220px at 92% -30%,
-                rgba(34, 211, 238, 0.2),
-                transparent 62%
-            ),
-            linear-gradient(115deg, #0b1120 0%, #0f766e 58%, #0e7490 100%);
-        border-bottom: 1px solid rgba(94, 234, 212, 0.18);
+        background: linear-gradient(
+            120deg,
+            #0b1120 0%,
+            #0f2e2b 52%,
+            #115e59 100%
+        );
+        border-bottom: 1px solid rgba(94, 234, 212, 0.14);
         box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.07),
-            0 10px 30px -18px rgba(13, 148, 136, 0.55);
+            inset 0 1px 0 rgba(255, 255, 255, 0.05),
+            0 8px 24px -16px rgba(2, 6, 23, 0.55);
     }
     .thpt-brand {
         background: linear-gradient(92deg, #ffffff 25%, #99f6e4 95%);
@@ -1445,18 +1444,18 @@ const {
 
     /* ---------- Hệ nút ---------- */
     .thpt-btn-primary {
-        background: linear-gradient(120deg, #0d9488, #0891b2);
+        background: #0d9488;
         color: #ffffff;
         border: 0;
         box-shadow:
-            0 1px 3px rgba(13, 148, 136, 0.3),
-            0 6px 16px -8px rgba(8, 145, 178, 0.45);
+            0 1px 2px rgba(2, 6, 23, 0.12),
+            0 4px 12px -6px rgba(13, 148, 136, 0.4);
         transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .thpt-btn-primary:hover {
-        background: linear-gradient(120deg, #0f766e, #0e7490);
+        background: #0f766e;
         transform: translateY(-1px);
-        box-shadow: 0 8px 22px -8px rgba(13, 148, 136, 0.55);
+        box-shadow: 0 6px 18px -8px rgba(13, 148, 136, 0.5);
     }
     .thpt-btn-primary:active {
         transform: translateY(0) scale(0.98);
@@ -1536,12 +1535,12 @@ const {
         display: inline-block;
         padding: 4px 11px;
         border-radius: 10px;
-        background: linear-gradient(120deg, #0d9488, #0891b2);
+        background: #0d9488;
         color: #ffffff;
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 0.02em;
-        box-shadow: 0 3px 10px -3px rgba(13, 148, 136, 0.5);
+        box-shadow: 0 2px 8px -3px rgba(13, 148, 136, 0.45);
     }
     .q-pattern-badge {
         display: inline-block;
