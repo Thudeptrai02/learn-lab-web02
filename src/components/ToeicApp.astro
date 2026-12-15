@@ -714,9 +714,9 @@ const isProd = import.meta.env.PROD;
                     <button type="button" data-part="4" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-[#0D9488]/95 backdrop-blur-sm border border-[#0F766E]/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_2px_8px_rgba(13,148,136,0.20)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 4</span><span class="p-cnt font-mono-num text-[10px] opacity-90">30</span></button>
                   </div>
                   <div class="grid grid-cols-3 gap-2">
-                    <button type="button" data-part="5" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-slate-800/95 backdrop-blur-sm border border-slate-900/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_2px_8px_rgba(15,23,42,0.16)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 5</span><span class="p-cnt font-mono-num text-[10px] opacity-90">30</span></button>
-                    <button type="button" data-part="6" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-slate-800/95 backdrop-blur-sm border border-slate-900/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_2px_8px_rgba(15,23,42,0.16)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 6</span><span class="p-cnt font-mono-num text-[10px] opacity-90">16</span></button>
-                    <button type="button" data-part="7" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-slate-800/95 backdrop-blur-sm border border-slate-900/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_2px_8px_rgba(15,23,42,0.16)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 7</span><span class="p-cnt font-mono-num text-[10px] opacity-90">54</span></button>
+                    <button type="button" data-part="5" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-[#0D9488]/95 backdrop-blur-sm border border-[#0F766E]/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_2px_8px_rgba(13,148,136,0.20)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 5</span><span class="p-cnt font-mono-num text-[10px] opacity-90">30</span></button>
+                    <button type="button" data-part="6" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-[#0D9488]/95 backdrop-blur-sm border border-[#0F766E]/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_2px_8px_rgba(13,148,136,0.20)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 6</span><span class="p-cnt font-mono-num text-[10px] opacity-90">16</span></button>
+                    <button type="button" data-part="7" class="p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-[#0D9488]/95 backdrop-blur-sm border border-[#0F766E]/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_2px_8px_rgba(13,148,136,0.20)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap"><span>✓ Part 7</span><span class="p-cnt font-mono-num text-[10px] opacity-90">54</span></button>
                   </div>
                 </div>
               </div>
@@ -1601,11 +1601,8 @@ const isProd = import.meta.env.PROD;
           const cnt = counts[p] || 0;
           if (on) totalSelected += cnt;
 
-          const isListening = p <= 4;
           btn.className = on
-            ? (isListening
-                ? 'p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-[#0D9488]/95 backdrop-blur-sm border border-[#0F766E]/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_2px_8px_rgba(13,148,136,0.20)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap transition-all'
-                : 'p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-slate-800/95 backdrop-blur-sm border border-slate-900/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_2px_8px_rgba(15,23,42,0.16)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap transition-all')
+            ? 'p-part-toggle py-2 px-2.5 rounded-xl text-xs font-bold bg-[#0D9488]/95 backdrop-blur-sm border border-[#0F766E]/40 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_2px_8px_rgba(13,148,136,0.20)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap transition-all'
             : 'p-part-toggle py-2 px-2.5 rounded-xl text-xs font-semibold bg-white/75 backdrop-blur-sm text-slate-700 border border-slate-200/90 hover:border-[#0D9488] hover:bg-white shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] cursor-pointer flex items-center justify-between gap-1 whitespace-nowrap transition-all';
 
           const lblSpan = btn.querySelector('span:first-child');
