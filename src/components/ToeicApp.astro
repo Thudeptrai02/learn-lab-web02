@@ -996,24 +996,22 @@ const isProd = import.meta.env.PROD;
           <div class="relative p-4 sm:p-6 border-b border-amber-200/80" style="background-color:#FCF9EA; background-image: radial-gradient(rgba(180,138,62,0.13) 1px, transparent 1px); background-size: 10px 10px;">
             <!-- Top Header Row -->
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-2">
-                <span class="text-slate-800 font-black text-lg sm:text-xl tracking-tight leading-none">* toeic<span class="text-[#0D9488]">.</span></span>
-                <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/80 border border-amber-300/70 text-amber-900">LearnLab</span>
+              <div class="flex items-center gap-2.5">
+                <span class="text-slate-900 font-black text-2xl sm:text-3xl tracking-tight leading-none uppercase">* TOEIC<span class="text-[#0D9488]">.</span></span>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-white/85 border border-amber-300/70 text-amber-900">LearnLab</span>
               </div>
               <div class="bg-gradient-to-b from-[#C7A14A] to-[#A67F2E] text-white px-5 sm:px-8 py-1.5 rounded-t-2xl rounded-b-sm shadow-xs text-center border border-[#967022]">
                 <div class="text-[9px] sm:text-[10px] font-bold tracking-[0.14em] uppercase opacity-95">Listening and Reading</div>
                 <div class="text-xs sm:text-sm font-black tracking-[0.06em] uppercase">Official Score Certificate</div>
               </div>
-              <div class="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded border border-slate-300 bg-white/75 text-[10px] font-bold text-slate-500 tracking-wider uppercase">
-                ETS · Security Guard
-              </div>
+              <div class="hidden sm:block w-24"></div>
             </div>
 
             <!-- Inner Framed Certificate Box -->
             <div class="relative border border-amber-700/40 bg-[#FFFDF5]/85 p-3 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center">
               <!-- Subtle Circular Watermark -->
-              <div class="pointer-events-none hidden md:flex items-center justify-center absolute left-[24%] top-1/2 -translate-y-1/2 w-28 h-28 rounded-full border-4 border-amber-800/10 text-[9px] font-black uppercase tracking-widest text-amber-900/10 select-none">
-                ETS · TOEIC
+              <div class="pointer-events-none hidden md:flex items-center justify-center absolute left-[24%] top-1/2 -translate-y-1/2 w-28 h-28 rounded-full border-4 border-amber-800/10 text-[9px] font-black uppercase tracking-widest text-amber-900/10 select-none text-center">
+                LEARNLAB
               </div>
 
               <!-- Col 1: Student Portrait (3x4 Uploadable) -->
@@ -1066,36 +1064,42 @@ const isProd = import.meta.env.PROD;
                 <!-- LISTENING -->
                 <div>
                   <div class="bg-[#B89242] text-white text-[10px] font-black tracking-widest uppercase text-center py-0.5 rounded-[2px]">Listening</div>
-                  <div class="mt-2 flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-bold text-slate-700">Your score</span>
-                    <div class="inline-flex flex-col items-center">
-                      <span id="res-lc-score" class="px-3 py-0.5 rounded-full border-2 border-slate-900 bg-white font-mono-num text-sm font-black text-slate-900 leading-tight">5</span>
+                  <div class="mt-1.5 flex items-end gap-1.5 text-[10px] font-mono-num font-bold text-slate-800">
+                    <span class="leading-none pb-0.5">5</span>
+                    <div class="relative flex-1 pt-8">
+                      <div id="res-lc-bubble" class="absolute top-0 -translate-x-1/2 flex flex-col items-center transition-all duration-500" style="left: 0%">
+                        <div class="relative flex items-center justify-center">
+                          <span id="res-lc-yourscore" class="hidden sm:inline absolute left-full ml-1.5 text-[9px] font-bold text-slate-600 whitespace-nowrap">Your score</span>
+                          <span id="res-lc-score" class="px-2.5 py-0.5 rounded-full border-2 border-slate-900 bg-white font-mono-num text-xs font-black text-slate-900 leading-tight shadow-xs">5</span>
+                        </div>
+                        <div class="w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[6px] border-t-slate-900"></div>
+                      </div>
+                      <div class="h-2.5 bg-slate-200 border border-slate-500 overflow-hidden">
+                        <div id="res-lc-cert-bar" class="h-full bg-slate-900 transition-all duration-500" style="width:0%"></div>
+                      </div>
                     </div>
-                  </div>
-                  <div class="mt-1 flex items-center gap-1.5 text-[10px] font-mono-num font-bold text-slate-800">
-                    <span>5</span>
-                    <div class="flex-1 h-2 bg-slate-200 border border-slate-400 overflow-hidden">
-                      <div id="res-lc-cert-bar" class="h-full bg-slate-900 transition-all duration-500" style="width:0%"></div>
-                    </div>
-                    <span>495</span>
+                    <span class="leading-none pb-0.5">495</span>
                   </div>
                 </div>
 
                 <!-- READING -->
                 <div>
                   <div class="bg-[#B89242] text-white text-[10px] font-black tracking-widest uppercase text-center py-0.5 rounded-[2px]">Reading</div>
-                  <div class="mt-2 flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-bold text-slate-700">Your score</span>
-                    <div class="inline-flex flex-col items-center">
-                      <span id="res-rc-score" class="px-3 py-0.5 rounded-full border-2 border-slate-900 bg-white font-mono-num text-sm font-black text-slate-900 leading-tight">5</span>
+                  <div class="mt-1.5 flex items-end gap-1.5 text-[10px] font-mono-num font-bold text-slate-800">
+                    <span class="leading-none pb-0.5">5</span>
+                    <div class="relative flex-1 pt-8">
+                      <div id="res-rc-bubble" class="absolute top-0 -translate-x-1/2 flex flex-col items-center transition-all duration-500" style="left: 0%">
+                        <div class="relative flex items-center justify-center">
+                          <span id="res-rc-yourscore" class="hidden sm:inline absolute left-full ml-1.5 text-[9px] font-bold text-slate-600 whitespace-nowrap">Your score</span>
+                          <span id="res-rc-score" class="px-2.5 py-0.5 rounded-full border-2 border-slate-900 bg-white font-mono-num text-xs font-black text-slate-900 leading-tight shadow-xs">5</span>
+                        </div>
+                        <div class="w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[6px] border-t-slate-900"></div>
+                      </div>
+                      <div class="h-2.5 bg-slate-200 border border-slate-500 overflow-hidden">
+                        <div id="res-rc-cert-bar" class="h-full bg-slate-900 transition-all duration-500" style="width:0%"></div>
+                      </div>
                     </div>
-                  </div>
-                  <div class="mt-1 flex items-center gap-1.5 text-[10px] font-mono-num font-bold text-slate-800">
-                    <span>5</span>
-                    <div class="flex-1 h-2 bg-slate-200 border border-slate-400 overflow-hidden">
-                      <div id="res-rc-cert-bar" class="h-full bg-slate-900 transition-all duration-500" style="width:0%"></div>
-                    </div>
-                    <span>495</span>
+                    <span class="leading-none pb-0.5">495</span>
                   </div>
                 </div>
               </div>
@@ -1113,7 +1117,7 @@ const isProd = import.meta.env.PROD;
 
             <!-- Certificate Footer Strip -->
             <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-600 font-semibold">
-              <span id="res-exam-title">Official Representatives of ETS · LearnLab Simulation</span>
+              <span id="res-exam-title">LearnLab · TOEIC Simulation</span>
               <span id="res-meta-line" class="font-mono-num"></span>
             </div>
           </div>
@@ -3573,7 +3577,7 @@ const isProd = import.meta.env.PROD;
           nextExamBtn.classList.toggle('hidden', catalog.length <= 1);
         }
 
-        document.getElementById('res-exam-title').textContent = `Official Representatives of ETS · ${loadedExam?.meta?.exam_title || selectedExamId}`;
+        document.getElementById('res-exam-title').textContent = `LearnLab · ${loadedExam?.meta?.exam_title || selectedExamId}`;
         document.getElementById('res-meta-line').textContent =
           `Thời gian: ${formatMmSs(timeUsedSec)} · ${Object.keys(answers).length}/${allSessionQuestions.length} câu`;
         document.getElementById('res-total-score').textContent = String(totalScore);
@@ -3586,8 +3590,26 @@ const isProd = import.meta.env.PROD;
         const rcBarPct = rcScore > 5 ? Math.max(0, Math.min(100, ((rcScore - 5) / 490) * 100)) : 0;
         const lcCertBar = document.getElementById('res-lc-cert-bar');
         const rcCertBar = document.getElementById('res-rc-cert-bar');
+        const lcBubble = document.getElementById('res-lc-bubble');
+        const rcBubble = document.getElementById('res-rc-bubble');
+        const lcYourScore = document.getElementById('res-lc-yourscore');
+        const rcYourScore = document.getElementById('res-rc-yourscore');
         if (lcCertBar) lcCertBar.style.width = `${lcBarPct.toFixed(1)}%`;
         if (rcCertBar) rcCertBar.style.width = `${rcBarPct.toFixed(1)}%`;
+        if (lcBubble) lcBubble.style.left = `${lcBarPct.toFixed(1)}%`;
+        if (rcBubble) rcBubble.style.left = `${rcBarPct.toFixed(1)}%`;
+        if (lcYourScore) {
+          lcYourScore.classList.toggle('right-full', lcBarPct >= 28);
+          lcYourScore.classList.toggle('mr-1.5', lcBarPct >= 28);
+          lcYourScore.classList.toggle('left-full', lcBarPct < 28);
+          lcYourScore.classList.toggle('ml-1.5', lcBarPct < 28);
+        }
+        if (rcYourScore) {
+          rcYourScore.classList.toggle('right-full', rcBarPct >= 28);
+          rcYourScore.classList.toggle('mr-1.5', rcBarPct >= 28);
+          rcYourScore.classList.toggle('left-full', rcBarPct < 28);
+          rcYourScore.classList.toggle('ml-1.5', rcBarPct < 28);
+        }
 
         // Candidate info & Dates on Certificate
         const now = new Date();
