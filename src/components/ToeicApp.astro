@@ -987,59 +987,225 @@ const isProd = import.meta.env.PROD;
       </div>
     </div>
 
-    <!-- ==================== VIEW 3: CRISP BRIGHT SCORE REPORT ==================== -->
-    <div id="view-result" class="hidden min-h-[100dvh] bg-[#F7F8FA] flex items-center justify-center p-4 sm:p-8">
-      <div class="max-w-3xl w-full bg-white border border-slate-200 border-t-4 border-t-[#0D9488] rounded-md p-6 sm:p-8 space-y-6 shadow-sm">
-        <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-200">
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-widest text-[#0D9488]">Score Report · TOEIC&reg; Simulation</p>
-            <h2 id="res-exam-title" class="font-display-num text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">TOEIC Test</h2>
-            <p id="res-meta-line" class="text-xs font-mono-num text-slate-500 mt-1"></p>
-          </div>
-          <div class="text-right bg-slate-50 border border-slate-200 rounded-md px-5 py-3">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Tổng điểm quy đổi</div>
-            <div id="res-total-score" class="text-3xl sm:text-4xl font-black font-mono-num text-[#0D9488]">0</div>
-            <div class="text-[10px] font-mono-num text-slate-500">/ 990 điểm</div>
-            <div class="text-[10px] text-slate-400 mt-0.5">Quy đổi chuẩn ETS: Listening 5–495 + Reading 5–495</div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="bg-emerald-50/60 border border-emerald-200 rounded-md p-4">
-            <div class="flex items-center justify-between text-xs text-slate-600 mb-1">
-              <span class="font-bold uppercase tracking-wider">Listening (Nghe hiểu)</span>
-              <span id="res-lc-raw" class="font-mono-num font-semibold text-slate-700">0 / 100</span>
+    <!-- ==================== VIEW 3: OFFICIAL ETS-STYLE SCORE CERTIFICATE (1/3 TOP + 2/3 DETAIL) ==================== -->
+    <div id="view-result" class="hidden min-h-[100dvh] bg-slate-100 py-6 px-3 sm:px-6">
+      <div class="max-w-[860px] mx-auto space-y-4">
+        <!-- A4 SHEET CONTAINER -->
+        <div class="bg-white shadow-xl border border-slate-300 rounded-sm overflow-hidden">
+          <!-- ========== TOP 1/3: OFFICIAL SCORE CERTIFICATE ========== -->
+          <div class="relative p-4 sm:p-6 border-b border-amber-200/80" style="background-color:#FCF9EA; background-image: radial-gradient(rgba(180,138,62,0.13) 1px, transparent 1px); background-size: 10px 10px;">
+            <!-- Top Header Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-slate-800 font-black text-lg sm:text-xl tracking-tight leading-none">* toeic<span class="text-[#0D9488]">.</span></span>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/80 border border-amber-300/70 text-amber-900">LearnLab</span>
+              </div>
+              <div class="bg-gradient-to-b from-[#C7A14A] to-[#A67F2E] text-white px-5 sm:px-8 py-1.5 rounded-t-2xl rounded-b-sm shadow-xs text-center border border-[#967022]">
+                <div class="text-[9px] sm:text-[10px] font-bold tracking-[0.14em] uppercase opacity-95">Listening and Reading</div>
+                <div class="text-xs sm:text-sm font-black tracking-[0.06em] uppercase">Official Score Certificate</div>
+              </div>
+              <div class="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded border border-slate-300 bg-white/75 text-[10px] font-bold text-slate-500 tracking-wider uppercase">
+                ETS · Security Guard
+              </div>
             </div>
-            <div id="res-lc-score" class="text-2xl font-extrabold font-mono-num text-emerald-700">5</div>
-          </div>
 
-          <div class="bg-teal-50/60 border border-teal-200 rounded-md p-4">
-            <div class="flex items-center justify-between text-xs text-slate-600 mb-1">
-              <span class="font-bold uppercase tracking-wider">Reading (Đọc hiểu)</span>
-              <span id="res-rc-raw" class="font-mono-num font-semibold text-slate-700">0 / 100</span>
+            <!-- Inner Framed Certificate Box -->
+            <div class="relative border border-amber-700/40 bg-[#FFFDF5]/85 p-3 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center">
+              <!-- Subtle Circular Watermark -->
+              <div class="pointer-events-none hidden md:flex items-center justify-center absolute left-[24%] top-1/2 -translate-y-1/2 w-28 h-28 rounded-full border-4 border-amber-800/10 text-[9px] font-black uppercase tracking-widest text-amber-900/10 select-none">
+                ETS · TOEIC
+              </div>
+
+              <!-- Col 1: Student Portrait (3x4 Uploadable) -->
+              <div class="md:col-span-2 flex flex-col items-center gap-1.5 relative z-10">
+                <button id="res-cert-photo-btn" type="button" title="Bấm để tải ảnh thẻ học viên" class="group relative w-20 h-24 sm:w-22 sm:h-28 bg-slate-100 border border-slate-300 overflow-hidden flex items-center justify-center cursor-pointer shadow-xs">
+                  <img id="res-cert-avatar" src="" alt="Ảnh học viên" class="hidden w-full h-full object-cover" />
+                  <div id="res-cert-avatar-placeholder" class="flex flex-col items-center justify-center text-slate-400 p-1 text-center">
+                    <svg class="w-8 h-8 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
+                    <span class="text-[9px] font-bold leading-tight">Tải ảnh 3×4</span>
+                  </div>
+                  <span class="absolute inset-x-0 bottom-0 bg-slate-900/65 text-white text-[9px] font-bold py-0.5 opacity-0 group-hover:opacity-100 transition-opacity">Đổi ảnh</span>
+                </button>
+                <input id="res-cert-photo-input" type="file" accept="image/*" class="hidden" />
+              </div>
+
+              <!-- Col 2: Candidate Info -->
+              <div class="md:col-span-4 space-y-2 text-xs relative z-10">
+                <div class="border-b border-slate-500/70 pb-0.5">
+                  <div id="res-cert-name" class="text-sm font-bold text-slate-900 truncate">Hoc vien LearnLab</div>
+                </div>
+                <div class="text-[10px] text-slate-500 -mt-1.5">Name</div>
+
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                  <div>
+                    <div id="res-cert-id" class="font-mono-num text-xs font-bold text-slate-900 border-b border-slate-500/70 pb-0.5">LL20260001</div>
+                    <div class="text-[9px] text-slate-500 leading-tight mt-0.5">Identification<br/>Number</div>
+                  </div>
+                  <div>
+                    <div id="res-cert-dob" class="font-mono-num text-xs font-bold text-slate-900 border-b border-slate-500/70 pb-0.5">----/--/--</div>
+                    <div class="text-[9px] text-slate-500 leading-tight mt-0.5">Date of Birth<br/>(yyyy/mm/dd)</div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-0.5">
+                  <div>
+                    <div id="res-cert-date" class="font-mono-num text-xs font-bold text-slate-900 border-b border-slate-500/70 pb-0.5">2026/12/15</div>
+                    <div class="text-[9px] text-slate-500 leading-tight mt-0.5">Test Date<br/>(yyyy/mm/dd)</div>
+                  </div>
+                  <div>
+                    <div id="res-cert-valid" class="font-mono-num text-xs font-bold text-slate-900 border-b border-slate-500/70 pb-0.5">2028/12/15</div>
+                    <div class="text-[9px] text-slate-500 leading-tight mt-0.5">Valid Until<br/>(yyyy/mm/dd)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Col 3: Listening & Reading Bars -->
+              <div class="md:col-span-4 space-y-3 relative z-10">
+                <!-- LISTENING -->
+                <div>
+                  <div class="bg-[#B89242] text-white text-[10px] font-black tracking-widest uppercase text-center py-0.5 rounded-[2px]">Listening</div>
+                  <div class="mt-2 flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold text-slate-700">Your score</span>
+                    <div class="inline-flex flex-col items-center">
+                      <span id="res-lc-score" class="px-3 py-0.5 rounded-full border-2 border-slate-900 bg-white font-mono-num text-sm font-black text-slate-900 leading-tight">5</span>
+                    </div>
+                  </div>
+                  <div class="mt-1 flex items-center gap-1.5 text-[10px] font-mono-num font-bold text-slate-800">
+                    <span>5</span>
+                    <div class="flex-1 h-2 bg-slate-200 border border-slate-400 overflow-hidden">
+                      <div id="res-lc-cert-bar" class="h-full bg-slate-900 transition-all duration-500" style="width:0%"></div>
+                    </div>
+                    <span>495</span>
+                  </div>
+                </div>
+
+                <!-- READING -->
+                <div>
+                  <div class="bg-[#B89242] text-white text-[10px] font-black tracking-widest uppercase text-center py-0.5 rounded-[2px]">Reading</div>
+                  <div class="mt-2 flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold text-slate-700">Your score</span>
+                    <div class="inline-flex flex-col items-center">
+                      <span id="res-rc-score" class="px-3 py-0.5 rounded-full border-2 border-slate-900 bg-white font-mono-num text-sm font-black text-slate-900 leading-tight">5</span>
+                    </div>
+                  </div>
+                  <div class="mt-1 flex items-center gap-1.5 text-[10px] font-mono-num font-bold text-slate-800">
+                    <span>5</span>
+                    <div class="flex-1 h-2 bg-slate-200 border border-slate-400 overflow-hidden">
+                      <div id="res-rc-cert-bar" class="h-full bg-slate-900 transition-all duration-500" style="width:0%"></div>
+                    </div>
+                    <span>495</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Col 4: TOTAL SCORE Circle -->
+              <div class="md:col-span-2 flex flex-col items-center justify-center relative z-10">
+                <div class="w-full max-w-[96px] bg-[#B89242] text-white text-[10px] font-black uppercase tracking-wider text-center py-1 rounded-[2px] leading-tight">
+                  Total<br/>Score
+                </div>
+                <div class="mt-2.5 w-20 h-20 rounded-full border-[3px] border-slate-900 bg-white flex items-center justify-center shadow-xs">
+                  <span id="res-total-score" class="font-mono-num text-2xl font-black text-slate-900">10</span>
+                </div>
+              </div>
             </div>
-            <div id="res-rc-score" class="text-2xl font-extrabold font-mono-num text-[#0D9488]">5</div>
+
+            <!-- Certificate Footer Strip -->
+            <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-600 font-semibold">
+              <span id="res-exam-title">Official Representatives of ETS · LearnLab Simulation</span>
+              <span id="res-meta-line" class="font-mono-num"></span>
+            </div>
+          </div>
+
+          <!-- ========== DETACH HERE / TOGGLE 2/3 DETAIL BAR ========== -->
+          <div class="bg-slate-50 px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-[11px] text-slate-500 font-mono-num">
+              <span>✂ Detach Here</span>
+              <span class="hidden sm:inline">·</span>
+              <span class="hidden sm:inline">Listening: <strong id="res-lc-raw" class="text-slate-800">0/100</strong></span>
+              <span class="hidden sm:inline">·</span>
+              <span class="hidden sm:inline">Reading: <strong id="res-rc-raw" class="text-slate-800">0/100</strong></span>
+            </div>
+            <button id="btn-toggle-score-detail" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold shadow-xs cursor-pointer transition-colors">
+              <span id="btn-toggle-score-detail-label">Xem chi tiết đánh giá (2/3 phiếu điểm)</span>
+              <svg id="btn-toggle-score-detail-chev" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- ========== BOTTOM 2/3: DETAILED ABILITIES & PROFICIENCY REPORT (HIDDEN BY DEFAULT) ========== -->
+          <div id="res-detail-sheet" class="hidden p-4 sm:p-6 bg-white space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <!-- LEFT: LISTENING -->
+              <div class="border border-slate-300 flex flex-col">
+                <div class="bg-[#2B6CB0] text-white font-black text-sm tracking-widest uppercase text-center py-1.5">
+                  Listening
+                </div>
+                <div id="res-lc-descriptor" class="p-3.5 text-[11px] leading-relaxed text-slate-700 border-b border-slate-300 min-h-[160px]">
+                </div>
+                <div class="grid grid-cols-12 bg-[#CBD5E1] border-b border-slate-300 text-[10px] font-black uppercase text-slate-800">
+                  <div class="col-span-7 p-2 border-r border-slate-300 flex items-center justify-center text-center">Abilities Measured</div>
+                  <div class="col-span-5 p-2 flex flex-col items-center justify-center text-center">
+                    <span>Percent Correct of Abilities Measured</span>
+                    <div class="w-full flex items-center justify-between text-[9px] font-semibold mt-1 px-1">
+                      <span>0%</span><span>Your Percentage</span><span>100%</span>
+                    </div>
+                  </div>
+                </div>
+                <div id="res-lc-abilities" class="divide-y divide-slate-300 text-[11px]"></div>
+              </div>
+
+              <!-- RIGHT: READING -->
+              <div class="border border-slate-300 flex flex-col">
+                <div class="bg-[#9BAE3E] text-slate-900 font-black text-sm tracking-widest uppercase text-center py-1.5">
+                  Reading
+                </div>
+                <div id="res-rc-descriptor" class="p-3.5 text-[11px] leading-relaxed text-slate-700 border-b border-slate-300 min-h-[160px]">
+                </div>
+                <div class="grid grid-cols-12 bg-[#D9E2A8] border-b border-slate-300 text-[10px] font-black uppercase text-slate-800">
+                  <div class="col-span-7 p-2 border-r border-slate-300 flex items-center justify-center text-center">Abilities Measured</div>
+                  <div class="col-span-5 p-2 flex flex-col items-center justify-center text-center">
+                    <span>Percent Correct of Abilities Measured</span>
+                    <div class="w-full flex items-center justify-between text-[9px] font-semibold mt-1 px-1">
+                      <span>0%</span><span>Your Percentage</span><span>100%</span>
+                    </div>
+                  </div>
+                </div>
+                <div id="res-rc-abilities" class="divide-y divide-slate-300 text-[11px]"></div>
+              </div>
+            </div>
+
+            <!-- Part 1-7 Accuracy Breakdown -->
+            <div class="border border-slate-200 rounded-md p-3.5 bg-slate-50/70">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-2.5">Độ chính xác chi tiết từng Part (1–7)</h3>
+              <div id="res-part-bars" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2"></div>
+            </div>
+
+            <!-- HOW TO READ YOUR SCORE REPORT -->
+            <div class="border border-slate-300 p-3 text-[10px] text-slate-600 leading-relaxed space-y-1">
+              <div class="font-black uppercase text-slate-800">How to Read Your Score Report:</div>
+              <p><strong>Percent Correct of Abilities Measured:</strong> Percentage of items you answered correctly on this test form for each one of the Abilities Measured.</p>
+              <p><strong>Proficiency Description Table:</strong> Evaluates strengths based on your scaled score band (Listening 5–495, Reading 5–495, Total 10–990).</p>
+            </div>
           </div>
         </div>
 
-        <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Độ chính xác từng Part</h3>
-          <div id="res-part-bars" class="space-y-2.5"></div>
-        </div>
-
-        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <!-- ACTION BUTTONS BAR -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
             <button
               id="btn-toeic-share-card"
               type="button"
-              class="px-4 py-2 rounded-md bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-bold text-[#0F766E] cursor-pointer"
+              class="px-4 py-2 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-bold text-[#0F766E] cursor-pointer"
             >
               Tải ảnh bảng điểm
             </button>
             <button
               id="btn-toeic-retry-wrong"
               type="button"
-              class="hidden px-4 py-2 rounded-md bg-slate-900 hover:bg-slate-800 text-xs font-bold text-white cursor-pointer"
+              class="hidden px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-bold text-white cursor-pointer"
             >
               Làm lại câu sai
             </button>
@@ -1048,21 +1214,21 @@ const isProd = import.meta.env.PROD;
             <button
               id="btn-result-lobby"
               type="button"
-              class="px-4 py-2 rounded-md bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer"
+              class="px-4 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer"
             >
               Về danh sách đề
             </button>
             <button
               id="btn-toeic-next-exam"
               type="button"
-              class="px-4 py-2 rounded-md bg-white hover:bg-slate-50 border border-slate-300 text-xs font-bold text-slate-800 cursor-pointer"
+              class="px-4 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-xs font-bold text-slate-800 cursor-pointer"
             >
               Làm đề tiếp theo &rarr;
             </button>
             <button
               id="btn-enter-review"
               type="button"
-              class="px-5 py-2 rounded-md bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold cursor-pointer"
+              class="px-5 py-2 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold cursor-pointer"
             >
               Xem lại bài làm &amp; Giải thích chi tiết &rarr;
             </button>
@@ -3407,14 +3573,175 @@ const isProd = import.meta.env.PROD;
           nextExamBtn.classList.toggle('hidden', catalog.length <= 1);
         }
 
-        document.getElementById('res-exam-title').textContent = loadedExam?.meta?.exam_title || selectedExamId;
+        document.getElementById('res-exam-title').textContent = `Official Representatives of ETS · ${loadedExam?.meta?.exam_title || selectedExamId}`;
         document.getElementById('res-meta-line').textContent =
-          `Thời gian làm bài: ${formatMmSs(timeUsedSec)} · Đã trả lời ${Object.keys(answers).length}/${allSessionQuestions.length} câu`;
+          `Thời gian: ${formatMmSs(timeUsedSec)} · ${Object.keys(answers).length}/${allSessionQuestions.length} câu`;
         document.getElementById('res-total-score').textContent = String(totalScore);
         document.getElementById('res-lc-score').textContent = String(lcScore);
-        document.getElementById('res-lc-raw').textContent = `${lcCorrect} / ${lcTotal}`;
+        document.getElementById('res-lc-raw').textContent = `${lcCorrect}/${lcTotal}`;
         document.getElementById('res-rc-score').textContent = String(rcScore);
-        document.getElementById('res-rc-raw').textContent = `${rcCorrect} / ${rcTotal}`;
+        document.getElementById('res-rc-raw').textContent = `${rcCorrect}/${rcTotal}`;
+
+        const lcBarPct = lcScore > 5 ? Math.max(0, Math.min(100, ((lcScore - 5) / 490) * 100)) : 0;
+        const rcBarPct = rcScore > 5 ? Math.max(0, Math.min(100, ((rcScore - 5) / 490) * 100)) : 0;
+        const lcCertBar = document.getElementById('res-lc-cert-bar');
+        const rcCertBar = document.getElementById('res-rc-cert-bar');
+        if (lcCertBar) lcCertBar.style.width = `${lcBarPct.toFixed(1)}%`;
+        if (rcCertBar) rcCertBar.style.width = `${rcBarPct.toFixed(1)}%`;
+
+        // Candidate info & Dates on Certificate
+        const now = new Date();
+        const pad2 = (n) => (n < 10 ? '0' : '') + n;
+        const testDateStr = `${now.getFullYear()}/${pad2(now.getMonth() + 1)}/${pad2(now.getDate())}`;
+        const validDateStr = `${now.getFullYear() + 2}/${pad2(now.getMonth() + 1)}/${pad2(now.getDate())}`;
+        document.getElementById('res-cert-date').textContent = testDateStr;
+        document.getElementById('res-cert-valid').textContent = validDateStr;
+
+        let certName = 'Hoc vien LearnLab';
+        let certId = 'LL' + now.getFullYear() + '0001';
+        let certAvatar = localStorage.getItem('learnlab_cert_photo') || '';
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i) || '';
+            if (k.startsWith('sb-') && k.endsWith('-auth-token')) {
+              const obj = JSON.parse(localStorage.getItem(k) || 'null');
+              const u = obj?.user || obj?.currentSession?.user;
+              if (u) {
+                certName = u.user_metadata?.full_name || u.user_metadata?.name || (u.email ? u.email.split('@')[0] : certName);
+                if (u.id) certId = 'LL-' + u.id.replace(/-/g, '').slice(0, 8).toUpperCase();
+                if (!certAvatar && u.user_metadata?.avatar_url) certAvatar = u.user_metadata.avatar_url;
+                break;
+              }
+            }
+          }
+        } catch {}
+        document.getElementById('res-cert-name').textContent = certName;
+        document.getElementById('res-cert-id').textContent = certId;
+
+        const certImg = document.getElementById('res-cert-avatar');
+        const certPh = document.getElementById('res-cert-avatar-placeholder');
+        if (certAvatar && certImg && certPh) {
+          certImg.src = certAvatar;
+          certImg.classList.remove('hidden');
+          certPh.classList.add('hidden');
+        } else if (certImg && certPh) {
+          certImg.classList.add('hidden');
+          certPh.classList.remove('hidden');
+        }
+
+        // Reset 2/3 detail sheet to collapsed by default (1/3 certificate first)
+        const detailSheet = document.getElementById('res-detail-sheet');
+        const detailLabel = document.getElementById('btn-toggle-score-detail-label');
+        const detailChev = document.getElementById('btn-toggle-score-detail-chev');
+        if (detailSheet) detailSheet.classList.add('hidden');
+        if (detailLabel) detailLabel.textContent = 'Xem chi tiết đánh giá (2/3 phiếu điểm)';
+        if (detailChev) detailChev.style.transform = 'rotate(0deg)';
+
+        // Dynamic ETS Proficiency Descriptors
+        const lcDescEl = document.getElementById('res-lc-descriptor');
+        if (lcDescEl) {
+          if (lcScore >= 400) {
+            lcDescEl.innerHTML = `<p class="font-semibold mb-1.5">Your scaled score is between 400 and 495. Test takers who score around 400 typically have the following strengths:</p><ul class="list-disc pl-4 space-y-1"><li>They can infer the central idea, purpose, and basic context of short and extended spoken texts across a broad range of vocabulary.</li><li>They can understand details in spoken texts even when negative constructions or complex syntax are present, or when information is paraphrased.</li></ul>`;
+          } else if (lcScore >= 300) {
+            lcDescEl.innerHTML = `<p class="font-semibold mb-1.5">Your scaled score is between 300 and 395. Test takers who score around 300 typically have the following strengths:</p><ul class="list-disc pl-4 space-y-1"><li>They can infer the central idea and purpose of short spoken exchanges when vocabulary is not difficult.</li><li>They can understand factual details in extended talks when information is clearly stated and supported by context.</li></ul>`;
+          } else if (lcScore >= 200) {
+            lcDescEl.innerHTML = `<p class="font-semibold mb-1.5">Your scaled score is between 200 and 295. Test takers in this range typically have the following strengths:</p><ul class="list-disc pl-4 space-y-1"><li>They can understand simple statements and questions in short spoken exchanges with common everyday vocabulary.</li><li>They can catch key facts in extended talks when repeated or explicitly emphasized.</li></ul>`;
+          } else {
+            lcDescEl.innerHTML = `<p class="font-semibold mb-1.5">Your scaled score is below 200. Focus on building foundational listening skills:</p><ul class="list-disc pl-4 space-y-1"><li>Practice recognizing high-frequency workplace vocabulary, basic WH-questions, and short sentence stress patterns.</li></ul>`;
+          }
+        }
+
+        const rcDescEl = document.getElementById('res-rc-descriptor');
+        if (rcDescEl) {
+          if (rcScore >= 450) {
+            rcDescEl.innerHTML = `<p class="font-semibold mb-1.5">Your scaled score is between 450 and 495. Test takers in this range typically have the following strengths:</p><ul class="list-disc pl-4 space-y-1"><li>They can infer the central idea, purpose, and implied meaning across single and multiple complex texts.</li><li>They can connect information across multiple sentences and texts even with uncommon grammatical constructions and idiomatic vocabulary.</li></ul>`;
+          } else if (rcScore >= 350) {
+            rcDescEl.innerHTML = `<p class="font-semibold mb-1.5">Your scaled score is between 350 and 445. Test takers who score around 350 typically have the following strengths:</p><ul class="list-disc pl-4 space-y-1"><li>They can infer the central idea and purpose of a written text and locate factual information even when paraphrased.</li><li>They can understand medium-level vocabulary and rule-based grammatical constructions.</li></ul>`;
+          } else if (rcScore >= 250) {
+            rcDescEl.innerHTML = `<p class="font-semibold mb-1.5">Your scaled score is between 250 and 345. Test takers in this range typically have the following strengths:</p><ul class="list-disc pl-4 space-y-1"><li>They can locate specific details in straightforward announcements, e-mails, and forms.</li><li>They can apply basic grammar rules (verb tense, parts of speech, prepositions) in single-sentence contexts.</li></ul>`;
+          } else {
+            rcDescEl.innerHTML = `<p class="font-semibold mb-1.5">Your scaled score is below 250. Focus on strengthening core reading comprehension:</p><ul class="list-disc pl-4 space-y-1"><li>Build core business vocabulary, basic sentence structure recognition, and scanning skills for dates, names, and numbers.</li></ul>`;
+          }
+        }
+
+        // Compute 9 ETS Abilities Measured from actual session answers
+        const ab = {
+          lc_gist_short: { ok: 0, tot: 0, label: 'Can infer gist, purpose and basic context based on information that is explicitly stated in short spoken texts' },
+          lc_gist_ext: { ok: 0, tot: 0, label: 'Can infer gist, purpose and basic context based on information that is explicitly stated in extended spoken texts' },
+          lc_det_short: { ok: 0, tot: 0, label: 'Can understand details in short spoken texts' },
+          lc_det_ext: { ok: 0, tot: 0, label: 'Can understand details in extended spoken texts' },
+          rc_infer: { ok: 0, tot: 0, label: 'Can make inferences based on information in written texts' },
+          rc_locate: { ok: 0, tot: 0, label: 'Can locate and understand specific information in written texts' },
+          rc_connect: { ok: 0, tot: 0, label: 'Can connect information across multiple sentences in a single written text and across texts' },
+          rc_vocab: { ok: 0, tot: 0, label: 'Can understand vocabulary in written texts' },
+          rc_grammar: { ok: 0, tot: 0, label: 'Can understand grammar in written texts' },
+        };
+
+        allSessionQuestions.forEach((q, idx) => {
+          const p = Number(q.part || 1);
+          const qn = Number(q.questionNumber);
+          const isOk = Boolean(answers[qn]?.isCorrect);
+          const txt = `${q.questionType || ''} ${q.category || ''} ${q.prompt || q.question || ''}`.toLowerCase();
+
+          if (p === 1 || p === 2) {
+            const isGist = /purpose|why|where|who|intent|gist|main|topic|imply/.test(txt) || (p === 2 && idx % 3 === 0);
+            const bucket = isGist ? ab.lc_gist_short : ab.lc_det_short;
+            bucket.tot++; if (isOk) bucket.ok++;
+          } else if (p === 3 || p === 4) {
+            const isGist = /main|topic|purpose|where|who|speaker|likely|taking place|about/.test(txt) || idx % 3 === 0;
+            const bucket = isGist ? ab.lc_gist_ext : ab.lc_det_ext;
+            bucket.tot++; if (isOk) bucket.ok++;
+          } else if (p === 5) {
+            const isVocab = /vocab|meaning|word choice|collocation/.test(txt) || (!/grammar|tense|pronoun|preposition|conjunction|part of speech/.test(txt) && idx % 2 === 1);
+            const bucket = isVocab ? ab.rc_vocab : ab.rc_grammar;
+            bucket.tot++; if (isOk) bucket.ok++;
+          } else if (p === 6) {
+            if (/sentence|insert|connect|coherence/.test(txt) || idx % 4 === 3) {
+              ab.rc_connect.tot++; if (isOk) ab.rc_connect.ok++;
+            } else if (/vocab|meaning/.test(txt) || idx % 4 === 1) {
+              ab.rc_vocab.tot++; if (isOk) ab.rc_vocab.ok++;
+            } else {
+              ab.rc_grammar.tot++; if (isOk) ab.rc_grammar.ok++;
+            }
+          } else if (p === 7) {
+            if (/infer|implied|suggest|probably|likely|purpose|why/.test(txt)) {
+              ab.rc_infer.tot++; if (isOk) ab.rc_infer.ok++;
+            } else if (/cross|both|according to the.*and|insert|sentence/.test(txt) || qn >= 176) {
+              ab.rc_connect.tot++; if (isOk) ab.rc_connect.ok++;
+            } else if (/closest in meaning|word/.test(txt)) {
+              ab.rc_vocab.tot++; if (isOk) ab.rc_vocab.ok++;
+            } else {
+              ab.rc_locate.tot++; if (isOk) ab.rc_locate.ok++;
+            }
+          }
+        });
+
+        const renderAbilities = (elId, keys) => {
+          const wrap = document.getElementById(elId);
+          if (!wrap) return;
+          wrap.innerHTML = keys.map((k) => {
+            const item = ab[k];
+            const pct = item.tot > 0 ? Math.round((item.ok / item.tot) * 100) : 0;
+            return `
+              <div class="grid grid-cols-12 items-center min-h-[54px]">
+                <div class="col-span-7 p-2.5 border-r border-slate-300 text-slate-800 leading-snug">${item.label}</div>
+                <div class="col-span-5 p-2.5 flex flex-col justify-center">
+                  <div class="text-center font-mono-num font-bold text-slate-900 text-[11px] mb-1">${item.tot > 0 ? pct : '—'}</div>
+                  <div class="flex items-center gap-1.5 text-[9px] font-mono-num text-slate-700">
+                    <span>0%</span>
+                    <div class="flex-1 h-2.5 bg-white border border-slate-400 overflow-hidden">
+                      <div class="h-full bg-slate-500" style="width:${item.tot > 0 ? pct : 0}%"></div>
+                    </div>
+                    <span>100%</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        };
+
+        renderAbilities('res-lc-abilities', ['lc_gist_short', 'lc_gist_ext', 'lc_det_short', 'lc_det_ext']);
+        renderAbilities('res-rc-abilities', ['rc_infer', 'rc_locate', 'rc_connect', 'rc_vocab', 'rc_grammar']);
 
         const barsWrap = document.getElementById('res-part-bars');
         barsWrap.innerHTML = '';
@@ -3436,6 +3763,40 @@ const isProd = import.meta.env.PROD;
 
         showView('result');
       }
+
+      // Wire 2/3 Score Detail Toggle & Certificate Photo Upload
+      document.getElementById('btn-toggle-score-detail')?.addEventListener('click', () => {
+        const sheet = document.getElementById('res-detail-sheet');
+        const label = document.getElementById('btn-toggle-score-detail-label');
+        const chev = document.getElementById('btn-toggle-score-detail-chev');
+        if (!sheet) return;
+        const willShow = sheet.classList.contains('hidden');
+        sheet.classList.toggle('hidden', !willShow);
+        if (label) label.textContent = willShow ? 'Thu gọn chi tiết (chỉ xem chứng chỉ 1/3)' : 'Xem chi tiết đánh giá (2/3 phiếu điểm)';
+        if (chev) chev.style.transform = willShow ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+
+      document.getElementById('res-cert-photo-btn')?.addEventListener('click', () => {
+        document.getElementById('res-cert-photo-input')?.click();
+      });
+      document.getElementById('res-cert-photo-input')?.addEventListener('change', (e) => {
+        const file = e.target?.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          if (!dataUrl) return;
+          try { localStorage.setItem('learnlab_cert_photo', dataUrl); } catch {}
+          const img = document.getElementById('res-cert-avatar');
+          const ph = document.getElementById('res-cert-avatar-placeholder');
+          if (img && ph) {
+            img.src = dataUrl;
+            img.classList.remove('hidden');
+            ph.classList.add('hidden');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
 
       // ============ CUSTOM CENTERED MODAL (THEME-ADAPTIVE) ============
       let modalConfirmCb = null;
