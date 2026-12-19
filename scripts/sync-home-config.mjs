@@ -41,6 +41,15 @@ const next = {
   showExamCards: true,
 };
 
+// Sync the bundled local config file (fallback source) as well.
+try {
+  const cfgPath = path.join(root, 'src', 'data', 'site_config.json');
+  fs.writeFileSync(cfgPath, JSON.stringify(next, null, 2) + '\n', 'utf8');
+  console.log('Đã ghi lại src/data/site_config.json theo row Supabase.');
+} catch (e) {
+  console.error('Không ghi được site_config.json local:', e.message);
+}
+
 const { error: upsertError } = await supabase
   .from('site_settings')
   .upsert({ key: 'site_config', value: next, updated_at: new Date().toISOString() }, { onConflict: 'key' });
