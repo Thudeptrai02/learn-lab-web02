@@ -1,101 +1,101 @@
 {
   "hero": {
-    "eyebrow": "Nền tảng luyện thi chuẩn phòng thi",
-    "line1Prefix": "Ôn thi chứng chỉ",
-    "line1Rest": "",
-    "line2Highlight": "như phòng thi thật",
-    "ctaText": "Luyện thử miễn phí",
     "ctaHref": "/toeic",
-    "secondaryCtaText": "",
+    "ctaText": "Luyện thử miễn phí",
+    "eyebrow": "Nền tảng luyện thi chuẩn phòng thi",
+    "subtitle": "Đề thật từ ETS và Cambridge, chấm điểm chi tiết từng câu ngay sau khi nộp bài.",
+    "line1Rest": "",
+    "line1Prefix": "Ôn thi chứng chỉ",
+    "line2Highlight": "như phòng thi thật",
     "secondaryCtaHref": "/thptqg",
-    "subtitle": "Đề thật từ ETS và Cambridge, chấm điểm chi tiết từng câu ngay sau khi nộp bài."
+    "secondaryCtaText": ""
   },
-  "showExamCards": true,
-  "customSections": [],
-  "announcement": {
-    "enabled": false,
-    "badge": "MỚI",
-    "linkText": "Trải nghiệm ngay →",
-    "linkHref": "/thptqg",
-    "text": "Đã mở kho đề chính thức THPT Quốc gia 2018–2026 kèm bảng đối chiếu cấu trúc qua các năm!"
+  "support": {
+    "zaloUrl": "https://zalo.me/0965124913",
+    "upgradeNote": "Liên hệ trực tiếp qua Zalo (0965 124 913) để được hỗ trợ tài khoản và nâng cấp lộ trình học (không qua cổng thanh toán trung gian).",
+    "zaloDisplay": "Zalo hỗ trợ: 0965 124 913"
   },
-  "sectionTitle": "Bạn đang cần ôn luyện cho kỳ thi nào?",
   "examCards": [
     {
       "id": "ielts",
       "code": "IELTS",
-      "badge": "Sắp ra mắt",
-      "title": "Luyện thi IELTS",
       "desc": "Academic & General Training hướng tới mục tiêu du học, định cư và học thuật.",
       "href": "/ielts",
+      "badge": "Sắp ra mắt",
+      "theme": "light",
+      "title": "Luyện thi IELTS",
       "status": "coming_soon",
-      "comingSoonMessage": "Kho đề IELTS đang được biên soạn và sẽ sớm ra mắt.",
-      "theme": "light"
+      "comingSoonMessage": "Kho đề IELTS đang được biên soạn và sẽ sớm ra mắt."
     },
     {
       "id": "toeic",
       "code": "TOEIC",
-      "badge": "Đang mở",
-      "title": "Luyện thi TOEIC (ETS)",
       "desc": "Hệ thống đề Listening & Reading sát chuẩn phòng thi phục vụ học tập và công việc.",
       "href": "/toeic",
+      "badge": "Đang mở",
+      "theme": "light",
+      "title": "Luyện thi TOEIC (ETS)",
       "status": "live",
-      "comingSoonMessage": "",
-      "theme": "light"
+      "comingSoonMessage": ""
     },
     {
       "id": "cambridge",
       "code": "CAMBRIDGE · A1 – C2",
-      "badge": "Đang mở A2",
-      "title": "Cambridge English (KET · PET · FCE · CAE)",
       "desc": "Đầy đủ cấp độ A1 (Movers) · A2 (KET) · B1 (PET) · B2 (FCE) · C1 (CAE) · C2 (CPE).",
       "href": "/cambridge-a2",
+      "badge": "Đang mở A2",
+      "theme": "light",
+      "title": "Cambridge English (KET · PET · FCE · CAE)",
       "status": "live",
-      "comingSoonMessage": "",
-      "theme": "light"
+      "comingSoonMessage": ""
     },
     {
       "id": "vstep",
       "code": "VSTEP · VIỆT NAM",
-      "badge": "Sắp ra mắt",
-      "title": "Chứng chỉ VSTEP (A1 – C2)",
       "desc": "Đánh giá năng lực ngoại ngữ 6 bậc dùng cho Việt Nam (B1, B2, C1 và các bậc liên quan).",
       "href": "/vstep",
+      "badge": "Sắp ra mắt",
+      "theme": "light",
+      "title": "Chứng chỉ VSTEP (A1 – C2)",
       "status": "coming_soon",
-      "comingSoonMessage": "Kho đề VSTEP (Bậc 1–6) đang được hoàn thiện và sẽ sớm ra mắt.",
-      "theme": "light"
+      "comingSoonMessage": "Kho đề VSTEP (Bậc 1–6) đang được hoàn thiện và sẽ sớm ra mắt."
     },
     {
       "id": "thptqg",
       "code": "THPT QUỐC GIA",
-      "badge": "11 đề · 2018–2026",
-      "title": "Tốt nghiệp THPT Quốc gia",
       "desc": "Bộ đề chính thức 2018–2026 kèm đáp án, giải thích và đối chiếu cấu trúc qua các năm.",
       "href": "/thptqg",
+      "badge": "11 đề · 2018–2026",
+      "theme": "light",
+      "title": "Tốt nghiệp THPT Quốc gia",
       "status": "live",
-      "comingSoonMessage": "",
-      "theme": "light"
+      "comingSoonMessage": ""
     },
     {
       "id": "chuyencap",
       "code": "CHUYỂN CẤP",
-      "badge": "Sắp ra mắt",
-      "title": "Tiếng Anh Chuyển cấp",
       "desc": "Ôn luyện trọng tâm kỳ thi tuyển sinh vào lớp 6 chất lượng cao và vào lớp 10.",
       "href": "/chuyen-cap",
+      "badge": "Sắp ra mắt",
+      "theme": "light",
+      "title": "Tiếng Anh Chuyển cấp",
       "status": "coming_soon",
-      "comingSoonMessage": "Kho đề Tiếng Anh Chuyển cấp (Vào 6 & Vào 10) sẽ sớm ra mắt.",
-      "theme": "light"
+      "comingSoonMessage": "Kho đề Tiếng Anh Chuyển cấp (Vào 6 & Vào 10) sẽ sớm ra mắt."
     }
   ],
+  "announcement": {
+    "text": "Đã mở kho đề chính thức THPT Quốc gia 2018–2026 kèm bảng đối chiếu cấu trúc qua các năm!",
+    "badge": "MỚI",
+    "enabled": false,
+    "linkHref": "/thptqg",
+    "linkText": "Trải nghiệm ngay →"
+  },
   "examSettings": {
-    "hideHeaderInExam": true,
     "maintenanceMode": false,
+    "hideHeaderInExam": true,
     "maintenanceMessage": "Hệ thống đang bảo trì nâng cấp trong ít phút. Mong bạn quay lại sau!"
   },
-  "support": {
-    "zaloUrl": "https://zalo.me/0965124913",
-    "zaloDisplay": "Zalo hỗ trợ: 0965 124 913",
-    "upgradeNote": "Liên hệ trực tiếp qua Zalo (0965 124 913) để được hỗ trợ tài khoản và nâng cấp lộ trình học (không qua cổng thanh toán trung gian)."
-  }
+  "sectionTitle": "Bạn đang cần ôn luyện cho kỳ thi nào?",
+  "showExamCards": true,
+  "customSections": []
 }
