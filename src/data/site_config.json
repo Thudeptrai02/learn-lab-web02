@@ -1,50 +1,16 @@
 {
   "hero": {
-    "eyebrow": "Nền tảng luyện thi số",
-    "line1Prefix": "Chinh phục",
-    "line1Rest": "chứng chỉ",
-    "line2Highlight": "Tiếng Anh Quốc tế",
-    "ctaText": "Bạn muốn ôn luyện gì hôm nay",
+    "eyebrow": "Nền tảng luyện thi chuẩn phòng thi",
+    "line1Prefix": "Ôn thi chứng chỉ",
+    "line1Rest": "",
+    "line2Highlight": "như phòng thi thật",
+    "ctaText": "Luyện thử miễn phí",
     "ctaHref": "/toeic",
     "secondaryCtaText": "",
     "secondaryCtaHref": "/thptqg",
-    "subtitle": "Đồng hành cùng bạn chinh phục các kỳ thi tiếng Anh chuẩn quốc tế và trong nước, mở rộng cánh cửa tương lai.",
-    "highlights": [],
-    "effect": "kenburns",
-    "slideIntervalMs": 5500,
-    "enableGlow": true,
-    "slides": [
-      {
-        "url": "/images/hero/grad_tw_ntu.webp",
-        "position": "55% 14%"
-      },
-      {
-        "url": "/images/hero/grad_uk_bigben.webp",
-        "position": "50% 20%"
-      },
-      {
-        "url": "/images/hero/grad_us_harvard.webp",
-        "position": "50% 20%"
-      },
-      {
-        "url": "/images/hero/grad_uk_oxford.webp",
-        "position": "50% 20%"
-      },
-      {
-        "url": "/images/hero/grad_au_sydney.webp",
-        "position": "50% 20%"
-      },
-      {
-        "url": "/images/hero/grad_us_stanford.webp",
-        "position": "50% 20%"
-      },
-      {
-        "url": "/images/hero/grad_us_nyc.webp",
-        "position": "50% 22%"
-      }
-    ]
+    "subtitle": "Đề thật từ ETS và Cambridge, chấm điểm chi tiết từng câu ngay sau khi nộp bài."
   },
-  "showExamCards": false,
+  "showExamCards": true,
   "customSections": [],
   "announcement": {
     "enabled": false,

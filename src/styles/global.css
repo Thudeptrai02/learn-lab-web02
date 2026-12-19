@@ -33,13 +33,118 @@
 }
 
 @layer components {
+  /* ByeTOEIC-inspired light/airy system: soft card + gradient top strip */
+  .ll-card {
+    position: relative;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #EEF2F6;
+    border-radius: 1rem;
+    box-shadow:
+      0 1px 2px 0 rgba(16, 24, 40, 0.04),
+      0 12px 28px -16px rgba(16, 24, 40, 0.10);
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.2s ease,
+      box-shadow 0.22s ease;
+  }
+  .ll-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #2DD4BF, #0F766E);
+  }
+  .ll-card:hover {
+    transform: translateY(-3px);
+    border-color: #99F6E4;
+    box-shadow:
+      0 2px 4px 0 rgba(16, 24, 40, 0.05),
+      0 18px 36px -18px rgba(13, 148, 136, 0.22);
+  }
+
+  /* Pastel pills */
+  .ll-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .ll-pill-teal {
+    background: #F0FDFA;
+    color: #0F766E;
+    border: 1px solid #99F6E4;
+  }
+  .ll-pill-amber {
+    background: #FFF7ED;
+    color: #C2410C;
+    border: 1px solid #FED7AA;
+  }
+  .ll-pill-neutral {
+    background: #F8FAFC;
+    color: #475569;
+    border: 1px solid #E2E8F0;
+  }
+
+  /* Pastel outline buttons */
+  .ll-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition:
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.16s ease,
+      border-color 0.16s ease;
+  }
+  .ll-btn:active {
+    transform: scale(0.975);
+  }
+  .ll-btn-teal {
+    background: #F0FDFA;
+    color: #0F766E;
+    border: 1px solid #99F6E4;
+  }
+  .ll-btn-teal:hover {
+    background: #CCFBF1;
+    border-color: #5EEAD4;
+  }
+  .ll-btn-amber {
+    background: #FFF7ED;
+    color: #C2410C;
+    border: 1px solid #FED7AA;
+  }
+  .ll-btn-amber:hover {
+    background: #FFEDD5;
+    border-color: #FDBA74;
+  }
+  .ll-btn-neutral {
+    background: #F8FAFC;
+    color: #475569;
+    border: 1px solid #E2E8F0;
+  }
+  .ll-btn-neutral:hover {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+  }
+
   /* Crisp Editorial Card */
   .editorial-card {
     background: #FFFFFF;
     border: 1px solid rgba(226, 232, 240, 0.9);
     border-radius: 1.25rem;
     box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.03);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease;
   }
 
   .editorial-card:hover {
@@ -58,7 +163,7 @@
     font-weight: 600;
     border-radius: 0.75rem;
     padding: 0.75rem 1.5rem;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   }
 
@@ -78,7 +183,7 @@
     border: 1px solid #E2E8F0;
     border-radius: 0.75rem;
     padding: 0.75rem 1.5rem;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
   }
 
   .btn-editorial-secondary:hover {
@@ -224,4 +329,119 @@ input[type='range'].cbt-range::-webkit-slider-thumb {
 }
 [data-theme='exam'] .cbt-scroll::-webkit-scrollbar-thumb:hover {
   background: #52525B;
+}
+
+/* =========================================================
+   120fps GPU Motion System & Native View Transitions
+   ========================================================= */
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes llVtOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes llVtIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+::view-transition-old(root) {
+  animation: llVtOut 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: llVtIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes llPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@layer base {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    content-visibility: hidden;
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      block-size 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 160ms ease,
+      content-visibility 220ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    content-visibility: visible;
+    block-size: auto;
+    opacity: 1;
+  }
+
+  :where(button, [role="button"], a[href]) {
+    transform-origin: center;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition:
+      transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease,
+      opacity 140ms ease;
+  }
+
+  :where(button, [role="button"], a[href]):active:not(:disabled):not([aria-disabled="true"]) {
+    transform: scale(0.975);
+  }
+}
+
+@layer components {
+  :where(
+    [id$="-panel"]:not(.hidden),
+    [id$="-card"]:not(.hidden),
+    [id$="-modal"]:not(.hidden),
+    [role="dialog"]:not(.hidden)
+  ) {
+    animation: llPanelIn 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    transform-origin: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
 }

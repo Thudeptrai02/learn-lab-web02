@@ -1,464 +1,672 @@
 ---
 // src/pages/index.astro
-import fs from 'fs';
-import path from 'path';
-import Layout from '../layouts/Layout.astro';
-import { supabaseAdmin } from '../lib/supabase-admin.js';
+import fs from "fs";
+import path from "path";
+import Layout from "../layouts/Layout.astro";
+import { supabaseAdmin } from "../lib/supabase-admin.js";
 
 export const prerender = false;
 
-const defaultSlides = [
-  { url: '/images/hero/grad_tw_ntu.webp', position: '55% 14%' },
-  { url: '/images/hero/grad_uk_bigben.webp', position: '50% 20%' },
-  { url: '/images/hero/grad_us_harvard.webp', position: '50% 20%' },
-  { url: '/images/hero/grad_uk_oxford.webp', position: '50% 20%' },
-  { url: '/images/hero/grad_au_sydney.webp', position: '50% 20%' },
-  { url: '/images/hero/grad_us_stanford.webp', position: '50% 20%' },
-  { url: '/images/hero/grad_us_nyc.webp', position: '50% 22%' },
-];
-
 const defaultConfig = {
-  hero: {
-    eyebrow: 'Nền tảng luyện thi chuẩn phòng thi',
-    line1Prefix: 'Chinh phục',
-    line1Rest: 'chứng chỉ',
-    line2Highlight: 'Tiếng Anh Quốc tế',
-    subtitle: 'Đồng hành cùng bạn chinh phục các kỳ thi tiếng Anh chuẩn quốc tế và trong nước, mở rộng cánh cửa tương lai.',
-    ctaText: 'Chọn mục tiêu của bạn',
-    ctaHref: '/toeic',
-    secondaryCtaText: '',
-    secondaryCtaHref: '/thptqg',
-    highlights: [],
-    effect: 'kenburns',
-    slideIntervalMs: 5500,
-    enableGlow: true,
-    slides: defaultSlides,
-  },
-  announcement: { enabled: false, badge: 'MỚI', text: '', linkText: '', linkHref: '/thptqg' },
-  sectionTitle: 'Bạn đang cần ôn luyện cho kỳ thi nào?',
-  showExamCards: false,
-  customSections: [],
-  examCards: [],
-  examSettings: { hideHeaderInExam: true, maintenanceMode: false, maintenanceMessage: '' },
+    hero: {
+        eyebrow: "Nền tảng luyện thi chuẩn phòng thi",
+        line1Prefix: "Ôn thi chứng chỉ",
+        line1Rest: "",
+        line2Highlight: "như phòng thi thật",
+        subtitle:
+            "Đề thật từ ETS và Cambridge, chấm điểm chi tiết từng câu ngay sau khi nộp bài.",
+        ctaText: "Luyện thử miễn phí",
+        ctaHref: "/toeic",
+        secondaryCtaText: "",
+        secondaryCtaHref: "/thptqg",
+    },
+    announcement: {
+        enabled: false,
+        badge: "MỚI",
+        text: "",
+        linkText: "",
+        linkHref: "/thptqg",
+    },
+    sectionTitle: "Bạn đang cần ôn luyện cho kỳ thi nào?",
+    showExamCards: true,
+    customSections: [],
+    examCards: [],
+    examSettings: {
+        hideHeaderInExam: true,
+        maintenanceMode: false,
+        maintenanceMessage: "",
+    },
 };
 
 let parsedCfg = null;
 if (supabaseAdmin) {
-  try {
-    const { data } = await supabaseAdmin
-      .from('site_settings')
-      .select('value')
-      .eq('key', 'site_config')
-      .maybeSingle();
-    if (data?.value && typeof data.value === 'object') parsedCfg = data.value;
-  } catch {
-    parsedCfg = null;
-  }
+    try {
+        const { data } = await supabaseAdmin
+            .from("site_settings")
+            .select("value")
+            .eq("key", "site_config")
+            .maybeSingle();
+        if (data?.value && typeof data.value === "object")
+            parsedCfg = data.value;
+    } catch {
+        parsedCfg = null;
+    }
 }
 if (!parsedCfg) {
-  try {
-    const cfgPath = path.join(process.cwd(), 'src', 'data', 'site_config.json');
-    if (fs.existsSync(cfgPath)) {
-      parsedCfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+    try {
+        const cfgPath = path.join(
+            process.cwd(),
+            "src",
+            "data",
+            "site_config.json",
+        );
+        if (fs.existsSync(cfgPath)) {
+            parsedCfg = JSON.parse(fs.readFileSync(cfgPath, "utf8"));
+        }
+    } catch {
+        parsedCfg = null;
     }
-  } catch {
-    parsedCfg = null;
-  }
 }
 
 const siteConfig = parsedCfg
-  ? {
-      ...defaultConfig,
-      ...parsedCfg,
-      hero: { ...defaultConfig.hero, ...(parsedCfg.hero || {}) },
-      announcement: { ...defaultConfig.announcement, ...(parsedCfg.announcement || {}) },
-      examSettings: { ...defaultConfig.examSettings, ...(parsedCfg.examSettings || {}) },
+    ? {
+          ...defaultConfig,
+          ...parsedCfg,
+          hero: { ...defaultConfig.hero, ...(parsedCfg.hero || {}) },
+          announcement: {
+              ...defaultConfig.announcement,
+              ...(parsedCfg.announcement || {}),
+          },
+          examSettings: {
+              ...defaultConfig.examSettings,
+              ...(parsedCfg.examSettings || {}),
+          },
+      }
+    : defaultConfig;
+// The interactive-demo homepage always shows the exam-goal grid: it is the
+// primary navigation onward, not an optional banner. Legacy Supabase rows may
+// still carry showExamCards=false from the old slideshow hero, so force it on
+// and fall back to the bundled card list when the remote row has none.
+siteConfig.showExamCards = true;
+if (!Array.isArray(siteConfig.examCards) || siteConfig.examCards.length === 0) {
+    try {
+        const localCfg = JSON.parse(
+            fs.readFileSync(
+                path.join(process.cwd(), "src", "data", "site_config.json"),
+                "utf8",
+            ),
+        );
+        if (Array.isArray(localCfg.examCards) && localCfg.examCards.length) {
+            siteConfig.examCards = localCfg.examCards;
+        }
+    } catch {
+        // keep configured values
     }
-  : defaultConfig;
+}
 
-const heroSlidesList =
-  Array.isArray(siteConfig.hero.slides) && siteConfig.hero.slides.length > 0
-    ? siteConfig.hero.slides
-    : defaultSlides;
-const heroHighlights = Array.isArray(siteConfig.hero.highlights)
-  ? siteConfig.hero.highlights.filter(Boolean)
-  : [];
-const customSections = (Array.isArray(siteConfig.customSections) ? siteConfig.customSections : []).filter(
-  (s) => s && s.visible !== false && (s.title || s.subtitle)
-);
+// Real platform numbers, computed from the question bank (cached per serverless instance)
+let platformStatsCache = null;
+function getPlatformStats() {
+    if (platformStatsCache) return platformStatsCache;
+    try {
+        const toeicDir = path.join(process.cwd(), "src", "data", "toeic_exams");
+        // catalog.json is the single source of truth for published exams;
+        // counting raw files would double-count legacy duplicates.
+        const catalog = JSON.parse(
+            fs.readFileSync(path.join(toeicDir, "catalog.json"), "utf8"),
+        );
+        const entries = Array.isArray(catalog) ? catalog : [];
+        const seenCodes = new Set();
+        let toeicTests = 0;
+        let toeicQuestions = 0;
+        for (const entry of entries) {
+            if (!entry?.exam_id) continue;
+            const code = String(entry.exam_code || entry.exam_id);
+            if (seenCodes.has(code)) continue;
+            seenCodes.add(code);
+            try {
+                const j = JSON.parse(
+                    fs.readFileSync(
+                        path.join(toeicDir, `${entry.exam_id}.json`),
+                        "utf8",
+                    ),
+                );
+                toeicTests += 1;
+                toeicQuestions += (j.questions || []).length;
+            } catch {
+                // skip unreadable file
+            }
+        }
+        const thptDir = path.join(process.cwd(), "src", "data", "thptqg_exams");
+        const thptTests = fs
+            .readdirSync(thptDir)
+            .filter(
+                (f) =>
+                    f.endsWith(".json") &&
+                    f !== "catalog.json" &&
+                    f !== "patterns_matrix.json",
+            ).length;
+        platformStatsCache = { toeicTests, toeicQuestions, thptTests };
+    } catch {
+        platformStatsCache = {
+            toeicTests: 40,
+            toeicQuestions: 8000,
+            thptTests: 11,
+        };
+    }
+    return platformStatsCache;
+}
+const stats = getPlatformStats();
+const liveExamCount = (
+    Array.isArray(siteConfig.examCards) ? siteConfig.examCards : []
+).filter((c) => c && c.status === "live").length;
+const heroStats = [
+    {
+        value: stats.toeicQuestions.toLocaleString("vi-VN"),
+        label: "câu hỏi TOEIC luyện tập",
+    },
+    { value: String(stats.toeicTests), label: "đề TOEIC full chuẩn ETS" },
+    { value: String(stats.thptTests), label: "đề THPTQG 2018-2026" },
+    { value: String(liveExamCount || 3), label: "kỳ thi đang mở" },
+];
+const customSections = (
+    Array.isArray(siteConfig.customSections) ? siteConfig.customSections : []
+).filter((s) => s && s.visible !== false && (s.title || s.subtitle));
 const showExamCards = Boolean(siteConfig.showExamCards);
 
-const examGoals = (Array.isArray(siteConfig.examCards) ? siteConfig.examCards : [])
-  .filter((c) => c && c.status !== 'hidden')
-  .map((c) => ({
-    ...c,
-    comingSoon: c.status === 'coming_soon' ? (c.comingSoonMessage || `Kho đề ${c.title} đang được hoàn thiện và sẽ sớm ra mắt.`) : '',
-    href: c.status === 'live' ? (c.href || '#muc-tieu') : '#muc-tieu',
-  }));
+const examGoals = (
+    Array.isArray(siteConfig.examCards) ? siteConfig.examCards : []
+)
+    .filter((c) => c && c.status !== "hidden")
+    .map((c) => ({
+        ...c,
+        comingSoon:
+            c.status === "coming_soon"
+                ? c.comingSoonMessage ||
+                  `Kho đề ${c.title} đang được hoàn thiện và sẽ sớm ra mắt.`
+                : "",
+        href: c.status === "live" ? c.href || "#muc-tieu" : "#muc-tieu",
+    }));
+// Exam-card badges always reflect the real bank sizes instead of stale strings.
+const toeicGoal = examGoals.find((g) => g.id === "toeic");
+if (toeicGoal) {
+    toeicGoal.badge = `${stats.toeicTests} đề · 2017–2020`;
+}
+const thptGoal = examGoals.find((g) => g.id === "thptqg");
+if (thptGoal) {
+    thptGoal.badge = `${stats.thptTests} đề · 2018–2026`;
+}
 ---
 
 <Layout
-  title="Learn Lab | Luyện thi Chứng chỉ Tiếng Anh Chuẩn Phòng Thi"
-  description="Luyện thi trực tuyến TOEIC chuẩn ETS, IELTS, Cambridge English, VSTEP và đề chính thức THPT Quốc gia. Giao diện phòng thi thật, chấm điểm chi tiết."
-  hideFooter={true}>
-
-  <div class="min-h-[calc(100dvh-64px)] bg-white flex flex-col justify-between overflow-x-hidden">
-
-    {siteConfig.examSettings?.maintenanceMode && (
-      <div class="bg-slate-900 text-teal-100 px-4 py-2 text-center text-xs sm:text-sm font-semibold border-b border-slate-800">
-        {siteConfig.examSettings.maintenanceMessage || 'Hệ thống đang bảo trì nâng cấp.'}
-      </div>
-    )}
-
-    {siteConfig.announcement?.enabled && siteConfig.announcement?.text && (
-      <div class="bg-[#0B4F4A] text-white px-4 py-2 text-center text-xs sm:text-sm border-b border-teal-800/50 flex flex-wrap items-center justify-center gap-2">
-        {siteConfig.announcement.badge && (
-          <span class="px-2 py-0.5 rounded bg-white text-[#0F766E] text-[10px] font-extrabold uppercase">
-            {siteConfig.announcement.badge}
-          </span>
-        )}
-        <span class="font-medium">{siteConfig.announcement.text}</span>
-        {siteConfig.announcement.linkText && (
-          <a href={siteConfig.announcement.linkHref || '/thptqg'} class="font-bold text-[#99F6E4] underline hover:text-white">
-            {siteConfig.announcement.linkText}
-          </a>
-        )}
-      </div>
-    )}
-
-    <!-- ==================== 1. US/UK ACADEMIC EDITORIAL HERO WITH FEATHERED BACKDROP ==================== -->
-    <section class="relative flex-1 flex items-center bg-gradient-to-r from-[#0B4F4A] via-[#0F766E] to-[#115E59] text-white overflow-hidden">
-      {siteConfig.hero.enableGlow !== false && (
-        <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-teal-300/15 blur-3xl hero-ambient-glow" aria-hidden="true"></div>
-      )}
-
-      <!-- Left Editorial Copy Column -->
-      <div class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-14 lg:py-16 relative z-10">
-        <div class="max-w-xl lg:max-w-[49%] text-left anim-center">
-          {siteConfig.hero.eyebrow && (
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#99F6E4] mb-3">
-              {siteConfig.hero.eyebrow}
+    title="Learn Lab | Luyện thi Chứng chỉ Tiếng Anh Chuẩn Phòng Thi"
+    description="Luyện thi trực tuyến TOEIC chuẩn ETS, IELTS, Cambridge English, VSTEP và đề chính thức THPT Quốc gia. Giao diện phòng thi thật, chấm điểm chi tiết."
+    flushFooter={true}
+>
+    <div class="relative bg-white flex flex-col overflow-x-hidden">
+        {siteConfig.examSettings?.maintenanceMode && (
+            <div class="bg-slate-900 text-teal-100 px-4 py-2 text-center text-xs sm:text-sm font-semibold border-b border-slate-800">
+                {siteConfig.examSettings.maintenanceMessage ||
+                    "Hệ thống đang bảo trì nâng cấp."}
             </div>
-          )}
+        )}
 
-          <h1 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.012em] leading-[1.22] text-white">
-            <span class="text-white">{siteConfig.hero.line1Prefix} {siteConfig.hero.line1Rest}</span>
-            <br />
-            <span class="text-[#99F6E4] font-extrabold">{siteConfig.hero.line2Highlight}</span>
-          </h1>
-
-          <p class="mt-3.5 text-sm sm:text-[15px] text-teal-50/90 leading-[1.65] font-normal max-w-[44ch]">
-            {siteConfig.hero.subtitle}
-          </p>
-
-          <div class="mt-6 flex flex-wrap items-center gap-3.5">
-            {siteConfig.hero.ctaText && (
-              <a
-                href={siteConfig.hero.ctaHref || '/toeic'}
-                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white hover:bg-teal-50 text-[#0F766E] font-bold text-sm shadow-md shadow-teal-950/15 hover:-translate-y-0.5 transition-all">
-                <span>{siteConfig.hero.ctaText}</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            )}
-            {siteConfig.hero.secondaryCtaText && (
-              <a
-                href={siteConfig.hero.secondaryCtaHref || '/thptqg'}
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm backdrop-blur-xs hover:-translate-y-0.5 transition-all">
-                <span>{siteConfig.hero.secondaryCtaText}</span>
-              </a>
-            )}
-          </div>
-
-          {heroHighlights.length > 0 && (
-            <div class="mt-5 flex flex-wrap items-center gap-2">
-              {heroHighlights.map((hl) => (
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-teal-50">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#99F6E4]"></span>
-                  <span>{hl}</span>
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      <!-- Right Feathered Asian Graduation Slideshow (Desktop Right 54%, Mobile Below Text — Never Covers Faces) -->
-      <div class="relative h-52 sm:h-64 w-full lg:h-auto lg:w-[54%] lg:absolute lg:inset-y-0 lg:right-0 pointer-events-none select-none overflow-hidden hero-photo-mask" aria-hidden="true">
-        <div
-          id="hero-slides"
-          data-hero-effect={siteConfig.hero.effect || 'kenburns'}
-          data-slide-interval={siteConfig.hero.slideIntervalMs || 5500}
-          class="absolute inset-0 opacity-90">
-          {heroSlidesList.map((slide, idx) => (
-            <img
-              src={slide.url}
-              alt=""
-              fetchpriority={idx === 0 ? 'high' : undefined}
-              decoding="async"
-              style={`object-position: ${slide.position || '50% 20%'};`}
-              class={`hero-slide ${idx === 0 ? 'is-active' : ''} w-full h-full object-cover`}
-            />
-          ))}
-        </div>
-        <div class="hidden lg:block absolute inset-y-0 left-0 w-24 z-10 bg-gradient-to-r from-[#0F766E] via-[#0F766E]/45 to-transparent"></div>
-        <div class="lg:hidden absolute inset-x-0 top-0 h-14 z-10 bg-gradient-to-b from-[#0F766E] to-transparent"></div>
-      </div>
-    </section>
-
-    {customSections.length > 0 && (
-      <div class="bg-[#F8FAFC] border-t border-slate-200/70 divide-y divide-slate-200/70">
-        {customSections.map((sec) => {
-          const wrapCls =
-            sec.style === 'teal'
-              ? 'bg-[#0F766E] text-white'
-              : sec.style === 'mint'
-              ? 'bg-[#F0FDFA] text-slate-900'
-              : 'bg-white text-slate-900';
-          const badgeCls =
-            sec.style === 'teal'
-              ? 'bg-white/15 text-[#99F6E4]'
-              : 'bg-teal-50 text-[#0F766E] border border-teal-200';
-          const subCls = sec.style === 'teal' ? 'text-teal-50/90' : 'text-slate-600';
-          const btnCls =
-            sec.style === 'teal'
-              ? 'bg-white hover:bg-teal-50 text-[#0F766E]'
-              : 'bg-[#0F766E] hover:bg-[#115E59] text-white';
-          const animCls =
-            sec.effect === 'slide-left'
-              ? 'sec-anim-left'
-              : sec.effect === 'zoom-in'
-              ? 'sec-anim-zoom'
-              : 'sec-anim-up';
-          return (
-            <section class={`py-8 sm:py-10 px-5 sm:px-8 ${wrapCls}`}>
-              <div class={`max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-5 ${animCls}`}>
-                <div class="space-y-1.5 max-w-2xl">
-                  {sec.badge && (
-                    <span class={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${badgeCls}`}>
-                      {sec.badge}
+        {siteConfig.announcement?.enabled && siteConfig.announcement?.text && (
+            <div class="bg-[#0B4F4A] text-white px-4 py-2 text-center text-xs sm:text-sm border-b border-teal-800/50 flex flex-wrap items-center justify-center gap-2">
+                {siteConfig.announcement.badge && (
+                    <span class="px-2 py-0.5 rounded bg-white text-[#0F766E] text-[10px] font-extrabold uppercase">
+                        {siteConfig.announcement.badge}
                     </span>
-                  )}
-                  {sec.title && (
-                    <h2 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight">{sec.title}</h2>
-                  )}
-                  {sec.subtitle && (
-                    <p class={`text-xs sm:text-sm leading-relaxed ${subCls}`}>{sec.subtitle}</p>
-                  )}
-                </div>
-                {sec.ctaText && (
-                  <a href={sec.ctaHref || '/toeic'} class={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold shrink-0 shadow-xs transition-all hover:-translate-y-0.5 ${btnCls}`}>
-                    <span>{sec.ctaText}</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
                 )}
-              </div>
-            </section>
-          );
-        })}
-      </div>
-    )}
+                <span class="font-medium">{siteConfig.announcement.text}</span>
+                {siteConfig.announcement.linkText && (
+                    <a
+                        href={siteConfig.announcement.linkHref || "/thptqg"}
+                        class="font-bold text-[#99F6E4] underline hover:text-white"
+                    >
+                        {siteConfig.announcement.linkText}
+                    </a>
+                )}
+            </div>
+        )}
 
-    {showExamCards && examGoals.length > 0 && (
-      <section id="muc-tieu" class="bg-[#F8FAFC] py-8 border-t border-slate-200/70">
-        <div class="max-w-6xl w-full mx-auto px-5 sm:px-8">
-          <h2 class="text-center font-display text-lg sm:text-2xl font-extrabold text-slate-900 tracking-[-0.012em] mb-5">
-            {siteConfig.sectionTitle}
-          </h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {examGoals.map((g) => {
-              const isLive = g.status === 'live';
-              const cardCls =
-                g.theme === 'dark'
-                  ? 'bg-[#0F766E] text-white border border-[#0F766E]'
-                  : g.theme === 'mint'
-                  ? 'bg-[#F0FDFA] text-slate-900 border border-teal-200/80 hover:border-[#0F766E]'
-                  : isLive
-                  ? 'bg-white text-slate-900 border border-slate-200/90 border-t-[3px] border-t-[#0F766E] hover:border-teal-400'
-                  : 'bg-white/95 text-slate-900 border border-slate-200/80 hover:border-slate-300';
-              const ctaCls =
-                g.theme === 'dark'
-                  ? 'bg-white group-hover:bg-teal-50 text-[#0F766E]'
-                  : g.theme === 'mint' || isLive
-                  ? 'bg-[#0F766E] group-hover:bg-[#115E59] text-white'
-                  : 'bg-slate-100 group-hover:bg-slate-200 text-slate-700';
-              return (
-                <a
-                  href={g.href}
-                  data-coming-soon={g.comingSoon || ''}
-                  class={`goal-card group rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-xs ${cardCls}`}>
-                  <div>
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">{g.code}</span>
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-[#0F766E]">{g.badge}</span>
+        <!-- ==================== 1. HERO + STATS: ONE VIEWPORT UNIT ==================== -->
+        <div class="relative isolate flex flex-col overflow-hidden bg-[#FAFBF9] text-slate-900 border-b border-slate-200/80 lg:min-h-[calc(100dvh-64px)]">
+            <!-- Subtle crisp architectural grid (no blurry AI blobs) -->
+            <div
+                class="pointer-events-none absolute inset-0 -z-10 opacity-[0.45]"
+                style="background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px), linear-gradient(to bottom, #e2e8f0 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);"
+                aria-hidden="true"
+            ></div>
+
+            <section class="relative flex-1 flex items-center">
+                <div class="w-full max-w-7xl mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-12 grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-14 items-center">
+                <!-- Left: Crisp Editorial Copy -->
+                <div class="max-w-2xl text-left">
+                    {siteConfig.hero.eyebrow && (
+                        <div
+                            class="hero-rise inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-teal-700 mb-4"
+                            style="animation-delay: 60ms"
+                        >
+                            <span>{siteConfig.hero.eyebrow}</span>
+                        </div>
+                    )}
+
+                    <h1
+                        class="hero-rise font-display text-[38px] sm:text-6xl lg:text-[62px] font-extrabold tracking-[-0.04em] leading-[1.06] text-slate-950"
+                        style="animation-delay: 140ms"
+                    >
+                        <span>
+                            {siteConfig.hero.line1Prefix}
+                            {siteConfig.hero.line1Rest
+                                ? ` ${siteConfig.hero.line1Rest}`
+                                : ""}
+                        </span>
+                        <br />
+                        <span class="text-teal-600">
+                            {siteConfig.hero.line2Highlight}
+                        </span>
+                    </h1>
+
+                    <p
+                        class="hero-rise mt-5 text-sm sm:text-base text-slate-600 leading-[1.7] font-normal max-w-[48ch]"
+                        style="animation-delay: 220ms"
+                    >
+                        {siteConfig.hero.subtitle}
+                    </p>
+
+                    <div
+                        class="hero-rise mt-7 flex flex-wrap items-center gap-3"
+                        style="animation-delay: 300ms"
+                    >
+                        <a
+                            href={siteConfig.hero.ctaHref || "/toeic"}
+                            class="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-950 hover:bg-teal-700 text-white font-bold text-sm whitespace-nowrap shadow-lg shadow-slate-950/10 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+                        >
+                            <span>{siteConfig.hero.ctaText || "Bắt đầu luyện thi"}</span>
+                            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+                        </a>
+                        {siteConfig.hero.secondaryCtaText && (
+                            <a
+                                href={siteConfig.hero.secondaryCtaHref || "/thptqg"}
+                                class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-teal-50 border border-slate-200 text-slate-800 font-bold text-sm whitespace-nowrap hover:border-teal-300 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+                            >
+                                <span>{siteConfig.hero.secondaryCtaText}</span>
+                            </a>
+                        )}
                     </div>
-                    <h3 class="mt-2 font-display text-lg font-extrabold leading-snug">{g.title}</h3>
-                    <p class="mt-1.5 text-xs sm:text-[13px] leading-relaxed opacity-85">{g.desc}</p>
-                  </div>
-                  <div class="mt-3.5">
-                    <span class={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${ctaCls}`}>
-                      <span>{g.comingSoon ? 'Xem thông tin' : 'Vào ôn luyện'}</span>
-                      <span>→</span>
-                    </span>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
+                </div>
+
+                <!-- Right: Interactive Live Product Showcase Card -->
+                <div class="relative">
+                    <div class="rounded-2xl bg-white border border-slate-200/90 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.12)] overflow-hidden">
+                        <!-- Window Chrome + Interactive Feature Tabs -->
+                        <div class="px-3 sm:px-4 py-3 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between gap-2 sm:gap-3">
+                            <div class="hidden sm:flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                            </div>
+                            <div class="inline-flex w-full sm:w-auto p-0.5 rounded-lg bg-slate-200/70 gap-0.5 text-[11px] font-bold">
+                                <button type="button" data-hero-tab="toeic" aria-pressed="true" class="hero-demo-tab flex-1 sm:flex-none whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm cursor-pointer">
+                                    Thử TOEIC
+                                </button>
+                                <button type="button" data-hero-tab="speaking" aria-pressed="false" class="hero-demo-tab flex-1 sm:flex-none whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 cursor-pointer">
+                                    Speaking 1-1
+                                </button>
+                                <button type="button" data-hero-tab="roadmap" aria-pressed="false" class="hero-demo-tab flex-1 sm:flex-none whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 cursor-pointer">
+                                    Lộ trình 3D
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tab 1: Interactive Mini TOEIC Part 5 Demo -->
+                        <div id="hero-pane-toeic" class="p-5 sm:p-6 space-y-4">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 font-extrabold">PART 5 · MÔ PHỎNG 2020</span>
+                                <span class="font-mono font-bold text-slate-400">00:18 / 75:00</span>
+                            </div>
+                            <p class="text-sm sm:text-[15px] font-semibold text-slate-900 leading-relaxed">
+                                All expense reports must be submitted to the accounting office ------- Friday at 5:00 P.M.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                                <button type="button" data-demo-opt="A" class="hero-demo-opt text-left px-3 py-2.5 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition-all cursor-pointer">
+                                    <span class="font-extrabold mr-1.5">A.</span> prior to
+                                </button>
+                                <button type="button" data-demo-opt="B" class="hero-demo-opt text-left px-3 py-2.5 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition-all cursor-pointer">
+                                    <span class="font-extrabold mr-1.5">B.</span> in order
+                                </button>
+                                <button type="button" data-demo-opt="C" class="hero-demo-opt text-left px-3 py-2.5 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition-all cursor-pointer">
+                                    <span class="font-extrabold mr-1.5">C.</span> as soon
+                                </button>
+                                <button type="button" data-demo-opt="D" class="hero-demo-opt text-left px-3 py-2.5 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition-all cursor-pointer">
+                                    <span class="font-extrabold mr-1.5">D.</span> although
+                                </button>
+                            </div>
+                            <div id="hero-demo-feedback" class="hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+                            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-3 text-xs">
+                                <span class="text-slate-500">{stats.toeicTests} đề chuẩn ETS (2017–2020) · Audio 45p</span>
+                                <a href="/toeic" class="font-bold text-teal-700 hover:underline whitespace-nowrap shrink-0">Mở phòng thi &rarr;</a>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Speaking 1-1 Preview -->
+                        <div id="hero-pane-speaking" class="hidden p-5 sm:p-6 space-y-4">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 font-extrabold">CAMBRIDGE A2 · GIÁM KHẢO AI</span>
+                                <span class="font-bold text-teal-700">Live Voice 1-1</span>
+                            </div>
+                            <div class="space-y-2.5 text-xs sm:text-sm">
+                                <div class="p-3 rounded-xl bg-slate-100 text-slate-800">
+                                    <span class="font-extrabold text-slate-900">Examiner:</span> "Good morning! What do you usually do on weekends with your family?"
+                                </div>
+                                <div class="p-3 rounded-xl bg-teal-50 border border-teal-200/70 text-slate-800 ml-6">
+                                    <span class="font-extrabold text-teal-700">Bạn:</span> "We usually cook dinner together and visit my grandparents on Sunday..."
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-3 text-xs">
+                                <span class="text-slate-500">Luyện nói 1-1 tự nhiên, gợi ý khi bí ý</span>
+                                <a href="/cambridge-a2" class="font-bold text-teal-700 hover:underline whitespace-nowrap shrink-0">Vào phòng Speaking &rarr;</a>
+                            </div>
+                        </div>
+
+                        <!-- Tab 3: 3D Roadmap Preview -->
+                        <div id="hero-pane-roadmap" class="hidden p-5 sm:p-6 space-y-4">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 font-extrabold">BẢN ĐỒ 3D · 9 NẤC THANG</span>
+                                <span class="font-bold text-slate-500">0 &rarr; 990</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1.5 sm:gap-2.5 text-center">
+                                <div class="p-3 rounded-xl bg-teal-50 border border-teal-200">
+                                    <div class="text-[11px] sm:text-xs font-extrabold text-teal-800 whitespace-nowrap">0 → 450+</div>
+                                    <div class="text-[11px] text-slate-600">Mất gốc</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-teal-50 border border-teal-200">
+                                    <div class="text-[11px] sm:text-xs font-extrabold text-teal-800 whitespace-nowrap">450 → 750+</div>
+                                    <div class="text-[11px] text-slate-600">Tầm trung</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-teal-50 border border-teal-200">
+                                    <div class="text-[11px] sm:text-xs font-extrabold text-teal-800 whitespace-nowrap">750 → 990</div>
+                                    <div class="text-[11px] text-slate-600">Nâng cao</div>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-3 text-xs">
+                                <span class="text-slate-500">Đảo nổi 3D WebGL + AI Cố vấn lộ trình</span>
+                                <a href="/toeic-roadmap" class="font-bold text-teal-700 hover:underline whitespace-nowrap shrink-0">Mở bản đồ 3D &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </section>
+
+            <!-- Stats band: real numbers from the question bank, bottom of the hero unit -->
+            <div class="border-t border-teal-100 bg-teal-50/60">
+                <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4">
+                    {heroStats.map((s) => (
+                        <div class="text-left">
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-teal-700">
+                                {s.value}
+                            </div>
+                            <div class="mt-1 text-xs sm:text-[13px] text-slate-600">
+                                {s.label}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
         </div>
-      </section>
-    )}
 
-  </div>
+        <script is:inline>
+          document.querySelectorAll('.hero-demo-tab').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const target = btn.dataset.heroTab;
+              document.querySelectorAll('.hero-demo-tab').forEach((b) => {
+                const act = b.dataset.heroTab === target;
+                b.setAttribute('aria-pressed', act ? 'true' : 'false');
+                b.className = act
+                  ? 'hero-demo-tab flex-1 sm:flex-none whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm cursor-pointer'
+                  : 'hero-demo-tab flex-1 sm:flex-none whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 cursor-pointer';
+              });
+              ['toeic', 'speaking', 'roadmap'].forEach((k) => {
+                document.getElementById('hero-pane-' + k)?.classList.toggle('hidden', k !== target);
+              });
+            });
+          });
 
-  <!-- Lightweight Coming-Soon Notice Toast -->
-  <div id="exam-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-[#0F766E] text-white text-xs sm:text-sm font-semibold shadow-xl border border-white/20"></div>
+          document.querySelectorAll('.hero-demo-opt').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const opt = btn.dataset.demoOpt;
+              const isOk = opt === 'A';
+              document.querySelectorAll('.hero-demo-opt').forEach((b) => {
+                const l = b.dataset.demoOpt;
+                if (l === 'A') {
+                  b.className = 'hero-demo-opt text-left px-3 py-2.5 rounded-xl border border-emerald-500 bg-emerald-50 text-emerald-900 font-bold cursor-pointer';
+                } else if (l === opt && !isOk) {
+                  b.className = 'hero-demo-opt text-left px-3 py-2.5 rounded-xl border border-rose-400 bg-rose-50 text-rose-900 cursor-pointer';
+                } else {
+                  b.className = 'hero-demo-opt text-left px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-400 cursor-pointer';
+                }
+              });
+              const fb = document.getElementById('hero-demo-feedback');
+              if (fb) {
+                fb.classList.remove('hidden');
+                fb.className = isOk
+                  ? 'rounded-xl p-3 text-xs leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900'
+                  : 'rounded-xl p-3 text-xs leading-relaxed bg-amber-50 border border-amber-200 text-amber-900';
+                fb.innerHTML = isOk
+                  ? '<strong>Chính xác!</strong> <em>prior to</em> (= before) là giới từ đứng trước mốc thời gian <em>Friday at 5:00 P.M.</em>'
+                  : '<strong>Đáp án đúng là A (prior to).</strong> Trước cụm danh từ thời gian cần giới từ <em>prior to</em> (= trước khi).';
+              }
+            });
+          });
+        </script>
 
+        {customSections.length > 0 && (
+            <div class="bg-[#F8FAFC] border-t border-slate-200/70 divide-y divide-slate-200/70">
+                {customSections.map((sec) => {
+                    const wrapCls =
+                        sec.style === "teal"
+                            ? "bg-[#0F766E] text-white"
+                            : sec.style === "mint"
+                              ? "bg-[#F0FDFA] text-slate-900"
+                              : "bg-white text-slate-900";
+                    const badgeCls =
+                        sec.style === "teal"
+                            ? "bg-white/15 text-[#99F6E4]"
+                            : "bg-teal-50 text-[#0F766E] border border-teal-200";
+                    const subCls =
+                        sec.style === "teal"
+                            ? "text-teal-50/90"
+                            : "text-slate-600";
+                    const btnCls =
+                        sec.style === "teal"
+                            ? "bg-white hover:bg-teal-50 text-[#0F766E]"
+                            : "bg-[#0F766E] hover:bg-[#115E59] text-white";
+                    const animCls =
+                        sec.effect === "slide-left"
+                            ? "sec-anim-left"
+                            : sec.effect === "zoom-in"
+                              ? "sec-anim-zoom"
+                              : "sec-anim-up";
+                    return (
+                        <section
+                            class={`py-8 sm:py-10 px-5 sm:px-8 ${wrapCls}`}
+                        >
+                            <div
+                                class={`max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-5 ${animCls}`}
+                            >
+                                <div class="space-y-1.5 max-w-2xl">
+                                    {sec.badge && (
+                                        <span
+                                            class={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${badgeCls}`}
+                                        >
+                                            {sec.badge}
+                                        </span>
+                                    )}
+                                    {sec.title && (
+                                        <h2 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight">
+                                            {sec.title}
+                                        </h2>
+                                    )}
+                                    {sec.subtitle && (
+                                        <p
+                                            class={`text-xs sm:text-sm leading-relaxed ${subCls}`}
+                                        >
+                                            {sec.subtitle}
+                                        </p>
+                                    )}
+                                </div>
+                                {sec.ctaText && (
+                                    <a
+                                        href={sec.ctaHref || "/toeic"}
+                                        class={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold shrink-0 shadow-xs transition-all hover:-translate-y-0.5 ${btnCls}`}
+                                    >
+                                        <span>{sec.ctaText}</span>
+                                        <span aria-hidden="true">→</span>
+                                    </a>
+                                )}
+                            </div>
+                        </section>
+                    );
+                })}
+            </div>
+        )}
+
+        {showExamCards && examGoals.length > 0 && (
+            <section
+                id="muc-tieu"
+                class="bg-[#F8FAFC] py-8 border-t border-slate-200/70"
+            >
+                <div class="max-w-6xl w-full mx-auto px-5 sm:px-8">
+                    <h2 class="text-center font-display text-lg sm:text-2xl font-extrabold text-slate-900 tracking-[-0.012em] mb-5">
+                        {siteConfig.sectionTitle}
+                    </h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {examGoals.map((g) => {
+                            const isLive = g.status === "live";
+                            return (
+                                <a
+                                    href={g.href}
+                                    data-coming-soon={g.comingSoon || ""}
+                                    class="ll-card group p-5 flex flex-col justify-between text-left"
+                                >
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="ll-pill ll-pill-teal">
+                                                {g.code}
+                                            </span>
+                                            <span
+                                                class={`ll-pill ${isLive ? "ll-pill-teal" : "ll-pill-neutral"}`}
+                                            >
+                                                {g.badge}
+                                            </span>
+                                        </div>
+                                        <h3 class="mt-3 font-display text-lg font-extrabold leading-snug text-slate-900">
+                                            {g.title}
+                                        </h3>
+                                        <p class="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-slate-600">
+                                            {g.desc}
+                                        </p>
+                                    </div>
+                                    <div class="mt-4">
+                                        <span
+                                            class={`ll-btn ${isLive ? "ll-btn-teal" : "ll-btn-neutral"}`}
+                                        >
+                                            <span>
+                                                {g.comingSoon
+                                                    ? "Xem thông tin"
+                                                    : "Vào ôn luyện"}
+                                            </span>
+                                            <span>→</span>
+                                        </span>
+                                    </div>
+                                </a>
+                            );
+                        })}
+                    </div>
+                </div>
+            </section>
+        )}
+    </div>
+
+    <!-- Lightweight Coming-Soon Notice Toast -->
+    <div
+        id="exam-toast"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-[#0F766E] text-white text-xs sm:text-sm font-semibold shadow-xl border border-white/20"
+    ></div>
 </Layout>
 
 <script>
-  const toast = document.getElementById('exam-toast');
-  let toastTimer;
-  document.querySelectorAll('[data-coming-soon]').forEach((el) => {
-    const msg = el.getAttribute('data-coming-soon');
-    if (!msg) return;
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (!toast) return;
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+    const toast = document.getElementById("exam-toast");
+    let toastTimer;
+    document.querySelectorAll("[data-coming-soon]").forEach((el) => {
+        const msg = el.getAttribute("data-coming-soon");
+        if (!msg) return;
+        el.addEventListener("click", (e) => {
+            e.preventDefault();
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
+        });
     });
-  });
-
-  // Dynamic Hero Slideshow reading configured interval
-  const slidesWrap = document.getElementById('hero-slides');
-  const heroSlides = Array.from(document.querySelectorAll('#hero-slides .hero-slide'));
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const intervalMs = Math.max(1500, Number(slidesWrap?.getAttribute('data-slide-interval') || '5500'));
-  if (heroSlides.length > 1 && !prefersReduced) {
-    let slideIdx = 0;
-    let cleanupTimer;
-    setInterval(() => {
-      if (document.hidden) return;
-      const prevEl = heroSlides[slideIdx];
-      slideIdx = (slideIdx + 1) % heroSlides.length;
-      const nextEl = heroSlides[slideIdx];
-
-      clearTimeout(cleanupTimer);
-      heroSlides.forEach((s) => {
-        if (s !== prevEl && s !== nextEl) s.classList.remove('is-active', 'is-prev');
-      });
-
-      prevEl.classList.remove('is-active');
-      prevEl.classList.add('is-prev');
-      nextEl.classList.remove('is-prev');
-      nextEl.classList.add('is-active');
-
-      cleanupTimer = setTimeout(() => {
-        prevEl.classList.remove('is-prev');
-      }, 950);
-    }, intervalMs);
-  }
 </script>
 
 <style>
-  .anim-center {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
-    animation: slideInY 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  @keyframes slideInY {
-    to { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
-  @keyframes glowFloat {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
-    50% { transform: translate3d(18px, 12px, 0) scale(1.08); opacity: 1; }
-  }
-  .hero-ambient-glow {
-    animation: glowFloat 7s ease-in-out infinite;
-  }
-
-  /* Effect 1: Ken Burns (default) */
-  .hero-slide {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    z-index: 0;
-    transform: scale(1.04) translate3d(10px, 0, 0);
-    transition: opacity 0.9s ease-in-out, transform 6s ease-out;
-    will-change: opacity, transform;
-  }
-  .hero-slide.is-prev {
-    opacity: 1;
-    z-index: 1;
-    transform: scale(1) translate3d(-4px, 0, 0);
-    transition: opacity 0.9s ease-in-out;
-  }
-  .hero-slide.is-active {
-    opacity: 1;
-    z-index: 2;
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-
-  /* Effect 2: Pure Soft Fade */
-  [data-hero-effect="fade"] .hero-slide {
-    transform: none;
-    transition: opacity 1s ease-in-out;
-  }
-  [data-hero-effect="fade"] .hero-slide.is-prev,
-  [data-hero-effect="fade"] .hero-slide.is-active {
-    transform: none;
-  }
-
-  /* Effect 3: Horizontal Slide */
-  [data-hero-effect="slide"] .hero-slide {
-    transform: translate3d(8%, 0, 0);
-    transition: opacity 0.7s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  [data-hero-effect="slide"] .hero-slide.is-prev {
-    transform: translate3d(-8%, 0, 0);
-    opacity: 0;
-  }
-  [data-hero-effect="slide"] .hero-slide.is-active {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
-
-  /* Custom section reveal effects */
-  .sec-anim-up { animation: slideInY 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .sec-anim-left { animation: secSlideLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .sec-anim-zoom { animation: secZoomIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  @keyframes secSlideLeft {
-    from { opacity: 0; transform: translate3d(-18px, 0, 0); }
-    to { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
-  @keyframes secZoomIn {
-    from { opacity: 0; transform: scale(0.96); }
-    to { opacity: 1; transform: scale(1); }
-  }
-
-  @media (min-width: 1024px) {
-    .hero-photo-mask {
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 14%, black 30%, black 100%);
-      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 14%, black 30%, black 100%);
+    .hero-rise {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+        animation: slideInY 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-  }
-
-  .goal-card {
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-  }
-  .goal-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 30px -14px rgba(15, 118, 110, 0.28);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .anim-center, .hero-slide {
-      animation: none !important;
-      transition: none !important;
-      transform: none !important;
+    @keyframes slideInY {
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
     }
-    .hero-slide.is-active { opacity: 1; }
-  }
+
+    /* Custom section reveal effects */
+    .sec-anim-up {
+        animation: slideInY 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .sec-anim-left {
+        animation: secSlideLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .sec-anim-zoom {
+        animation: secZoomIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes secSlideLeft {
+        from {
+            opacity: 0;
+            transform: translate3d(-18px, 0, 0);
+        }
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    }
+    @keyframes secZoomIn {
+        from {
+            opacity: 0;
+            transform: scale(0.96);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero-rise,
+        .sec-anim-up,
+        .sec-anim-left,
+        .sec-anim-zoom {
+            animation: none !important;
+            transition: none !important;
+            transform: none !important;
+            opacity: 1;
+        }
+    }
 </style>

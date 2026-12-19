@@ -94,24 +94,11 @@ export const POST = async ({ request }) => {
         secondaryCtaText: String(h.secondaryCtaText ?? '').trim(),
         secondaryCtaHref: String(h.secondaryCtaHref || '/thptqg').trim(),
         subtitle: String(h.subtitle ?? '').trim(),
-        highlights: Array.isArray(h.highlights)
-          ? h.highlights.map((x) => String(x || '').trim()).filter(Boolean)
-          : [],
-        effect: ['kenburns', 'fade', 'slide'].includes(h.effect) ? h.effect : 'kenburns',
-        slideIntervalMs: Math.min(20000, Math.max(1500, Number(h.slideIntervalMs || 5500))),
-        enableGlow: h.enableGlow !== false,
-        slides: Array.isArray(h.slides)
-          ? h.slides
-              .filter((s) => s && String(s.url || '').trim())
-              .map((s) => ({
-                url: String(s.url).trim(),
-                position: String(s.position || '50% 20%').trim(),
-              }))
-          : [],
       };
     }
 
-    nextConfig.showExamCards = Boolean(nextConfig.showExamCards);
+    // The interactive-demo homepage always renders the exam-goal grid.
+    nextConfig.showExamCards = true;
 
     if (Array.isArray(nextConfig.customSections)) {
       nextConfig.customSections = nextConfig.customSections.map((sec, idx) => ({
