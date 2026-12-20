@@ -1,0 +1,940 @@
+{
+  "id": "ket_a2_test_01",
+  "title": "Đề 1 · Cambridge A2 Key (KET) Chuẩn Phòng Thi",
+  "level": "A2 Key (KET)",
+  "listening": {
+    "part1": [
+      {
+        "q": 1,
+        "question": "Where will the two friends meet this afternoon?",
+        "dialogue": [
+          {
+            "speaker": "M",
+            "text": "Hi Anna, are we still meeting at the library this afternoon?"
+          },
+          {
+            "speaker": "W",
+            "text": "Well, I planned to study there, but it's very noisy today. The café opposite it is closed too, so let's meet at the train station instead?"
+          },
+          {
+            "speaker": "M",
+            "text": "Good idea. I won't go to the library then. Shall we meet at three o'clock?"
+          },
+          {
+            "speaker": "W",
+            "text": "Yes, by the ticket office."
+          },
+          {
+            "speaker": "M",
+            "text": "That's fine. I'll bring my book with me."
+          }
+        ],
+        "options": {
+          "A": {
+            "desc": "A young woman standing outside a public library holding a book",
+            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a young woman standing outside a public library building holding a book under her arm, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q1_A.webp"
+          },
+          "B": {
+            "desc": "Two friends meeting at a train station ticket office",
+            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing two friends greeting each other at a train station near the ticket office with a clock and platform behind them, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q1_B.webp"
+          },
+          "C": {
+            "desc": "A small café with a closed sign on the door",
+            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a small café with round tables outside and a closed wooden door, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q1_C.webp"
+          }
+        },
+        "answer": "B",
+        "explanation_vi": "Thư viện thì ồn ào, quán cà phê đã đóng cửa, nên cô gái đề nghị gặp nhau ở nhà ga (train station) — đáp án B.",
+        "audio_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/audio/p1_q1.mp3"
+      },
+      {
+        "q": 2,
+        "question": "What is the man going to do this evening?",
+        "dialogue": [
+          {
+            "speaker": "M",
+            "text": "I wanted to go swimming this evening, but the new pool in town is closed on Thursdays. It's really annoying."
+          },
+          {
+            "speaker": "W",
+            "text": "Oh, then why don't you come to the cinema with us instead? There's a good film on tonight."
+          },
+          {
+            "speaker": "M",
+            "text": "No, thanks. My history exam is on Monday, so I have to study at home."
+          },
+          {
+            "speaker": "W",
+            "text": "You're so serious! Well, good luck with it."
+          }
+        ],
+        "options": {
+          "A": {
+            "desc": "A man swimming in an indoor swimming pool",
+            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a young man swimming in a swimming pool lane, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q2_A.webp"
+          },
+          "B": {
+            "desc": "A cinema with a big screen and rows of seats",
+            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing the inside of a cinema with a large blank screen and rows of empty seats, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q2_B.webp"
+          },
+          "C": {
+            "desc": "A student studying at a desk with books at home",
+            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a young man sitting at a desk at home studying with open books and a lamp, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q2_C.webp"
+          }
+        },
+        "answer": "C",
+        "explanation_vi": "Anh ấy không đi bơi được vì hồ bơi đóng cửa, cũng từ chối đi xem phim vì có bài kiểm tra lịch sử vào thứ Hai, nên sẽ ở nhà học bài — đáp án C.",
+        "audio_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/audio/p1_q2.mp3"
+      },
+      {
+        "q": 3,
+        "question": "What has the woman lost?",
+        "dialogue": [
+          {
+            "speaker": "W",
+            "text": "Oh no! I can't find my phone anywhere. I'm sure I had it in my bag this morning."
+          },
+          {
+            "speaker": "M",
+            "text": "Don't worry. Did you leave it in the café? You were there with your keys, remember?"
+          },
+          {
+            "speaker": "W",
+            "text": "No, I took my keys out of my bag and paid for the coffee. Then I walked home."
+          },
+          {
+            "speaker": "M",
+            "text": "Look — it's on the table, next to your bag!"
+          },
+          {
+            "speaker": "W",
+            "text": "Oh yes! I'm so silly. Thanks."
+          }
+        ],
+        "options": {
+          "A": {
+            "desc": "A mobile phone lying on a table",
+            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a mobile phone lying on a wooden table next to a handbag, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q3_A.webp"
+          },
+          "B": {
+            "desc": "A woman's handbag on a chair",
+            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a woman's handbag resting on a chair, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q3_B.webp"
+          },
+          "C": {
+            "desc": "A bunch of keys on a café table",
+            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a ring of house keys lying on a small café table, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q3_C.webp"
+          }
+        },
+        "answer": "A",
+        "explanation_vi": "Cô ấy tưởng mất điện thoại (phone), nhưng cuối cùng điện thoại ở ngay trên bàn cạnh túi xách; túi và chìa khóa chỉ được nhắc đến để gây nhiễu — đáp án A.",
+        "audio_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/audio/p1_q3.mp3"
+      },
+      {
+        "q": 4,
+        "question": "What present will the woman buy for her mother?",
+        "dialogue": [
+          {
+            "speaker": "M",
+            "text": "Have you bought your mum's birthday present yet? It's on Saturday, isn't it?"
+          },
+          {
+            "speaker": "W",
+            "text": "Not yet. I thought about buying her a watch, but she already has two and never wears them."
+          },
+          {
+            "speaker": "M",
+            "text": "What about a scarf? Or some flowers? She really loves her garden."
+          },
+          {
+            "speaker": "W",
+            "text": "Flowers are nice, but they die quickly. I'll get her a scarf — a warm woollen one."
+          }
+        ],
+        "options": {
+          "A": {
+            "desc": "A wristwatch in a gift box",
+            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a wristwatch inside an open small gift box, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q4_A.webp"
+          },
+          "B": {
+            "desc": "A bunch of flowers for a birthday gift",
+            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a bouquet of flowers with a ribbon lying on a table, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q4_B.webp"
+          },
+          "C": {
+            "desc": "A warm woollen scarf folded on a chair",
+            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a folded woollen scarf with fringed ends lying on a chair, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q4_C.webp"
+          }
+        },
+        "answer": "C",
+        "explanation_vi": "Mẹ đã có hai chiếc đồng hồ nên không mua đồng hồ; hoa thì tàn nhanh, nên cô ấy quyết định mua khăn quàng (scarf) — đáp án C.",
+        "audio_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/audio/p1_q4.mp3"
+      },
+      {
+        "q": 5,
+        "question": "How will the man get to work tomorrow?",
+        "dialogue": [
+          {
+            "speaker": "W",
+            "text": "Are you taking the bus to work tomorrow? There's a drivers' strike, you know."
+          },
+          {
+            "speaker": "M",
+            "text": "Yes, I heard about it on the radio. And my bike has a flat tyre, so I can't ride that either."
+          },
+          {
+            "speaker": "W",
+            "text": "Then why don't you walk? It's only twenty minutes from your flat to the office."
+          },
+          {
+            "speaker": "M",
+            "text": "You're right. I'll wear my new boots, take an umbrella, and walk."
+          }
+        ],
+        "options": {
+          "A": {
+            "desc": "A city bus at a bus stop",
+            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a city bus stopped at a bus stop on a street, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q5_A.webp"
+          },
+          "B": {
+            "desc": "A bicycle with a flat tyre outside a house",
+            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a bicycle with a flat front tyre leaning against a wall outside a house, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q5_B.webp"
+          },
+          "C": {
+            "desc": "A man walking to work with an umbrella",
+            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a man in a coat walking along a pavement holding an open umbrella, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q5_C.webp"
+          }
+        },
+        "answer": "C",
+        "explanation_vi": "Xe buýt đình công và xe đạp bị thủng lốp, nên anh ấy quyết định đi bộ (walk) đến chỗ làm — đáp án C.",
+        "audio_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/audio/p1_q5.mp3"
+      }
+    ],
+    "part2": {
+      "title": "Community Garden Open Day",
+      "context": "You are listening to a woman giving information about a community garden open day. Listen and complete the notes.",
+      "speaker": "W",
+      "monologue": "Hello, everyone. I’m calling to tell you about our community garden open day next Saturday. It’s a great chance to visit the garden, meet our volunteers, and learn how we grow vegetables. The day starts at half past ten in the morning, so please arrive a little early. We’ll meet at the main gate, next to the car park, and then walk around the garden together. There will be short talks about flowers, tools, and healthy eating. Children can join a planting activity in the afternoon. Please bring a water bottle because it may be sunny, and wear comfortable shoes. You don’t need to bring any food—we’ll sell sandwiches and drinks at lunchtime. The ticket costs three pounds, and all the money will help us buy new plants. It is free for children under five, but they must stay with an adult. The garden is behind the library, so it is easy to find. If it rains, the event will still go on, but the planting activity will move inside the small hall. You can buy tickets at the gate or call the office before Friday. We hope to see you there. Thank you.",
+      "notes_title": "Community Garden Open Day – Notes",
+      "fields": [
+        {
+          "q": 6,
+          "label": "Day",
+          "prefix": "The open day is on",
+          "suffix": ".",
+          "answer": "Saturday",
+          "accepted_answers": [
+            "Saturday",
+            "next Saturday",
+            "on Saturday"
+          ],
+          "explanation_vi": "Người nói cho biết sự kiện diễn ra vào thứ Bảy tuần sau: “next Saturday”."
+        },
+        {
+          "q": 7,
+          "label": "Start time",
+          "prefix": "Activities start at",
+          "suffix": ".",
+          "answer": "10.30",
+          "accepted_answers": [
+            "10.30",
+            "10:30",
+            "half past ten",
+            "10.30 a.m.",
+            "10:30 am"
+          ],
+          "explanation_vi": "Thời gian bắt đầu là “half past ten” tức 10 giờ 30 sáng."
+        },
+        {
+          "q": 8,
+          "label": "Meeting place",
+          "prefix": "Meet at the",
+          "suffix": ".",
+          "answer": "main gate",
+          "accepted_answers": [
+            "main gate",
+            "the main gate"
+          ],
+          "explanation_vi": "Địa điểm tập trung là cổng chính: “the main gate”."
+        },
+        {
+          "q": 9,
+          "label": "What to bring",
+          "prefix": "Please bring a",
+          "suffix": ".",
+          "answer": "water bottle",
+          "accepted_answers": [
+            "water bottle",
+            "a water bottle",
+            "bottle of water"
+          ],
+          "explanation_vi": "Người nói nhắc mang theo “a water bottle” vì trời có thể nắng."
+        },
+        {
+          "q": 10,
+          "label": "Ticket price",
+          "prefix": "The ticket costs",
+          "suffix": ".",
+          "answer": "£3",
+          "accepted_answers": [
+            "£3",
+            "3 pounds",
+            "three pounds",
+            "£3.00"
+          ],
+          "explanation_vi": "Giá vé là “three pounds”, tức 3 bảng Anh."
+        }
+      ],
+      "audio_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/audio/p2.mp3"
+    },
+    "part3": {
+      "title": "A school trip to a farm",
+      "dialogue": [
+        {
+          "speaker": "M",
+          "text": "Hi Lucy. Are you coming on the school trip to the farm next Saturday?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, I am really looking forward to it. What do we need to wear? I have got a new coat."
+        },
+        {
+          "speaker": "M",
+          "text": "The teacher said we must wear boots because the fields are wet. A coat is not necessary if the weather is good."
+        },
+        {
+          "speaker": "W",
+          "text": "OK. And do we need to bring lunch?"
+        },
+        {
+          "speaker": "M",
+          "text": "Yes, we have to bring our own lunch. I am going to take sandwiches and some juice."
+        },
+        {
+          "speaker": "W",
+          "text": "Me too. What time does the bus leave?"
+        },
+        {
+          "speaker": "M",
+          "text": "At eight o'clock. But we have to get to school at a quarter to eight."
+        },
+        {
+          "speaker": "W",
+          "text": "Right. And where exactly do we meet? Outside the main door?"
+        },
+        {
+          "speaker": "M",
+          "text": "No, not there. We are meeting in the car park behind the sports hall."
+        },
+        {
+          "speaker": "W",
+          "text": "OK. Who is taking us? Mr Hall?"
+        },
+        {
+          "speaker": "M",
+          "text": "No, he is away. It is Mrs Kelly, the new Geography teacher."
+        },
+        {
+          "speaker": "W",
+          "text": "Good. And what will we do there?"
+        },
+        {
+          "speaker": "M",
+          "text": "In the morning we are going to feed the animals. In the afternoon we will pick strawberries. We cannot pick apples yet."
+        },
+        {
+          "speaker": "W",
+          "text": "I would love to ride a horse too."
+        },
+        {
+          "speaker": "M",
+          "text": "The farmer does not allow that, but we can watch him milk the cows."
+        },
+        {
+          "speaker": "W",
+          "text": "Nice. How much money do we need?"
+        },
+        {
+          "speaker": "M",
+          "text": "The ticket is nine pounds and the bus is three. So twelve pounds in total."
+        },
+        {
+          "speaker": "W",
+          "text": "I will bring thirteen pounds then, just in case."
+        }
+      ],
+      "questions": [
+        {
+          "q": 11,
+          "question": "What do the students have to wear on the farm?",
+          "options": {
+            "A": "Boots",
+            "B": "A warm coat",
+            "C": "A school hat"
+          },
+          "answer": "A",
+          "explanation_vi": "Giáo viên nói các em phải mang ủng vì ruộng ướt; áo khoác không cần nếu trời đẹp, nên A đúng."
+        },
+        {
+          "q": 12,
+          "question": "What time must they arrive at school?",
+          "options": {
+            "A": "7.45",
+            "B": "8.00",
+            "C": "8.15"
+          },
+          "answer": "A",
+          "explanation_vi": "Xe khởi hành lúc 8 giờ nhưng học sinh phải có mặt ở trường lúc 7 giờ 45 (a quarter to eight), nên A đúng."
+        },
+        {
+          "q": 13,
+          "question": "Where will they meet?",
+          "options": {
+            "A": "Outside the main door",
+            "B": "In the car park behind the sports hall",
+            "C": "Inside the sports hall"
+          },
+          "answer": "B",
+          "explanation_vi": "Nam nói rõ không gặp ở cửa chính mà gặp ở bãi đỗ xe phía sau nhà thể chất, nên B đúng."
+        },
+        {
+          "q": 14,
+          "question": "What will they do in the afternoon?",
+          "options": {
+            "A": "Pick apples",
+            "B": "Feed the animals",
+            "C": "Pick strawberries"
+          },
+          "answer": "C",
+          "explanation_vi": "Buổi sáng cho động vật ăn, buổi chiều hái dâu tây vì chưa thể hái táo, nên C đúng."
+        },
+        {
+          "q": 15,
+          "question": "How much money will Lucy bring?",
+          "options": {
+            "A": "9 pounds",
+            "B": "12 pounds",
+            "C": "13 pounds"
+          },
+          "answer": "C",
+          "explanation_vi": "Tổng chi phí là 12 bảng (vé 9 bảng + xe 3 bảng) nhưng Lucy mang 13 bảng để phòng hờ, nên C đúng."
+        }
+      ],
+      "audio_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/audio/p3.mp3"
+    },
+    "part4": [
+      {
+        "q": 16,
+        "speaker_gender": "W",
+        "monologue": "On Saturday I went to the shopping centre to buy a present for my sister's birthday. I wanted to get her a new CD, but the music shop was closed. Then I saw a lovely blue bag in the window, but it was too expensive. In the end I bought her a red scarf. She loves warm clothes and the colour red. She is having a party at her house on Sunday, so I will give it to her then.",
+        "question": "What did the speaker buy for her sister?",
+        "options": {
+          "A": "A CD",
+          "B": "A bag",
+          "C": "A scarf"
+        },
+        "answer": "C",
+        "explanation_vi": "Cửa hàng đĩa nhạc đóng và chiếc túi quá đắt, cuối cùng cô ấy mua một chiếc khăn quàng đỏ, nên C đúng.",
+        "audio_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/audio/p4_q16.mp3"
+      },
+      {
+        "q": 17,
+        "speaker_gender": "M",
+        "monologue": "I started my new job at the Grand Hotel last Monday. I thought I would be working at the front desk, but the manager asked me to help in the kitchen for the first month. The kitchen is very hot and busy, and the hours are long. But the people are friendly and the pay is much better than my old job in a shop. That is the best thing about it. So I am happy to stay.",
+        "question": "What does the speaker like most about his new job?",
+        "options": {
+          "A": "The people he works with",
+          "B": "The money he earns",
+          "C": "The place where he works"
+        },
+        "answer": "B",
+        "explanation_vi": "Anh ấy nói mức lương tốt hơn hẳn việc cũ và là điều tuyệt nhất, còn bếp thì nóng và giờ làm dài, nên B đúng.",
+        "audio_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/audio/p4_q17.mp3"
+      },
+      {
+        "q": 18,
+        "speaker_gender": "W",
+        "monologue": "My cousin invited me to a concert last night, but I decided not to go because I had a lot of homework. Instead, I watched a film on television with my brother. It was about a family who travelled across Africa, and I really enjoyed it. My brother did not like it very much, but I did. Next weekend I am going to the cinema with some friends to see a new comedy.",
+        "question": "What did the speaker do last night?",
+        "options": {
+          "A": "She went to a concert.",
+          "B": "She watched a film at home.",
+          "C": "She went to the cinema."
+        },
+        "answer": "B",
+        "explanation_vi": "Cô ấy từ chối đi xem hòa nhạc và ở nhà xem phim trên truyền hình cùng anh trai, nên B đúng.",
+        "audio_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/audio/p4_q18.mp3"
+      },
+      {
+        "q": 19,
+        "speaker_gender": "M",
+        "monologue": "Our football match on Saturday was stopped after half an hour because the rain was very heavy and the ground was wet. We were winning two-one at the time, which was a bit sad for us. The referee told us we could play the game again the following Wednesday evening. All the players were happy about that because most of us are busy at the weekend. The coach said we must train twice before then.",
+        "question": "When will the team play the match again?",
+        "options": {
+          "A": "On Saturday morning",
+          "B": "On Wednesday evening",
+          "C": "On Thursday afternoon"
+        },
+        "answer": "B",
+        "explanation_vi": "Trọng tài cho biết trận đấu sẽ chơi lại vào tối thứ Tư tuần sau, nên B đúng.",
+        "audio_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/audio/p4_q19.mp3"
+      },
+      {
+        "q": 20,
+        "speaker_gender": "W",
+        "monologue": "I am learning to cook at a club in town on Thursday evenings. There are twelve students in the class, so it is quite big, but the teacher is very good. Every week we make a different dish and we can take it home afterwards. Last week we made a chocolate cake and my family ate it in ten minutes. Next week we are going to cook fish. I hope it is easier than the cake.",
+        "question": "What does the speaker say about her cooking class?",
+        "options": {
+          "A": "The class is very small.",
+          "B": "She can take the food home.",
+          "C": "Her teacher is a famous cook."
+        },
+        "answer": "B",
+        "explanation_vi": "Lớp có 12 học sinh nên không nhỏ, giáo viên chỉ được khen là dạy tốt chứ không nói nổi tiếng; cô ấy được mang món ăn về nhà, nên B đúng.",
+        "audio_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/audio/p4_q20.mp3"
+      }
+    ],
+    "part5": {
+      "title": "Choosing family presents",
+      "dialogue": [
+        {
+          "speaker": "W",
+          "text": "Ben, we still need to choose presents for everyone in the family. Let us start with Mum."
+        },
+        {
+          "speaker": "M",
+          "text": "OK. She has worked in the garden all year, so a garden chair for the balcony would be perfect."
+        },
+        {
+          "speaker": "W",
+          "text": "Good idea, and it is not expensive. Now Dad. He has just started a photography course."
+        },
+        {
+          "speaker": "M",
+          "text": "Then a camera is the best present. We can all put money in together."
+        },
+        {
+          "speaker": "W",
+          "text": "Great. What about Grandmother? She always feels cold in winter."
+        },
+        {
+          "speaker": "M",
+          "text": "A scarf? But she already has lots. Maybe a concert ticket? She loves music."
+        },
+        {
+          "speaker": "W",
+          "text": "No, she does not like going out in the evening. I will make her a scarf myself, that is nicer."
+        },
+        {
+          "speaker": "M",
+          "text": "Fine. Now Cousin Tom. He is ten and crazy about football."
+        },
+        {
+          "speaker": "W",
+          "text": "A football shirt, then. But he already has two. What about a bicycle? He has grown out of his old one."
+        },
+        {
+          "speaker": "M",
+          "text": "That is far too expensive. But he has started drawing, so a painting for his bedroom wall would be great."
+        },
+        {
+          "speaker": "W",
+          "text": "Perfect. And finally Uncle Peter."
+        },
+        {
+          "speaker": "M",
+          "text": "He has just moved to the countryside and wants to cycle to work every day."
+        },
+        {
+          "speaker": "W",
+          "text": "Then a bicycle for him. And the cookbook can wait until next year."
+        }
+      ],
+      "right_heading": "For questions 21-25, choose the best present for each person from the list A-H.",
+      "choices": {
+        "A": "A cookbook",
+        "B": "A football shirt",
+        "C": "A garden chair",
+        "D": "A camera",
+        "E": "A bicycle",
+        "F": "A concert ticket",
+        "G": "A painting",
+        "H": "A scarf"
+      },
+      "items": [
+        {
+          "q": 21,
+          "left_label": "Mum",
+          "answer": "C",
+          "explanation_vi": "Mẹ làm vườn cả năm nên một chiếc ghế vườn cho ban công là món quà hợp lý và không đắt."
+        },
+        {
+          "q": 22,
+          "left_label": "Dad",
+          "answer": "D",
+          "explanation_vi": "Bố vừa bắt đầu khóa học nhiếp ảnh nên máy ảnh là lựa chọn tốt nhất; cả nhà cùng góp tiền."
+        },
+        {
+          "q": 23,
+          "left_label": "Grandmother",
+          "answer": "H",
+          "explanation_vi": "Bà luôn thấy lạnh vào mùa đông và không thích ra ngoài buổi tối, nên áo choàng (khăn quàng) tự làm là hợp nhất."
+        },
+        {
+          "q": 24,
+          "left_label": "Cousin Tom",
+          "answer": "G",
+          "explanation_vi": "Tom mê bóng đá nhưng đã có hai áo, xe đạp thì quá đắt, nên bức tranh treo tường phòng ngủ hợp với cậu bé thích vẽ."
+        },
+        {
+          "q": 25,
+          "left_label": "Uncle Peter",
+          "answer": "E",
+          "explanation_vi": "Chú Peter vừa chuyển ra nông thôn và muốn đạp xe đi làm, nên chiếc xe đạp là món quà chính xác."
+        }
+      ],
+      "audio_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/audio/p5.mp3"
+    }
+  },
+  "reading": {
+    "part1": [
+      {
+        "q": 1,
+        "card_type": "sign",
+        "sender_or_title": "Swimming pool notice",
+        "body": "The pool is closed for repairs on Monday, Tuesday and Wednesday. It will open again on Thursday morning.",
+        "options": {
+          "A": "The pool is open on Wednesday.",
+          "B": "You cannot use the pool on Wednesday.",
+          "C": "The pool is closed on Thursday morning."
+        },
+        "answer": "B",
+        "explanation_vi": "Bảng thông báo nói hồ bơi đóng cửa vào thứ Tư, nên không thể sử dụng hồ bơi vào thứ Tư."
+      },
+      {
+        "q": 2,
+        "card_type": "message",
+        "sender_or_title": "Anna",
+        "body": "Hi Tom, can you bring my maths book to school tomorrow? I forgot it at home. Thanks, Anna",
+        "options": {
+          "A": "Anna wants Tom to bring her maths book to school.",
+          "B": "Anna will lend Tom her maths book.",
+          "C": "Tom left his maths book at Anna's house."
+        },
+        "answer": "A",
+        "explanation_vi": "Anna nhờ Tom mang sách toán của cô ấy đến trường vào ngày mai."
+      },
+      {
+        "q": 3,
+        "card_type": "email",
+        "sender_or_title": "School email - Class trip to the museum",
+        "body": "We will leave school at 8:30 on Friday. Please bring a packed lunch and wear comfortable shoes. The bus will return to school at 4:00.",
+        "options": {
+          "A": "Students should buy lunch at the museum.",
+          "B": "The trip starts at 8:30 from school.",
+          "C": "Students can go home at 8:30."
+        },
+        "answer": "B",
+        "explanation_vi": "Email nói cả lớp sẽ rời trường lúc 8:30 sáng thứ Sáu, tức chuyến đi bắt đầu lúc 8:30 từ trường."
+      },
+      {
+        "q": 4,
+        "card_type": "notice",
+        "sender_or_title": "Library opening hours",
+        "body": "New opening hours: Monday to Friday 9 a.m. - 6 p.m.; Saturday 10 a.m. - 2 p.m.; closed on Sunday.",
+        "options": {
+          "A": "The library opens at 9 a.m. on Saturday.",
+          "B": "The library is open for four hours on Saturday.",
+          "C": "The library is open on Sunday afternoon."
+        },
+        "answer": "B",
+        "explanation_vi": "Thứ Bảy thư viện mở từ 10 giờ sáng đến 2 giờ chiều, tức mở trong bốn giờ."
+      },
+      {
+        "q": 5,
+        "card_type": "sign",
+        "sender_or_title": "Entrance sign",
+        "body": "Staff only - customers please use the entrance on Bridge Street.",
+        "options": {
+          "A": "Customers can enter through this door.",
+          "B": "This door is only for workers.",
+          "C": "Staff must go to Bridge Street."
+        },
+        "answer": "B",
+        "explanation_vi": "Biển ghi cửa này chỉ dành cho nhân viên, nên chỉ người làm việc mới được đi qua."
+      },
+      {
+        "q": 6,
+        "card_type": "message",
+        "sender_or_title": "Ben",
+        "body": "Hi Sam, I can't meet you at the cinema at 7:00. My train is late. Let's meet at 7:30 instead. Ben",
+        "options": {
+          "A": "Ben is leaving on a train at 7:30.",
+          "B": "Sam and Ben will meet later than planned.",
+          "C": "Sam will meet Ben on the train."
+        },
+        "answer": "B",
+        "explanation_vi": "Ben đề nghị gặp lúc 7:30 thay vì 7:00, nên hai người sẽ gặp muộn hơn dự định."
+      }
+    ],
+    "part2": {
+      "topic_title": "How three friends spend their weekends",
+      "texts": {
+        "A": {
+          "title": "Maria",
+          "body": "I usually spend Saturday morning at the sports centre. I play volleyball with a team from my office. In the afternoon, I often visit my grandmother and help her in the garden. On Sunday, I stay at home and cook a big meal for my family. I don't like shopping, so I buy most things online. It is much easier and faster. I also read books in the evening."
+        },
+        "B": {
+          "title": "David",
+          "body": "On Saturdays, I get up early and go cycling in the park with my brother. We ride for about two hours. In the afternoon, I sometimes watch a football match at the stadium. I support the local team. On Sundays, I usually study English because I want to find a better job. In the evening, I meet my friends at a café. We often talk about sport."
+        },
+        "C": {
+          "title": "Lucy",
+          "body": "I love going to the beach at the weekend. On Saturday, I take a bus to the coast and swim in the sea. I usually have lunch at a small restaurant near the beach. On Sunday, I visit my sister and play with her children. We often go to the park together. I don't like staying at home all day because I feel bored. Fresh air makes me happy."
+        }
+      },
+      "questions": [
+        {
+          "q": 7,
+          "question": "Who plays volleyball with people from work?",
+          "answer": "A",
+          "explanation_vi": "Maria nói cô ấy chơi bóng chuyền với một đội từ văn phòng của mình."
+        },
+        {
+          "q": 8,
+          "question": "Who wants to find a better job?",
+          "answer": "B",
+          "explanation_vi": "David học tiếng Anh vì anh ấy muốn tìm một công việc tốt hơn."
+        },
+        {
+          "q": 9,
+          "question": "Who spends time with her sister's children?",
+          "answer": "C",
+          "explanation_vi": "Lucy đến thăm chị gái và chơi với các con của chị ấy."
+        },
+        {
+          "q": 10,
+          "question": "Who goes to the sea at the weekend?",
+          "answer": "C",
+          "explanation_vi": "Lucy đi xe buýt đến bờ biển và bơi ở đó vào thứ Bảy."
+        },
+        {
+          "q": 11,
+          "question": "Who sometimes watches a football match at a stadium?",
+          "answer": "B",
+          "explanation_vi": "David nói anh ấy thỉnh thoảng xem một trận bóng đá ở sân vận động."
+        },
+        {
+          "q": 12,
+          "question": "Who buys most things online?",
+          "answer": "A",
+          "explanation_vi": "Maria nói cô ấy mua hầu hết mọi thứ trực tuyến."
+        },
+        {
+          "q": 13,
+          "question": "Who does not like staying at home all day?",
+          "answer": "C",
+          "explanation_vi": "Lucy nói cô ấy không thích ở nhà cả ngày vì cảm thấy chán."
+        }
+      ]
+    },
+    "part3": {
+      "title": "The Little Library on Hill Street",
+      "article": "Last spring, a group of neighbours in Hill Street decided to turn an old phone box into a small library. The phone box had stood empty for years, and people often complained that it looked ugly. Instead of asking the council to remove it, the neighbours asked for permission to use it. The council agreed, and the group started work in April.\n\nFirst, they cleaned the box and painted it bright yellow. Then they put three wooden shelves inside and filled them with books. At the beginning, there were only about fifty books, most of them from the neighbours' own homes. The rule is simple: anyone can take a book, but they should leave another one in its place. People can also return the same book later if they prefer.\n\nThe little library became popular very quickly. Children stop there after school, and older people borrow novels while they wait for the bus. The group says the project has done more than share books. Neighbours who never spoke before now stop to chat by the phone box. They also collect money for new books every month.\n\nHowever, there is one problem. Some people leave magazines and old dictionaries that nobody wants. The group asks visitors to bring only good-quality books. They hope the library will continue to grow, and they are planning to build a second one near the park next year.",
+      "questions": [
+        {
+          "q": 14,
+          "question": "What did the neighbours want to do with the old phone box?",
+          "options": {
+            "A": "Remove it from the street",
+            "B": "Use it as a small library",
+            "C": "Sell it to the council"
+          },
+          "answer": "B",
+          "explanation_vi": "Đoạn 1 nói nhóm hàng xóm xin phép hội đồng để dùng bốt điện thoại cũ làm thư viện nhỏ."
+        },
+        {
+          "q": 15,
+          "question": "What is the rule for people who take a book?",
+          "options": {
+            "A": "They must pay a small fee",
+            "B": "They should leave another book in its place",
+            "C": "They must return it the same day"
+          },
+          "answer": "B",
+          "explanation_vi": "Đoạn 2 nêu quy tắc: ai cũng có thể lấy sách nhưng nên để lại một cuốn khác vào chỗ đó."
+        },
+        {
+          "q": 16,
+          "question": "Who uses the little library according to the article?",
+          "options": {
+            "A": "Only children",
+            "B": "Only older people",
+            "C": "Both children and older people"
+          },
+          "answer": "C",
+          "explanation_vi": "Đoạn 3 cho biết trẻ em ghé sau giờ học và người lớn tuổi mượn tiểu thuyết trong lúc chờ xe buýt."
+        },
+        {
+          "q": 17,
+          "question": "What extra benefit does the group mention?",
+          "options": {
+            "A": "Neighbours now talk to each other more",
+            "B": "The council gives them money for books",
+            "C": "Local schools send them new books"
+          },
+          "answer": "A",
+          "explanation_vi": "Đoạn 3 nói những hàng xóm trước đây chưa từng nói chuyện giờ dừng lại trò chuyện cạnh bốt điện thoại."
+        },
+        {
+          "q": 18,
+          "question": "What problem does the library have?",
+          "options": {
+            "A": "There are not enough books",
+            "B": "Some people leave unwanted magazines and dictionaries",
+            "C": "The phone box is too small"
+          },
+          "answer": "B",
+          "explanation_vi": "Đoạn 4 nêu vấn đề: một số người để lại tạp chí và từ điển cũ mà không ai muốn."
+        }
+      ]
+    },
+    "part4": {
+      "title": "A School Trip to the Science Museum",
+      "text_with_gaps": "Last Friday, our class went on a school trip to the city science museum. We travelled there by bus, and the journey (19)____ about forty minutes. When we arrived, a guide met us at the entrance and (20)____ us around the museum. We saw many interesting machines and tried some of them. My favourite part was the space exhibition because we could (21)____ how astronauts live and work in space. At lunchtime, we sat in the museum café and ate sandwiches that we had brought from home. In the afternoon, we watched a short film (22)____ dinosaurs. Before we left, we visited the museum shop, but I didn't buy anything because the toys were too (23)____. Our teacher said we were very lucky because the museum is usually (24)____ on Mondays, but it was open for school groups that day.",
+      "questions": [
+        {
+          "q": 19,
+          "options": {
+            "A": "took",
+            "B": "made",
+            "C": "spent"
+          },
+          "answer": "A",
+          "explanation_vi": "Cụm 'the journey took about forty minutes' dùng 'took' để nói chuyến đi kéo dài bao lâu."
+        },
+        {
+          "q": 20,
+          "options": {
+            "A": "showed",
+            "B": "taught",
+            "C": "drove"
+          },
+          "answer": "A",
+          "explanation_vi": "'showed us around the museum' nghĩa là hướng dẫn chúng tôi đi tham quan bảo tàng."
+        },
+        {
+          "q": 21,
+          "options": {
+            "A": "learn",
+            "B": "teach",
+            "C": "forget"
+          },
+          "answer": "A",
+          "explanation_vi": "Ta dùng 'learn' để nói học/hiểu được cách các phi hành gia sống và làm việc."
+        },
+        {
+          "q": 22,
+          "options": {
+            "A": "about",
+            "B": "from",
+            "C": "with"
+          },
+          "answer": "A",
+          "explanation_vi": "'a film about dinosaurs' nghĩa là một bộ phim nói về khủng long."
+        },
+        {
+          "q": 23,
+          "options": {
+            "A": "expensive",
+            "B": "cheap",
+            "C": "heavy"
+          },
+          "answer": "A",
+          "explanation_vi": "Câu nói không mua gì vì đồ chơi quá đắt, nên chọn 'expensive'."
+        },
+        {
+          "q": 24,
+          "options": {
+            "A": "closed",
+            "B": "open",
+            "C": "busy"
+          },
+          "answer": "A",
+          "explanation_vi": "Có 'but it was open' ở vế sau, nên vế trước phải là 'usually closed on Mondays'."
+        }
+      ]
+    },
+    "part5": {
+      "title": "An Email About the Weekend",
+      "text_with_gaps": "Hi Emma,\nHow are you? I'm writing to tell you about my weekend. On Saturday, my family and I went to the beach. The weather was (25)____ and sunny, so we swam in the sea. In the afternoon, we had a picnic (26)____ the sand. My little brother ate too (27)____ ice cream and felt sick!\nOn Sunday, I stayed at home and helped my mum (28)____ the house. In the evening, I watched a film (29)____ my best friend. It was very funny. What (30)____ you do at the weekend? Write soon.\nLove,\nLucy",
+      "questions": [
+        {
+          "q": 25,
+          "answer": "warm",
+          "accepted_answers": [
+            "warm",
+            "hot",
+            "nice",
+            "fine"
+          ],
+          "explanation_vi": "Cần tính từ miêu tả thời tiết trước 'and sunny', phù hợp nhất là 'warm' (cũng chấp nhận hot/nice/fine)."
+        },
+        {
+          "q": 26,
+          "answer": "on",
+          "accepted_answers": [
+            "on"
+          ],
+          "explanation_vi": "Cụm 'on the sand' dùng giới từ 'on' để nói trên bãi cát."
+        },
+        {
+          "q": 27,
+          "answer": "much",
+          "accepted_answers": [
+            "much"
+          ],
+          "explanation_vi": "'too much ice cream' dùng 'much' với danh từ không đếm được 'ice cream'."
+        },
+        {
+          "q": 28,
+          "answer": "with",
+          "accepted_answers": [
+            "with",
+            "clean"
+          ],
+          "explanation_vi": "Có thể nói 'helped my mum with the house' hoặc 'helped my mum clean the house'."
+        },
+        {
+          "q": 29,
+          "answer": "with",
+          "accepted_answers": [
+            "with"
+          ],
+          "explanation_vi": "'watched a film with my best friend' dùng 'with' để nói làm cùng ai."
+        },
+        {
+          "q": 30,
+          "answer": "did",
+          "accepted_answers": [
+            "did"
+          ],
+          "explanation_vi": "Câu hỏi thì quá khứ đơn với 'you': 'What did you do at the weekend?'"
+        }
+      ]
+    }
+  }
+}

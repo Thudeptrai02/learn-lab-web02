@@ -14,6 +14,12 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     background-color: #FAFAFA;
     color: #0F172A;

@@ -1,20 +1,18 @@
 ---
 // src/components/Footer.astro
+import BrandLogo from './BrandLogo.astro';
 interface Props {
   flush?: boolean;
 }
 const { flush = false } = Astro.props;
 ---
-<footer class={`border-t border-slate-200/80 bg-white text-slate-600 ${flush ? '' : 'mt-20'}`}>
-  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+<footer class={`border-t border-slate-200/80 bg-white text-slate-600 ${flush ? '' : 'mt-12 sm:mt-20'}`}>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-12 lg:px-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10">
       
-      <div class="md:col-span-2">
-        <div class="flex items-center gap-2 mb-4">
-          <div class="w-7 h-7 rounded-md bg-[#0F766E] text-white flex items-center justify-center font-black text-xs">
-            L
-          </div>
-          <span class="text-xl font-bold tracking-tight text-slate-900">LearnLab<span class="text-teal-600">.</span></span>
+      <div class="sm:col-span-2">
+        <div class="mb-4">
+          <BrandLogo size="md" />
         </div>
         <p class="max-w-md text-sm leading-relaxed text-slate-500">
           Nền tảng công nghệ khảo thí ngôn ngữ và số hóa âm thanh đề thi chuẩn quốc tế. Tối ưu hóa việc luyện nghe và sản xuất bài thi cho học viên, giáo viên và các trung tâm đào tạo xuất khẩu lao động &amp; du học.
