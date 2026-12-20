@@ -1,0 +1,1000 @@
+---
+import BrandLogo from '../components/BrandLogo.astro';
+import '../styles/global.css';
+
+export const prerender = true;
+
+const tracks = {
+  m1: {
+    id: 'm1',
+    name: 'Mất gốc',
+    range: '0 → 450+',
+    duration: '4–6 tuần',
+    colorHex: '#0D9488',
+    summary: 'Học đủ cả 7 Part nhưng tập trung câu hỏi trực diện, nắm chắc từ loại & thì cơ bản, không sa lầy vào câu bẫy khó.',
+  },
+  m2: {
+    id: 'm2',
+    name: 'Tầm trung',
+    range: '450 → 750+',
+    duration: '6–8 tuần',
+    colorHex: '#4F46E5',
+    summary: 'Nâng độ sâu cả 7 Part: nghe câu gián tiếp Part 2, đối chiếu biểu đồ Part 3–4, câu chèn Part 6 và đoạn đơn/đôi Part 7.',
+  },
+  m3: {
+    id: 'm3',
+    name: 'Nâng cao',
+    range: '750 → 990',
+    duration: '4–6 tuần',
+    colorHex: '#D97706',
+    summary: 'Chinh phục mức tối đa cả 7 Part: 3 người nói Part 3, ngụ ý, liên kết chéo Triple Passages Part 7 và tốc độ 12s/câu Part 5.',
+  },
+};
+
+const nodes = [
+  {
+    id: 'n1',
+    stepNum: 1,
+    short: 'Nền tảng',
+    title: 'Ngữ pháp & Từ vựng cốt lõi',
+    icon: '📘',
+    ctaLabel: 'Mở Khóa Ngữ pháp (14 Unit)',
+    ctaHref: '/toeic-grammar',
+    levels: {
+      m1: { target: 'Units 01–07 · 300 từ', depth: 'Cơ bản', tasks: ['Nắm vị trí Danh từ, Động từ, Tính từ, Trạng từ', 'Thuộc 12 thì cơ bản & Câu bị động đơn giản', 'Học 300 từ văn phòng hay gặp nhất'] },
+      m2: { target: 'Units 08–14 · 600 từ', depth: 'Trung cấp', tasks: ['Thành thạo To-V, V-ing, Phân từ rút gọn', 'Phân biệt Giới từ & Liên từ (because vs because of)', 'Nắm Mệnh đề quan hệ & từ nối Part 6'] },
+      m3: { target: '14/14 Units · 900 từ C1', depth: 'Tối đa', tasks: ['Nhận diện cấu trúc đảo ngữ & câu điều kiện ẩn', 'Làm chủ Collocations tài chính/hợp đồng', 'Không mất quá 10 giây cho câu ngữ pháp'] },
+    },
+  },
+  {
+    id: 'n2',
+    stepNum: 2,
+    short: 'Part 1',
+    title: 'Part 1: Mô tả tranh (6 câu)',
+    icon: '📷',
+    ctaLabel: 'Luyện Part 1 ngay',
+    ctaHref: '/toeic',
+    levels: {
+      m1: { target: '4–5 / 6 câu', depth: 'Trực diện', tasks: ['Nghe chuẩn động từ chỉ hành động đang diễn ra (is holding, is typing)', 'Phân biệt chủ thể người và đồ vật', 'Tránh bẫy âm giống nhau (work vs walk)'] },
+      m2: { target: '5–6 / 6 câu', depth: 'Chắc chắn', tasks: ['Phân biệt bị động tiếp diễn (is being V3) và trạng thái (has been V3 / is V3)', 'Bắt nhanh danh từ không gian xung quanh', 'Loại trừ 100% phương án chứa vật không có trong ảnh'] },
+      m3: { target: '6 / 6 câu', depth: 'Hoàn hảo', tasks: ['Xử lý gọn tranh tĩnh vật không có người (tranh 5–6)', 'Nắm các động từ ít gặp (propped, stacked, paved, docked)', 'Tâm lý vững khởi đầu phần Listening'] },
+    },
+  },
+  {
+    id: 'n3',
+    stepNum: 3,
+    short: 'Part 2',
+    title: 'Part 2: Hỏi – Đáp (25 câu)',
+    icon: '💬',
+    ctaLabel: 'Luyện Part 2 ngay',
+    ctaHref: '/toeic',
+    levels: {
+      m1: { target: '14–16 / 25 câu', depth: 'Trực diện', tasks: ['Nghe thật chắc 2 chữ đầu câu hỏi (Who, Where, When, Why, How)', 'Ăn trọn nhóm câu hỏi trả lời thẳng trực tiếp', 'Bỏ qua bẫy lặp lại đúng từ khóa trong câu hỏi'] },
+      m2: { target: '19–21 / 25 câu', depth: 'Gián tiếp', tasks: ['Nhận diện đáp án gián tiếp (Hỏi ở đâu -> "Hỏi cô Lan xem")', 'Xử lý câu hỏi đuôi (Tag) và câu phủ định', 'Tránh bẫy đồng âm (hour vs our, write vs right)'] },
+      m3: { target: '23–25 / 25 câu', depth: 'Thực chiến', tasks: ['Bắt trọn câu trần thuật (Statements) & đề nghị/nhờ vả', 'Nghe hiểu ngữ điệu Anh-Úc, Anh-Anh tốc độ nhanh', 'Không đánh rơi điểm ở 5 câu cuối (Q27–31)'] },
+    },
+  },
+  {
+    id: 'n4',
+    stepNum: 4,
+    short: 'Part 3',
+    title: 'Part 3: Hội thoại ngắn (39 câu)',
+    icon: '🎙️',
+    ctaLabel: 'Luyện Part 3 ngay',
+    ctaHref: '/toeic',
+    levels: {
+      m1: { target: '16–20 / 39 câu', depth: 'Ý chính', tasks: ['Tập đọc trước 3 câu hỏi trước khi băng đọc thoại', 'Bắt câu hỏi chung: "Where are the speakers?", "What is the topic?"', 'Bám theo thứ tự: Câu 1 ở đầu, Câu 2 ở giữa, Câu 3 ở cuối'] },
+      m2: { target: '27–31 / 39 câu', depth: 'Paraphrase', tasks: ['Nghe hiểu từ đồng nghĩa (book a room = make a reservation)', 'Làm chủ 3 cụm cuối có Bảng/Biểu đồ (Q62–70)', 'Xử lý tốt hội thoại 2 người chuyển chủ đề nhanh'] },
+      m3: { target: '35–39 / 39 câu', depth: 'Chuyên sâu', tasks: ['Làm chủ hội thoại 3 người nói (không nhầm vai)', 'Giải mã câu hỏi Ngụ ý / Trích dẫn ("Why does the woman say...")', 'Đọc trước xong cả 3 câu + 4 đáp án trước khi băng chạy'] },
+    },
+  },
+  {
+    id: 'n5',
+    stepNum: 5,
+    short: 'Part 4',
+    title: 'Part 4: Bài nói chuyện (30 câu)',
+    icon: '📢',
+    ctaLabel: 'Luyện Part 4 ngay',
+    ctaHref: '/toeic',
+    levels: {
+      m1: { target: '12–15 / 30 câu', depth: 'Thông tin rõ', tasks: ['Nhận diện bối cảnh ngay 2 câu đầu (tin nhắn thoại, thông báo sân bay, quảng cáo)', 'Nghe bắt số liệu, ngày giờ, hành động người nghe cần làm', 'Giữ nhịp không bị cuống sang cụm sau'] },
+      m2: { target: '21–24 / 30 câu', depth: 'Biểu đồ', tasks: ['Kết hợp nghe và nhìn nhanh 3 biểu đồ cuối (Q92–100)', 'Nắm các cụm chuyển ý báo hiệu đáp án (However, Please note that)', 'Luyện nghe giọng đọc đa dạng (Mỹ, Anh, Úc, Canada)'] },
+      m3: { target: '27–30 / 30 câu', depth: 'Hoàn hảo', tasks: ['Xử lý câu trích dẫn ngụ ý trong bài nói (Q71–91)', 'Bắt bẫy phủ định/thay đổi kế hoạch vào phút chót trong bài nói', 'Giữ tập trung tối đa đến phút 45:00'] },
+    },
+  },
+  {
+    id: 'n6',
+    stepNum: 6,
+    short: 'Part 5',
+    title: 'Part 5: Hoàn thành câu (30 câu)',
+    icon: '⚡',
+    ctaLabel: 'Luyện Part 5 ngay',
+    ctaHref: '/toeic',
+    levels: {
+      m1: { target: '16–19 / 30 · 30s/câu', depth: 'Từ loại & Thì', tasks: ['Làm đúng 100% câu Từ loại (nhìn trước sau chỗ trống)', 'Chia đúng Thì và Chủ động/Bị động cơ bản', 'Chưa cần dịch hết câu với các câu ngữ pháp thuần'] },
+      m2: { target: '23–25 / 30 · 20s/câu', depth: 'Từ vựng & Liên từ', tasks: ['Phân biệt Giới từ vs Liên từ (Despite vs Although)', 'Phân biệt Phân từ chủ động V-ing và bị động V-ed', 'Mở rộng vốn từ vựng công sở chọn đúng nghĩa'] },
+      m3: { target: '28–30 / 30 · ≤12s/câu', depth: 'Siêu tốc', tasks: ['Hoàn thành trọn 30 câu trong dưới 6–7 phút để dành giờ cho Part 7', 'Xử lý gọn các câu từ vựng dễ nhầm (collocations & phrasal verbs)', 'Tỷ lệ chính xác gần như tuyệt đối'] },
+    },
+  },
+  {
+    id: 'n7',
+    stepNum: 7,
+    short: 'Part 6',
+    title: 'Part 6: Điền đoạn văn (16 câu)',
+    icon: '📝',
+    ctaLabel: 'Luyện Part 6 ngay',
+    ctaHref: '/toeic',
+    levels: {
+      m1: { target: '8–10 / 16 câu', depth: 'Ngữ pháp câu', tasks: ['Ưu tiên ăn trọn các câu ngữ pháp/từ loại trong đoạn (10–12 câu)', 'Đọc câu chứa chỗ trống + 1 câu liền trước', 'Không sa lầy quá 10 phút cho cả Part 6'] },
+      m2: { target: '12–13 / 16 câu', depth: 'Liên kết đoạn', tasks: ['Làm đúng 3–4/4 câu Điền cả câu vào đoạn (Sentence Insertion)', 'Bắt mạch logic giữa câu trước và câu sau chỗ trống', 'Chọn đúng trạng từ nối (However, Therefore, Otherwise)'] },
+      m3: { target: '15–16 / 16 · ≤7 phút', depth: 'Hoàn hảo', tasks: ['Đọc lướt nắm ngữ cảnh toàn email/thông báo trong 15 giây', 'Xử lý câu chia thì theo mốc thời gian toàn bài', 'Giữ quỹ thời gian > 58 phút cho Part 7'] },
+    },
+  },
+  {
+    id: 'n8',
+    stepNum: 8,
+    short: 'Part 7',
+    title: 'Part 7: Đọc hiểu văn bản (54 câu)',
+    icon: '📚',
+    ctaLabel: 'Luyện Part 7 ngay',
+    ctaHref: '/toeic',
+    levels: {
+      m1: { target: '20–25 / 54 câu', depth: 'Đoạn đơn ngắn', tasks: ['Ưu tiên làm chắc các bài Đoạn đơn 2–3 câu (Q147–164)', 'Rèn kỹ năng quét từ khóa (Skimming & Scanning) tìm ngày/tên/giá', 'Các câu cuối chưa kịp đọc thì tô đều 1 đáp án an toàn'] },
+      m2: { target: '36–42 / 54 câu', depth: 'Đơn & Đôi', tasks: ['Làm chủ Tin nhắn nhiều người nói (Text Message Chain) & câu chèn [1]–[4]', 'Xử lý mượt 2 cụm Double Passages (Q176–185)', 'Phân bổ thời gian chuẩn: 25p Đoạn đơn + 25p Đoạn kép/ba'] },
+      m3: { target: '48–54 / 54 · Dư 5p', depth: 'Triple & Bẫy', tasks: ['Nối manh mối chéo 3 tài liệu (Triple Passages Q186–200) siêu nhanh', 'Bắt trọn bẫy điều kiện ngữ cảnh (unless, provided that, prior to)', 'Giải chuẩn câu hỏi NOT/EXCEPT & Từ đồng nghĩa trong ngữ cảnh'] },
+    },
+  },
+  {
+    id: 'n9',
+    stepNum: 9,
+    short: 'BOSS 200Q',
+    title: 'Thi thử Full 200 Câu Chuẩn ETS',
+    icon: '🏆',
+    ctaLabel: 'Vào Thi Mô phỏng ngay',
+    ctaHref: '/toeic',
+    levels: {
+      m1: { target: 'Mốc 450 – 500+', depth: 'Tốt nghiệp Mốc 1', tasks: ['Thi trọn 1 đề Mô phỏng 2017/2018 trong 120 phút liên tục', 'Kiểm tra bảng quy đổi điểm đạt ≥ 450', 'Sẵn sàng bấm chuyển sang Lộ trình Tầm trung (450 → 750)'] },
+      m2: { target: 'Mốc 750 – 800+', depth: 'Tốt nghiệp Mốc 2', tasks: ['Hoàn thành 3–5 đề Mô phỏng 2019 đạt ≥ 750 điểm', 'Rà soát 100% câu sai bằng Giải thích 3 tầng', 'Sẵn sàng nâng cấp lên Lộ trình Nâng cao (750 → 990)'] },
+      m3: { target: 'Đỉnh 900 – 990', depth: 'Bá chủ TOEIC', tasks: ['Chinh phục trọn bộ 10 đề Mô phỏng 2020 đạt ≥ 900 điểm', 'Kiểm soát tâm lý phòng thi & dư giờ soát lại phiếu', 'Tự tin bước vào kỳ thi TOEIC thật'] },
+    },
+  },
+];
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bản đồ 3D WebGL Chinh phục TOEIC (0 → 450 → 750 → 990) | Learn Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+      }
+      .map-scroll::-webkit-scrollbar { width: 6px; }
+      .map-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+      .island-label {
+        position: absolute;
+        transform: translate(-50%, -100%);
+        pointer-events: auto;
+        transition: opacity 0.15s ease, transform 0.15s ease;
+      }
+      .island-label:hover {
+        transform: translate(-50%, -106%) scale(1.04);
+        z-index: 30;
+      }
+    </style>
+  </head>
+  <body class="h-[100dvh] overflow-hidden flex flex-col bg-slate-50 text-slate-900 antialiased">
+    <!-- Crisp 56px Top Bar -->
+    <header class="h-14 shrink-0 border-b border-slate-200 bg-white px-4 lg:px-6 flex items-center justify-between gap-3 z-30">
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="/" class="hidden sm:inline-flex items-center">
+          <BrandLogo size="sm" />
+        </a>
+        <span class="hidden sm:inline-block h-4 w-px bg-slate-200"></span>
+        <a href="/toeic" class="text-xs font-bold text-slate-600 hover:text-[#0D9488] transition-colors">
+          &larr; Phòng thi TOEIC
+        </a>
+      </div>
+
+      <!-- 3-Track Switcher -->
+      <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/70 gap-1">
+        <button type="button" data-track="m1" class="track-btn px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all bg-[#0D9488] text-white shadow-sm">
+          🌱 0 → 450+
+        </button>
+        <button type="button" data-track="m2" class="track-btn px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all text-slate-600 hover:text-slate-900">
+          🚀 450 → 750+
+        </button>
+        <button type="button" data-track="m3" class="track-btn px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all text-slate-600 hover:text-slate-900">
+          👑 750 → 990
+        </button>
+      </div>
+
+      <button
+        id="btn-open-ai"
+        type="button"
+        class="shrink-0 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs font-extrabold shadow-sm cursor-pointer transition-all"
+      >
+        ✨ AI Cố vấn
+      </button>
+    </header>
+
+    <!-- Main 2-Pane 3D WebGL + Mission Briefing -->
+    <div class="flex-1 min-h-0 flex flex-col lg:flex-row">
+      <!-- LEFT: Real Three.js 3D WebGL Floating Islands Canvas -->
+      <section id="three-stage" class="flex-1 min-w-0 relative overflow-hidden bg-gradient-to-b from-[#bae6fd] via-[#e0f2fe] to-[#dcfce7]">
+        <canvas id="three-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+        <!-- Projected 3D Island Labels Overlay -->
+        <div id="labels-overlay" class="absolute inset-0 pointer-events-none overflow-hidden z-10"></div>
+
+        <!-- Top-Left Floating Track HUD -->
+        <div class="absolute top-4 left-4 right-4 sm:right-auto sm:max-w-sm z-20 pointer-events-none">
+          <div class="pointer-events-auto rounded-2xl bg-white/90 backdrop-blur-md border border-white shadow-lg p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#0D9488]" id="track-badge">
+                LỘ TRÌNH MẤT GỐC · 0 → 450+
+              </div>
+              <div class="text-xs font-bold text-slate-800 truncate mt-0.5">Kéo chuột xoay 3D · Cuộn để zoom · Click đảo</div>
+            </div>
+            <div class="shrink-0 text-right pl-3 border-l border-slate-200">
+              <div class="text-base font-extrabold text-[#0D9488]" id="map-progress-pct">0%</div>
+              <div class="text-[10px] font-bold text-slate-500" id="map-progress-count">0/9 đảo</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-Left Camera Controls -->
+        <div class="absolute bottom-4 left-4 z-20 flex items-center gap-2">
+          <button
+            id="btn-reset-cam"
+            type="button"
+            class="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md border border-slate-200 shadow-md text-xs font-bold text-slate-700 hover:bg-white cursor-pointer transition-all"
+          >
+            🎯 Căn lại góc nhìn
+          </button>
+          <button
+            id="btn-focus-current"
+            type="button"
+            class="px-3 py-1.5 rounded-xl bg-slate-900/90 backdrop-blur-md text-white shadow-md text-xs font-bold hover:bg-slate-900 cursor-pointer transition-all"
+          >
+            🚩 Tới đảo đang học
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT: Mission Briefing Panel -->
+      <aside class="w-full lg:w-[420px] xl:w-[460px] shrink-0 bg-white border-t lg:border-t-0 lg:border-l border-slate-200 overflow-y-auto map-scroll flex flex-col">
+        <div id="mission-panel" class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6"></div>
+      </aside>
+    </div>
+
+    <!-- AI Advisor Modal -->
+    <div id="ai-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white text-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-5">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">✨ AI TOEIC Coach</div>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Thiết kế chiến lược học theo mục tiêu</h2>
+          </div>
+          <button id="btn-close-ai" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2 cursor-pointer">&times;</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="space-y-1 text-xs font-bold text-slate-700">
+            <span>Điểm hiện tại (ước lượng)</span>
+            <input id="ai-cur-score" type="number" min="0" max="990" value="350" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold" />
+          </label>
+          <label class="space-y-1 text-xs font-bold text-slate-700">
+            <span>Thời gian học / ngày (phút)</span>
+            <input id="ai-minutes" type="number" min="15" max="240" value="45" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold" />
+          </label>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-bold text-slate-700">Phần bạn thấy yếu nhất (chọn nhiều):</div>
+          <div class="flex flex-wrap gap-1.5">
+            {['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Part 5', 'Part 6', 'Part 7'].map((p) => (
+              <button type="button" data-weak={p} class="ai-weak-btn px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:border-indigo-400 cursor-pointer">
+                {p}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <button
+          id="btn-run-ai"
+          type="button"
+          class="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-sm font-extrabold cursor-pointer transition-all"
+        >
+          Tạo chiến lược cho tôi
+        </button>
+
+        <div id="ai-result-box" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line max-h-56 overflow-y-auto"></div>
+      </div>
+    </div>
+
+    <script id="roadmap-data-json" type="application/json" set:html={JSON.stringify({ tracks, nodes })}></script>
+
+    <script>
+      import * as THREE from 'three';
+      import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+
+      const { tracks, nodes } = JSON.parse(document.getElementById('roadmap-data-json')?.textContent || '{}');
+      const STORE_KEY = 'll_toeic_3d_roadmap_v1';
+
+      let state = {
+        track: 'm1',
+        selectedNodeIdx: 0,
+        completed: { m1: [], m2: [], m3: [] },
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+        if (saved.track && tracks[saved.track]) state.track = saved.track;
+        if (typeof saved.selectedNodeIdx === 'number') state.selectedNodeIdx = saved.selectedNodeIdx;
+        if (saved.completed) state.completed = { m1: [], m2: [], m3: [], ...saved.completed };
+      } catch {}
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        } catch {}
+      }
+      function getCompletedSet() {
+        return new Set(state.completed[state.track] || []);
+      }
+      function getCurrentFrontierIdx() {
+        const done = getCompletedSet();
+        for (let i = 0; i < nodes.length; i++) {
+          if (!done.has(nodes[i].id)) return i;
+        }
+        return nodes.length - 1;
+      }
+
+      // ================= THREE.JS 3D SCENE =================
+      const stage = document.getElementById('three-stage');
+      const canvas = document.getElementById('three-canvas');
+      const labelsOverlay = document.getElementById('labels-overlay');
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0xdbeafe, 0.016);
+
+      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
+      camera.position.set(17, 13, 18);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.07;
+      controls.maxPolarAngle = Math.PI * 0.46;
+      controls.minDistance = 8;
+      controls.maxDistance = 38;
+      controls.target.set(0, 4.2, 0);
+
+      // Lighting (Sun + Sky Hemisphere)
+      const hemi = new THREE.HemisphereLight(0xe0f2fe, 0x86efac, 0.9);
+      scene.add(hemi);
+
+      const sun = new THREE.DirectionalLight(0xfffbeb, 1.5);
+      sun.position.set(14, 24, 12);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(2048, 2048);
+      sun.shadow.camera.near = 2;
+      sun.shadow.camera.far = 65;
+      const dCam = 18;
+      sun.shadow.camera.left = -dCam;
+      sun.shadow.camera.right = dCam;
+      sun.shadow.camera.top = dCam;
+      sun.shadow.camera.bottom = -dCam;
+      sun.shadow.bias = -0.0006;
+      scene.add(sun);
+
+      // Spiral 3D positions for the 9 ascending floating islands
+      const islandCoords = nodes.map((_, i) => {
+        const angle = i * 0.72 - 1.4;
+        const radius = 6.2 - i * 0.18;
+        return new THREE.Vector3(
+          Math.cos(angle) * radius,
+          i * 1.15,
+          Math.sin(angle) * radius
+        );
+      });
+
+      const islandMeshes = [];
+      const islandTopMats = [];
+      const islandRings = [];
+      const hitMeshes = [];
+      let trophyGroup = null;
+
+      // Build each 3D Floating Island + Connecting Stairs + Lush Landmarks
+      const rockMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85, flatShading: true });
+      const darkRockMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.9, flatShading: true });
+      const stairMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 });
+      const postMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.6 });
+      const treeTrunkMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.9 });
+      const treeLeafMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.6, flatShading: true });
+      const bushMat = new THREE.MeshStandardMaterial({ color: 0x34d399, roughness: 0.7, flatShading: true });
+      const accentGoldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.65, roughness: 0.25 });
+      const lanternGlowMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfacc15, emissiveIntensity: 0.8 });
+      const crystalMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.5, roughness: 0.2, flatShading: true });
+      const propWoodMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.8 });
+      const propPaperMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
+
+      function addPineTree(group, x, z, scale = 1) {
+        const tg = new THREE.Group();
+        tg.position.set(x, 0.42, z);
+        tg.scale.setScalar(scale);
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.42, 6), treeTrunkMat);
+        trunk.position.y = 0.21;
+        trunk.castShadow = true;
+        const c1 = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.72, 6), treeLeafMat);
+        c1.position.y = 0.66;
+        c1.castShadow = true;
+        const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.55, 6), bushMat);
+        c2.position.y = 1.02;
+        c2.castShadow = true;
+        tg.add(trunk, c1, c2);
+        group.add(tg);
+      }
+
+      function addLantern(group, x, z) {
+        const lg = new THREE.Group();
+        lg.position.set(x, 0.42, z);
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.65, 6), darkRockMat);
+        pole.position.y = 0.32;
+        pole.castShadow = true;
+        const lamp = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), lanternGlowMat);
+        lamp.position.y = 0.7;
+        lg.add(pole, lamp);
+        group.add(lg);
+      }
+
+      function addRocksAndBushes(group, r) {
+        for (let k = 0; k < 4; k++) {
+          const a = k * 1.6 + 0.5;
+          const rx = Math.cos(a) * (r * 0.72);
+          const rz = Math.sin(a) * (r * 0.72);
+          if (k % 2 === 0) {
+            const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.22, 0), bushMat);
+            bush.position.set(rx, 0.5, rz);
+            bush.castShadow = true;
+            group.add(bush);
+          } else {
+            const pebble = new THREE.Mesh(new THREE.DodecahedronGeometry(0.18, 0), darkRockMat);
+            pebble.position.set(rx, 0.48, rz);
+            pebble.scale.set(1.2, 0.7, 1);
+            pebble.castShadow = true;
+            group.add(pebble);
+          }
+        }
+      }
+
+      islandCoords.forEach((pos, idx) => {
+        const group = new THREE.Group();
+        group.position.copy(pos);
+        const r = idx === 8 ? 2.45 : 1.85;
+
+        // Tapered 3D rocky underside + secondary cliff crystal
+        const baseGeo = new THREE.ConeGeometry(r - 0.1, 2.3, 7);
+        baseGeo.rotateX(Math.PI);
+        const baseMesh = new THREE.Mesh(baseGeo, rockMat);
+        baseMesh.position.y = -1.15;
+        baseMesh.castShadow = true;
+        baseMesh.receiveShadow = true;
+        group.add(baseMesh);
+
+        const subRock = new THREE.Mesh(new THREE.ConeGeometry(r * 0.48, 1.3, 6), darkRockMat);
+        subRock.rotation.x = Math.PI;
+        subRock.position.set(r * 0.32, -1.35, -r * 0.25);
+        group.add(subRock);
+
+        // Top grassy/colored 3D cap
+        const topMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, metalness: 0.05 });
+        const topGeo = new THREE.CylinderGeometry(r, r - 0.1, 0.42, 7);
+        const topMesh = new THREE.Mesh(topGeo, topMat);
+        topMesh.position.y = 0.21;
+        topMesh.castShadow = true;
+        topMesh.receiveShadow = true;
+        topMesh.userData = { nodeIdx: idx };
+        group.add(topMesh);
+        hitMeshes.push(topMesh);
+        islandTopMats.push(topMat);
+
+        // Glowing selection halo ring
+        const ringGeo = new THREE.RingGeometry(r + 0.1, r + 0.33, 32);
+        ringGeo.rotateX(-Math.PI / 2);
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0x0d9488, side: THREE.DoubleSide, transparent: true, opacity: 0 });
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.position.y = 0.44;
+        group.add(ring);
+        islandRings.push(ring);
+
+        // Lush bushes, stones, trees & lanterns on every island
+        addRocksAndBushes(group, r);
+        addPineTree(group, -r * 0.56, -r * 0.35, 0.95);
+        if (idx % 2 === 1 && idx < 8) {
+          addPineTree(group, -r * 0.3, -r * 0.62, 0.65);
+        }
+        addLantern(group, r * 0.58, -r * 0.32);
+
+        // Unique 3D Landmark Prop per Island
+        if (idx === 0) {
+          // Open 3D Book
+          const b1 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.08, 0.58), propPaperMat);
+          b1.position.set(0.65, 0.52, 0.5);
+          b1.rotation.z = 0.22;
+          const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.08, 0.58), propPaperMat);
+          b2.position.set(1.02, 0.52, 0.5);
+          b2.rotation.z = -0.22;
+          group.add(b1, b2);
+        } else if (idx === 1) {
+          // 3D Camera
+          const camBody = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.38, 0.32), darkRockMat);
+          camBody.position.set(0.85, 0.61, 0.45);
+          const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.18, 12), crystalMat);
+          lens.rotation.x = Math.PI / 2;
+          lens.position.set(0.85, 0.61, 0.66);
+          group.add(camBody, lens);
+        } else if (idx === 2 || idx === 3) {
+          // 3D Dialogue Pillars / Table
+          const tbl = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.28, 0.42, 8), propWoodMat);
+          tbl.position.set(0.8, 0.63, 0.45);
+          tbl.castShadow = true;
+          group.add(tbl);
+        } else if (idx === 4 || idx === 5) {
+          // Glowing Knowledge Crystal
+          const crys = new THREE.Mesh(new THREE.OctahedronGeometry(0.34, 0), crystalMat);
+          crys.position.set(0.82, 0.86, 0.45);
+          crys.castShadow = true;
+          group.add(crys);
+        } else if (idx === 6 || idx === 7) {
+          // 3D Mini Library Arch / Stack
+          const col1 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.85, 0.16), propWoodMat);
+          col1.position.set(0.58, 0.84, 0.48);
+          const col2 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.85, 0.16), propWoodMat);
+          col2.position.set(1.12, 0.84, 0.48);
+          const beam = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.16, 0.22), accentGoldMat);
+          beam.position.set(0.85, 1.3, 0.48);
+          group.add(col1, col2, beam);
+        }
+
+        // Golden spinning 3D Trophy + Stepped Pedestal on BOSS Island (Nấc 9)
+        if (idx === 8) {
+          const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.05, 0.35, 8), darkRockMat);
+          ped.position.set(0, 0.59, 0);
+          ped.castShadow = true;
+          group.add(ped);
+
+          trophyGroup = new THREE.Group();
+          trophyGroup.position.set(0, 1.25, 0);
+          const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.26, 0.68, 8), accentGoldMat);
+          cup.castShadow = true;
+          const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.24, 0.38, 8), accentGoldMat);
+          stem.position.y = -0.45;
+          trophyGroup.add(cup, stem);
+          group.add(trophyGroup);
+
+          addPineTree(group, r * 0.55, r * 0.45, 0.9);
+          addLantern(group, -r * 0.55, r * 0.45);
+        }
+
+        scene.add(group);
+        islandMeshes.push(group);
+
+        // Build 3D Staircase Steps + Stone Posts between Island i and Island i+1
+        if (idx < islandCoords.length - 1) {
+          const nextPos = islandCoords[idx + 1];
+          const stepsCount = 6;
+          for (let s = 1; s < stepsCount; s++) {
+            const t = s / stepsCount;
+            const stepPos = new THREE.Vector3().lerpVectors(pos, nextPos, t);
+            stepPos.y += 0.22;
+            const stepMesh = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.2, 0.68), stairMat);
+            stepMesh.position.copy(stepPos);
+            stepMesh.lookAt(nextPos.x, stepPos.y, nextPos.z);
+            stepMesh.castShadow = true;
+            stepMesh.receiveShadow = true;
+            scene.add(stepMesh);
+
+            if (s === 3) {
+              const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.42, 6), postMat);
+              post.position.copy(stepPos).add(new THREE.Vector3(0.45, 0.25, 0));
+              scene.add(post);
+            }
+          }
+        }
+      });
+
+      // Soft Low-Poly Floating Clouds in background
+      const clouds = [];
+      const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, flatShading: true });
+      for (let c = 0; c < 7; c++) {
+        const cg = new THREE.Group();
+        const puffs = [
+          [0, 0, 0, 1.1],
+          [0.9, -0.1, 0.2, 0.85],
+          [-0.9, -0.15, -0.1, 0.8],
+        ];
+        puffs.forEach(([x, y, z, r]) => {
+          const m = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), cloudMat);
+          m.position.set(x, y, z);
+          cg.add(m);
+        });
+        const ang = (c / 7) * Math.PI * 2;
+        cg.position.set(Math.cos(ang) * 16, 2 + c * 1.4, Math.sin(ang) * 16);
+        cg.userData = { baseX: cg.position.x, phase: c * 1.3 };
+        scene.add(cg);
+        clouds.push(cg);
+      }
+
+      // Cute 3D Explorer Mascot standing on the active frontier island
+      const explorer = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4 });
+      const capeMat = new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.5 });
+      const visorMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.4 });
+
+      const exBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.42, 4, 8), capeMat);
+      exBody.position.y = 0.48;
+      exBody.castShadow = true;
+      const exHead = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 12), bodyMat);
+      exHead.position.y = 1.02;
+      exHead.castShadow = true;
+      const exVisor = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.16, 0.18), visorMat);
+      exVisor.position.set(0, 1.04, 0.22);
+      explorer.add(exBody, exHead, exVisor);
+      scene.add(explorer);
+
+      let explorerTarget = islandCoords[0].clone().add(new THREE.Vector3(0, 0.42, 0));
+      explorer.position.copy(explorerTarget);
+
+      let camDesiredTarget = null;
+
+      // Create HTML Projected Labels for each island
+      const labelEls = nodes.map((n, idx) => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'island-label px-2.5 py-1 rounded-xl bg-white/95 backdrop-blur border border-slate-200 shadow-md text-[11px] font-extrabold text-slate-800 whitespace-nowrap cursor-pointer flex items-center gap-1.5';
+        el.innerHTML = `<span>${n.icon}</span><span>${n.stepNum}. ${n.short}</span>`;
+        el.addEventListener('click', () => {
+          state.selectedNodeIdx = idx;
+          saveState();
+          renderUI();
+        });
+        labelsOverlay.appendChild(el);
+        return el;
+      });
+
+      // Raycasting to click 3D islands directly
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let downPos = { x: 0, y: 0 };
+
+      canvas.addEventListener('pointerdown', (e) => {
+        downPos = { x: e.clientX, y: e.clientY };
+      });
+      canvas.addEventListener('pointerup', (e) => {
+        if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 6) return;
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(hitMeshes);
+        if (hits.length > 0) {
+          state.selectedNodeIdx = hits[0].object.userData.nodeIdx;
+          saveState();
+          renderUI();
+        }
+      });
+
+      function resizeRenderer() {
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
+        if (w === 0 || h === 0) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+      window.addEventListener('resize', resizeRenderer);
+      resizeRenderer();
+
+      // ================= UI & STATE SYNC =================
+      function renderUI() {
+        const tr = tracks[state.track];
+        const doneSet = getCompletedSet();
+        const frontierIdx = getCurrentFrontierIdx();
+
+        document.querySelectorAll('.track-btn').forEach((btn) => {
+          const isAct = btn.dataset.track === state.track;
+          const activeCls =
+            state.track === 'm1'
+              ? 'bg-[#0D9488] text-white shadow-sm'
+              : state.track === 'm2'
+                ? 'bg-indigo-600 text-white shadow-sm'
+                : 'bg-amber-500 text-white shadow-sm';
+          btn.className = `track-btn px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
+            isAct ? activeCls : 'text-slate-600 hover:text-slate-900'
+          }`;
+        });
+
+        document.getElementById('track-badge').textContent = `LỘ TRÌNH ${tr.name.toUpperCase()} · ${tr.range} · ${tr.duration}`;
+        const pct = Math.round((doneSet.size / nodes.length) * 100);
+        document.getElementById('map-progress-pct').textContent = `${pct}%`;
+        document.getElementById('map-progress-count').textContent = `${doneSet.size}/${nodes.length} đảo`;
+
+        // Update 3D Island colors & Explorer target
+        const trackThreeColor = state.track === 'm1' ? 0x14b8a6 : state.track === 'm2' ? 0x6366f1 : 0xf59e0b;
+        capeMat.color.setHex(trackThreeColor);
+
+        nodes.forEach((n, idx) => {
+          const isDone = doneSet.has(n.id);
+          const isCurrent = idx === frontierIdx && !isDone;
+          const isSelected = idx === state.selectedNodeIdx;
+
+          if (isDone) {
+            islandTopMats[idx].color.setHex(0x10b981);
+          } else if (isCurrent) {
+            islandTopMats[idx].color.setHex(trackThreeColor);
+          } else {
+            islandTopMats[idx].color.setHex(0xf1f5f9);
+          }
+
+          islandRings[idx].material.color.setHex(isSelected ? 0x0f172a : trackThreeColor);
+          islandRings[idx].material.opacity = isSelected ? 0.85 : isCurrent ? 0.55 : 0;
+
+          labelEls[idx].className = `island-label px-2.5 py-1 rounded-xl border shadow-md text-[11px] font-extrabold whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+            isSelected
+              ? 'bg-slate-900 text-white border-slate-900'
+              : isDone
+                ? 'bg-emerald-500 text-white border-emerald-600'
+                : isCurrent
+                  ? 'bg-[#0D9488] text-white border-teal-700'
+                  : 'bg-white/95 text-slate-800 border-slate-200'
+          }`;
+          labelEls[idx].innerHTML = `<span>${isDone ? '✓' : n.icon}</span><span>${n.stepNum}. ${n.short}</span>`;
+        });
+
+        explorerTarget = islandCoords[frontierIdx].clone().add(new THREE.Vector3(0, 0.42, 0));
+
+        // Update Right Mission Briefing Panel
+        const curNode = nodes[state.selectedNodeIdx] || nodes[0];
+        const lv = curNode.levels[state.track];
+        const isCurDone = doneSet.has(curNode.id);
+
+        const accentBtn =
+          state.track === 'm1'
+            ? 'bg-[#0D9488] hover:bg-[#0F766E]'
+            : state.track === 'm2'
+              ? 'bg-indigo-600 hover:bg-indigo-700'
+              : 'bg-amber-600 hover:bg-amber-700';
+
+        document.getElementById('mission-panel').innerHTML = `
+          <div class="space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-extrabold">
+                ĐẢO ${curNode.stepNum} / ${nodes.length} · ${tr.range}
+              </span>
+              <span class="text-xs font-bold ${isCurDone ? 'text-emerald-600' : 'text-slate-400'}">
+                ${isCurDone ? '✓ Đã chinh phục' : 'Chưa hoàn thành'}
+              </span>
+            </div>
+
+            <div>
+              <div class="text-4xl mb-2">${curNode.icon}</div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${curNode.title}</h2>
+              <div class="mt-3 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-teal-50 border border-teal-200 text-xs sm:text-sm font-bold text-slate-800">
+                <span>🎯 Chỉ tiêu (${tr.name}):</span>
+                <span class="text-[#0D9488]">${lv.target}</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                Nhiệm vụ cần đạt trên hòn đảo này
+              </div>
+              <div class="space-y-2.5">
+                ${lv.tasks
+                  .map(
+                    (t, i) => `
+                  <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                    <span class="w-6 h-6 rounded-lg bg-white border border-slate-200 text-xs font-extrabold text-slate-700 flex items-center justify-center shrink-0">${i + 1}</span>
+                    <span class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">${t}</span>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-slate-100 space-y-2.5">
+            <a
+              href="${curNode.ctaHref}"
+              class="w-full py-3 px-4 rounded-xl ${accentBtn} text-white text-sm font-extrabold flex items-center justify-center gap-2 transition-colors"
+            >
+              <span>${curNode.ctaLabel}</span>
+              <span>&rarr;</span>
+            </a>
+            <button
+              id="btn-conquer-step"
+              type="button"
+              class="w-full py-3 px-4 rounded-xl border-2 ${
+                isCurDone
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                  : 'border-slate-900 bg-slate-900 hover:bg-slate-800 text-white'
+              } text-sm font-extrabold cursor-pointer transition-all"
+            >
+              ${isCurDone ? '✓ Đã chinh phục (Nhấn để bỏ đánh dấu)' : '⚔️ Chinh phục & Nhảy lên đảo tiếp theo'}
+            </button>
+          </div>
+        `;
+
+        document.getElementById('btn-conquer-step')?.addEventListener('click', () => {
+          const list = state.completed[state.track] || [];
+          if (doneSet.has(curNode.id)) {
+            state.completed[state.track] = list.filter((id) => id !== curNode.id);
+          } else {
+            state.completed[state.track] = [...list, curNode.id];
+            if (state.selectedNodeIdx < nodes.length - 1) {
+              state.selectedNodeIdx += 1;
+              camDesiredTarget = islandCoords[state.selectedNodeIdx].clone();
+            }
+          }
+          saveState();
+          renderUI();
+        });
+      }
+
+      document.querySelectorAll('.track-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.track = btn.dataset.track;
+          state.selectedNodeIdx = getCurrentFrontierIdx();
+          camDesiredTarget = islandCoords[state.selectedNodeIdx].clone();
+          saveState();
+          renderUI();
+        });
+      });
+
+      document.getElementById('btn-reset-cam')?.addEventListener('click', () => {
+        camera.position.set(17, 13, 18);
+        camDesiredTarget = new THREE.Vector3(0, 4.2, 0);
+      });
+
+      document.getElementById('btn-focus-current')?.addEventListener('click', () => {
+        const idx = getCurrentFrontierIdx();
+        state.selectedNodeIdx = idx;
+        camDesiredTarget = islandCoords[idx].clone();
+        renderUI();
+      });
+
+      // Animation Loop (60-120fps)
+      const clock = new THREE.Clock();
+      const projVec = new THREE.Vector3();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        // Gentle floating bob for islands
+        islandMeshes.forEach((grp, idx) => {
+          grp.position.y = islandCoords[idx].y + Math.sin(t * 1.4 + idx * 0.7) * 0.08;
+        });
+
+        // Spin BOSS trophy
+        if (trophyGroup) {
+          trophyGroup.rotation.y = t * 1.1;
+        }
+
+        // Drift clouds
+        clouds.forEach((c) => {
+          c.position.x = c.userData.baseX + Math.sin(t * 0.25 + c.userData.phase) * 1.4;
+        });
+
+        // Smooth explorer hop to frontier island
+        explorer.position.lerp(explorerTarget, 0.08);
+        explorer.position.y += Math.abs(Math.sin(t * 3.2)) * 0.015;
+        explorer.rotation.y = Math.sin(t * 1.2) * 0.35;
+
+        // Smooth camera target pan if triggered
+        if (camDesiredTarget) {
+          controls.target.lerp(camDesiredTarget, 0.08);
+          if (controls.target.distanceTo(camDesiredTarget) < 0.05) {
+            camDesiredTarget = null;
+          }
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+
+        // Project 3D island tops to 2D screen coordinates for crisp HTML labels
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
+        islandMeshes.forEach((grp, idx) => {
+          projVec.set(grp.position.x, grp.position.y + (idx === 8 ? 1.8 : 1.15), grp.position.z);
+          projVec.project(camera);
+          const x = (projVec.x * 0.5 + 0.5) * w;
+          const y = (-projVec.y * 0.5 + 0.5) * h;
+          const el = labelEls[idx];
+          if (projVec.z > 1) {
+            el.style.opacity = '0';
+            el.style.pointerEvents = 'none';
+          } else {
+            el.style.opacity = '1';
+            el.style.pointerEvents = 'auto';
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+          }
+        });
+      }
+
+      // AI Modal Logic
+      const aiModal = document.getElementById('ai-modal');
+      const weakSet = new Set();
+      document.getElementById('btn-open-ai')?.addEventListener('click', () => aiModal?.classList.remove('hidden'));
+      document.getElementById('btn-close-ai')?.addEventListener('click', () => aiModal?.classList.add('hidden'));
+      aiModal?.addEventListener('click', (e) => {
+        if (e.target === aiModal) aiModal.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.ai-weak-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = btn.dataset.weak;
+          if (weakSet.has(p)) {
+            weakSet.delete(p);
+            btn.className = 'ai-weak-btn px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:border-indigo-400 cursor-pointer';
+          } else {
+            weakSet.add(p);
+            btn.className = 'ai-weak-btn px-2.5 py-1 rounded-lg border border-indigo-600 bg-indigo-50 text-xs font-bold text-indigo-700 cursor-pointer';
+          }
+        });
+      });
+
+      document.getElementById('btn-run-ai')?.addEventListener('click', async () => {
+        const btn = document.getElementById('btn-run-ai');
+        const box = document.getElementById('ai-result-box');
+        const score = Number(document.getElementById('ai-cur-score')?.value || 350);
+        const mins = Number(document.getElementById('ai-minutes')?.value || 45);
+        btn.disabled = true;
+        btn.textContent = 'Đang phân tích lộ trình...';
+        box.classList.remove('hidden');
+        box.textContent = 'AI đang tính toán phân bổ 7 Part phù hợp với bạn...';
+        try {
+          const res = await fetch('/api/toeic-roadmap-ai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              track: state.track,
+              currentScore: score,
+              dailyMinutes: mins,
+              weakParts: Array.from(weakSet),
+            }),
+          });
+          const data = await res.json();
+          box.textContent = data.plan || 'Không có phản hồi.';
+        } catch {
+          box.textContent = 'Không thể kết nối AI lúc này, bạn hãy bám sát 9 hòn đảo trên bản đồ 3D nhé!';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Tạo chiến lược cho tôi';
+        }
+      });
+
+      renderUI();
+      animate();
+    </script>
+  </body>
+</html>

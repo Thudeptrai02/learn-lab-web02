@@ -24,7 +24,7 @@
       "badge": "Sắp ra mắt",
       "theme": "light",
       "title": "Luyện thi IELTS",
-      "status": "coming_soon",
+      "status": "hidden",
       "comingSoonMessage": "Kho đề IELTS đang được biên soạn và sẽ sớm ra mắt."
     },
     {
@@ -40,12 +40,12 @@
     },
     {
       "id": "cambridge",
-      "code": "CAMBRIDGE · A1 – C2",
-      "desc": "Đầy đủ cấp độ A1 (Movers) · A2 (KET) · B1 (PET) · B2 (FCE) · C1 (CAE) · C2 (CPE).",
+      "code": "CAMBRIDGE · A2 KEY",
+      "desc": "Phòng luyện Cambridge A2 Key (KET). Phần Speaking đang được hoàn thiện.",
       "href": "/cambridge-a2",
       "badge": "Đang mở A2",
       "theme": "light",
-      "title": "Cambridge English (KET · PET · FCE · CAE)",
+      "title": "Cambridge English (A2 Key)",
       "status": "live",
       "comingSoonMessage": ""
     },
@@ -57,7 +57,7 @@
       "badge": "Sắp ra mắt",
       "theme": "light",
       "title": "Chứng chỉ VSTEP (A1 – C2)",
-      "status": "coming_soon",
+      "status": "hidden",
       "comingSoonMessage": "Kho đề VSTEP (Bậc 1–6) đang được hoàn thiện và sẽ sớm ra mắt."
     },
     {
@@ -68,7 +68,7 @@
       "badge": "11 đề · 2018–2026",
       "theme": "light",
       "title": "Tốt nghiệp THPT Quốc gia",
-      "status": "live",
+      "status": "hidden",
       "comingSoonMessage": ""
     },
     {
@@ -79,7 +79,7 @@
       "badge": "Sắp ra mắt",
       "theme": "light",
       "title": "Tiếng Anh Chuyển cấp",
-      "status": "coming_soon",
+      "status": "hidden",
       "comingSoonMessage": "Kho đề Tiếng Anh Chuyển cấp (Vào 6 & Vào 10) sẽ sớm ra mắt."
     }
   ],

@@ -14,6 +14,8 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",
     "@astrojs/vercel": "^10.0.4",
+    "@fishaudio/agent-client": "^1.2.1",
+    "@lucide/astro": "^1.94.0",
     "@supabase/supabase-js": "^2.100.0",
     "@tailwindcss/vite": "^4.2.2",
     "astro": "^6.1.3",
@@ -25,7 +27,8 @@
     "pdfjs-dist": "^5.7.284",
     "pg": "^8.21.0",
     "sortablejs": "^1.15.7",
-    "tailwindcss": "^4.2.2"
+    "tailwindcss": "^4.2.2",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "supabase": "^2.105.0"

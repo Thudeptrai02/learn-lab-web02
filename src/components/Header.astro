@@ -49,9 +49,9 @@ const isVnExam = pathname.startsWith('/thptqg');
             </svg>
           </a>
           <div class="ed-dropdown ed-flyout w-60 left-0 py-2">
-            <a href="/toeic" class="ed-fly-link">Đề TOEIC mô phỏng</a>
-            <a href="/#muc-tieu" class="ed-fly-link">Lộ trình học TOEIC</a>
-            <a href="/toeic" class="ed-fly-link">Khoá học TOEIC</a>
+            <a href="/toeic" class="ed-fly-link">Phòng luyện đề TOEIC</a>
+            <a href="/toeic-grammar" class="ed-fly-link">Ngữ pháp TOEIC (14 Unit)</a>
+            <a href="/toeic-roadmap" class="ed-fly-link">Lộ trình học 0 → 990</a>
           </div>
         </li>
 
@@ -64,28 +64,12 @@ const isVnExam = pathname.startsWith('/thptqg');
             </svg>
           </a>
           <div class="ed-dropdown ed-flyout w-72 left-0 py-2">
-            <a href="/cambridge-a2" class="ed-fly-link">A2 Key (KET) — Writing &amp; Speaking</a>
-            <a href="/cambridge-a2" class="ed-fly-link">Phòng thi Speaking Live 2 chiều AI</a>
-            <a href="/#muc-tieu" class="ed-fly-link">Starters · Movers · Flyers (Sắp mở)</a>
+            <a href="/cambridge-a2" class="ed-fly-link">A2 Key (KET) — Writing</a>
+            <a href="/cambridge-a2" class="ed-fly-link">Speaking (Đang hoàn thiện)</a>
           </div>
         </li>
 
-        <!-- 4. Kỳ thi Việt Nam (Flyout Dropdown) -->
-        <li class="ed-menu-item relative h-full flex items-center">
-          <a href="/thptqg" class={`ed-nav-link ${isVnExam ? 'is-active' : ''}`}>
-            <span>Kỳ thi Việt Nam</span>
-            <svg class="ed-chev w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </a>
-          <div class="ed-dropdown ed-flyout w-64 left-0 py-2">
-            <a href="/thptqg" class="ed-fly-link">THPT Quốc gia (2018–2026)</a>
-            <a href="/#muc-tieu" class="ed-fly-link">Chứng chỉ VSTEP (A1–C2)</a>
-            <a href="/#muc-tieu" class="ed-fly-link">Tiếng Anh Chuyển cấp (6 &amp; 10)</a>
-          </div>
-        </li>
-
-        <!-- 5. Hỗ trợ / Liên hệ -->
+        <!-- 4. Hỗ trợ / Liên hệ -->
         <li class="h-full flex items-center">
           <a href={zaloUrl} target="_blank" rel="noopener noreferrer" class="ed-nav-link">
             Liên hệ

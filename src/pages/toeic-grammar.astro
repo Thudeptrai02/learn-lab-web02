@@ -1,0 +1,667 @@
+---
+import BrandLogo from '../components/BrandLogo.astro';
+import grammarData from '../data/toeic_grammar/units.json';
+import '../styles/global.css';
+
+export const prerender = true;
+
+const units = grammarData.units || [];
+const modules = [
+  { title: 'Phần 1 · Từ loại & Hòa hợp', range: [1, 5] },
+  { title: 'Phần 2 · Động từ & Thì', range: [6, 10] },
+  { title: 'Phần 3 · Liên kết & Cấu trúc câu', range: [11, 14] },
+];
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khóa học Ngữ pháp TOEIC (14 Chuyên đề) | Learn Lab</title>
+    <meta
+      name="description"
+      content="Khóa học ngữ pháp TOEIC 14 chuyên đề trọng tâm Part 5 & Part 6 với bài giảng tiếng Việt chi tiết, công thức nhận diện và 112 câu thực hành."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+        background: #ffffff;
+        color: #0f172a;
+      }
+      .lms-scroll::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      .lms-scroll::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 999px;
+      }
+      .lms-scroll::-webkit-scrollbar-track {
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body class="h-[100dvh] overflow-hidden flex flex-col bg-white text-slate-900 antialiased">
+    <!-- Minimal 56px Top Course Bar -->
+    <header class="h-14 shrink-0 border-b border-slate-200 bg-white px-4 lg:px-6 flex items-center justify-between gap-4 z-30">
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="btn-toggle-sidebar"
+          type="button"
+          class="lg:hidden p-2 -ml-1 rounded-lg hover:bg-slate-100 text-slate-600 cursor-pointer"
+          aria-label="Mở mục lục khóa học"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <a href="/" class="hidden sm:inline-flex items-center shrink-0">
+          <BrandLogo size="sm" />
+        </a>
+        <span class="hidden sm:inline-block h-4 w-px bg-slate-200"></span>
+        <a href="/toeic" class="text-xs font-semibold text-slate-500 hover:text-[#0D9488] transition-colors shrink-0">
+          &larr; Phòng thi TOEIC
+        </a>
+        <span class="hidden md:inline-block h-4 w-px bg-slate-200"></span>
+        <span class="hidden md:inline-block text-sm font-bold text-slate-800 truncate">
+          Ngữ pháp TOEIC Parts 5 &amp; 6
+        </span>
+      </div>
+
+      <!-- Center/Right: Mode Switcher & Progress -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-slate-50 border border-slate-200/80">
+          <div class="w-20 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="overall-progress-bar" class="h-full bg-[#0D9488] rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="overall-progress-text" class="text-xs font-bold text-slate-700">0/14 bài</span>
+        </div>
+
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/60">
+          <button
+            id="tab-theory"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm cursor-pointer transition-all"
+          >
+            Bài giảng
+          </button>
+          <button
+            id="tab-practice"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer transition-all"
+          >
+            Quiz (<span id="quiz-count-label">8</span>)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-Pane LMS Workspace -->
+    <div class="flex-1 min-h-0 flex relative">
+      <!-- Mobile Backdrop -->
+      <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-slate-900/30 z-30 lg:hidden"></div>
+
+      <!-- Left Course Syllabus Sidebar -->
+      <aside
+        id="course-sidebar"
+        class="fixed lg:static inset-y-0 left-0 z-40 w-80 shrink-0 bg-[#F8FAFC] border-r border-slate-200 flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200"
+      >
+        <div class="p-4 border-b border-slate-200/80 bg-[#F8FAFC] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Giáo trình · 14 Chuyên đề</span>
+            <button id="btn-close-sidebar" type="button" class="lg:hidden text-xs font-bold text-slate-500 px-2 py-1">Đóng</button>
+          </div>
+          <input
+            id="unit-search"
+            type="text"
+            placeholder="Tìm bài học (vd: Noun, Tense...)"
+            class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 bg-white focus:outline-none focus:border-[#0D9488] transition-colors"
+          />
+        </div>
+
+        <nav id="unit-list" class="flex-1 overflow-y-auto lms-scroll p-3 space-y-5">
+          {modules.map((mod) => (
+            <div class="module-group space-y-1">
+              <div class="px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                {mod.title}
+              </div>
+              {units
+                .filter((u) => u.unitNumber >= mod.range[0] && u.unitNumber <= mod.range[1])
+                .map((u) => (
+                    <button
+                      type="button"
+                      data-unit-id={u.id}
+                      data-unit-index={u.unitNumber - 1}
+                      data-search={`${u.title} ${u.titleEn} ${u.summary}`.toLowerCase()}
+                      class="unit-nav-btn w-full text-left px-3 py-2.5 rounded-xl transition-colors flex items-center gap-3 cursor-pointer hover:bg-white/80"
+                    >
+                      <span class="unit-num-badge shrink-0 w-6 h-6 rounded-md bg-slate-200/70 text-slate-600 font-bold text-[11px] flex items-center justify-center">
+                        {String(u.unitNumber).padStart(2, '0')}
+                      </span>
+                      <div class="min-w-0 flex-1">
+                        <div class="text-[13px] font-semibold text-slate-800 truncate">{u.title}</div>
+                      </div>
+                      <span class="unit-status-dot shrink-0 text-[11px] font-bold text-slate-400"></span>
+                    </button>
+                  ))}
+            </div>
+          ))}
+        </nav>
+      </aside>
+
+      <!-- Right Spacious Learning Canvas -->
+      <div class="flex-1 min-w-0 flex flex-col bg-white">
+        <div id="lesson-scroll-area" class="flex-1 overflow-y-auto lms-scroll">
+          <div class="max-w-4xl mx-auto px-6 sm:px-10 lg:px-14 py-8 sm:py-10">
+            <!-- Clean Editorial Lesson Header -->
+            <div class="pb-6 border-b border-slate-100">
+              <div class="flex items-center gap-2.5 text-xs font-bold text-[#0D9488] mb-2">
+                <span id="active-unit-badge" class="uppercase tracking-wider">BÀI 01</span>
+                <span class="text-slate-300">&bull;</span>
+                <span id="active-unit-meta" class="text-slate-500 font-medium">A2-B1 · ~20 phút</span>
+              </div>
+              <h1 id="active-unit-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight"></h1>
+              <p id="active-unit-summary" class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed"></p>
+            </div>
+
+            <!-- Theory Mode: Section Filter Pills + Focused Reading -->
+            <div id="panel-theory" class="pt-6 space-y-8"></div>
+
+            <!-- Practice Mode: Focused 1-Question-at-a-Time or All -->
+            <div id="panel-practice" class="hidden pt-6 space-y-6"></div>
+          </div>
+        </div>
+
+        <!-- Sticky Bottom Course Navigation Bar -->
+        <footer class="h-14 shrink-0 border-t border-slate-200 bg-white/95 backdrop-blur px-4 sm:px-8 flex items-center justify-between gap-4">
+          <button
+            id="btn-prev-unit"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 disabled:opacity-35 cursor-pointer transition-colors"
+          >
+            &larr; Bài trước
+          </button>
+
+          <button
+            id="btn-mark-complete"
+            type="button"
+            class="px-4 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 text-xs font-bold text-slate-700 hover:text-[#0D9488] cursor-pointer transition-colors"
+          >
+            ✓ Đánh dấu đã học xong
+          </button>
+
+          <button
+            id="btn-next-unit"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-xs font-bold text-white disabled:opacity-35 cursor-pointer transition-colors"
+          >
+            Bài tiếp theo &rarr;
+          </button>
+        </footer>
+      </div>
+    </div>
+
+    <script id="grammar-data-json" type="application/json" set:html={JSON.stringify(units)}></script>
+
+    <script is:inline>
+      const units = JSON.parse(document.getElementById('grammar-data-json')?.textContent || '[]');
+      const STORAGE_KEY = 'll_toeic_grammar_progress_v1';
+
+      let progress = {};
+      try {
+        progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch {
+        progress = {};
+      }
+
+      let activeIndex = 0;
+      let activeTab = 'theory';
+      let activeSectionIdx = 0; // 0..N-1 or 'table' or 'all'
+      let activeQuizIdx = 0;
+      let quizViewAll = false;
+      let quizAnswers = {};
+
+      const sidebar = document.getElementById('course-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const scrollArea = document.getElementById('lesson-scroll-area');
+      const unitNavBtns = Array.from(document.querySelectorAll('.unit-nav-btn'));
+      const searchInput = document.getElementById('unit-search');
+      const panelTheory = document.getElementById('panel-theory');
+      const panelPractice = document.getElementById('panel-practice');
+      const tabTheory = document.getElementById('tab-theory');
+      const tabPractice = document.getElementById('tab-practice');
+      const btnPrev = document.getElementById('btn-prev-unit');
+      const btnNext = document.getElementById('btn-next-unit');
+      const btnMarkComplete = document.getElementById('btn-mark-complete');
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function formatRich(str) {
+        return esc(str).replace(/\*\*(.+?)\*\*/g, '<strong class="text-slate-900 font-bold">$1</strong>');
+      }
+
+      function closeMobileSidebar() {
+        sidebar?.classList.add('-translate-x-full');
+        backdrop?.classList.add('hidden');
+      }
+
+      document.getElementById('btn-toggle-sidebar')?.addEventListener('click', () => {
+        sidebar?.classList.remove('-translate-x-full');
+        backdrop?.classList.remove('hidden');
+      });
+      document.getElementById('btn-close-sidebar')?.addEventListener('click', closeMobileSidebar);
+      backdrop?.addEventListener('click', closeMobileSidebar);
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch {}
+        updateProgressUI();
+      }
+
+      function updateProgressUI() {
+        const doneCount = units.filter((u) => progress[u.id]?.completed).length;
+        const bar = document.getElementById('overall-progress-bar');
+        const txt = document.getElementById('overall-progress-text');
+        if (bar) bar.style.width = `${Math.round((doneCount / Math.max(1, units.length)) * 100)}%`;
+        if (txt) txt.textContent = `${doneCount}/${units.length} bài`;
+
+        const curUnit = units[activeIndex];
+        const curDone = progress[curUnit?.id]?.completed;
+        if (btnMarkComplete) {
+          btnMarkComplete.textContent = curDone ? '✓ Đã hoàn thành bài này' : '✓ Đánh dấu đã học xong';
+          btnMarkComplete.className = curDone
+            ? 'px-4 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700 cursor-pointer transition-colors'
+            : 'px-4 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 text-xs font-bold text-slate-700 hover:text-[#0D9488] cursor-pointer transition-colors';
+        }
+
+        unitNavBtns.forEach((btn) => {
+          const uid = btn.dataset.unitId;
+          const idx = Number(btn.dataset.unitIndex);
+          const st = progress[uid];
+          const isActive = idx === activeIndex;
+          const badge = btn.querySelector('.unit-num-badge');
+          const dot = btn.querySelector('.unit-status-dot');
+
+          btn.classList.toggle('bg-white', isActive);
+          btn.classList.toggle('shadow-sm', isActive);
+          btn.classList.toggle('ring-1', isActive);
+          btn.classList.toggle('ring-slate-200', isActive);
+
+          if (badge) {
+            badge.className = isActive
+              ? 'unit-num-badge shrink-0 w-6 h-6 rounded-md bg-[#0D9488] text-white font-bold text-[11px] flex items-center justify-center'
+              : st?.completed
+                ? 'unit-num-badge shrink-0 w-6 h-6 rounded-md bg-emerald-100 text-emerald-700 font-bold text-[11px] flex items-center justify-center'
+                : 'unit-num-badge shrink-0 w-6 h-6 rounded-md bg-slate-200/70 text-slate-600 font-bold text-[11px] flex items-center justify-center';
+          }
+          if (dot) {
+            dot.textContent = st?.completed ? '✓' : '';
+            dot.className = st?.completed ? 'unit-status-dot shrink-0 text-xs font-extrabold text-emerald-600' : 'unit-status-dot shrink-0';
+          }
+        });
+      }
+
+      function renderSectionBlock(sec) {
+        const formulasHtml = (sec.formulas || []).length
+          ? `<div class="flex flex-wrap gap-2 pt-1">${sec.formulas
+              .map((f) => `<code class="px-3 py-1 rounded-lg bg-teal-50 text-[#0F766E] text-xs font-bold border border-teal-200/70">${esc(f)}</code>`)
+              .join('')}</div>`
+          : '';
+
+        const kwHtml = (sec.keyWords || []).length
+          ? `<div class="text-xs sm:text-sm text-slate-600 bg-slate-50 rounded-xl px-4 py-3 border border-slate-200/60">
+               <span class="font-bold text-slate-800">Dấu hiệu nhận biết:</span> ${sec.keyWords.map(esc).join(' · ')}
+             </div>`
+          : '';
+
+        const examplesHtml = (sec.examples || []).length
+          ? `<div class="space-y-3 pt-1">
+               <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Ví dụ minh họa</div>
+               <div class="divide-y divide-slate-100 border-t border-b border-slate-100">
+                 ${sec.examples
+                   .map(
+                     (ex) => `
+                     <div class="py-3.5 space-y-1">
+                       <div class="text-[15px] text-slate-900 font-medium">${formatRich(ex.en)}</div>
+                       <div class="text-xs sm:text-sm text-slate-500">${esc(ex.vi)}</div>
+                       ${ex.note ? `<div class="text-xs text-[#0D9488] font-medium pt-0.5">Lưu ý: ${esc(ex.note)}</div>` : ''}
+                     </div>`
+                   )
+                   .join('')}
+               </div>
+             </div>`
+          : '';
+
+        const trapsHtml = (sec.traps || []).length
+          ? `<div class="border-l-4 border-amber-400 bg-amber-50/60 pl-4 pr-4 py-3 rounded-r-xl space-y-1.5">
+               <div class="text-xs font-extrabold text-amber-800 uppercase tracking-wider">Lưu ý bẫy TOEIC</div>
+               <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm text-amber-950">
+                 ${sec.traps.map((t) => `<li>${formatRich(t)}</li>`).join('')}
+               </ul>
+             </div>`
+          : '';
+
+        return `
+          <section class="space-y-4">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">${esc(sec.heading)}</h2>
+            <p class="text-sm sm:text-[15px] text-slate-700 leading-7 whitespace-pre-line">${formatRich(sec.explanationVi)}</p>
+            ${formulasHtml}
+            ${kwHtml}
+            ${examplesHtml}
+            ${trapsHtml}
+          </section>`;
+      }
+
+      function renderTableBlock(qt) {
+        if (!qt) return '';
+        return `
+          <section class="space-y-3">
+            <h2 class="text-lg font-extrabold text-slate-900">${esc(qt.title || 'Bảng tổng hợp nhanh')}</h2>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 text-slate-700 font-bold">
+                  <tr>${(qt.headers || []).map((h) => `<th class="px-4 py-3 border-b border-slate-200">${esc(h)}</th>`).join('')}</tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 bg-white">
+                  ${(qt.rows || [])
+                    .map((row) => `<tr class="hover:bg-slate-50/70">${row.map((cell) => `<td class="px-4 py-3 text-slate-700">${formatRich(cell)}</td>`).join('')}</tr>`)
+                    .join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>`;
+      }
+
+      function renderTheory(u) {
+        const secs = u.sections || [];
+        const pills = secs.map((s, i) => {
+          const shortTitle = s.heading.replace(/^\d+\.\s*/, '');
+          const isAct = activeSectionIdx === i;
+          return `<button type="button" data-sec="${i}" class="sec-pill px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors ${isAct ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${i + 1}. ${esc(shortTitle)}</button>`;
+        });
+        if (u.quickTable) {
+          const isAct = activeSectionIdx === 'table';
+          pills.push(`<button type="button" data-sec="table" class="sec-pill px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors ${isAct ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Bảng tóm tắt</button>`);
+        }
+        pills.push(`<button type="button" data-sec="all" class="sec-pill px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors ${activeSectionIdx === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Xem tất cả</button>`);
+
+        let bodyHtml = '';
+        if (activeSectionIdx === 'all') {
+          bodyHtml = `<div class="space-y-10">${secs.map(renderSectionBlock).join('')}${renderTableBlock(u.quickTable)}</div>`;
+        } else if (activeSectionIdx === 'table') {
+          bodyHtml = renderTableBlock(u.quickTable);
+        } else {
+          const sec = secs[activeSectionIdx] || secs[0];
+          const hasNextSec = activeSectionIdx < secs.length - 1 || Boolean(u.quickTable);
+          bodyHtml = `
+            ${sec ? renderSectionBlock(sec) : ''}
+            <div class="pt-4 flex items-center justify-between border-t border-slate-100">
+              <button type="button" id="btn-sec-prev" class="text-xs font-bold text-slate-500 hover:text-slate-900 disabled:opacity-30 cursor-pointer" ${activeSectionIdx === 0 ? 'disabled' : ''}>
+                &larr; Mục trước
+              </button>
+              ${
+                hasNextSec
+                  ? `<button type="button" id="btn-sec-next" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">Tiếp tục mục tiếp theo &rarr;</button>`
+                  : `<button type="button" id="btn-go-quiz" class="px-4 py-2 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold cursor-pointer">Sang làm Quiz (8 câu) &rarr;</button>`
+              }
+            </div>`;
+        }
+
+        panelTheory.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">${pills.join('')}</div>
+          ${bodyHtml}
+        `;
+
+        panelTheory.querySelectorAll('.sec-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.sec;
+            activeSectionIdx = val === 'all' || val === 'table' ? val : Number(val);
+            renderTheory(u);
+            scrollArea?.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        document.getElementById('btn-sec-prev')?.addEventListener('click', () => {
+          if (typeof activeSectionIdx === 'number' && activeSectionIdx > 0) {
+            activeSectionIdx -= 1;
+            renderTheory(u);
+            scrollArea?.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+
+        document.getElementById('btn-sec-next')?.addEventListener('click', () => {
+          if (typeof activeSectionIdx === 'number') {
+            if (activeSectionIdx < secs.length - 1) activeSectionIdx += 1;
+            else if (u.quickTable) activeSectionIdx = 'table';
+            renderTheory(u);
+            scrollArea?.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+
+        document.getElementById('btn-go-quiz')?.addEventListener('click', () => setTab('practice'));
+      }
+
+      function renderQuizCard(q, i) {
+        const picked = quizAnswers[q.id];
+        const isDone = Boolean(picked);
+        const isCorrect = picked === q.correctAnswer;
+
+        const optsHtml = ['A', 'B', 'C', 'D'].map((letter) => {
+          const text = q.options?.[letter] || '';
+          let cls = 'border-slate-200 bg-white hover:border-slate-400 text-slate-800';
+          if (isDone) {
+            if (letter === q.correctAnswer) {
+              cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold';
+            } else if (letter === picked && !isCorrect) {
+              cls = 'border-rose-400 bg-rose-50 text-rose-950 font-semibold';
+            } else {
+              cls = 'border-slate-200/70 bg-slate-50/50 text-slate-400';
+            }
+          }
+          return `
+            <button
+              type="button"
+              data-qid="${q.id}"
+              data-opt="${letter}"
+              class="quiz-opt-btn text-left px-4 py-3 rounded-xl border text-sm transition-all cursor-pointer flex items-center gap-3 ${cls}"
+            >
+              <span class="w-7 h-7 rounded-lg border border-current/20 flex items-center justify-center text-xs font-extrabold shrink-0">${letter}</span>
+              <span>${esc(text)}</span>
+            </button>`;
+        }).join('');
+
+        const explainHtml = isDone
+          ? `<div class="mt-4 p-4 rounded-xl border ${isCorrect ? 'border-emerald-200 bg-emerald-50/60' : 'border-amber-200 bg-amber-50/60'} text-sm space-y-1.5">
+               <div class="font-extrabold ${isCorrect ? 'text-emerald-800' : 'text-amber-900'}">
+                 ${isCorrect ? 'Chính xác.' : `Chưa đúng — Đáp án đúng là ${q.correctAnswer}.`}
+               </div>
+               <p class="text-slate-700 leading-relaxed text-[13px] sm:text-sm">${formatRich(q.explanationVi)}</p>
+             </div>`
+          : '';
+
+        return `
+          <div class="space-y-4">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Câu hỏi ${i + 1}</div>
+            <p class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">${esc(q.question)}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${optsHtml}</div>
+            ${explainHtml}
+          </div>`;
+      }
+
+      function renderPractice(u) {
+        const qs = u.practice || [];
+        const answeredCount = qs.filter((q) => quizAnswers[q.id]).length;
+        const correctCount = qs.filter((q) => quizAnswers[q.id] === q.correctAnswer).length;
+
+        const topBar = `
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              ${qs
+                .map((q, idx) => {
+                  const ans = quizAnswers[q.id];
+                  let dotCls = idx === activeQuizIdx && !quizViewAll ? 'ring-2 ring-slate-900 bg-slate-900 text-white' : 'bg-slate-100 text-slate-600';
+                  if (ans) {
+                    dotCls = ans === q.correctAnswer ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+                    if (idx === activeQuizIdx && !quizViewAll) dotCls += ' ring-2 ring-offset-1 ring-slate-900';
+                  }
+                  return `<button type="button" data-qidx="${idx}" class="quiz-jump-btn w-7 h-7 rounded-lg text-xs font-bold cursor-pointer transition-all ${dotCls}">${idx + 1}</button>`;
+                })
+                .join('')}
+            </div>
+            <div class="flex items-center gap-2.5 text-xs font-bold">
+              <span class="text-slate-500">Đúng <span class="text-emerald-600">${correctCount}/${answeredCount || qs.length}</span></span>
+              <button type="button" id="btn-toggle-qview" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+                ${quizViewAll ? 'Xem từng câu' : 'Xem tất cả'}
+              </button>
+              <button type="button" id="btn-reset-quiz" class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 cursor-pointer">
+                Làm lại
+              </button>
+            </div>
+          </div>`;
+
+        let body = '';
+        if (quizViewAll) {
+          body = `<div class="space-y-8 divide-y divide-slate-100">${qs.map((q, i) => `<div class="pt-6 first:pt-0">${renderQuizCard(q, i)}</div>`).join('')}</div>`;
+        } else {
+          const q = qs[activeQuizIdx];
+          body = `
+            ${q ? renderQuizCard(q, activeQuizIdx) : ''}
+            <div class="pt-5 border-t border-slate-100 flex items-center justify-between">
+              <button type="button" id="btn-q-prev" class="px-3.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 disabled:opacity-35 cursor-pointer" ${activeQuizIdx === 0 ? 'disabled' : ''}>
+                &larr; Câu trước
+              </button>
+              <button type="button" id="btn-q-next" class="px-4 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold disabled:opacity-35 cursor-pointer" ${activeQuizIdx === qs.length - 1 ? 'disabled' : ''}>
+                Câu tiếp &rarr;
+              </button>
+            </div>`;
+        }
+
+        panelPractice.innerHTML = topBar + body;
+
+        panelPractice.querySelectorAll('.quiz-jump-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            quizViewAll = false;
+            activeQuizIdx = Number(btn.dataset.qidx);
+            renderPractice(u);
+          });
+        });
+
+        panelPractice.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            quizAnswers[btn.dataset.qid] = btn.dataset.opt;
+            const allAnswered = qs.every((x) => quizAnswers[x.id]);
+            const score = qs.filter((x) => quizAnswers[x.id] === x.correctAnswer).length;
+            if (allAnswered) {
+              const prev = progress[u.id]?.bestScore || 0;
+              progress[u.id] = { completed: true, bestScore: Math.max(prev, score) };
+              saveProgress();
+            }
+            renderPractice(u);
+          });
+        });
+
+        document.getElementById('btn-toggle-qview')?.addEventListener('click', () => {
+          quizViewAll = !quizViewAll;
+          renderPractice(u);
+        });
+
+        document.getElementById('btn-reset-quiz')?.addEventListener('click', () => {
+          qs.forEach((q) => delete quizAnswers[q.id]);
+          activeQuizIdx = 0;
+          renderPractice(u);
+        });
+
+        document.getElementById('btn-q-prev')?.addEventListener('click', () => {
+          if (activeQuizIdx > 0) {
+            activeQuizIdx -= 1;
+            renderPractice(u);
+          }
+        });
+
+        document.getElementById('btn-q-next')?.addEventListener('click', () => {
+          if (activeQuizIdx < qs.length - 1) {
+            activeQuizIdx += 1;
+            renderPractice(u);
+          }
+        });
+      }
+
+      function setTab(tab) {
+        activeTab = tab;
+        const isTheory = tab === 'theory';
+        panelTheory.classList.toggle('hidden', !isTheory);
+        panelPractice.classList.toggle('hidden', isTheory);
+
+        tabTheory.className = isTheory
+          ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm cursor-pointer transition-all'
+          : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer transition-all';
+
+        tabPractice.className = !isTheory
+          ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm cursor-pointer transition-all'
+          : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer transition-all';
+
+        scrollArea?.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function selectUnit(idx) {
+        if (idx < 0 || idx >= units.length) return;
+        activeIndex = idx;
+        activeSectionIdx = 0;
+        activeQuizIdx = 0;
+        const u = units[idx];
+        document.getElementById('active-unit-badge').textContent = `BÀI ${String(u.unitNumber).padStart(2, '0')}`;
+        document.getElementById('active-unit-meta').textContent = `${u.level} · ~${u.estimatedMinutes} phút`;
+        document.getElementById('active-unit-title').textContent = u.title;
+        document.getElementById('active-unit-summary').textContent = u.summary;
+        document.getElementById('quiz-count-label').textContent = String((u.practice || []).length);
+
+        btnPrev.disabled = idx === 0;
+        btnNext.disabled = idx === units.length - 1;
+
+        renderTheory(u);
+        renderPractice(u);
+        setTab('theory');
+        updateProgressUI();
+        closeMobileSidebar();
+      }
+
+      unitNavBtns.forEach((btn) => {
+        btn.addEventListener('click', () => selectUnit(Number(btn.dataset.unitIndex)));
+      });
+
+      tabTheory?.addEventListener('click', () => setTab('theory'));
+      tabPractice?.addEventListener('click', () => setTab('practice'));
+      btnPrev?.addEventListener('click', () => selectUnit(activeIndex - 1));
+      btnNext?.addEventListener('click', () => selectUnit(activeIndex + 1));
+      btnMarkComplete?.addEventListener('click', () => {
+        const u = units[activeIndex];
+        const prev = progress[u.id] || {};
+        progress[u.id] = { ...prev, completed: !prev.completed };
+        saveProgress();
+      });
+
+      searchInput?.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        unitNavBtns.forEach((btn) => {
+          const match = !q || (btn.dataset.search || '').includes(q);
+          btn.classList.toggle('hidden', !match);
+        });
+      });
+
+      selectUnit(0);
+    </script>
+  </body>
+</html>
