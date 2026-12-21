@@ -1,5 +1,1129 @@
 [
   {
+    "exam_id": "FULL_TOEIC_2024_07",
+    "series_name": "",
+    "series_slug": "",
+    "exam_title": "Mô phỏng 2024_07",
+    "exam_code": "full_toeic_2024_07",
+    "file_prefix": "full_toeic_2024_07",
+    "r2_prefix": "exams/full_toeic_2024_07",
+    "listening_full_audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2024_07/mo_phong_2024__2024_07__FULL_100Q_LISTENING.mp3",
+    "listening_direction": "Listening Test. In the Listening test, you will be asked to demonstrate how well you understand spoken English. The entire Listening test will last approximately forty-five minutes. There are four parts, and directions are given for each part. You must mark your answers on the separate answer sheet. Do not write your answers in your test book.",
+    "listening_timeline": [
+      {
+        "unit_id": "p1_q01",
+        "part": 1,
+        "qNums": [
+          1
+        ],
+        "start_s": 60.7,
+        "end_s": 88.52
+      },
+      {
+        "unit_id": "p1_q02",
+        "part": 1,
+        "qNums": [
+          2
+        ],
+        "start_s": 88.52,
+        "end_s": 116.92
+      },
+      {
+        "unit_id": "p1_q03",
+        "part": 1,
+        "qNums": [
+          3
+        ],
+        "start_s": 116.92,
+        "end_s": 144.54
+      },
+      {
+        "unit_id": "p1_q04",
+        "part": 1,
+        "qNums": [
+          4
+        ],
+        "start_s": 144.54,
+        "end_s": 174.19
+      },
+      {
+        "unit_id": "p1_q05",
+        "part": 1,
+        "qNums": [
+          5
+        ],
+        "start_s": 174.19,
+        "end_s": 202.47
+      },
+      {
+        "unit_id": "p1_q06",
+        "part": 1,
+        "qNums": [
+          6
+        ],
+        "start_s": 202.47,
+        "end_s": 231.68
+      },
+      {
+        "unit_id": "p2_q07",
+        "part": 2,
+        "qNums": [
+          7
+        ],
+        "start_s": 341.99,
+        "end_s": 365.78
+      },
+      {
+        "unit_id": "p2_q08",
+        "part": 2,
+        "qNums": [
+          8
+        ],
+        "start_s": 365.78,
+        "end_s": 386.79
+      },
+      {
+        "unit_id": "p2_q09",
+        "part": 2,
+        "qNums": [
+          9
+        ],
+        "start_s": 386.79,
+        "end_s": 410.33
+      },
+      {
+        "unit_id": "p2_q10",
+        "part": 2,
+        "qNums": [
+          10
+        ],
+        "start_s": 410.33,
+        "end_s": 434.1
+      },
+      {
+        "unit_id": "p2_q11",
+        "part": 2,
+        "qNums": [
+          11
+        ],
+        "start_s": 434.1,
+        "end_s": 456.87
+      },
+      {
+        "unit_id": "p2_q12",
+        "part": 2,
+        "qNums": [
+          12
+        ],
+        "start_s": 456.87,
+        "end_s": 479.33
+      },
+      {
+        "unit_id": "p2_q13",
+        "part": 2,
+        "qNums": [
+          13
+        ],
+        "start_s": 479.33,
+        "end_s": 503.19
+      },
+      {
+        "unit_id": "p2_q14",
+        "part": 2,
+        "qNums": [
+          14
+        ],
+        "start_s": 503.19,
+        "end_s": 527.01
+      },
+      {
+        "unit_id": "p2_q15",
+        "part": 2,
+        "qNums": [
+          15
+        ],
+        "start_s": 527.01,
+        "end_s": 551.5
+      },
+      {
+        "unit_id": "p2_q16",
+        "part": 2,
+        "qNums": [
+          16
+        ],
+        "start_s": 551.5,
+        "end_s": 574.87
+      },
+      {
+        "unit_id": "p2_q17",
+        "part": 2,
+        "qNums": [
+          17
+        ],
+        "start_s": 574.87,
+        "end_s": 597.71
+      },
+      {
+        "unit_id": "p2_q18",
+        "part": 2,
+        "qNums": [
+          18
+        ],
+        "start_s": 597.71,
+        "end_s": 621.73
+      },
+      {
+        "unit_id": "p2_q19",
+        "part": 2,
+        "qNums": [
+          19
+        ],
+        "start_s": 621.73,
+        "end_s": 646.78
+      },
+      {
+        "unit_id": "p2_q20",
+        "part": 2,
+        "qNums": [
+          20
+        ],
+        "start_s": 646.78,
+        "end_s": 669.33
+      },
+      {
+        "unit_id": "p2_q21",
+        "part": 2,
+        "qNums": [
+          21
+        ],
+        "start_s": 669.33,
+        "end_s": 694.37
+      },
+      {
+        "unit_id": "p2_q22",
+        "part": 2,
+        "qNums": [
+          22
+        ],
+        "start_s": 694.37,
+        "end_s": 718.53
+      },
+      {
+        "unit_id": "p2_q23",
+        "part": 2,
+        "qNums": [
+          23
+        ],
+        "start_s": 718.53,
+        "end_s": 742.98
+      },
+      {
+        "unit_id": "p2_q24",
+        "part": 2,
+        "qNums": [
+          24
+        ],
+        "start_s": 742.98,
+        "end_s": 767.77
+      },
+      {
+        "unit_id": "p2_q25",
+        "part": 2,
+        "qNums": [
+          25
+        ],
+        "start_s": 767.77,
+        "end_s": 790.41
+      },
+      {
+        "unit_id": "p2_q26",
+        "part": 2,
+        "qNums": [
+          26
+        ],
+        "start_s": 790.41,
+        "end_s": 812.98
+      },
+      {
+        "unit_id": "p2_q27",
+        "part": 2,
+        "qNums": [
+          27
+        ],
+        "start_s": 812.98,
+        "end_s": 836.58
+      },
+      {
+        "unit_id": "p2_q28",
+        "part": 2,
+        "qNums": [
+          28
+        ],
+        "start_s": 836.58,
+        "end_s": 860.98
+      },
+      {
+        "unit_id": "p2_q29",
+        "part": 2,
+        "qNums": [
+          29
+        ],
+        "start_s": 860.98,
+        "end_s": 883.72
+      },
+      {
+        "unit_id": "p2_q30",
+        "part": 2,
+        "qNums": [
+          30
+        ],
+        "start_s": 883.72,
+        "end_s": 908.04
+      },
+      {
+        "unit_id": "p2_q31",
+        "part": 2,
+        "qNums": [
+          31
+        ],
+        "start_s": 908.04,
+        "end_s": 931.46
+      },
+      {
+        "unit_id": "p3_q32_34",
+        "part": 3,
+        "qNums": [
+          32,
+          33,
+          34
+        ],
+        "start_s": 1047.71,
+        "end_s": 1102.28
+      },
+      {
+        "unit_id": "p3_q35_37",
+        "part": 3,
+        "qNums": [
+          35,
+          36,
+          37
+        ],
+        "start_s": 1102.28,
+        "end_s": 1155.96
+      },
+      {
+        "unit_id": "p3_q38_40",
+        "part": 3,
+        "qNums": [
+          38,
+          39,
+          40
+        ],
+        "start_s": 1155.96,
+        "end_s": 1209.71
+      },
+      {
+        "unit_id": "p3_q41_43",
+        "part": 3,
+        "qNums": [
+          41,
+          42,
+          43
+        ],
+        "start_s": 1209.71,
+        "end_s": 1262.17
+      },
+      {
+        "unit_id": "p3_q44_46",
+        "part": 3,
+        "qNums": [
+          44,
+          45,
+          46
+        ],
+        "start_s": 1262.17,
+        "end_s": 1316.0
+      },
+      {
+        "unit_id": "p3_q47_49",
+        "part": 3,
+        "qNums": [
+          47,
+          48,
+          49
+        ],
+        "start_s": 1316.0,
+        "end_s": 1368.76
+      },
+      {
+        "unit_id": "p3_q50_52",
+        "part": 3,
+        "qNums": [
+          50,
+          51,
+          52
+        ],
+        "start_s": 1368.76,
+        "end_s": 1421.02
+      },
+      {
+        "unit_id": "p3_q53_55",
+        "part": 3,
+        "qNums": [
+          53,
+          54,
+          55
+        ],
+        "start_s": 1421.02,
+        "end_s": 1475.59
+      },
+      {
+        "unit_id": "p3_q56_58",
+        "part": 3,
+        "qNums": [
+          56,
+          57,
+          58
+        ],
+        "start_s": 1475.59,
+        "end_s": 1530.04
+      },
+      {
+        "unit_id": "p3_q59_61",
+        "part": 3,
+        "qNums": [
+          59,
+          60,
+          61
+        ],
+        "start_s": 1530.04,
+        "end_s": 1583.45
+      },
+      {
+        "unit_id": "p3_q62_64",
+        "part": 3,
+        "qNums": [
+          62,
+          63,
+          64
+        ],
+        "start_s": 1583.45,
+        "end_s": 1636.85
+      },
+      {
+        "unit_id": "p3_q65_67",
+        "part": 3,
+        "qNums": [
+          65,
+          66,
+          67
+        ],
+        "start_s": 1636.85,
+        "end_s": 1693.7
+      },
+      {
+        "unit_id": "p3_q68_70",
+        "part": 3,
+        "qNums": [
+          68,
+          69,
+          70
+        ],
+        "start_s": 1693.7,
+        "end_s": 1751.6
+      },
+      {
+        "unit_id": "p4_q71_73",
+        "part": 4,
+        "qNums": [
+          71,
+          72,
+          73
+        ],
+        "start_s": 1866.58,
+        "end_s": 1952.64
+      },
+      {
+        "unit_id": "p4_q74_76",
+        "part": 4,
+        "qNums": [
+          74,
+          75,
+          76
+        ],
+        "start_s": 1952.64,
+        "end_s": 2040.57
+      },
+      {
+        "unit_id": "p4_q77_79",
+        "part": 4,
+        "qNums": [
+          77,
+          78,
+          79
+        ],
+        "start_s": 2040.57,
+        "end_s": 2121.08
+      },
+      {
+        "unit_id": "p4_q80_82",
+        "part": 4,
+        "qNums": [
+          80,
+          81,
+          82
+        ],
+        "start_s": 2121.08,
+        "end_s": 2202.19
+      },
+      {
+        "unit_id": "p4_q83_85",
+        "part": 4,
+        "qNums": [
+          83,
+          84,
+          85
+        ],
+        "start_s": 2202.19,
+        "end_s": 2286.58
+      },
+      {
+        "unit_id": "p4_q86_88",
+        "part": 4,
+        "qNums": [
+          86,
+          87,
+          88
+        ],
+        "start_s": 2286.58,
+        "end_s": 2366.26
+      },
+      {
+        "unit_id": "p4_q89_91",
+        "part": 4,
+        "qNums": [
+          89,
+          90,
+          91
+        ],
+        "start_s": 2366.26,
+        "end_s": 2446.32
+      },
+      {
+        "unit_id": "p4_q92_94",
+        "part": 4,
+        "qNums": [
+          92,
+          93,
+          94
+        ],
+        "start_s": 2446.32,
+        "end_s": 2528.54
+      },
+      {
+        "unit_id": "p4_q95_97",
+        "part": 4,
+        "qNums": [
+          95,
+          96,
+          97
+        ],
+        "start_s": 2528.54,
+        "end_s": 2612.8
+      },
+      {
+        "unit_id": "p4_q98_100",
+        "part": 4,
+        "qNums": [
+          98,
+          99,
+          100
+        ],
+        "start_s": 2612.8,
+        "end_s": 2700.0
+      }
+    ],
+    "intro_audio": "",
+    "directions": {
+      "1": "Part 1. Directions: For each question in this part, you will hear four statements about a picture in your test book. When you hear the statements, you must select the one statement that best describes what you see in the picture. Then find the number of the question on your answer sheet and mark your answer. The statements will not be printed in your test book and will be spoken only one time.",
+      "2": "Part 2. Directions: You will hear a question or statement and three responses spoken in English. They will not be printed in your test book and will be spoken only one time. Select the best response to the question or statement and mark the letter A, B, or C on your answer sheet.",
+      "3": "Part 3. Directions: You will hear some conversations between two or more people. You will be asked to answer three questions about what the speakers say in each conversation. Select the best response to each question and mark the letter A, B, C, or D on your answer sheet. The conversations will not be printed in your test book and will be spoken only one time.",
+      "4": "Part 4. Directions: You will hear some talks given by a single speaker. You will be asked to answer three questions about what the speaker says in each talk. Select the best response to each question and mark the letter A, B, C, or D on your answer sheet. The talks will not be printed in your test book and will be spoken only one time."
+    },
+    "direction_audios": {
+      "1": "",
+      "2": "",
+      "3": "",
+      "4": ""
+    },
+    "total_questions": 200,
+    "listening_audio_ready": 100,
+    "has_full_listening": true,
+    "updated_at": "2026-12-21T15:26:01"
+  },
+  {
+    "exam_id": "FULL_TOEIC_2024_02",
+    "series_name": "",
+    "series_slug": "",
+    "exam_title": "Mô phỏng 2024_02",
+    "exam_code": "full_toeic_2024_02",
+    "file_prefix": "full_toeic_2024_02",
+    "r2_prefix": "exams/full_toeic_2024_02",
+    "listening_full_audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2024_02/mo_phong_2024__2024_02__FULL_100Q_LISTENING.mp3",
+    "listening_direction": "Listening Test. In the Listening test, you will be asked to demonstrate how well you understand spoken English. The entire Listening test will last approximately forty-five minutes. There are four parts, and directions are given for each part. You must mark your answers on the separate answer sheet. Do not write your answers in your test book.",
+    "listening_timeline": [
+      {
+        "unit_id": "p1_q01",
+        "part": 1,
+        "qNums": [
+          1
+        ],
+        "start_s": 56.86,
+        "end_s": 83.43
+      },
+      {
+        "unit_id": "p1_q02",
+        "part": 1,
+        "qNums": [
+          2
+        ],
+        "start_s": 83.43,
+        "end_s": 110.15
+      },
+      {
+        "unit_id": "p1_q03",
+        "part": 1,
+        "qNums": [
+          3
+        ],
+        "start_s": 110.15,
+        "end_s": 136.07
+      },
+      {
+        "unit_id": "p1_q04",
+        "part": 1,
+        "qNums": [
+          4
+        ],
+        "start_s": 136.07,
+        "end_s": 162.9
+      },
+      {
+        "unit_id": "p1_q05",
+        "part": 1,
+        "qNums": [
+          5
+        ],
+        "start_s": 162.9,
+        "end_s": 191.38
+      },
+      {
+        "unit_id": "p1_q06",
+        "part": 1,
+        "qNums": [
+          6
+        ],
+        "start_s": 191.38,
+        "end_s": 218.9
+      },
+      {
+        "unit_id": "p2_q07",
+        "part": 2,
+        "qNums": [
+          7
+        ],
+        "start_s": 254.66,
+        "end_s": 275.68
+      },
+      {
+        "unit_id": "p2_q08",
+        "part": 2,
+        "qNums": [
+          8
+        ],
+        "start_s": 275.68,
+        "end_s": 297.77
+      },
+      {
+        "unit_id": "p2_q09",
+        "part": 2,
+        "qNums": [
+          9
+        ],
+        "start_s": 297.77,
+        "end_s": 318.42
+      },
+      {
+        "unit_id": "p2_q10",
+        "part": 2,
+        "qNums": [
+          10
+        ],
+        "start_s": 318.42,
+        "end_s": 339.0
+      },
+      {
+        "unit_id": "p2_q11",
+        "part": 2,
+        "qNums": [
+          11
+        ],
+        "start_s": 339.0,
+        "end_s": 360.41
+      },
+      {
+        "unit_id": "p2_q12",
+        "part": 2,
+        "qNums": [
+          12
+        ],
+        "start_s": 360.41,
+        "end_s": 381.49
+      },
+      {
+        "unit_id": "p2_q13",
+        "part": 2,
+        "qNums": [
+          13
+        ],
+        "start_s": 381.49,
+        "end_s": 402.22
+      },
+      {
+        "unit_id": "p2_q14",
+        "part": 2,
+        "qNums": [
+          14
+        ],
+        "start_s": 402.22,
+        "end_s": 423.89
+      },
+      {
+        "unit_id": "p2_q15",
+        "part": 2,
+        "qNums": [
+          15
+        ],
+        "start_s": 423.89,
+        "end_s": 445.6
+      },
+      {
+        "unit_id": "p2_q16",
+        "part": 2,
+        "qNums": [
+          16
+        ],
+        "start_s": 445.6,
+        "end_s": 467.8
+      },
+      {
+        "unit_id": "p2_q17",
+        "part": 2,
+        "qNums": [
+          17
+        ],
+        "start_s": 467.8,
+        "end_s": 488.61
+      },
+      {
+        "unit_id": "p2_q18",
+        "part": 2,
+        "qNums": [
+          18
+        ],
+        "start_s": 488.61,
+        "end_s": 511.6
+      },
+      {
+        "unit_id": "p2_q19",
+        "part": 2,
+        "qNums": [
+          19
+        ],
+        "start_s": 511.6,
+        "end_s": 533.1
+      },
+      {
+        "unit_id": "p2_q20",
+        "part": 2,
+        "qNums": [
+          20
+        ],
+        "start_s": 533.1,
+        "end_s": 553.53
+      },
+      {
+        "unit_id": "p2_q21",
+        "part": 2,
+        "qNums": [
+          21
+        ],
+        "start_s": 553.53,
+        "end_s": 574.63
+      },
+      {
+        "unit_id": "p2_q22",
+        "part": 2,
+        "qNums": [
+          22
+        ],
+        "start_s": 574.63,
+        "end_s": 597.25
+      },
+      {
+        "unit_id": "p2_q23",
+        "part": 2,
+        "qNums": [
+          23
+        ],
+        "start_s": 597.25,
+        "end_s": 618.79
+      },
+      {
+        "unit_id": "p2_q24",
+        "part": 2,
+        "qNums": [
+          24
+        ],
+        "start_s": 618.79,
+        "end_s": 640.09
+      },
+      {
+        "unit_id": "p2_q25",
+        "part": 2,
+        "qNums": [
+          25
+        ],
+        "start_s": 640.09,
+        "end_s": 662.73
+      },
+      {
+        "unit_id": "p2_q26",
+        "part": 2,
+        "qNums": [
+          26
+        ],
+        "start_s": 662.73,
+        "end_s": 686.03
+      },
+      {
+        "unit_id": "p2_q27",
+        "part": 2,
+        "qNums": [
+          27
+        ],
+        "start_s": 686.03,
+        "end_s": 708.07
+      },
+      {
+        "unit_id": "p2_q28",
+        "part": 2,
+        "qNums": [
+          28
+        ],
+        "start_s": 708.07,
+        "end_s": 729.75
+      },
+      {
+        "unit_id": "p2_q29",
+        "part": 2,
+        "qNums": [
+          29
+        ],
+        "start_s": 729.75,
+        "end_s": 750.88
+      },
+      {
+        "unit_id": "p2_q30",
+        "part": 2,
+        "qNums": [
+          30
+        ],
+        "start_s": 750.88,
+        "end_s": 772.88
+      },
+      {
+        "unit_id": "p2_q31",
+        "part": 2,
+        "qNums": [
+          31
+        ],
+        "start_s": 772.88,
+        "end_s": 794.91
+      },
+      {
+        "unit_id": "p3_q32_34",
+        "part": 3,
+        "qNums": [
+          32,
+          33,
+          34
+        ],
+        "start_s": 836.6,
+        "end_s": 919.51
+      },
+      {
+        "unit_id": "p3_q35_37",
+        "part": 3,
+        "qNums": [
+          35,
+          36,
+          37
+        ],
+        "start_s": 919.51,
+        "end_s": 1000.21
+      },
+      {
+        "unit_id": "p3_q38_40",
+        "part": 3,
+        "qNums": [
+          38,
+          39,
+          40
+        ],
+        "start_s": 1000.21,
+        "end_s": 1079.34
+      },
+      {
+        "unit_id": "p3_q41_43",
+        "part": 3,
+        "qNums": [
+          41,
+          42,
+          43
+        ],
+        "start_s": 1079.34,
+        "end_s": 1166.83
+      },
+      {
+        "unit_id": "p3_q44_46",
+        "part": 3,
+        "qNums": [
+          44,
+          45,
+          46
+        ],
+        "start_s": 1166.83,
+        "end_s": 1249.28
+      },
+      {
+        "unit_id": "p3_q47_49",
+        "part": 3,
+        "qNums": [
+          47,
+          48,
+          49
+        ],
+        "start_s": 1249.28,
+        "end_s": 1330.34
+      },
+      {
+        "unit_id": "p3_q50_52",
+        "part": 3,
+        "qNums": [
+          50,
+          51,
+          52
+        ],
+        "start_s": 1330.34,
+        "end_s": 1410.04
+      },
+      {
+        "unit_id": "p3_q53_55",
+        "part": 3,
+        "qNums": [
+          53,
+          54,
+          55
+        ],
+        "start_s": 1410.04,
+        "end_s": 1494.89
+      },
+      {
+        "unit_id": "p3_q56_58",
+        "part": 3,
+        "qNums": [
+          56,
+          57,
+          58
+        ],
+        "start_s": 1494.89,
+        "end_s": 1573.85
+      },
+      {
+        "unit_id": "p3_q59_61",
+        "part": 3,
+        "qNums": [
+          59,
+          60,
+          61
+        ],
+        "start_s": 1573.85,
+        "end_s": 1654.15
+      },
+      {
+        "unit_id": "p3_q62_64",
+        "part": 3,
+        "qNums": [
+          62,
+          63,
+          64
+        ],
+        "start_s": 1654.15,
+        "end_s": 1736.06
+      },
+      {
+        "unit_id": "p3_q65_67",
+        "part": 3,
+        "qNums": [
+          65,
+          66,
+          67
+        ],
+        "start_s": 1736.06,
+        "end_s": 1815.22
+      },
+      {
+        "unit_id": "p3_q68_70",
+        "part": 3,
+        "qNums": [
+          68,
+          69,
+          70
+        ],
+        "start_s": 1815.22,
+        "end_s": 1901.31
+      },
+      {
+        "unit_id": "p4_q71_73",
+        "part": 4,
+        "qNums": [
+          71,
+          72,
+          73
+        ],
+        "start_s": 1941.74,
+        "end_s": 2014.55
+      },
+      {
+        "unit_id": "p4_q74_76",
+        "part": 4,
+        "qNums": [
+          74,
+          75,
+          76
+        ],
+        "start_s": 2014.55,
+        "end_s": 2095.19
+      },
+      {
+        "unit_id": "p4_q77_79",
+        "part": 4,
+        "qNums": [
+          77,
+          78,
+          79
+        ],
+        "start_s": 2095.19,
+        "end_s": 2173.09
+      },
+      {
+        "unit_id": "p4_q80_82",
+        "part": 4,
+        "qNums": [
+          80,
+          81,
+          82
+        ],
+        "start_s": 2173.09,
+        "end_s": 2250.37
+      },
+      {
+        "unit_id": "p4_q83_85",
+        "part": 4,
+        "qNums": [
+          83,
+          84,
+          85
+        ],
+        "start_s": 2250.37,
+        "end_s": 2326.1
+      },
+      {
+        "unit_id": "p4_q86_88",
+        "part": 4,
+        "qNums": [
+          86,
+          87,
+          88
+        ],
+        "start_s": 2326.1,
+        "end_s": 2401.42
+      },
+      {
+        "unit_id": "p4_q89_91",
+        "part": 4,
+        "qNums": [
+          89,
+          90,
+          91
+        ],
+        "start_s": 2401.42,
+        "end_s": 2475.8
+      },
+      {
+        "unit_id": "p4_q92_94",
+        "part": 4,
+        "qNums": [
+          92,
+          93,
+          94
+        ],
+        "start_s": 2475.8,
+        "end_s": 2552.49
+      },
+      {
+        "unit_id": "p4_q95_97",
+        "part": 4,
+        "qNums": [
+          95,
+          96,
+          97
+        ],
+        "start_s": 2552.49,
+        "end_s": 2625.53
+      },
+      {
+        "unit_id": "p4_q98_100",
+        "part": 4,
+        "qNums": [
+          98,
+          99,
+          100
+        ],
+        "start_s": 2625.53,
+        "end_s": 2700.0
+      }
+    ],
+    "intro_audio": "",
+    "directions": {
+      "1": "Part 1. Directions: For each question in this part, you will hear four statements about a picture in your test book. When you hear the statements, you must select the one statement that best describes what you see in the picture. Then find the number of the question on your answer sheet and mark your answer. The statements will not be printed in your test book and will be spoken only one time.",
+      "2": "Part 2. Directions: You will hear a question or statement and three responses spoken in English. They will not be printed in your test book and will be spoken only one time. Select the best response to the question or statement and mark the letter A, B, or C on your answer sheet.",
+      "3": "Part 3. Directions: You will hear some conversations between two or more people. You will be asked to answer three questions about what the speakers say in each conversation. Select the best response to each question and mark the letter A, B, C, or D on your answer sheet. The conversations will not be printed in your test book and will be spoken only one time.",
+      "4": "Part 4. Directions: You will hear some talks given by a single speaker. You will be asked to answer three questions about what the speaker says in each talk. Select the best response to each question and mark the letter A, B, C, or D on your answer sheet. The talks will not be printed in your test book and will be spoken only one time."
+    },
+    "direction_audios": {
+      "1": "",
+      "2": "",
+      "3": "",
+      "4": ""
+    },
+    "total_questions": 200,
+    "listening_audio_ready": 100,
+    "has_full_listening": true,
+    "updated_at": "2026-12-21T15:22:46"
+  },
+  {
     "exam_id": "FULL_TOEIC_2024_10",
     "series_name": "",
     "series_slug": "",
@@ -1684,568 +2808,6 @@
     "listening_audio_ready": 100,
     "has_full_listening": true,
     "updated_at": "2026-12-21T14:50:19"
-  },
-  {
-    "exam_id": "FULL_TOEIC_2024_07",
-    "series_name": "",
-    "series_slug": "",
-    "exam_title": "Mô phỏng 2024_07",
-    "exam_code": "full_toeic_2024_07",
-    "file_prefix": "full_toeic_2024_07",
-    "r2_prefix": "exams/full_toeic_2024_07",
-    "listening_full_audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2024_07/mo_phong_2024__2024_07__FULL_100Q_LISTENING.mp3",
-    "listening_direction": "Listening Test. In the Listening test, you will be asked to demonstrate how well you understand spoken English. The entire Listening test will last approximately forty-five minutes. There are four parts, and directions are given for each part. You must mark your answers on the separate answer sheet. Do not write your answers in your test book.",
-    "listening_timeline": [
-      {
-        "unit_id": "p1_q01",
-        "part": 1,
-        "qNums": [
-          1
-        ],
-        "start_s": 60.7,
-        "end_s": 88.52
-      },
-      {
-        "unit_id": "p1_q02",
-        "part": 1,
-        "qNums": [
-          2
-        ],
-        "start_s": 88.52,
-        "end_s": 116.92
-      },
-      {
-        "unit_id": "p1_q03",
-        "part": 1,
-        "qNums": [
-          3
-        ],
-        "start_s": 116.92,
-        "end_s": 144.54
-      },
-      {
-        "unit_id": "p1_q04",
-        "part": 1,
-        "qNums": [
-          4
-        ],
-        "start_s": 144.54,
-        "end_s": 174.19
-      },
-      {
-        "unit_id": "p1_q05",
-        "part": 1,
-        "qNums": [
-          5
-        ],
-        "start_s": 174.19,
-        "end_s": 202.47
-      },
-      {
-        "unit_id": "p1_q06",
-        "part": 1,
-        "qNums": [
-          6
-        ],
-        "start_s": 202.47,
-        "end_s": 231.68
-      },
-      {
-        "unit_id": "p2_q07",
-        "part": 2,
-        "qNums": [
-          7
-        ],
-        "start_s": 341.99,
-        "end_s": 365.78
-      },
-      {
-        "unit_id": "p2_q08",
-        "part": 2,
-        "qNums": [
-          8
-        ],
-        "start_s": 365.78,
-        "end_s": 386.79
-      },
-      {
-        "unit_id": "p2_q09",
-        "part": 2,
-        "qNums": [
-          9
-        ],
-        "start_s": 386.79,
-        "end_s": 410.33
-      },
-      {
-        "unit_id": "p2_q10",
-        "part": 2,
-        "qNums": [
-          10
-        ],
-        "start_s": 410.33,
-        "end_s": 434.1
-      },
-      {
-        "unit_id": "p2_q11",
-        "part": 2,
-        "qNums": [
-          11
-        ],
-        "start_s": 434.1,
-        "end_s": 456.87
-      },
-      {
-        "unit_id": "p2_q12",
-        "part": 2,
-        "qNums": [
-          12
-        ],
-        "start_s": 456.87,
-        "end_s": 479.33
-      },
-      {
-        "unit_id": "p2_q13",
-        "part": 2,
-        "qNums": [
-          13
-        ],
-        "start_s": 479.33,
-        "end_s": 503.19
-      },
-      {
-        "unit_id": "p2_q14",
-        "part": 2,
-        "qNums": [
-          14
-        ],
-        "start_s": 503.19,
-        "end_s": 527.01
-      },
-      {
-        "unit_id": "p2_q15",
-        "part": 2,
-        "qNums": [
-          15
-        ],
-        "start_s": 527.01,
-        "end_s": 551.5
-      },
-      {
-        "unit_id": "p2_q16",
-        "part": 2,
-        "qNums": [
-          16
-        ],
-        "start_s": 551.5,
-        "end_s": 574.87
-      },
-      {
-        "unit_id": "p2_q17",
-        "part": 2,
-        "qNums": [
-          17
-        ],
-        "start_s": 574.87,
-        "end_s": 597.71
-      },
-      {
-        "unit_id": "p2_q18",
-        "part": 2,
-        "qNums": [
-          18
-        ],
-        "start_s": 597.71,
-        "end_s": 621.73
-      },
-      {
-        "unit_id": "p2_q19",
-        "part": 2,
-        "qNums": [
-          19
-        ],
-        "start_s": 621.73,
-        "end_s": 646.78
-      },
-      {
-        "unit_id": "p2_q20",
-        "part": 2,
-        "qNums": [
-          20
-        ],
-        "start_s": 646.78,
-        "end_s": 669.33
-      },
-      {
-        "unit_id": "p2_q21",
-        "part": 2,
-        "qNums": [
-          21
-        ],
-        "start_s": 669.33,
-        "end_s": 694.37
-      },
-      {
-        "unit_id": "p2_q22",
-        "part": 2,
-        "qNums": [
-          22
-        ],
-        "start_s": 694.37,
-        "end_s": 718.53
-      },
-      {
-        "unit_id": "p2_q23",
-        "part": 2,
-        "qNums": [
-          23
-        ],
-        "start_s": 718.53,
-        "end_s": 742.98
-      },
-      {
-        "unit_id": "p2_q24",
-        "part": 2,
-        "qNums": [
-          24
-        ],
-        "start_s": 742.98,
-        "end_s": 767.77
-      },
-      {
-        "unit_id": "p2_q25",
-        "part": 2,
-        "qNums": [
-          25
-        ],
-        "start_s": 767.77,
-        "end_s": 790.41
-      },
-      {
-        "unit_id": "p2_q26",
-        "part": 2,
-        "qNums": [
-          26
-        ],
-        "start_s": 790.41,
-        "end_s": 812.98
-      },
-      {
-        "unit_id": "p2_q27",
-        "part": 2,
-        "qNums": [
-          27
-        ],
-        "start_s": 812.98,
-        "end_s": 836.58
-      },
-      {
-        "unit_id": "p2_q28",
-        "part": 2,
-        "qNums": [
-          28
-        ],
-        "start_s": 836.58,
-        "end_s": 860.98
-      },
-      {
-        "unit_id": "p2_q29",
-        "part": 2,
-        "qNums": [
-          29
-        ],
-        "start_s": 860.98,
-        "end_s": 883.72
-      },
-      {
-        "unit_id": "p2_q30",
-        "part": 2,
-        "qNums": [
-          30
-        ],
-        "start_s": 883.72,
-        "end_s": 908.04
-      },
-      {
-        "unit_id": "p2_q31",
-        "part": 2,
-        "qNums": [
-          31
-        ],
-        "start_s": 908.04,
-        "end_s": 931.46
-      },
-      {
-        "unit_id": "p3_q32_34",
-        "part": 3,
-        "qNums": [
-          32,
-          33,
-          34
-        ],
-        "start_s": 1047.71,
-        "end_s": 1102.28
-      },
-      {
-        "unit_id": "p3_q35_37",
-        "part": 3,
-        "qNums": [
-          35,
-          36,
-          37
-        ],
-        "start_s": 1102.28,
-        "end_s": 1155.96
-      },
-      {
-        "unit_id": "p3_q38_40",
-        "part": 3,
-        "qNums": [
-          38,
-          39,
-          40
-        ],
-        "start_s": 1155.96,
-        "end_s": 1209.71
-      },
-      {
-        "unit_id": "p3_q41_43",
-        "part": 3,
-        "qNums": [
-          41,
-          42,
-          43
-        ],
-        "start_s": 1209.71,
-        "end_s": 1262.17
-      },
-      {
-        "unit_id": "p3_q44_46",
-        "part": 3,
-        "qNums": [
-          44,
-          45,
-          46
-        ],
-        "start_s": 1262.17,
-        "end_s": 1316.0
-      },
-      {
-        "unit_id": "p3_q47_49",
-        "part": 3,
-        "qNums": [
-          47,
-          48,
-          49
-        ],
-        "start_s": 1316.0,
-        "end_s": 1368.76
-      },
-      {
-        "unit_id": "p3_q50_52",
-        "part": 3,
-        "qNums": [
-          50,
-          51,
-          52
-        ],
-        "start_s": 1368.76,
-        "end_s": 1421.02
-      },
-      {
-        "unit_id": "p3_q53_55",
-        "part": 3,
-        "qNums": [
-          53,
-          54,
-          55
-        ],
-        "start_s": 1421.02,
-        "end_s": 1475.59
-      },
-      {
-        "unit_id": "p3_q56_58",
-        "part": 3,
-        "qNums": [
-          56,
-          57,
-          58
-        ],
-        "start_s": 1475.59,
-        "end_s": 1530.04
-      },
-      {
-        "unit_id": "p3_q59_61",
-        "part": 3,
-        "qNums": [
-          59,
-          60,
-          61
-        ],
-        "start_s": 1530.04,
-        "end_s": 1583.45
-      },
-      {
-        "unit_id": "p3_q62_64",
-        "part": 3,
-        "qNums": [
-          62,
-          63,
-          64
-        ],
-        "start_s": 1583.45,
-        "end_s": 1636.85
-      },
-      {
-        "unit_id": "p3_q65_67",
-        "part": 3,
-        "qNums": [
-          65,
-          66,
-          67
-        ],
-        "start_s": 1636.85,
-        "end_s": 1693.7
-      },
-      {
-        "unit_id": "p3_q68_70",
-        "part": 3,
-        "qNums": [
-          68,
-          69,
-          70
-        ],
-        "start_s": 1693.7,
-        "end_s": 1751.6
-      },
-      {
-        "unit_id": "p4_q71_73",
-        "part": 4,
-        "qNums": [
-          71,
-          72,
-          73
-        ],
-        "start_s": 1866.58,
-        "end_s": 1952.64
-      },
-      {
-        "unit_id": "p4_q74_76",
-        "part": 4,
-        "qNums": [
-          74,
-          75,
-          76
-        ],
-        "start_s": 1952.64,
-        "end_s": 2040.57
-      },
-      {
-        "unit_id": "p4_q77_79",
-        "part": 4,
-        "qNums": [
-          77,
-          78,
-          79
-        ],
-        "start_s": 2040.57,
-        "end_s": 2121.08
-      },
-      {
-        "unit_id": "p4_q80_82",
-        "part": 4,
-        "qNums": [
-          80,
-          81,
-          82
-        ],
-        "start_s": 2121.08,
-        "end_s": 2202.19
-      },
-      {
-        "unit_id": "p4_q83_85",
-        "part": 4,
-        "qNums": [
-          83,
-          84,
-          85
-        ],
-        "start_s": 2202.19,
-        "end_s": 2286.58
-      },
-      {
-        "unit_id": "p4_q86_88",
-        "part": 4,
-        "qNums": [
-          86,
-          87,
-          88
-        ],
-        "start_s": 2286.58,
-        "end_s": 2366.26
-      },
-      {
-        "unit_id": "p4_q89_91",
-        "part": 4,
-        "qNums": [
-          89,
-          90,
-          91
-        ],
-        "start_s": 2366.26,
-        "end_s": 2446.32
-      },
-      {
-        "unit_id": "p4_q92_94",
-        "part": 4,
-        "qNums": [
-          92,
-          93,
-          94
-        ],
-        "start_s": 2446.32,
-        "end_s": 2528.54
-      },
-      {
-        "unit_id": "p4_q95_97",
-        "part": 4,
-        "qNums": [
-          95,
-          96,
-          97
-        ],
-        "start_s": 2528.54,
-        "end_s": 2612.8
-      },
-      {
-        "unit_id": "p4_q98_100",
-        "part": 4,
-        "qNums": [
-          98,
-          99,
-          100
-        ],
-        "start_s": 2612.8,
-        "end_s": 2700.0
-      }
-    ],
-    "intro_audio": "",
-    "directions": {
-      "1": "Part 1. Directions: For each question in this part, you will hear four statements about a picture in your test book. When you hear the statements, you must select the one statement that best describes what you see in the picture. Then find the number of the question on your answer sheet and mark your answer. The statements will not be printed in your test book and will be spoken only one time.",
-      "2": "Part 2. Directions: You will hear a question or statement and three responses spoken in English. They will not be printed in your test book and will be spoken only one time. Select the best response to the question or statement and mark the letter A, B, or C on your answer sheet.",
-      "3": "Part 3. Directions: You will hear some conversations between two or more people. You will be asked to answer three questions about what the speakers say in each conversation. Select the best response to each question and mark the letter A, B, C, or D on your answer sheet. The conversations will not be printed in your test book and will be spoken only one time.",
-      "4": "Part 4. Directions: You will hear some talks given by a single speaker. You will be asked to answer three questions about what the speaker says in each talk. Select the best response to each question and mark the letter A, B, C, or D on your answer sheet. The talks will not be printed in your test book and will be spoken only one time."
-    },
-    "direction_audios": {
-      "1": "",
-      "2": "",
-      "3": "",
-      "4": ""
-    },
-    "total_questions": 200,
-    "listening_audio_ready": 100,
-    "has_full_listening": true,
-    "updated_at": "2026-12-21T14:38:29"
   },
   {
     "exam_id": "FULL_TOEIC_2024_06",
@@ -4494,568 +5056,6 @@
     "listening_audio_ready": 100,
     "has_full_listening": true,
     "updated_at": "2026-12-21T13:52:43"
-  },
-  {
-    "exam_id": "FULL_TOEIC_2024_02",
-    "series_name": "Mô phỏng 2024",
-    "series_slug": "mo_phong_2024",
-    "exam_title": "Mô phỏng 2024_02",
-    "exam_code": "2024_02",
-    "file_prefix": "mo_phong_2024__2024_02",
-    "r2_prefix": "exams/mo_phong_2024/2024_02",
-    "listening_full_audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2024/2024_02/mo_phong_2024__2024_02__FULL_100Q_LISTENING.mp3",
-    "listening_direction": "Listening Test. In the Listening test, you will be asked to demonstrate how well you understand spoken English. The entire Listening test will last approximately forty-five minutes. There are four parts, and directions are given for each part. You must mark your answers on the separate answer sheet. Do not write your answers in your test book.",
-    "listening_timeline": [
-      {
-        "unit_id": "p1_q01",
-        "part": 1,
-        "qNums": [
-          1
-        ],
-        "start_s": 56.86,
-        "end_s": 83.43
-      },
-      {
-        "unit_id": "p1_q02",
-        "part": 1,
-        "qNums": [
-          2
-        ],
-        "start_s": 83.43,
-        "end_s": 110.15
-      },
-      {
-        "unit_id": "p1_q03",
-        "part": 1,
-        "qNums": [
-          3
-        ],
-        "start_s": 110.15,
-        "end_s": 136.07
-      },
-      {
-        "unit_id": "p1_q04",
-        "part": 1,
-        "qNums": [
-          4
-        ],
-        "start_s": 136.07,
-        "end_s": 162.9
-      },
-      {
-        "unit_id": "p1_q05",
-        "part": 1,
-        "qNums": [
-          5
-        ],
-        "start_s": 162.9,
-        "end_s": 191.38
-      },
-      {
-        "unit_id": "p1_q06",
-        "part": 1,
-        "qNums": [
-          6
-        ],
-        "start_s": 191.38,
-        "end_s": 218.9
-      },
-      {
-        "unit_id": "p2_q07",
-        "part": 2,
-        "qNums": [
-          7
-        ],
-        "start_s": 254.66,
-        "end_s": 275.68
-      },
-      {
-        "unit_id": "p2_q08",
-        "part": 2,
-        "qNums": [
-          8
-        ],
-        "start_s": 275.68,
-        "end_s": 297.77
-      },
-      {
-        "unit_id": "p2_q09",
-        "part": 2,
-        "qNums": [
-          9
-        ],
-        "start_s": 297.77,
-        "end_s": 318.42
-      },
-      {
-        "unit_id": "p2_q10",
-        "part": 2,
-        "qNums": [
-          10
-        ],
-        "start_s": 318.42,
-        "end_s": 339.0
-      },
-      {
-        "unit_id": "p2_q11",
-        "part": 2,
-        "qNums": [
-          11
-        ],
-        "start_s": 339.0,
-        "end_s": 360.41
-      },
-      {
-        "unit_id": "p2_q12",
-        "part": 2,
-        "qNums": [
-          12
-        ],
-        "start_s": 360.41,
-        "end_s": 381.49
-      },
-      {
-        "unit_id": "p2_q13",
-        "part": 2,
-        "qNums": [
-          13
-        ],
-        "start_s": 381.49,
-        "end_s": 402.22
-      },
-      {
-        "unit_id": "p2_q14",
-        "part": 2,
-        "qNums": [
-          14
-        ],
-        "start_s": 402.22,
-        "end_s": 423.89
-      },
-      {
-        "unit_id": "p2_q15",
-        "part": 2,
-        "qNums": [
-          15
-        ],
-        "start_s": 423.89,
-        "end_s": 445.6
-      },
-      {
-        "unit_id": "p2_q16",
-        "part": 2,
-        "qNums": [
-          16
-        ],
-        "start_s": 445.6,
-        "end_s": 467.8
-      },
-      {
-        "unit_id": "p2_q17",
-        "part": 2,
-        "qNums": [
-          17
-        ],
-        "start_s": 467.8,
-        "end_s": 488.61
-      },
-      {
-        "unit_id": "p2_q18",
-        "part": 2,
-        "qNums": [
-          18
-        ],
-        "start_s": 488.61,
-        "end_s": 511.6
-      },
-      {
-        "unit_id": "p2_q19",
-        "part": 2,
-        "qNums": [
-          19
-        ],
-        "start_s": 511.6,
-        "end_s": 533.1
-      },
-      {
-        "unit_id": "p2_q20",
-        "part": 2,
-        "qNums": [
-          20
-        ],
-        "start_s": 533.1,
-        "end_s": 553.53
-      },
-      {
-        "unit_id": "p2_q21",
-        "part": 2,
-        "qNums": [
-          21
-        ],
-        "start_s": 553.53,
-        "end_s": 574.63
-      },
-      {
-        "unit_id": "p2_q22",
-        "part": 2,
-        "qNums": [
-          22
-        ],
-        "start_s": 574.63,
-        "end_s": 597.25
-      },
-      {
-        "unit_id": "p2_q23",
-        "part": 2,
-        "qNums": [
-          23
-        ],
-        "start_s": 597.25,
-        "end_s": 618.79
-      },
-      {
-        "unit_id": "p2_q24",
-        "part": 2,
-        "qNums": [
-          24
-        ],
-        "start_s": 618.79,
-        "end_s": 640.09
-      },
-      {
-        "unit_id": "p2_q25",
-        "part": 2,
-        "qNums": [
-          25
-        ],
-        "start_s": 640.09,
-        "end_s": 662.73
-      },
-      {
-        "unit_id": "p2_q26",
-        "part": 2,
-        "qNums": [
-          26
-        ],
-        "start_s": 662.73,
-        "end_s": 686.03
-      },
-      {
-        "unit_id": "p2_q27",
-        "part": 2,
-        "qNums": [
-          27
-        ],
-        "start_s": 686.03,
-        "end_s": 708.07
-      },
-      {
-        "unit_id": "p2_q28",
-        "part": 2,
-        "qNums": [
-          28
-        ],
-        "start_s": 708.07,
-        "end_s": 729.75
-      },
-      {
-        "unit_id": "p2_q29",
-        "part": 2,
-        "qNums": [
-          29
-        ],
-        "start_s": 729.75,
-        "end_s": 750.88
-      },
-      {
-        "unit_id": "p2_q30",
-        "part": 2,
-        "qNums": [
-          30
-        ],
-        "start_s": 750.88,
-        "end_s": 772.88
-      },
-      {
-        "unit_id": "p2_q31",
-        "part": 2,
-        "qNums": [
-          31
-        ],
-        "start_s": 772.88,
-        "end_s": 794.91
-      },
-      {
-        "unit_id": "p3_q32_34",
-        "part": 3,
-        "qNums": [
-          32,
-          33,
-          34
-        ],
-        "start_s": 836.6,
-        "end_s": 919.51
-      },
-      {
-        "unit_id": "p3_q35_37",
-        "part": 3,
-        "qNums": [
-          35,
-          36,
-          37
-        ],
-        "start_s": 919.51,
-        "end_s": 1000.21
-      },
-      {
-        "unit_id": "p3_q38_40",
-        "part": 3,
-        "qNums": [
-          38,
-          39,
-          40
-        ],
-        "start_s": 1000.21,
-        "end_s": 1079.34
-      },
-      {
-        "unit_id": "p3_q41_43",
-        "part": 3,
-        "qNums": [
-          41,
-          42,
-          43
-        ],
-        "start_s": 1079.34,
-        "end_s": 1166.83
-      },
-      {
-        "unit_id": "p3_q44_46",
-        "part": 3,
-        "qNums": [
-          44,
-          45,
-          46
-        ],
-        "start_s": 1166.83,
-        "end_s": 1249.28
-      },
-      {
-        "unit_id": "p3_q47_49",
-        "part": 3,
-        "qNums": [
-          47,
-          48,
-          49
-        ],
-        "start_s": 1249.28,
-        "end_s": 1330.34
-      },
-      {
-        "unit_id": "p3_q50_52",
-        "part": 3,
-        "qNums": [
-          50,
-          51,
-          52
-        ],
-        "start_s": 1330.34,
-        "end_s": 1410.04
-      },
-      {
-        "unit_id": "p3_q53_55",
-        "part": 3,
-        "qNums": [
-          53,
-          54,
-          55
-        ],
-        "start_s": 1410.04,
-        "end_s": 1494.89
-      },
-      {
-        "unit_id": "p3_q56_58",
-        "part": 3,
-        "qNums": [
-          56,
-          57,
-          58
-        ],
-        "start_s": 1494.89,
-        "end_s": 1573.85
-      },
-      {
-        "unit_id": "p3_q59_61",
-        "part": 3,
-        "qNums": [
-          59,
-          60,
-          61
-        ],
-        "start_s": 1573.85,
-        "end_s": 1654.15
-      },
-      {
-        "unit_id": "p3_q62_64",
-        "part": 3,
-        "qNums": [
-          62,
-          63,
-          64
-        ],
-        "start_s": 1654.15,
-        "end_s": 1736.06
-      },
-      {
-        "unit_id": "p3_q65_67",
-        "part": 3,
-        "qNums": [
-          65,
-          66,
-          67
-        ],
-        "start_s": 1736.06,
-        "end_s": 1815.22
-      },
-      {
-        "unit_id": "p3_q68_70",
-        "part": 3,
-        "qNums": [
-          68,
-          69,
-          70
-        ],
-        "start_s": 1815.22,
-        "end_s": 1901.31
-      },
-      {
-        "unit_id": "p4_q71_73",
-        "part": 4,
-        "qNums": [
-          71,
-          72,
-          73
-        ],
-        "start_s": 1941.74,
-        "end_s": 2014.55
-      },
-      {
-        "unit_id": "p4_q74_76",
-        "part": 4,
-        "qNums": [
-          74,
-          75,
-          76
-        ],
-        "start_s": 2014.55,
-        "end_s": 2095.19
-      },
-      {
-        "unit_id": "p4_q77_79",
-        "part": 4,
-        "qNums": [
-          77,
-          78,
-          79
-        ],
-        "start_s": 2095.19,
-        "end_s": 2173.09
-      },
-      {
-        "unit_id": "p4_q80_82",
-        "part": 4,
-        "qNums": [
-          80,
-          81,
-          82
-        ],
-        "start_s": 2173.09,
-        "end_s": 2250.37
-      },
-      {
-        "unit_id": "p4_q83_85",
-        "part": 4,
-        "qNums": [
-          83,
-          84,
-          85
-        ],
-        "start_s": 2250.37,
-        "end_s": 2326.1
-      },
-      {
-        "unit_id": "p4_q86_88",
-        "part": 4,
-        "qNums": [
-          86,
-          87,
-          88
-        ],
-        "start_s": 2326.1,
-        "end_s": 2401.42
-      },
-      {
-        "unit_id": "p4_q89_91",
-        "part": 4,
-        "qNums": [
-          89,
-          90,
-          91
-        ],
-        "start_s": 2401.42,
-        "end_s": 2475.8
-      },
-      {
-        "unit_id": "p4_q92_94",
-        "part": 4,
-        "qNums": [
-          92,
-          93,
-          94
-        ],
-        "start_s": 2475.8,
-        "end_s": 2552.49
-      },
-      {
-        "unit_id": "p4_q95_97",
-        "part": 4,
-        "qNums": [
-          95,
-          96,
-          97
-        ],
-        "start_s": 2552.49,
-        "end_s": 2625.53
-      },
-      {
-        "unit_id": "p4_q98_100",
-        "part": 4,
-        "qNums": [
-          98,
-          99,
-          100
-        ],
-        "start_s": 2625.53,
-        "end_s": 2700.0
-      }
-    ],
-    "intro_audio": "",
-    "directions": {
-      "1": "Part 1. Directions: For each question in this part, you will hear four statements about a picture in your test book. When you hear the statements, you must select the one statement that best describes what you see in the picture. Then find the number of the question on your answer sheet and mark your answer. The statements will not be printed in your test book and will be spoken only one time.",
-      "2": "Part 2. Directions: You will hear a question or statement and three responses spoken in English. They will not be printed in your test book and will be spoken only one time. Select the best response to the question or statement and mark the letter A, B, or C on your answer sheet.",
-      "3": "Part 3. Directions: You will hear some conversations between two or more people. You will be asked to answer three questions about what the speakers say in each conversation. Select the best response to each question and mark the letter A, B, C, or D on your answer sheet. The conversations will not be printed in your test book and will be spoken only one time.",
-      "4": "Part 4. Directions: You will hear some talks given by a single speaker. You will be asked to answer three questions about what the speaker says in each talk. Select the best response to each question and mark the letter A, B, C, or D on your answer sheet. The talks will not be printed in your test book and will be spoken only one time."
-    },
-    "direction_audios": {
-      "1": "",
-      "2": "",
-      "3": "",
-      "4": ""
-    },
-    "total_questions": 200,
-    "listening_audio_ready": 100,
-    "has_full_listening": true,
-    "updated_at": "2026-12-21T13:42:05"
   },
   {
     "exam_id": "FULL_TOEIC_2024_01",
