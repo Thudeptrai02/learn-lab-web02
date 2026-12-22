@@ -42,11 +42,18 @@ export const prerender = true;
                 {art.description}
               </p>
             </div>
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
-              <a href={`/blog/${art.slug}`} class="text-[#0F766E] hover:underline">
-                Đọc bài viết &rarr;
-              </a>
-              <a href={art.ctaHref} class="text-slate-500 hover:text-slate-900">
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-bold">
+              <div class="flex items-center gap-3">
+                <a href={`/blog/${art.slug}`} class="text-[#0F766E] hover:underline">
+                  Đọc &amp; Tải tài liệu &rarr;
+                </a>
+                {art.pdfUrl && (
+                  <a href={art.pdfUrl} download class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 text-[11px] font-extrabold">
+                    PDF
+                  </a>
+                )}
+              </div>
+              <a href={art.ctaHref} class="text-slate-500 hover:text-slate-900 truncate">
                 {art.ctaLabel}
               </a>
             </div>

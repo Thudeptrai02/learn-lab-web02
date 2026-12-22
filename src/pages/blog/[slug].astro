@@ -94,6 +94,18 @@ const faqSchema = article.faqs?.length
           </section>
         )}
 
+        {article.pdfUrl && (
+          <div class="rounded-2xl border border-rose-200 bg-rose-50/60 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900">📄 Tài liệu PDF đính kèm (Bản in chuẩn A4)</div>
+              <div class="text-xs text-slate-600">Tải về để tự ôn luyện offline, in ra giấy hoặc lưu trên iPad.</div>
+            </div>
+            <a href={article.pdfUrl} download class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors">
+              Tải file PDF miễn phí &darr;
+            </a>
+          </div>
+        )}
+
         <div class="rounded-2xl bg-teal-50/80 border border-teal-200 p-5 flex flex-wrap items-center justify-between gap-4">
           <div class="space-y-0.5">
             <div class="text-sm font-extrabold text-slate-900">Thực hành ngay trên phòng thi mô phỏng</div>
