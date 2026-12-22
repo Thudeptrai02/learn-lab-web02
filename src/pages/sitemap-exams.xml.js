@@ -4,7 +4,7 @@ import { SEO_ARTICLES } from '../data/seo_articles.js';
 
 export const prerender = false;
 
-const SITE = 'https://learnlab.vn';
+const SITE = 'https://www.learnlab.vn';
 
 function xmlEsc(str) {
   return String(str || '')
