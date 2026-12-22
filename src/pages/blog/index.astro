@@ -30,37 +30,44 @@ export const prerender = true;
 
       <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
         {SEO_ARTICLES.map((art) => (
-          <article data-kind={art.pdfUrl ? 'pdf' : 'guide'} class="doc-card bg-white border border-slate-200 hover:border-[#0D9488] rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-2xs transition-all">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2 text-xs">
-                <span class="px-2.5 py-0.5 rounded-full bg-teal-50 text-[#0F766E] font-bold border border-teal-200/80">
-                  {art.category}
-                </span>
-                <span class="text-slate-400 font-medium">{art.readTime}</span>
-              </div>
-              <h2 class="text-lg font-extrabold text-slate-900 leading-snug">
-                <a href={`/blog/${art.slug}`} class="hover:text-[#0F766E] transition-colors">
-                  {art.title}
-                </a>
-              </h2>
-              <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">
-                {art.description}
-              </p>
-            </div>
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-bold">
-              <div class="flex items-center gap-3">
-                <a href={`/blog/${art.slug}`} class="text-[#0F766E] hover:underline">
-                  Đọc &amp; Tải tài liệu &rarr;
-                </a>
-                {art.pdfUrl && (
-                  <a href={art.pdfUrl} download class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 text-[11px] font-extrabold">
-                    PDF
-                  </a>
-                )}
-              </div>
-              <a href={art.ctaHref} class="text-slate-500 hover:text-slate-900 truncate">
-                {art.ctaLabel}
+          <article data-kind={art.pdfUrl ? 'pdf' : 'guide'} class="doc-card bg-white border border-slate-200 hover:border-[#0D9488] rounded-2xl overflow-hidden flex flex-col justify-between shadow-2xs transition-all">
+            {art.coverImage && (
+              <a href={`/blog/${art.slug}`} class="block aspect-[16/9] w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                <img src={art.coverImage} alt={art.title} loading="lazy" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300" />
               </a>
+            )}
+            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="px-2.5 py-0.5 rounded-full bg-teal-50 text-[#0F766E] font-bold border border-teal-200/80">
+                    {art.category}
+                  </span>
+                  <span class="text-slate-400 font-medium">{art.readTime}</span>
+                </div>
+                <h2 class="text-lg font-extrabold text-slate-900 leading-snug">
+                  <a href={`/blog/${art.slug}`} class="hover:text-[#0F766E] transition-colors">
+                    {art.title}
+                  </a>
+                </h2>
+                <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">
+                  {art.description}
+                </p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-bold">
+                <div class="flex items-center gap-3">
+                  <a href={`/blog/${art.slug}`} class="text-[#0F766E] hover:underline">
+                    Đọc &amp; Tải tài liệu &rarr;
+                  </a>
+                  {art.pdfUrl && (
+                    <a href={art.pdfUrl} download class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 text-[11px] font-extrabold">
+                      PDF
+                    </a>
+                  )}
+                </div>
+                <a href={art.ctaHref} class="text-slate-500 hover:text-slate-900 truncate">
+                  {art.ctaLabel}
+                </a>
+              </div>
             </div>
           </article>
         ))}

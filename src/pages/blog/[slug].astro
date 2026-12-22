@@ -67,15 +67,28 @@ const faqSchema = article.faqs?.length
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
             {article.description}
           </p>
+          {article.coverImage && (
+            <figure class="pt-2">
+              <img src={article.coverImage} alt={article.title} class="w-full max-h-[380px] object-cover rounded-xl border border-slate-200" />
+            </figure>
+          )}
         </header>
 
         <div class="space-y-6">
           {article.sections.map((sec) => (
-            <section class="space-y-2.5">
+            <section class="space-y-3">
               <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">{sec.heading}</h2>
               {sec.paragraphs.map((p) => (
                 <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">{p}</p>
               ))}
+              {sec.image && (
+                <figure class="rounded-xl border border-slate-200 bg-slate-50/60 p-3 space-y-2">
+                  <img src={sec.image} alt={sec.imageCaption || sec.heading} loading="lazy" class="w-full h-auto rounded-lg" />
+                  {sec.imageCaption && (
+                    <figcaption class="text-xs text-slate-500 text-center font-medium">{sec.imageCaption}</figcaption>
+                  )}
+                </figure>
+              )}
             </section>
           ))}
         </div>

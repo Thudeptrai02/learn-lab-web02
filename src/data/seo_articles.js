@@ -160,18 +160,47 @@ export const SEO_ARTICLES = [
     slug: 'tong-hop-ngu-phap-toeic-part-5-hay-thi',
     title: 'Tài liệu PDF: Tổng hợp 12 chủ điểm Ngữ pháp TOEIC Part 5 hay thi nhất',
     description:
-      'Tài liệu ôn thi TOEIC Part 5 bản in PDF chuẩn A4: bảng nhận diện từ loại (N/Adj/Adv/V), 5 cấu trúc liên từ & giới từ dễ mất điểm kèm bài tập thực hành có đáp án.',
+      'Cẩm nang kèm file PDF A4 ôn TOEIC Part 5 thực chiến: quy trình xử lý câu trong 3 giây, bảng nhận diện từ loại (N/Adj/Adv/V), 5 cấu trúc bẫy liên từ & mệnh đề quan hệ, kèm bài tập giải thích chi tiết từng đáp án.',
     category: 'Tài liệu PDF · TOEIC',
-    readTime: 'Bản PDF A4',
+    readTime: '6 phút đọc · Kèm PDF A4',
     publishedAt: '2026-12-22',
+    coverImage: '/docs/images/toeic-part5-cover.jpg',
     pdfUrl: '/docs/tong-hop-ngu-phap-toeic-part-5-hay-thi.pdf',
     ctaHref: '/toeic',
     ctaLabel: 'Luyện TOEIC Part 5 ngay',
     sections: [
       {
-        heading: '1. Nội dung chính trong file PDF đính kèm',
+        heading: '1. Quy trình 3 giây xử lý TOEIC Part 5 để dành 15 phút cho Part 7',
         paragraphs: [
-          'Tài liệu gói gọn trong 1 trang A4 sắc nét để bạn dễ in ra hoặc lưu trên iPad: bảng đuôi từ loại thường gặp (Danh từ, Tính từ, Trạng từ, Động từ), nhóm liên từ đối lập/nguyên nhân (Although vs Despite, Because vs Because of) và 5 câu trắc nghiệm chuẩn ETS có đáp án giải thích.',
+          'TOEIC Part 5 gồm 30 câu hoàn thành câu, nhưng hơn một nửa số câu không hề yêu cầu bạn phải dịch hết cả câu. Sai lầm phổ biến nhất của thí sinh là đọc từ đầu đến cuối, tra từng từ mới rồi mới nhìn xuống đáp án — làm mất tới 20–25 phút quý giá của phần Reading.',
+          'Thay vào đó, hãy áp dụng quy trình 3 bước chuẩn ETS dưới đây: nhìn 4 đáp án trước để phân loại câu Từ loại hay Từ vựng, sau đó chỉ soi đúng cụm từ đứng ngay trước và ngay sau chỗ trống.',
+        ],
+        image: '/docs/images/toeic-part5-3s-flow.png',
+        imageCaption: 'Sơ đồ 3 bước xử lý nhanh câu TOEIC Part 5 chuẩn ETS — trích từ bộ tài liệu PDF LearnLab.',
+      },
+      {
+        heading: '2. Bảng nhận diện nhanh 4 Từ loại cốt lõi (Chiếm ~40% đề Part 5)',
+        paragraphs: [
+          '• Danh từ (Noun): thường mang đuôi -tion/-sion (information), -ment (agreement), -ness (awareness), -ity (productivity), -ance/-ence (attendance), hoặc danh từ chỉ người -er/-or/-ist. Vị trí đứng chuẩn: sau mạo từ (a/an/the), tính từ sở hữu (my/our/their), giới từ (in/on/for/of) hoặc đứng ngay sau tính từ.',
+          '• Tính từ (Adjective): nhận diện qua đuôi -able/-ible (reliable), -ful (careful), -ive (effective), -ous (numerous), -al (financial). Lưu ý bẫy kinh điển của ETS: một số từ có đuôi -ly nhưng lại là TÍNH TỪ (friendly, timely, costly, likely).',
+          '• Trạng từ (Adverb): đa phần có dạng Adj + -ly (efficiently, significantly). Trạng từ có thể đứng trước động từ thường, đứng sau tân ngữ, đứng trước tính từ để nhấn mạnh, hoặc đứng đầu câu trước dấu phẩy.',
+        ],
+      },
+      {
+        heading: '3. Phân biệt 5 cặp Liên từ & Giới từ bẫy nhiều thí sinh nhất',
+        paragraphs: [
+          'Nhóm câu nối mệnh đề luôn có tỷ lệ sai cao vì nghĩa tiếng Việt giống nhau nhưng cấu trúc ngữ pháp khác hẳn nhau:',
+          '• Although / Even though + S + V (mệnh đề) vs. Despite / In spite of + Cụm danh từ / V-ing (cùng nghĩa "mặc dù").',
+          '• Because / Since + S + V vs. Because of / Due to + Cụm danh từ / V-ing (cùng nghĩa "bởi vì").',
+          '• While + S + V (trong khi) vs. During + Cụm danh từ chỉ khoảng thời gian (ví dụ: during the conference, không dùng during + S + V).',
+        ],
+      },
+      {
+        heading: '4. Thực hành 5 câu mẫu kèm phân tích bẫy chi tiết',
+        paragraphs: [
+          'Câu 1: "All employees must submit their expense reports ______ Friday afternoon." — Đáp án đúng là (A) by (hạn chót trước/tính đến thứ Sáu), tránh nhầm với until (diễn tả hành động kéo dài liên tục).',
+          'Câu 2: "Ms. Tanaka, ______ has led the design department for five years, will retire next month." — Sau chỗ trống là động từ "has led" và phía trước là danh từ chỉ người có dấu phẩy, nên bắt buộc dùng (D) who (không dùng that sau dấu phẩy và không dùng whom làm chủ ngữ).',
+          'Bạn có thể tải bản PDF A4 đầy đủ (gồm bảng tóm tắt, 5 câu tự luyện và đáp án) ở nút phía trên để in ra hoặc lưu trên iPad ôn mỗi ngày.',
         ],
       },
     ],
@@ -179,6 +208,10 @@ export const SEO_ARTICLES = [
       {
         q: 'Tài liệu PDF này có miễn phí tải về không?',
         a: 'Có. Bạn có thể bấm nút Tải file PDF miễn phí ở đầu bài để lưu về máy hoặc in ra ôn tập.',
+      },
+      {
+        q: 'Nên dành tối đa bao nhiêu phút cho TOEIC Part 5 khi thi thật?',
+        a: 'Mục tiêu chuẩn là 10–12 phút cho 30 câu Part 5 (trung bình 20–24 giây/câu) để giữ trọn 50–55 phút cho các đoạn đọc dài ở Part 7.',
       },
     ],
   },
