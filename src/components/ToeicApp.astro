@@ -3521,19 +3521,37 @@ const vercelAnalytics =
                     )
                         return;
                     const ps = Array.from(docEl.querySelectorAll("p"));
-                    const msgTurns = ps.filter((p) => {
+                    const timedTurns = ps.filter((p) => {
                         const t = (p.textContent || "").trim();
                         return (
-                            /^[^:]{2,40}(\(\d{1,2}:\d{2}\s*(?:A\.M\.|P\.M\.|AM|PM)?\))?\s*:/.test(
+                            /^[^:]{2,40}\(\d{1,2}:\d{2}\s*(?:A\.M\.|P\.M\.|AM|PM)?\)\s*:/.test(
                                 t,
                             ) || /^\[\d{1,2}:\d{2}/.test(t)
                         );
                     });
+                    const msgTurns =
+                        timedTurns.length >= 3
+                            ? timedTurns
+                            : ps.filter((p) =>
+                                  /^[^:]{2,32}:/.test(
+                                      (p.textContent || "").trim(),
+                                  ),
+                              );
+                    const chatHeadText = (
+                        docEl.querySelector("h1,h2,h3,h4,p")?.textContent || ""
+                    ).trim();
                     const hasChatTitle =
-                        /text message|chat|instant message/i.test(
-                            docEl.textContent || "",
+                        /^(text message|chat|instant message)/i.test(
+                            chatHeadText,
                         );
-                    if (hasChatTitle && msgTurns.length >= 3) {
+                    const hasListOrTable = Boolean(
+                        docEl.querySelector("ul, ol, table"),
+                    );
+                    if (
+                        !hasListOrTable &&
+                        ((timedTurns.length >= 3) ||
+                            (hasChatTitle && msgTurns.length >= 3))
+                    ) {
                         if (msgTurns.length <= 6) {
                             docEl.className = "doc doc-phone";
                             const bubbles = msgTurns
