@@ -1154,54 +1154,128 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
 
   function renderAuthenticCard(item: any) {
     const type = String(item.card_type || 'notice').toLowerCase();
+    const bodyTxt = String(item.body || '');
+    const titleTxt = String(item.sender_or_title || '');
+    const initial = (titleTxt.trim()[0] || 'M').toUpperCase();
+
     if (type === 'message') {
       return `
-        <div class="rounded-2xl border border-slate-300 bg-slate-100 overflow-hidden shadow-xs max-w-md mx-auto">
-          <div class="bg-slate-800 text-white px-4 py-2 flex items-center justify-between text-xs">
-            <span class="font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>${esc(item.sender_or_title)}</span>
-            <span class="text-[10px] text-slate-300 font-mono-num">SMS · 09:41</span>
-          </div>
-          <div class="p-4">
-            <div class="rounded-2xl rounded-tl-sm bg-white border border-slate-200 px-4 py-3 text-sm font-medium text-slate-900 leading-relaxed whitespace-pre-line shadow-2xs">
-              ${esc(item.body)}
+        <div class="max-w-[330px] mx-auto rounded-[28px] border-[5px] border-slate-800 bg-slate-900 p-1.5 shadow-lg">
+          <div class="rounded-[20px] bg-[#ECE5DD] overflow-hidden flex flex-col">
+            <!-- Phone Status Bar & Notch -->
+            <div class="bg-slate-800 text-white px-4 pt-1.5 pb-1 flex items-center justify-between text-[10px] font-mono-num">
+              <span>09:41</span>
+              <span class="w-14 h-2.5 rounded-full bg-slate-950/90 inline-block"></span>
+              <span>5G · 92%</span>
+            </div>
+            <!-- Chat App Header -->
+            <div class="bg-[#0F766E] text-white px-3.5 py-2.5 flex items-center gap-2.5 shadow-2xs">
+              <span class="text-sm font-bold opacity-85">&lsaquo;</span>
+              <span class="w-8 h-8 rounded-full bg-white/20 border border-white/30 flex items-center justify-center text-xs font-extrabold shrink-0">${esc(initial)}</span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-extrabold truncate">${esc(titleTxt)}</div>
+                <div class="text-[10px] text-teal-100 leading-none">Online</div>
+              </div>
+            </div>
+            <!-- Chat Bubble Area -->
+            <div class="p-3.5 space-y-2 min-h-[128px] flex flex-col justify-center">
+              <div class="self-center px-2 py-0.5 rounded-full bg-slate-900/10 text-[9px] font-bold text-slate-600 uppercase tracking-wider">Today</div>
+              <div class="relative max-w-[92%] rounded-2xl rounded-tl-xs bg-white border border-slate-200/80 px-3.5 py-2.5 shadow-2xs">
+                <p class="text-[13px] font-medium text-slate-900 leading-relaxed whitespace-pre-line">${esc(bodyTxt)}</p>
+                <div class="text-[9px] text-slate-400 text-right mt-1 font-mono-num">09:40 ✓✓</div>
+              </div>
+            </div>
+            <!-- Bottom Input Bar -->
+            <div class="bg-slate-100 border-t border-slate-200 px-3 py-2 flex items-center gap-2">
+              <div class="flex-1 rounded-full bg-white border border-slate-200 px-3 py-1 text-[11px] text-slate-400">Type a message...</div>
+              <span class="w-6 h-6 rounded-full bg-[#0F766E] text-white text-[10px] flex items-center justify-center font-bold">➤</span>
             </div>
           </div>
         </div>
       `;
     }
+
     if (type === 'email') {
       return `
-        <div class="rounded-xl border border-slate-300 bg-white overflow-hidden shadow-xs max-w-lg mx-auto">
-          <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 text-xs space-y-1">
-            <div class="flex items-center gap-2"><span class="text-slate-500 font-semibold w-14">From:</span><span class="font-bold text-slate-900">${esc(item.sender_or_title)}</span></div>
-            <div class="flex items-center gap-2"><span class="text-slate-500 font-semibold w-14">Subject:</span><span class="font-semibold text-slate-700">New message</span></div>
+        <div class="max-w-md mx-auto rounded-xl border border-slate-300 bg-white overflow-hidden shadow-md">
+          <!-- Mail Client Window Chrome -->
+          <div class="bg-slate-800 px-3.5 py-2 flex items-center justify-between text-white">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span class="ml-2 text-[11px] font-bold tracking-wide text-slate-200">Inbox · Mail</span>
+            </div>
+            <span class="text-[10px] text-slate-400 font-mono-num">10:15 AM</span>
           </div>
-          <div class="p-4 text-sm font-medium text-slate-900 leading-relaxed whitespace-pre-line bg-[#FFFDF9]">
-            ${esc(item.body)}
+          <!-- Email Metadata Headers -->
+          <div class="bg-slate-50 border-b border-slate-200 px-4 py-2.5 text-xs space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-slate-400 font-semibold w-14 shrink-0">From:</span>
+              <span class="font-bold text-slate-900 truncate">${esc(titleTxt)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-slate-400 font-semibold w-14 shrink-0">To:</span>
+              <span class="font-semibold text-slate-700">Students &lt;class@school.edu&gt;</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-slate-400 font-semibold w-14 shrink-0">Subject:</span>
+              <span class="font-bold text-[#0F766E] truncate">${esc(titleTxt)}</span>
+            </div>
+          </div>
+          <!-- Email Body -->
+          <div class="p-4 sm:p-5 bg-[#FFFDF9] text-[13.5px] font-medium text-slate-900 leading-relaxed whitespace-pre-line min-h-[120px]">
+            ${esc(bodyTxt)}
+          </div>
+          <div class="bg-slate-50 border-t border-slate-200 px-4 py-2 flex items-center gap-2 text-[11px] font-bold text-slate-500">
+            <span class="px-2.5 py-0.5 rounded border border-slate-300 bg-white">↩ Reply</span>
+            <span class="px-2.5 py-0.5 rounded border border-slate-300 bg-white">↪ Forward</span>
           </div>
         </div>
       `;
     }
+
     if (type === 'sign') {
+      const isWarning = /closed|staff only|no |stop|do not|danger/i.test(`${titleTxt} ${bodyTxt}`);
+      const iconSvg = isWarning
+        ? `<svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>`
+        : `<svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" /></svg>`;
       return `
-        <div class="rounded-lg border-[3px] border-slate-900 bg-amber-50/90 p-5 text-center space-y-2 shadow-xs max-w-md mx-auto">
-          <div class="inline-block px-3 py-0.5 bg-slate-900 text-white text-[11px] font-black uppercase tracking-widest rounded-xs">
-            ${esc(item.sender_or_title)}
+        <div class="max-w-md mx-auto rounded-xl border-[4px] ${isWarning ? 'border-slate-900 bg-amber-50' : 'border-slate-800 bg-white'} p-1.5 shadow-md">
+          <div class="relative rounded-lg border-2 ${isWarning ? 'border-amber-600/60 bg-amber-50/80' : 'border-slate-300 bg-slate-50'} p-5 sm:p-6 text-center space-y-3">
+            <!-- 4 Corner Mounting Screws -->
+            <span class="absolute top-2 left-2 w-2.5 h-2.5 rounded-full bg-slate-300 border border-slate-500"></span>
+            <span class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-slate-300 border border-slate-500"></span>
+            <span class="absolute bottom-2 left-2 w-2.5 h-2.5 rounded-full bg-slate-300 border border-slate-500"></span>
+            <span class="absolute bottom-2 right-2 w-2.5 h-2.5 rounded-full bg-slate-300 border border-slate-500"></span>
+
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded ${isWarning ? 'bg-amber-600 text-white' : 'bg-slate-900 text-white'} text-xs font-black uppercase tracking-widest">
+              ${iconSvg}
+              <span>${esc(titleTxt)}</span>
+            </div>
+            <p class="text-sm sm:text-base font-extrabold text-slate-900 leading-relaxed whitespace-pre-line pt-1">
+              ${esc(bodyTxt)}
+            </p>
           </div>
-          <p class="text-sm sm:text-base font-extrabold text-slate-900 leading-relaxed whitespace-pre-line pt-1">
-            ${esc(item.body)}
+        </div>
+      `;
+    }
+
+    // Noticeboard Pinned Paper Note
+    return `
+      <div class="max-w-md mx-auto pt-3">
+        <div class="relative rounded-md border border-amber-300 bg-[#FFFDF0] p-5 sm:p-6 shadow-[0_8px_20px_rgba(15,23,42,0.10)] space-y-3" style="background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(148,163,184,0.18) 28px);">
+          <!-- Red Pushpin -->
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 flex flex-col items-center">
+            <span class="w-5 h-5 rounded-full bg-rose-600 border-2 border-rose-800 shadow-sm inline-block"></span>
+          </div>
+          <div class="text-center border-b-2 border-slate-800 pb-2 pt-1">
+            <span class="text-xs font-black uppercase tracking-widest text-slate-900">${esc(titleTxt)}</span>
+          </div>
+          <p class="text-sm font-bold text-slate-900 leading-[28px] whitespace-pre-line text-center">
+            ${esc(bodyTxt)}
           </p>
         </div>
-      `;
-    }
-    return `
-      <div class="rounded-lg border-2 border-slate-700 bg-[#FFFDF5] p-5 space-y-2 shadow-xs max-w-md mx-auto relative">
-        <div class="text-center text-xs font-black uppercase tracking-widest text-slate-800 border-b-2 border-slate-300 pb-1.5">
-          ${esc(item.sender_or_title)}
-        </div>
-        <p class="text-sm font-semibold text-slate-900 leading-relaxed whitespace-pre-line text-center pt-1">
-          ${esc(item.body)}
-        </p>
       </div>
     `;
   }
@@ -1246,9 +1320,9 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
               <button id="r-p1-next" type="button" ${rP1Idx >= list.length - 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#115E59] disabled:opacity-40 text-xs font-bold text-white cursor-pointer">Câu tiếp theo &rarr;</button>
             </div>
           </div>
-          <div class="py-2">${renderAuthenticCard(item)}</div>
-          <div class="max-w-lg mx-auto pt-1">
-            ${renderMcqCard(item, rAnswers, rSubmitted, 'rq', true)}
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-1">
+            <div class="lg:col-span-6">${renderAuthenticCard(item)}</div>
+            <div class="lg:col-span-6">${renderMcqCard(item, rAnswers, rSubmitted, 'rq', true)}</div>
           </div>
         </div>
       ` : '';
