@@ -3651,10 +3651,13 @@ const vercelAnalytics =
                         docEl.prepend(urlBar);
                     }
                     // Style Coupon / Voucher dashed border
+                    const firstHeadingOrP = (
+                        docEl.querySelector("h1,h2,h3,h4,p")?.textContent || ""
+                    ).trim();
                     if (
                         !docEl.classList.contains("doc-email") &&
-                        /coupon|voucher|promo code|% off|business special/i.test(
-                            (firstFew[0]?.textContent || "").trim(),
+                        /coupon|voucher|promo code|% off|discount|business special/i.test(
+                            firstHeadingOrP,
                         )
                     ) {
                         docEl.classList.add("doc-coupon");
