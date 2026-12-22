@@ -35,17 +35,14 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
         </div>
 
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <!-- 4-Skill Switcher (horizontally scrollable on narrow phones) -->
+          <!-- 3-Skill Switcher: Reading & Writing -> Listening -> Speaking -->
           <div class="max-w-full overflow-x-auto">
             <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 whitespace-nowrap">
+              <button id="skill-btn-reading" type="button" class="px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs sm:text-sm font-bold cursor-pointer transition-all">
+                Reading &amp; Writing (P1–7)
+              </button>
               <button id="skill-btn-listening" type="button" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs sm:text-sm font-semibold cursor-pointer transition-all">
                 Listening (P1–5)
-              </button>
-              <button id="skill-btn-reading" type="button" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs sm:text-sm font-semibold cursor-pointer transition-all">
-                Reading (P1–5)
-              </button>
-              <button id="skill-btn-writing" type="button" class="px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs sm:text-sm font-bold cursor-pointer transition-all">
-                Writing (P6–7)
               </button>
               <button id="skill-btn-speaking" type="button" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs sm:text-sm font-semibold cursor-pointer transition-all">
                 Speaking (P1–2)
@@ -108,8 +105,8 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
         </div>
       </section>
 
-      <!-- ==================== READING STUDIO (TOEIC-SYNCED 2-COL CBT) ==================== -->
-      <section id="panel-reading" class="hidden space-y-4">
+      <!-- ==================== READING & WRITING STUDIO (PART 1-7) ==================== -->
+      <section id="panel-reading" class="space-y-4">
         <div class="bg-white/85 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
           <div class="max-w-full overflow-x-auto">
             <div id="r-part-tabs" class="inline-flex p-1 rounded-xl bg-slate-100/90 border border-slate-200/80 whitespace-nowrap gap-0.5">
@@ -118,9 +115,11 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
               <button type="button" data-rp="3" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 3 (Q14–18)</button>
               <button type="button" data-rp="4" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 4 (Q19–24)</button>
               <button type="button" data-rp="5" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 5 (Q25–30)</button>
+              <button type="button" data-rp="6" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 6 (Email)</button>
+              <button type="button" data-rp="7" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 7 (3 Tranh)</button>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
+          <div id="r-actions-bar" class="flex flex-wrap items-center gap-2">
             <span id="r-score-badge" class="hidden px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-extrabold text-[#0F766E]"></span>
             <button id="r-reset-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer">Làm lại</button>
             <button id="r-submit-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_rgba(15,118,110,0.2)] cursor-pointer">Nộp &amp; Chấm Reading &rarr;</button>
@@ -129,7 +128,7 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
 
         <div id="r-result-banner" class="hidden"></div>
 
-        <div class="flex flex-col lg:flex-row gap-5 items-start">
+        <div id="r-cbt-grid" class="flex flex-col lg:flex-row gap-5 items-start">
           <div id="r-content-area" class="flex-1 min-w-0 w-full space-y-4"></div>
           <!-- Right Question Navigator (Synced with TOEIC) -->
           <aside class="w-full lg:w-72 xl:w-80 shrink-0 lg:sticky lg:top-20 bg-white/90 backdrop-blur-md border border-slate-200/90 rounded-2xl p-4 shadow-2xs space-y-3">
@@ -420,10 +419,11 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   const KET_LR_SETS = (window as any).__KET_LR_SETS__ || [];
   const el = (id: string) => document.getElementById(id);
 
-  let activeSkill: 'listening' | 'reading' | 'writing' | 'speaking' = 'listening';
+  let activeSkill: 'listening' | 'reading' | 'writing' | 'speaking' = 'reading';
   let setIdx = 0;
   let lPart: 1 | 2 | 3 | 4 | 5 = 1;
-  let rPart: 1 | 2 | 3 | 4 | 5 = 1;
+  let rPart: 1 | 2 | 3 | 4 | 5 | 6 | 7 = 1;
+  let rP1Idx = 0;
   let lAnswers: Record<number, string> = {};
   let rAnswers: Record<number, string> = {};
   let lFlags = new Set<number>();
@@ -1152,6 +1152,60 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     `;
   }
 
+  function renderAuthenticCard(item: any) {
+    const type = String(item.card_type || 'notice').toLowerCase();
+    if (type === 'message') {
+      return `
+        <div class="rounded-2xl border border-slate-300 bg-slate-100 overflow-hidden shadow-xs max-w-md mx-auto">
+          <div class="bg-slate-800 text-white px-4 py-2 flex items-center justify-between text-xs">
+            <span class="font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>${esc(item.sender_or_title)}</span>
+            <span class="text-[10px] text-slate-300 font-mono-num">SMS · 09:41</span>
+          </div>
+          <div class="p-4">
+            <div class="rounded-2xl rounded-tl-sm bg-white border border-slate-200 px-4 py-3 text-sm font-medium text-slate-900 leading-relaxed whitespace-pre-line shadow-2xs">
+              ${esc(item.body)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    if (type === 'email') {
+      return `
+        <div class="rounded-xl border border-slate-300 bg-white overflow-hidden shadow-xs max-w-lg mx-auto">
+          <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 text-xs space-y-1">
+            <div class="flex items-center gap-2"><span class="text-slate-500 font-semibold w-14">From:</span><span class="font-bold text-slate-900">${esc(item.sender_or_title)}</span></div>
+            <div class="flex items-center gap-2"><span class="text-slate-500 font-semibold w-14">Subject:</span><span class="font-semibold text-slate-700">New message</span></div>
+          </div>
+          <div class="p-4 text-sm font-medium text-slate-900 leading-relaxed whitespace-pre-line bg-[#FFFDF9]">
+            ${esc(item.body)}
+          </div>
+        </div>
+      `;
+    }
+    if (type === 'sign') {
+      return `
+        <div class="rounded-lg border-[3px] border-slate-900 bg-amber-50/90 p-5 text-center space-y-2 shadow-xs max-w-md mx-auto">
+          <div class="inline-block px-3 py-0.5 bg-slate-900 text-white text-[11px] font-black uppercase tracking-widest rounded-xs">
+            ${esc(item.sender_or_title)}
+          </div>
+          <p class="text-sm sm:text-base font-extrabold text-slate-900 leading-relaxed whitespace-pre-line pt-1">
+            ${esc(item.body)}
+          </p>
+        </div>
+      `;
+    }
+    return `
+      <div class="rounded-lg border-2 border-slate-700 bg-[#FFFDF5] p-5 space-y-2 shadow-xs max-w-md mx-auto relative">
+        <div class="text-center text-xs font-black uppercase tracking-widest text-slate-800 border-b-2 border-slate-300 pb-1.5">
+          ${esc(item.sender_or_title)}
+        </div>
+        <p class="text-sm font-semibold text-slate-900 leading-relaxed whitespace-pre-line text-center pt-1">
+          ${esc(item.body)}
+        </p>
+      </div>
+    `;
+  }
+
   function renderReading() {
     const ds = KET_LR_SETS[setIdx] || KET_LR_SETS[0];
     const wrap = el('r-content-area');
@@ -1166,21 +1220,40 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
         : 'r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer';
     });
 
+    const isWritingPart = rPart === 6 || rPart === 7;
+    el('r-cbt-grid')?.classList.toggle('hidden', isWritingPart);
+    el('r-actions-bar')?.classList.toggle('hidden', isWritingPart);
+    el('panel-writing')?.classList.toggle('hidden', !isWritingPart);
+    if (isWritingPart) {
+      wPart = rPart as 6 | 7;
+      renderWriting();
+      return;
+    }
+
     if (rPart === 1) {
-      wrap.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">` + R.part1.map((item: any) => `
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-2xs flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-[#0F766E] uppercase tracking-wider">Câu ${item.q} · ${esc(item.card_type)}</span>
+      const list = R.part1 || [];
+      if (rP1Idx >= list.length) rP1Idx = 0;
+      const item = list[rP1Idx];
+      wrap.innerHTML = item ? `
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 space-y-5 shadow-2xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[#0F766E] text-xs font-extrabold">Part 1 · Câu ${item.q} / ${list.length}</span>
+              <span class="text-xs text-slate-500 font-semibold">Đọc biển báo / tin nhắn và chọn ý đúng nhất</span>
             </div>
-            <div class="rounded-xl border-2 border-slate-300 bg-[#FFFDF7] p-3.5 space-y-1">
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1">${esc(item.sender_or_title)}</div>
-              <p class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed whitespace-pre-line">${esc(item.body)}</p>
+            <div class="flex items-center gap-1.5">
+              <button id="r-p1-prev" type="button" ${rP1Idx === 0 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-xs font-bold text-slate-700 cursor-pointer">&larr; Câu trước</button>
+              <button id="r-p1-next" type="button" ${rP1Idx >= list.length - 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#115E59] disabled:opacity-40 text-xs font-bold text-white cursor-pointer">Câu tiếp theo &rarr;</button>
             </div>
           </div>
-          ${renderMcqCard(item, rAnswers, rSubmitted, 'rq', true)}
+          <div class="py-2">${renderAuthenticCard(item)}</div>
+          <div class="max-w-lg mx-auto pt-1">
+            ${renderMcqCard(item, rAnswers, rSubmitted, 'rq', true)}
+          </div>
         </div>
-      `).join('') + `</div>`;
+      ` : '';
+      el('r-p1-prev')?.addEventListener('click', () => { if (rP1Idx > 0) { rP1Idx--; renderReading(); } });
+      el('r-p1-next')?.addEventListener('click', () => { if (rP1Idx < list.length - 1) { rP1Idx++; renderReading(); } });
     } else if (rPart === 2) {
       const p2 = R.part2;
       wrap.innerHTML = `
@@ -1233,44 +1306,68 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
       `;
     } else if (rPart === 4) {
       const p4 = R.part4;
-      const formattedText = esc(p4.text_with_gaps).replace(/\((\d+)\)____+/g, '<span class="inline-block px-2 py-0.5 mx-0.5 rounded bg-teal-50 border border-teal-200 text-[#0F766E] font-extrabold text-xs">($1) ____</span>');
+      const qMap: Record<number, any> = {};
+      (p4.questions || []).forEach((q: any) => { qMap[q.q] = q; });
+      const inlineText = esc(p4.text_with_gaps).replace(/\((\d+)\)____+/g, (_m, numStr) => {
+        const qn = Number(numStr);
+        const qObj = qMap[qn];
+        const sel = rAnswers[qn] || '';
+        const ok = rSubmitted && qObj && sel === qObj.answer;
+        const borderCls = rSubmitted
+          ? (ok ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-rose-400 bg-rose-50 text-rose-900')
+          : (sel ? 'border-[#0F766E] bg-teal-50 text-[#0F766E]' : 'border-slate-300 bg-white text-slate-800');
+        const optsHtml = qObj ? (['A', 'B', 'C'] as const).map((k) => `<option value="${k}" ${sel === k ? 'selected' : ''}>${k}. ${esc(qObj.options[k])}</option>`).join('') : '';
+        return `<select data-r4sel="${qn}" class="r4-inline-sel inline-block mx-1 my-0.5 px-2.5 py-1 rounded-lg border text-xs sm:text-sm font-bold outline-none focus:border-[#0F766E] cursor-pointer ${borderCls}"><option value="">(${qn}) Chọn...</option>${optsHtml}</select>`;
+      });
       wrap.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div class="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-3 shadow-2xs lg:sticky lg:top-20">
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${esc(p4.title)}</h3>
-            <div class="text-xs sm:text-sm text-slate-700 leading-loose">${formattedText}</div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 space-y-5 shadow-2xs">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0F766E]">Part 4 · Chọn đáp án trực tiếp trong bài đọc (Q19–24)</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">${esc(p4.title)}</h3>
           </div>
-          <div class="lg:col-span-6 space-y-3">
-            ${p4.questions.map((q: any) => `<div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs">${renderMcqCard({ ...q, question: `Chọn từ điền vào chỗ trống (${q.q})` }, rAnswers, rSubmitted, 'rq', true)}</div>`).join('')}
-          </div>
+          <div class="text-sm sm:text-[15.5px] text-slate-800 leading-[2.2] whitespace-pre-line">${inlineText}</div>
+          ${rSubmitted ? `
+            <div class="pt-4 border-t border-slate-100 space-y-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Đáp án &amp; Giải thích chi tiết</div>
+              ${(p4.questions || []).map((q: any) => {
+                const ok = rAnswers[q.q] === q.answer;
+                return `<div class="rounded-xl border ${ok ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'} p-3 text-xs"><strong class="${ok ? 'text-emerald-700' : 'text-rose-700'}">Câu ${q.q}: ${q.answer}. ${esc(q.options[q.answer])}</strong> — ${esc(q.explanation_vi)}</div>`;
+              }).join('')}
+            </div>
+          ` : ''}
         </div>
       `;
     } else if (rPart === 5) {
       const p5 = R.part5;
-      const formattedEmail = esc(p5.text_with_gaps).replace(/\((\d+)\)____+/g, '<span class="inline-block px-2 py-0.5 mx-0.5 rounded bg-teal-50 border border-teal-200 text-[#0F766E] font-extrabold text-xs">($1) ____</span>');
+      const qMap: Record<number, any> = {};
+      (p5.questions || []).forEach((q: any) => { qMap[q.q] = q; });
+      const inlineEmail = esc(p5.text_with_gaps).replace(/\((\d+)\)____+/g, (_m, numStr) => {
+        const qn = Number(numStr);
+        const qObj = qMap[qn];
+        const val = rAnswers[qn] || '';
+        const ok = rSubmitted && qObj && isGapCorrect(val, qObj.accepted_answers, qObj.answer);
+        const cls = rSubmitted
+          ? (ok ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-rose-400 bg-rose-50 text-rose-900')
+          : 'border-slate-300 bg-white focus:border-[#0F766E] text-slate-900';
+        const ansTag = rSubmitted && qObj && !ok ? `<span class="ml-1 text-xs font-extrabold text-rose-700">(${esc(qObj.answer)})</span>` : (rSubmitted && ok ? `<span class="ml-1 text-xs font-extrabold text-emerald-700">✓</span>` : '');
+        return `<span class="inline-flex items-center mx-1 my-0.5"><input type="text" data-rgap="${qn}" value="${esc(val)}" placeholder="(${qn})..." class="r-gap-inp w-28 sm:w-32 px-2.5 py-0.5 rounded-lg border text-xs sm:text-sm font-bold text-center outline-none ${cls}" />${ansTag}</span>`;
+      });
       wrap.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div class="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-3 shadow-2xs">
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${esc(p5.title)}</h3>
-            <div class="text-xs sm:text-sm text-slate-700 leading-loose whitespace-pre-line">${formattedEmail}</div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 space-y-5 shadow-2xs">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0F766E]">Part 5 · Gõ 1 từ trực tiếp vào chỗ trống trong Email (Q25–30)</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">${esc(p5.title)}</h3>
           </div>
-          <div class="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3 shadow-2xs">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Điền đúng 1 từ cho mỗi chỗ trống (Câu 25–30)</div>
-            ${p5.questions.map((q: any) => {
-              const val = rAnswers[q.q] || '';
-              const ok = rSubmitted && isGapCorrect(val, q.accepted_answers, q.answer);
-              return `
-                <div class="rounded-xl border ${rSubmitted ? (ok ? 'border-emerald-300 bg-emerald-50/30' : 'border-rose-300 bg-rose-50/30') : 'border-slate-200 bg-[#F8FAFC]'} p-3 space-y-1.5">
-                  <div class="flex items-center gap-3">
-                    <span class="text-xs sm:text-sm font-extrabold text-slate-800 w-16 shrink-0">(${q.q})</span>
-                    <input type="text" data-rgap="${q.q}" value="${esc(val)}" placeholder="Nhập 1 từ..." class="r-gap-inp flex-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900 outline-none focus:border-[#0F766E]" />
-                    ${rSubmitted ? `<span class="text-xs font-bold shrink-0 ${ok ? 'text-emerald-700' : 'text-rose-700'}">${ok ? '✓' : esc(q.answer)}</span>` : ''}
-                  </div>
-                  ${rSubmitted ? `<div class="text-xs text-[#0F766E]">💡 ${esc(q.explanation_vi)}</div>` : ''}
-                </div>
-              `;
-            }).join('')}
-          </div>
+          <div class="rounded-2xl border border-slate-200 bg-[#FFFDF9] p-5 text-sm sm:text-[15.5px] text-slate-800 leading-[2.2] whitespace-pre-line">${inlineEmail}</div>
+          ${rSubmitted ? `
+            <div class="pt-4 border-t border-slate-100 space-y-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Đáp án &amp; Giải thích chi tiết</div>
+              ${(p5.questions || []).map((q: any) => {
+                const ok = isGapCorrect(rAnswers[q.q] || '', q.accepted_answers, q.answer);
+                return `<div class="rounded-xl border ${ok ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'} p-3 text-xs"><strong class="${ok ? 'text-emerald-700' : 'text-rose-700'}">Câu ${q.q}: ${esc(q.answer)}</strong> — ${esc(q.explanation_vi)}</div>`;
+              }).join('')}
+            </div>
+          ` : ''}
         </div>
       `;
     }
@@ -1287,7 +1384,19 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     const rDone = Array.from({ length: 30 }, (_, i) => i + 1).filter((q) => Boolean((rAnswers[q] || '').trim())).length;
     const rpPill = el('r-progress-pill');
     if (rpPill) rpPill.textContent = `${rDone}/30`;
-    renderNavStrip('r-nav-strip', 30, rAnswers, rFlags, rNavFilter, rSubmitted, rPartOf, rCorrectFn, (p) => { rPart = p as any; renderReading(); });
+    renderNavStrip('r-nav-strip', 30, rAnswers, rFlags, rNavFilter, rSubmitted, rPartOf, rCorrectFn, (p, q) => {
+      rPart = p as any;
+      if (p === 1) rP1Idx = Math.max(0, q - 1);
+      renderReading();
+    });
+
+    wrap.querySelectorAll('.r4-inline-sel').forEach((sel) => {
+      sel.addEventListener('change', (e) => {
+        const q = Number((e.target as HTMLSelectElement).getAttribute('data-r4sel'));
+        rAnswers[q] = (e.target as HTMLSelectElement).value;
+        renderReading();
+      });
+    });
 
     wrap.querySelectorAll('.r-flag-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -2471,31 +2580,25 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   function switchSkill(skill: 'listening' | 'reading' | 'writing' | 'speaking') {
     activeSkill = skill;
     const btns: Record<string, string> = {
-      listening: 'skill-btn-listening',
       reading: 'skill-btn-reading',
-      writing: 'skill-btn-writing',
+      listening: 'skill-btn-listening',
       speaking: 'skill-btn-speaking',
     };
-    const panels: Record<string, string> = {
-      listening: 'panel-listening',
-      reading: 'panel-reading',
-      writing: 'panel-writing',
-      speaking: 'panel-speaking',
-    };
+    const activeTab = skill === 'writing' ? 'reading' : skill;
     Object.entries(btns).forEach(([k, id]) => {
       const b = el(id);
       if (!b) return;
-      b.className = k === skill
+      b.className = k === activeTab
         ? 'px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs sm:text-sm font-bold cursor-pointer transition-all'
         : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs sm:text-sm font-semibold cursor-pointer transition-all';
     });
-    Object.entries(panels).forEach(([k, id]) => {
-      el(id)?.classList.toggle('hidden', k !== skill);
-    });
+    el('panel-reading')?.classList.toggle('hidden', activeTab !== 'reading');
+    el('panel-listening')?.classList.toggle('hidden', activeTab !== 'listening');
+    el('panel-speaking')?.classList.toggle('hidden', activeTab !== 'speaking');
+    if (activeTab !== 'reading') el('panel-writing')?.classList.add('hidden');
     populateSetSelect();
-    if (skill === 'listening') renderListening();
-    else if (skill === 'reading') renderReading();
-    else if (skill === 'writing') renderWriting();
+    if (activeTab === 'listening') renderListening();
+    else if (activeTab === 'reading') renderReading();
     else {
       renderSpeaking();
       void ensureMicPermission(true);
@@ -2504,7 +2607,6 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
 
   el('skill-btn-listening')?.addEventListener('click', () => switchSkill('listening'));
   el('skill-btn-reading')?.addEventListener('click', () => switchSkill('reading'));
-  el('skill-btn-writing')?.addEventListener('click', () => switchSkill('writing'));
   el('skill-btn-speaking')?.addEventListener('click', () => switchSkill('speaking'));
 
   document.querySelectorAll('.l-ptab').forEach((b) => {
@@ -2598,5 +2700,5 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
 
   initAuthTier();
   startLrTimer();
-  switchSkill('listening');
+  switchSkill('reading');
 </script>
