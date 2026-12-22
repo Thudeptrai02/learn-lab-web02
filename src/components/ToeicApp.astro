@@ -270,10 +270,30 @@ const vercelAnalytics =
             }
             .passage-prose .doc {
                 background: #ffffff;
-                border: 1px solid #e2e8f0;
+                border: 1.5px solid #cbd5e1;
                 border-radius: 8px;
                 padding: 18px 22px;
-                margin-bottom: 14px;
+                margin-bottom: 18px;
+                box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+            }
+            .passage-prose .doc-multi-badge {
+                display: inline-block;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: #334155;
+                background: #f1f5f9;
+                border: 1px solid #cbd5e1;
+                border-radius: 4px;
+                padding: 2px 8px;
+                margin-bottom: 6px;
+            }
+            .passage-prose.dark-surface .doc-multi-badge {
+                color: #e4e4e7;
+                background: #27272a;
+                border-color: #52525b;
             }
             .passage-prose .doc p {
                 margin: 0.55em 0;
@@ -286,7 +306,11 @@ const vercelAnalytics =
             }
             .passage-prose hr {
                 border: 0;
-                margin: 10px 0;
+                border-top: 1.5px dashed #cbd5e1;
+                margin: 18px 0;
+            }
+            .passage-prose.dark-surface hr {
+                border-top-color: #3f3f46;
             }
             .passage-prose table {
                 width: 100%;
@@ -3483,7 +3507,14 @@ const vercelAnalytics =
                 });
                 const tmp = document.createElement("div");
                 tmp.innerHTML = html;
-                tmp.querySelectorAll(".doc").forEach((docEl) => {
+                const allDocs = Array.from(tmp.querySelectorAll(".doc"));
+                allDocs.forEach((docEl, docIdx) => {
+                    if (allDocs.length >= 2 && docEl.parentNode) {
+                        const badge = document.createElement("div");
+                        badge.className = "doc-multi-badge";
+                        badge.textContent = `Document ${docIdx + 1}`;
+                        docEl.parentNode.insertBefore(badge, docEl);
+                    }
                     if (
                         docEl.classList.contains("doc-phone") ||
                         docEl.classList.contains("doc-chat-desktop")
