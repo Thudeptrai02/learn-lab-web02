@@ -53,9 +53,13 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
             </div>
           </div>
 
-          <!-- Set Selector & Fullscreen Toggle -->
-          <div class="flex items-center gap-2">
-            <select id="cam-set-select" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-slate-800 outline-none focus:border-[#0F766E] cursor-pointer max-w-[200px] sm:max-w-none"></select>
+          <!-- Mode + Set Selector & Fullscreen Toggle -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex p-0.5 rounded-xl bg-slate-100 border border-slate-200 text-xs">
+              <button id="lr-mode-practice" type="button" class="px-2.5 py-1.5 rounded-lg bg-white text-[#0F766E] font-bold shadow-2xs cursor-pointer">Ôn luyện</button>
+              <button id="lr-mode-exam" type="button" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 font-semibold cursor-pointer">Thi bấm giờ</button>
+            </div>
+            <select id="cam-set-select" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-slate-800 outline-none focus:border-[#0F766E] cursor-pointer max-w-[180px] sm:max-w-none"></select>
             <button id="cam-fullscreen-btn" type="button" title="Mở / Thoát toàn màn hình" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer shrink-0">
               <span id="cam-fs-icon">⛶</span>
               <span class="hidden sm:inline" id="cam-fs-label">Toàn màn hình</span>
@@ -64,56 +68,84 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
         </div>
       </div>
 
-      <!-- ==================== LISTENING STUDIO (PART 1-5) ==================== -->
+      <!-- ==================== LISTENING STUDIO (TOEIC-SYNCED 2-COL CBT) ==================== -->
       <section id="panel-listening" class="hidden space-y-4">
-        <div class="bg-white/85 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-2xs space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="max-w-full overflow-x-auto">
-              <div id="l-part-tabs" class="inline-flex p-1 rounded-xl bg-slate-100/90 border border-slate-200/80 whitespace-nowrap gap-0.5">
-                <button type="button" data-lp="1" class="l-ptab px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs font-bold cursor-pointer">Part 1 (Q1–5)</button>
-                <button type="button" data-lp="2" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 2 (Q6–10)</button>
-                <button type="button" data-lp="3" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 3 (Q11–15)</button>
-                <button type="button" data-lp="4" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 4 (Q16–20)</button>
-                <button type="button" data-lp="5" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 5 (Q21–25)</button>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="l-progress-pill" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-mono-num font-bold">0/25</span>
-              <span id="l-score-badge" class="hidden px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-extrabold text-[#0F766E]"></span>
-              <button id="l-reset-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer">Làm lại</button>
-              <button id="l-submit-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_rgba(15,118,110,0.2)] cursor-pointer">Nộp &amp; Chấm Listening &rarr;</button>
+        <div class="bg-white/85 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+          <div class="max-w-full overflow-x-auto">
+            <div id="l-part-tabs" class="inline-flex p-1 rounded-xl bg-slate-100/90 border border-slate-200/80 whitespace-nowrap gap-0.5">
+              <button type="button" data-lp="1" class="l-ptab px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs font-bold cursor-pointer">Part 1 (Q1–5)</button>
+              <button type="button" data-lp="2" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 2 (Q6–10)</button>
+              <button type="button" data-lp="3" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 3 (Q11–15)</button>
+              <button type="button" data-lp="4" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 4 (Q16–20)</button>
+              <button type="button" data-lp="5" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 5 (Q21–25)</button>
             </div>
           </div>
-          <div id="l-nav-strip" class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="l-score-badge" class="hidden px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-extrabold text-[#0F766E]"></span>
+            <button id="l-reset-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer">Làm lại</button>
+            <button id="l-submit-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_rgba(15,118,110,0.2)] cursor-pointer">Nộp &amp; Chấm Listening &rarr;</button>
+          </div>
         </div>
+
         <div id="l-result-banner" class="hidden"></div>
-        <div id="l-content-area" class="space-y-4"></div>
+
+        <div class="flex flex-col lg:flex-row gap-5 items-start">
+          <div id="l-content-area" class="flex-1 min-w-0 w-full space-y-4"></div>
+          <!-- Right Question Navigator (Synced with TOEIC) -->
+          <aside class="w-full lg:w-72 xl:w-80 shrink-0 lg:sticky lg:top-20 bg-white/90 backdrop-blur-md border border-slate-200/90 rounded-2xl p-4 shadow-2xs space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Bảng câu hỏi</span>
+              <span id="l-progress-pill" class="px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[#0F766E] text-xs font-mono-num font-bold">0/25</span>
+            </div>
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
+              <button type="button" data-lfilt="all" class="l-nav-filt flex-1 py-1 rounded-lg bg-white text-[#0F766E] shadow-2xs cursor-pointer">Tất cả</button>
+              <button type="button" data-lfilt="unanswered" class="l-nav-filt flex-1 py-1 rounded-lg text-slate-600 cursor-pointer">Chưa làm</button>
+              <button type="button" data-lfilt="flagged" class="l-nav-filt flex-1 py-1 rounded-lg text-slate-600 cursor-pointer">⚑ Đánh dấu</button>
+            </div>
+            <div id="l-nav-strip" class="grid grid-cols-5 gap-1.5"></div>
+            <p class="text-[11px] text-slate-400 leading-snug pt-1 border-t border-slate-100">Bấm số câu để chuyển Part · Bấm ⚑ trên câu hỏi để đánh dấu cần xem lại.</p>
+          </aside>
+        </div>
       </section>
 
-      <!-- ==================== READING STUDIO (PART 1-5) ==================== -->
+      <!-- ==================== READING STUDIO (TOEIC-SYNCED 2-COL CBT) ==================== -->
       <section id="panel-reading" class="hidden space-y-4">
-        <div class="bg-white/85 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-2xs space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="max-w-full overflow-x-auto">
-              <div id="r-part-tabs" class="inline-flex p-1 rounded-xl bg-slate-100/90 border border-slate-200/80 whitespace-nowrap gap-0.5">
-                <button type="button" data-rp="1" class="r-ptab px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs font-bold cursor-pointer">Part 1 (Q1–6)</button>
-                <button type="button" data-rp="2" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 2 (Q7–13)</button>
-                <button type="button" data-rp="3" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 3 (Q14–18)</button>
-                <button type="button" data-rp="4" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 4 (Q19–24)</button>
-                <button type="button" data-rp="5" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 5 (Q25–30)</button>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="r-progress-pill" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-mono-num font-bold">0/30</span>
-              <span id="r-score-badge" class="hidden px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-extrabold text-[#0F766E]"></span>
-              <button id="r-reset-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer">Làm lại</button>
-              <button id="r-submit-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_rgba(15,118,110,0.2)] cursor-pointer">Nộp &amp; Chấm Reading &rarr;</button>
+        <div class="bg-white/85 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+          <div class="max-w-full overflow-x-auto">
+            <div id="r-part-tabs" class="inline-flex p-1 rounded-xl bg-slate-100/90 border border-slate-200/80 whitespace-nowrap gap-0.5">
+              <button type="button" data-rp="1" class="r-ptab px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs font-bold cursor-pointer">Part 1 (Q1–6)</button>
+              <button type="button" data-rp="2" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 2 (Q7–13)</button>
+              <button type="button" data-rp="3" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 3 (Q14–18)</button>
+              <button type="button" data-rp="4" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 4 (Q19–24)</button>
+              <button type="button" data-rp="5" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 5 (Q25–30)</button>
             </div>
           </div>
-          <div id="r-nav-strip" class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="r-score-badge" class="hidden px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-extrabold text-[#0F766E]"></span>
+            <button id="r-reset-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer">Làm lại</button>
+            <button id="r-submit-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_rgba(15,118,110,0.2)] cursor-pointer">Nộp &amp; Chấm Reading &rarr;</button>
+          </div>
         </div>
+
         <div id="r-result-banner" class="hidden"></div>
-        <div id="r-content-area" class="space-y-4"></div>
+
+        <div class="flex flex-col lg:flex-row gap-5 items-start">
+          <div id="r-content-area" class="flex-1 min-w-0 w-full space-y-4"></div>
+          <!-- Right Question Navigator (Synced with TOEIC) -->
+          <aside class="w-full lg:w-72 xl:w-80 shrink-0 lg:sticky lg:top-20 bg-white/90 backdrop-blur-md border border-slate-200/90 rounded-2xl p-4 shadow-2xs space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Bảng câu hỏi</span>
+              <span id="r-progress-pill" class="px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[#0F766E] text-xs font-mono-num font-bold">0/30</span>
+            </div>
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
+              <button type="button" data-rfilt="all" class="r-nav-filt flex-1 py-1 rounded-lg bg-white text-[#0F766E] shadow-2xs cursor-pointer">Tất cả</button>
+              <button type="button" data-rfilt="unanswered" class="r-nav-filt flex-1 py-1 rounded-lg text-slate-600 cursor-pointer">Chưa làm</button>
+              <button type="button" data-rfilt="flagged" class="r-nav-filt flex-1 py-1 rounded-lg text-slate-600 cursor-pointer">⚑ Đánh dấu</button>
+            </div>
+            <div id="r-nav-strip" class="grid grid-cols-6 gap-1.5"></div>
+            <p class="text-[11px] text-slate-400 leading-snug pt-1 border-t border-slate-100">Bấm số câu để chuyển Part · Bấm ⚑ trên câu hỏi để đánh dấu cần xem lại.</p>
+          </aside>
+        </div>
       </section>
 
       <!-- ==================== WRITING STUDIO ==================== -->
@@ -394,6 +426,11 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   let rPart: 1 | 2 | 3 | 4 | 5 = 1;
   let lAnswers: Record<number, string> = {};
   let rAnswers: Record<number, string> = {};
+  let lFlags = new Set<number>();
+  let rFlags = new Set<number>();
+  let lNavFilter: 'all' | 'unanswered' | 'flagged' = 'all';
+  let rNavFilter: 'all' | 'unanswered' | 'flagged' = 'all';
+  let lrMode: 'practice' | 'exam' = 'practice';
   let lSubmitted = false;
   let rSubmitted = false;
   let wPart: 6 | 7 = 6;
@@ -527,15 +564,40 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   // ============ LISTENING & READING (PART 1-5) ============
   let lrSeconds = 0;
   let lrTimerInt: any = null;
+  function getExamLimitSec() {
+    return activeSkill === 'listening' ? 30 * 60 : 45 * 60;
+  }
   function startLrTimer() {
     if (lrTimerInt) return;
     lrTimerInt = setInterval(() => {
-      lrSeconds++;
+      if (lrMode === 'exam') {
+        lrSeconds = Math.max(0, lrSeconds - 1);
+      } else {
+        lrSeconds++;
+      }
       const m = Math.floor(lrSeconds / 60);
       const s = lrSeconds % 60;
       const tEl = el('lr-timer');
       if (tEl) tEl.textContent = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
     }, 1000);
+  }
+  function setLrMode(mode: 'practice' | 'exam') {
+    lrMode = mode;
+    lrSeconds = mode === 'exam' ? getExamLimitSec() : 0;
+    const pBtn = el('lr-mode-practice');
+    const eBtn = el('lr-mode-exam');
+    if (pBtn && eBtn) {
+      pBtn.className = mode === 'practice'
+        ? 'px-2.5 py-1.5 rounded-lg bg-white text-[#0F766E] font-bold shadow-2xs cursor-pointer'
+        : 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 font-semibold cursor-pointer';
+      eBtn.className = mode === 'exam'
+        ? 'px-2.5 py-1.5 rounded-lg bg-white text-[#0F766E] font-bold shadow-2xs cursor-pointer'
+        : 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 font-semibold cursor-pointer';
+    }
+    const m = Math.floor(lrSeconds / 60);
+    const s = lrSeconds % 60;
+    const tEl = el('lr-timer');
+    if (tEl) tEl.textContent = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
   }
 
   let activeAudioEl: HTMLAudioElement | null = null;
@@ -645,37 +707,177 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     return { scale, pct: Math.round(pct * 100), grade, badgeCls };
   }
 
-  function renderCambridgeBanner(elId: string, skillLabel: string, ok: number, total: number) {
+  function renderCambridgeBanner(elId: string, skillLabel: string, ok: number, total: number, partRows: { label: string; ok: number; tot: number }[] = []) {
     const box = el(elId);
     if (!box) return;
     const { scale, pct, grade, badgeCls } = calcCambridgeScale(ok, total);
+    const barPct = Math.max(0, Math.min(100, ((scale - 100) / 50) * 100));
+    const now = new Date();
+    const pad2 = (n: number) => (n < 10 ? '0' : '') + n;
+    const dateStr = `${now.getFullYear()}/${pad2(now.getMonth() + 1)}/${pad2(now.getDate())}`;
+    let candName = 'Hoc vien LearnLab';
+    let candId = 'KET-' + now.getFullYear() + '01';
+    let candPhoto = localStorage.getItem('learnlab_cert_photo') || '';
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || '';
+        if (k.startsWith('sb-') && k.endsWith('-auth-token')) {
+          const obj = JSON.parse(localStorage.getItem(k) || 'null');
+          const u = obj?.user || obj?.currentSession?.user;
+          if (u) {
+            candName = u.user_metadata?.full_name || u.user_metadata?.name || (u.email ? u.email.split('@')[0] : candName);
+            if (u.id) candId = 'KET-' + u.id.replace(/-/g, '').slice(0, 8).toUpperCase();
+            if (!candPhoto && u.user_metadata?.avatar_url) candPhoto = u.user_metadata.avatar_url;
+            break;
+          }
+        }
+      }
+    } catch {}
+
     box.innerHTML = `
-      <div class="bg-white/90 backdrop-blur-md border border-slate-200 border-t-[3px] border-t-[#0F766E] rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">Kết quả Cambridge A2 Key · ${esc(skillLabel)}</div>
-          <div class="text-lg sm:text-xl font-extrabold text-slate-900">Đúng ${ok}/${total} câu (${pct}%) · Cambridge Scale: <span class="text-[#0F766E]">${scale}/150</span></div>
-          <span class="inline-flex px-2.5 py-0.5 rounded-full border text-xs font-extrabold ${badgeCls}">${grade}</span>
+      <div class="bg-white border border-slate-300 rounded-xl shadow-md overflow-hidden">
+        <!-- TOP 1/3: CAMBRIDGE STATEMENT OF RESULTS -->
+        <div class="p-4 sm:p-5 border-b border-slate-200" style="background-color:#F8FAFC; background-image: radial-gradient(rgba(15,118,110,0.08) 1px, transparent 1px); background-size: 10px 10px;">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-slate-900 font-black text-base sm:text-lg tracking-tight uppercase">CAMBRIDGE <span class="text-[#0F766E]">A2 KEY</span></span>
+              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">LearnLab</span>
+            </div>
+            <div class="px-4 py-1 rounded-lg bg-[#0F766E] text-white text-[11px] font-black uppercase tracking-wider">
+              Statement of Results · ${esc(skillLabel)}
+            </div>
+          </div>
+
+          <div class="border border-slate-300 bg-white/95 p-3 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center rounded-lg">
+            <div class="md:col-span-2 flex flex-col items-center">
+              <button type="button" class="cam-photo-btn group relative w-20 h-24 bg-slate-100 border border-slate-300 overflow-hidden flex items-center justify-center cursor-pointer rounded">
+                ${candPhoto ? `<img src="${esc(candPhoto)}" alt="Ảnh học viên" class="cam-photo-img w-full h-full object-cover" />` : `<div class="cam-photo-ph text-[10px] font-bold text-slate-400 text-center p-1">Tải ảnh 3×4</div>`}
+                <span class="absolute inset-x-0 bottom-0 bg-slate-900/65 text-white text-[9px] font-bold py-0.5 opacity-0 group-hover:opacity-100 transition-opacity">Đổi ảnh</span>
+              </button>
+              <input type="file" accept="image/*" class="cam-photo-inp hidden" />
+            </div>
+
+            <div class="md:col-span-4 space-y-1.5 text-xs">
+              <div class="border-b border-slate-300 pb-0.5 font-bold text-sm text-slate-900 truncate">${esc(candName)}</div>
+              <div class="text-[10px] text-slate-500 -mt-1">Candidate Name</div>
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div>
+                  <div class="font-mono-num font-bold text-slate-900 border-b border-slate-300 pb-0.5">${esc(candId)}</div>
+                  <div class="text-[9px] text-slate-500 mt-0.5">Reference No.</div>
+                </div>
+                <div>
+                  <div class="font-mono-num font-bold text-slate-900 border-b border-slate-300 pb-0.5">${dateStr}</div>
+                  <div class="text-[9px] text-slate-500 mt-0.5">Test Date</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-4 space-y-2">
+              <div class="text-[10px] font-black uppercase tracking-wider text-slate-500">Cambridge English Scale (100–150)</div>
+              <div class="flex items-end gap-1.5 text-[10px] font-mono-num font-bold text-slate-700">
+                <span>100</span>
+                <div class="relative flex-1 pt-8">
+                  <div class="absolute top-0 -translate-x-1/2 flex flex-col items-center" style="left:${barPct.toFixed(1)}%">
+                    <span class="px-2.5 py-0.5 rounded-full border-2 border-slate-900 bg-white text-xs font-black text-slate-900 shadow-xs">${scale}</span>
+                    <div class="w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[6px] border-t-slate-900"></div>
+                  </div>
+                  <div class="h-2.5 bg-slate-200 border border-slate-400 overflow-hidden rounded-xs">
+                    <div class="h-full bg-[#0F766E]" style="width:${barPct.toFixed(1)}%"></div>
+                  </div>
+                </div>
+                <span>150</span>
+              </div>
+              <div class="text-[11px] font-semibold text-slate-600">Đúng <strong class="text-slate-900">${ok}/${total}</strong> câu (${pct}%)</div>
+            </div>
+
+            <div class="md:col-span-2 flex flex-col items-center justify-center">
+              <div class="text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Result</div>
+              <div class="px-3 py-2 rounded-xl border-2 text-center text-xs font-extrabold ${badgeCls}">${grade}</div>
+            </div>
+          </div>
         </div>
-        <div class="sm:w-56 space-y-1.5">
-          <div class="flex justify-between text-[11px] font-mono-num font-bold text-slate-600">
-            <span>100</span><span>120 (Pass)</span><span>150</span>
+
+        <!-- DETACH / EXPAND 2/3 DETAIL BAR -->
+        <div class="bg-slate-50 px-4 py-2 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200">
+          <span class="text-[11px] font-mono-num text-slate-500">✂ Cambridge A2 Key Performance Breakdown</span>
+          <button type="button" class="cam-detail-toggle inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold cursor-pointer">
+            <span class="cam-detail-lbl">Xem chi tiết đánh giá (2/3 phiếu điểm)</span>
+            <span class="cam-detail-chev">▾</span>
+          </button>
+        </div>
+
+        <!-- BOTTOM 2/3: EXPANDABLE PART BREAKDOWN & ADVICE -->
+        <div class="cam-detail-body hidden p-4 sm:p-5 bg-white space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${partRows.map((pr) => {
+              const pp = pr.tot > 0 ? Math.round((pr.ok / pr.tot) * 100) : 0;
+              return `
+                <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-1.5">
+                  <div class="flex items-center justify-between text-xs font-bold">
+                    <span class="text-slate-800">${esc(pr.label)}</span>
+                    <span class="font-mono-num text-[#0F766E]">${pr.ok}/${pr.tot} (${pp}%)</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-slate-200 overflow-hidden">
+                    <div class="h-full bg-[#0F766E]" style="width:${pp}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
           </div>
-          <div class="h-2.5 w-full rounded-full bg-slate-100 border border-slate-200 overflow-hidden">
-            <div class="h-full bg-[#0F766E] transition-all duration-500" style="width:${Math.max(4, Math.min(100, ((scale - 100) / 50) * 100))}%"></div>
-          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            ${scale >= 140
+              ? 'Kết quả xuất sắc (vượt chuẩn A2 lên B1). Hãy giữ phong độ và luyện thêm các bài Reading Part 3–5 hoặc Speaking Live 1-1.'
+              : scale >= 120
+                ? 'Bạn đã đạt chuẩn A2 Key. Hãy mở lại các câu sai và xem Transcript / giải thích bên dưới để nâng lên Grade A (140+).'
+                : 'Hãy ôn tập lại từng Part có tỷ lệ đúng thấp, nghe kèm Audioscript ở tốc độ 0.9x để nắm chắc từ khóa.'}
+          </p>
         </div>
       </div>
     `;
+
+    box.querySelector('.cam-detail-toggle')?.addEventListener('click', () => {
+      const body = box.querySelector('.cam-detail-body');
+      const lbl = box.querySelector('.cam-detail-lbl');
+      if (!body) return;
+      const open = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !open);
+      if (lbl) lbl.textContent = open ? 'Thu gọn chi tiết (chỉ xem chứng chỉ 1/3)' : 'Xem chi tiết đánh giá (2/3 phiếu điểm)';
+    });
+    box.querySelector('.cam-photo-btn')?.addEventListener('click', () => {
+      (box.querySelector('.cam-photo-inp') as HTMLInputElement | null)?.click();
+    });
+    box.querySelector('.cam-photo-inp')?.addEventListener('change', (e: any) => {
+      const file = e.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dUrl = String(reader.result || '');
+        if (!dUrl) return;
+        try { localStorage.setItem('learnlab_cert_photo', dUrl); } catch {}
+        renderCambridgeBanner(elId, skillLabel, ok, total, partRows);
+      };
+      reader.readAsDataURL(file);
+    });
     box.classList.remove('hidden');
   }
 
-  function renderNavStrip(stripId: string, total: number, ansMap: Record<number, string>, submitted: boolean, partResolver: (q: number) => number, isCorrectFn: (q: number) => boolean, onJump: (part: number, q: number) => void) {
+  function renderNavStrip(stripId: string, total: number, ansMap: Record<number, string>, flagSet: Set<number>, filter: 'all' | 'unanswered' | 'flagged', submitted: boolean, partResolver: (q: number) => number, isCorrectFn: (q: number) => boolean, onJump: (part: number, q: number) => void) {
     const strip = el(stripId);
     if (!strip) return;
-    strip.innerHTML = Array.from({ length: total }, (_, idx) => {
-      const q = idx + 1;
+    const nums = Array.from({ length: total }, (_, idx) => idx + 1).filter((q) => {
       const has = Boolean((ansMap[q] || '').trim());
-      let cls = 'bg-white text-slate-600 border-slate-200 hover:border-[#0F766E]';
+      if (filter === 'unanswered') return !has;
+      if (filter === 'flagged') return flagSet.has(q);
+      return true;
+    });
+    if (!nums.length) {
+      strip.innerHTML = `<div class="col-span-full text-center text-[11px] text-slate-400 py-2">Không có câu nào khớp bộ lọc.</div>`;
+      return;
+    }
+    strip.innerHTML = nums.map((q) => {
+      const has = Boolean((ansMap[q] || '').trim());
+      const flagged = flagSet.has(q);
+      let cls = 'bg-white text-slate-700 border-slate-200 hover:border-[#0F766E]';
       if (submitted) {
         cls = isCorrectFn(q)
           ? 'bg-emerald-500 text-white border-emerald-600'
@@ -683,7 +885,7 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
       } else if (has) {
         cls = 'bg-[#0F766E] text-white border-[#0F766E]';
       }
-      return `<button type="button" data-jq="${q}" class="lr-nav-dot w-7 h-7 rounded-lg border text-[11px] font-mono-num font-bold cursor-pointer transition-all ${cls}">${q}</button>`;
+      return `<button type="button" data-jq="${q}" class="lr-nav-dot relative h-8 rounded-lg border text-[11px] font-mono-num font-bold cursor-pointer transition-all ${cls}">${q}${flagged ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white"></span>' : ''}</button>`;
     }).join('');
     strip.querySelectorAll('.lr-nav-dot').forEach((b) => {
       b.addEventListener('click', () => {
@@ -882,10 +1084,18 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     const lDone = Array.from({ length: 25 }, (_, i) => i + 1).filter((q) => Boolean((lAnswers[q] || '').trim())).length;
     const lpPill = el('l-progress-pill');
     if (lpPill) lpPill.textContent = `${lDone}/25`;
-    renderNavStrip('l-nav-strip', 25, lAnswers, lSubmitted, lPartOf, lCorrectFn, (p) => { lPart = p as any; renderListening(); });
+    renderNavStrip('l-nav-strip', 25, lAnswers, lFlags, lNavFilter, lSubmitted, lPartOf, lCorrectFn, (p) => { lPart = p as any; renderListening(); });
 
     // Wire custom audio players & Listening input events
     wireCustomAudioPlayers(wrap);
+    wrap.querySelectorAll('.l-flag-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = Number(btn.getAttribute('data-lflag'));
+        if (lFlags.has(q)) lFlags.delete(q);
+        else lFlags.add(q);
+        renderListening();
+      });
+    });
     wrap.querySelectorAll('.l-opt-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const q = Number(btn.getAttribute('data-lq'));
@@ -911,11 +1121,16 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   function renderMcqCard(q: any, ansMap: Record<number, string>, submitted: boolean, attrPrefix: string, borderless = false) {
     const sel = ansMap[q.q] || '';
     const ok = submitted && sel === q.answer;
+    const isL = attrPrefix === 'lq';
+    const flagged = isL ? lFlags.has(q.q) : rFlags.has(q.q);
     return `
       <div class="${borderless ? '' : 'rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5'} space-y-2.5">
         <div class="flex items-start justify-between gap-2">
           <div class="text-xs sm:text-sm font-bold text-slate-900">Câu ${q.q}. ${esc(q.question || '')}</div>
-          ${submitted ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${ok ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${ok ? '✓' : q.answer}</span>` : ''}
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-${isL ? 'lflag' : 'rflag'}="${q.q}" title="Đánh dấu xem lại" class="${isL ? 'l-flag-btn' : 'r-flag-btn'} px-2 py-0.5 rounded-lg border text-[11px] font-bold cursor-pointer transition-colors ${flagged ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-white border-slate-200 text-slate-400 hover:text-amber-600'}">⚑</button>
+            ${submitted ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${ok ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${ok ? '✓' : q.answer}</span>` : ''}
+          </div>
         </div>
         <div class="space-y-1.5">
           ${(['A', 'B', 'C'] as const).map((opt) => {
@@ -1072,7 +1287,16 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     const rDone = Array.from({ length: 30 }, (_, i) => i + 1).filter((q) => Boolean((rAnswers[q] || '').trim())).length;
     const rpPill = el('r-progress-pill');
     if (rpPill) rpPill.textContent = `${rDone}/30`;
-    renderNavStrip('r-nav-strip', 30, rAnswers, rSubmitted, rPartOf, rCorrectFn, (p) => { rPart = p as any; renderReading(); });
+    renderNavStrip('r-nav-strip', 30, rAnswers, rFlags, rNavFilter, rSubmitted, rPartOf, rCorrectFn, (p) => { rPart = p as any; renderReading(); });
+
+    wrap.querySelectorAll('.r-flag-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = Number(btn.getAttribute('data-rflag'));
+        if (rFlags.has(q)) rFlags.delete(q);
+        else rFlags.add(q);
+        renderReading();
+      });
+    });
 
     wrap.querySelectorAll('.r-opt-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1094,14 +1318,20 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     const ds = KET_LR_SETS[setIdx] || KET_LR_SETS[0];
     if (!ds) return;
     const L = ds.listening;
-    let ok = 0;
-    L.part1.forEach((x: any) => { if (lAnswers[x.q] === x.answer) ok++; });
-    L.part2.fields.forEach((f: any) => { if (isGapCorrect(lAnswers[f.q] || '', f.accepted_answers, f.answer)) ok++; });
-    L.part3.questions.forEach((x: any) => { if (lAnswers[x.q] === x.answer) ok++; });
-    L.part4.forEach((x: any) => { if (lAnswers[x.q] === x.answer) ok++; });
-    L.part5.items.forEach((x: any) => { if (lAnswers[x.q] === x.answer) ok++; });
+    const p1ok = L.part1.filter((x: any) => lAnswers[x.q] === x.answer).length;
+    const p2ok = L.part2.fields.filter((f: any) => isGapCorrect(lAnswers[f.q] || '', f.accepted_answers, f.answer)).length;
+    const p3ok = L.part3.questions.filter((x: any) => lAnswers[x.q] === x.answer).length;
+    const p4ok = L.part4.filter((x: any) => lAnswers[x.q] === x.answer).length;
+    const p5ok = L.part5.items.filter((x: any) => lAnswers[x.q] === x.answer).length;
+    const ok = p1ok + p2ok + p3ok + p4ok + p5ok;
     lSubmitted = true;
-    renderCambridgeBanner('l-result-banner', 'Listening (25 câu)', ok, 25);
+    renderCambridgeBanner('l-result-banner', 'Listening (25 câu)', ok, 25, [
+      { label: 'Part 1 · Nghe chọn tranh', ok: p1ok, tot: 5 },
+      { label: 'Part 2 · Điền ghi chú', ok: p2ok, tot: 5 },
+      { label: 'Part 3 · Hội thoại dài', ok: p3ok, tot: 5 },
+      { label: 'Part 4 · Độc thoại ngắn', ok: p4ok, tot: 5 },
+      { label: 'Part 5 · Ghép thông tin', ok: p5ok, tot: 5 },
+    ]);
     const badge = el('l-score-badge');
     if (badge) {
       badge.textContent = `Listening: ${ok}/25`;
@@ -1114,14 +1344,20 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     const ds = KET_LR_SETS[setIdx] || KET_LR_SETS[0];
     if (!ds) return;
     const R = ds.reading;
-    let ok = 0;
-    R.part1.forEach((x: any) => { if (rAnswers[x.q] === x.answer) ok++; });
-    R.part2.questions.forEach((x: any) => { if (rAnswers[x.q] === x.answer) ok++; });
-    R.part3.questions.forEach((x: any) => { if (rAnswers[x.q] === x.answer) ok++; });
-    R.part4.questions.forEach((x: any) => { if (rAnswers[x.q] === x.answer) ok++; });
-    R.part5.questions.forEach((x: any) => { if (isGapCorrect(rAnswers[x.q] || '', x.accepted_answers, x.answer)) ok++; });
+    const p1ok = R.part1.filter((x: any) => rAnswers[x.q] === x.answer).length;
+    const p2ok = R.part2.questions.filter((x: any) => rAnswers[x.q] === x.answer).length;
+    const p3ok = R.part3.questions.filter((x: any) => rAnswers[x.q] === x.answer).length;
+    const p4ok = R.part4.questions.filter((x: any) => rAnswers[x.q] === x.answer).length;
+    const p5ok = R.part5.questions.filter((x: any) => isGapCorrect(rAnswers[x.q] || '', x.accepted_answers, x.answer)).length;
+    const ok = p1ok + p2ok + p3ok + p4ok + p5ok;
     rSubmitted = true;
-    renderCambridgeBanner('r-result-banner', 'Reading (30 câu)', ok, 30);
+    renderCambridgeBanner('r-result-banner', 'Reading (30 câu)', ok, 30, [
+      { label: 'Part 1 · Biển báo & Tin nhắn', ok: p1ok, tot: 6 },
+      { label: 'Part 2 · Nối 3 đoạn văn', ok: p2ok, tot: 7 },
+      { label: 'Part 3 · Đọc hiểu bài báo', ok: p3ok, tot: 5 },
+      { label: 'Part 4 · Điền từ trắc nghiệm', ok: p4ok, tot: 6 },
+      { label: 'Part 5 · Điền 1 từ (Email)', ok: p5ok, tot: 6 },
+    ]);
     const badge = el('r-score-badge');
     if (badge) {
       badge.textContent = `Reading: ${ok}/30`;
@@ -2285,8 +2521,38 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   });
   el('l-submit-btn')?.addEventListener('click', gradeListening);
   el('r-submit-btn')?.addEventListener('click', gradeReading);
+  el('lr-mode-practice')?.addEventListener('click', () => setLrMode('practice'));
+  el('lr-mode-exam')?.addEventListener('click', () => setLrMode('exam'));
+
+  document.querySelectorAll('.l-nav-filt').forEach((b) => {
+    b.addEventListener('click', () => {
+      lNavFilter = (b.getAttribute('data-lfilt') || 'all') as any;
+      document.querySelectorAll('.l-nav-filt').forEach((x) => {
+        const on = x === b;
+        x.className = on
+          ? 'l-nav-filt flex-1 py-1 rounded-lg bg-white text-[#0F766E] shadow-2xs cursor-pointer'
+          : 'l-nav-filt flex-1 py-1 rounded-lg text-slate-600 cursor-pointer';
+      });
+      renderListening();
+    });
+  });
+
+  document.querySelectorAll('.r-nav-filt').forEach((b) => {
+    b.addEventListener('click', () => {
+      rNavFilter = (b.getAttribute('data-rfilt') || 'all') as any;
+      document.querySelectorAll('.r-nav-filt').forEach((x) => {
+        const on = x === b;
+        x.className = on
+          ? 'r-nav-filt flex-1 py-1 rounded-lg bg-white text-[#0F766E] shadow-2xs cursor-pointer'
+          : 'r-nav-filt flex-1 py-1 rounded-lg text-slate-600 cursor-pointer';
+      });
+      renderReading();
+    });
+  });
+
   el('l-reset-btn')?.addEventListener('click', () => {
     lAnswers = {};
+    lFlags.clear();
     lSubmitted = false;
     el('l-score-badge')?.classList.add('hidden');
     el('l-result-banner')?.classList.add('hidden');
@@ -2294,6 +2560,7 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   });
   el('r-reset-btn')?.addEventListener('click', () => {
     rAnswers = {};
+    rFlags.clear();
     rSubmitted = false;
     el('r-score-badge')?.classList.add('hidden');
     el('r-result-banner')?.classList.add('hidden');
