@@ -1,13 +1,13 @@
 {
   "meta": {
     "exam_id": "FULL_TOEIC_2026_04",
-    "series_name": "Mô phỏng 2026",
-    "series_slug": "mo_phong_2026",
+    "series_name": "",
+    "series_slug": "",
     "exam_title": "Mô phỏng 2026_04",
-    "exam_code": "2026_04",
-    "file_prefix": "mo_phong_2026__2026_04",
-    "r2_prefix": "exams/mo_phong_2026/2026_04",
-    "listening_full_audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/mo_phong_2026__2026_04__FULL_100Q_LISTENING.mp3",
+    "exam_code": "full_toeic_2026_04",
+    "file_prefix": "full_toeic_2026_04",
+    "r2_prefix": "exams/full_toeic_2026_04",
+    "listening_full_audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/mo_phong_2026__2026_04__FULL_100Q_LISTENING.mp3",
     "listening_direction": "Listening Test. In the Listening test, you will be asked to demonstrate how well you understand spoken English. The entire Listening test will last approximately forty-five minutes. There are four parts, and directions are given for each part. You must mark your answers on the separate answer sheet. Do not write your answers in your test book.",
     "listening_timeline": [
       {
@@ -559,7 +559,7 @@
     "total_questions": 200,
     "listening_audio_ready": 100,
     "has_full_listening": true,
-    "updated_at": "2026-12-22T14:20:33"
+    "updated_at": "2026-12-22T16:48:18"
   },
   "questions": [
     {
@@ -585,11 +585,11 @@
       "askerId": "",
       "respId": "",
       "image_prompt": "Black-and-white documentary educational photograph, full-bleed edge-to-edge composition, no border, no frame, no text, no watermark, hyperfocal f/8 deep focus, sharp foreground and background, natural daylight on a city sidewalk, authentic 35mm film grain. A woman in a trench coat standing still on a paved sidewalk right next to a metal municipal waste container, holding a small leather handbag.",
-      "image": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p1_q1.webp",
+      "image": "",
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p1_q01.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p1_q01.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "(A) Cô ấy đang bước lên thang cuốn.\n(B) Cô ấy đang đứng bên cạnh một thùng rác.\n(C) Cô ấy đang mở khóa cửa hàng kính.\n(D) Cô ấy đang vẫy một chiếc taxi đi ngang qua.",
@@ -628,7 +628,8 @@
         "difficulty": "Easy",
         "topic": "Everyday Street Scene",
         "skill_tag": "P1_Person_Location"
-      }
+      },
+      "imageUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p1_q1.webp"
     },
     {
       "part": 1,
@@ -653,11 +654,11 @@
       "askerId": "",
       "respId": "",
       "image_prompt": "Black-and-white documentary educational photograph, full-bleed edge-to-edge composition, no border, no frame, no text, no watermark, hyperfocal f/8 deep focus, sharp foreground and background, natural overcast daylight, authentic 35mm film grain. Several passenger cars and a van parked neatly in marked spaces directly outside a low-rise brick commercial building, with no people visible.",
-      "image": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p1_q2.webp",
+      "image": "",
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p1_q02.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p1_q02.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "(A) Một chiếc xe tải giao hàng đang lùi vào bến bốc dỡ.\n(B) Các công nhân đang lát lại lối lái xe bằng bê tông.\n(C) Nhiều phương tiện đang đỗ phía trước một tòa nhà.\n(D) Một hàng rào đang được sửa chữa dọc theo lối đi.",
@@ -696,7 +697,8 @@
         "difficulty": "Easy",
         "topic": "Outdoor Parking Scene",
         "skill_tag": "P1_Objects_State"
-      }
+      },
+      "imageUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p1_q2.webp"
     },
     {
       "part": 1,
@@ -721,11 +723,11 @@
       "askerId": "",
       "respId": "",
       "image_prompt": "Black-and-white documentary educational photograph, full-bleed edge-to-edge composition, no border, no frame, no text, no watermark, hyperfocal f/8 deep focus, sharp foreground and background, bright indoor office corridor lighting, authentic 35mm film grain. A businessman carrying a portfolio walking down a carpeted office hallway with a businesswoman walking a few paces behind him.",
-      "image": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p1_q3.webp",
+      "image": "",
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p1_q03.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p1_q03.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "(A) Một người phụ nữ đang đi phía sau một người đàn ông dọc theo hành lang.\n(B) Một người phụ nữ đang dán băng keo một thùng bìa cứng.\n(C) Một người đàn ông đang đổ hết đồ trong thùng nhựa.\n(D) Một người đàn ông đang đi xuống cầu thang kim loại.",
@@ -764,7 +766,8 @@
         "difficulty": "Medium",
         "topic": "Office Corridor",
         "skill_tag": "P1_People_Action"
-      }
+      },
+      "imageUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p1_q3.webp"
     },
     {
       "part": 1,
@@ -789,11 +792,11 @@
       "askerId": "",
       "respId": "",
       "image_prompt": "Black-and-white documentary educational photograph, full-bleed edge-to-edge composition, no border, no frame, no text, no watermark, hyperfocal f/8 deep focus, sharp foreground and background, natural outdoor daylight, authentic 35mm film grain. A male facility worker in a collared work shirt pulling a utility cart loaded with supplies behind him along a paved outdoor walkway.",
-      "image": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p1_q4.webp",
+      "image": "",
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p1_q04.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p1_q04.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "(A) Anh ấy đang quét lá khỏi lối đi lát đá.\n(B) Anh ấy đang kéo một chiếc xe đẩy có bánh dọc theo lối đi.\n(C) Anh ấy đang chất hành lý lên xe van.\n(D) Anh ấy đang tựa vào lan can gỗ.",
@@ -832,7 +835,8 @@
         "difficulty": "Medium",
         "topic": "Outdoor Maintenance",
         "skill_tag": "P1_Person_Action"
-      }
+      },
+      "imageUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p1_q4.webp"
     },
     {
       "part": 1,
@@ -857,11 +861,11 @@
       "askerId": "",
       "respId": "",
       "image_prompt": "Black-and-white documentary educational photograph, full-bleed edge-to-edge composition, no border, no frame, no text, no watermark, hyperfocal f/8 deep focus, sharp foreground and background, natural daylight in a plaza, authentic 35mm film grain. Two women standing and chatting outdoors in a public plaza; the woman on the left has a leather shoulder bag slung over her shoulder.",
-      "image": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p1_q5.webp",
+      "image": "",
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p1_q05.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p1_q05.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "(A) Một trong hai người phụ nữ đang đeo túi khoác vai.\n(B) Hai người phụ nữ đang ngồi trên ghế công viên.\n(C) Một trong hai người phụ nữ đang gấp ô.\n(D) Hai người phụ nữ đang bắt tay ở lối vào.",
@@ -900,7 +904,8 @@
         "difficulty": "Medium",
         "topic": "Two People Outdoors",
         "skill_tag": "P1_People_Appearance"
-      }
+      },
+      "imageUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p1_q5.webp"
     },
     {
       "part": 1,
@@ -925,11 +930,11 @@
       "askerId": "",
       "respId": "",
       "image_prompt": "Black-and-white documentary educational photograph, full-bleed edge-to-edge composition, no border, no frame, no text, no watermark, hyperfocal f/8 deep focus, sharp foreground and background, warm indoor cafe lighting, authentic 35mm film grain. Close-up wide view of a clean cafe wooden counter with several ceramic coffee cups and saucers neatly lined up in rows, no people present.",
-      "image": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p1_q6.webp",
+      "image": "",
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p1_q06.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p1_q06.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "(A) Một nhân viên pha chế đang lau máy pha cà phê.\n(B) Khách hàng đang xếp hàng tại quầy thu ngân.\n(C) Một số khay bánh ngọt đang được mang ra bàn.\n(D) Nhiều tách cà phê được xếp trên quầy.",
@@ -968,7 +973,8 @@
         "difficulty": "Hard",
         "topic": "Cafe Interior",
         "skill_tag": "P1_Objects_State"
-      }
+      },
+      "imageUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p1_q6.webp"
     },
     {
       "part": 2,
@@ -996,7 +1002,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q07.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q07.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Bạn có thể báo cho tôi biết khi nào đồ ăn đặt tiệc được giao tới không?\n(A) Chắc chắn rồi, tôi sẽ nhắn tin cho bạn.\n(B) Phòng hội nghị ở tầng ba.\n(C) Hai mươi bốn hộp cơm trưa.",
@@ -1062,7 +1068,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q08.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q08.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao giám đốc chi nhánh lại từ chức?\n(A) Vào cuối tháng này.\n(B) Cô ấy đã nhận một vị trí ở nước ngoài.\n(C) Vâng, cầu thang ở ngay đằng kia.",
@@ -1128,7 +1134,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q09.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q09.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Chúng ta nên đóng cửa phòng trưng bày sớm một tiếng vào thứ Sáu.\n(A) Vâng, giao thông lúc đó thường vắng.\n(B) Nó nằm ở góc phố Oak.\n(C) Hợp lý đấy, vì còn có cuộc họp nhân viên nữa.",
@@ -1194,7 +1200,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q10.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q10.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao bạn lại chọn sự nghiệp trong ngành hàng không thương mại?\n(A) Tôi luôn yêu thích việc đi du lịch.\n(B) Chuyến bay 402 khởi hành vào buổi trưa.\n(C) Không, tôi thích ghế cạnh cửa sổ hơn.",
@@ -1260,7 +1266,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q11.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q11.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Bạn vẫn luôn đi tàu ngoại ô đến chỗ làm à?\n(A) Máy bán vé bị hỏng rồi.\n(B) Đúng vậy, vì tôi không có ô tô.\n(C) Thường vào khoảng tám giờ rưỡi.",
@@ -1326,7 +1332,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q12.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q12.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người giám sát của bạn thường đến văn phòng lúc mấy giờ?\n(A) Tôi mới được tuyển vào thứ Hai tuần trước thôi.\n(B) Ở khu vực lễ tân chính.\n(C) Vâng, cô ấy đã xem báo cáo rồi.",
@@ -1392,7 +1398,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q13.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q13.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Bàn phím không dây này không phải đang được giảm giá sao?\n(A) Pin cần được sạc.\n(B) Có chứ, giảm 10% so với giá niêm yết.\n(C) Tôi đã đánh máy bản ghi nhớ sáng nay.",
@@ -1458,7 +1464,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q14.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q14.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Nhóm thực tập sinh mùa hè mới làm việc thế nào rồi?\n(A) Cho đến nay tôi chưa nghe thấy phàn nàn nào cả.\n(B) Trong khoảng tám tuần.\n(C) Họ đang họp ở phòng 204.",
@@ -1524,7 +1530,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q15.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q15.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Họ đang chuyển những thùng vật tư kia xuống kho tầng hầm.\n(A) Thang máy đã được kiểm tra hôm qua.\n(B) Tôi sẽ ra phụ họ một tay.\n(C) Không, chỉ những hộp nhỏ hơn thôi.",
@@ -1590,7 +1596,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q16.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q16.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tôi nên chuyển khoản tiền hoàn trả vào đâu?\n(A) Trước chiều thứ Sáu.\n(B) Hãy kiểm tra hóa đơn đính kèm trong e-mail của tôi.\n(C) Khoảng bốn trăm đô la.",
@@ -1656,7 +1662,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q17.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q17.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Ai sẽ đến sớm để chuẩn bị cho buổi khai trương?\n(A) Lễ cắt băng khánh thành bắt đầu lúc mười giờ.\n(B) Daniel và Priya đã xung phong.\n(C) Vâng, các biểu ngữ đã được treo lên rồi.",
@@ -1722,7 +1728,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q18.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q18.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Xe đưa đón sân bay dừng ở khách sạn này bao lâu một chuyến?\n(A) Ngay bên ngoài sảnh chính.\n(B) Có một lịch trình được dán ở quầy lễ tân đấy.\n(C) Không, chúng tôi đã đi taxi thay thế.",
@@ -1788,7 +1794,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q19.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q19.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Quy trình sàng lọc ứng viên xin việc là gì?\n(A) Chúng tôi xem xét tất cả hồ sơ trước khi lên lịch phỏng vấn.\n(B) Màn hình ở phòng hội nghị B bị hỏng rồi.\n(C) Hơn bốn mươi người đã nộp đơn.",
@@ -1854,7 +1860,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q20.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q20.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Trong phòng nghỉ vẫn còn cà phê phải không?\n(A) Tôi vừa mới pha một ấm mới xong.\n(B) Nghỉ giải lao mười lăm phút lúc ba giờ.\n(C) Không, cái cốc ở trên bàn của tôi.",
@@ -1920,7 +1926,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q21.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q21.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Ai đang chuẩn bị đi đến buổi dã ngoại công ty bây giờ vậy?\n(A) Chỉ vài phút nữa là tôi xuất phát đây.\n(B) Ở công viên bên bờ sông.\n(C) Bánh mì kẹp và đồ uống lạnh.",
@@ -1986,7 +1992,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q22.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q22.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tiệm bánh ở góc phố ngày mai có mở cửa không?\n(A) Không, họ đóng cửa sửa chữa đến giữa tháng Tám.\n(B) Hai ổ bánh mì men tự nhiên.\n(C) Có, ở con phố thứ hai bên trái.",
@@ -2052,7 +2058,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q23.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q23.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Bạn sẽ cài đặt bản cập nhật kế toán vào thứ Hai hay thứ Ba?\n(A) Vâng, phần mềm rất đáng tin cậy.\n(B) Tôi sẽ đi dự hội chợ thương mại cả tuần luôn.\n(C) Trên máy tính để bàn.",
@@ -2118,7 +2124,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q24.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q24.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Để tôi tìm một nhân viên bán hàng hỗ trợ bạn nhé.\n(A) Thực ra tôi vừa tìm thấy thứ mình cần rồi.\n(B) Phòng thử đồ ở bên phải bạn.\n(C) Giảm giá hai mươi phần trăm tất cả áo khoác.",
@@ -2184,7 +2190,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q25.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q25.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Chỗ bạn có giảm giá vé bảo tàng cho sinh viên phải không?\n(A) Có ạ, bạn chỉ cần xuất trình thẻ sinh viên còn hiệu lực.\n(B) Triển lãm đóng cửa lúc năm giờ.\n(C) Tôi đã học lịch sử nghệ thuật ở đại học.",
@@ -2250,7 +2256,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q26.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q26.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Đội tiếp thị vừa đăng tin tuyển dụng vị trí thiết kế đồ họa.\n(A) Tôi không biết là họ đang mở rộng quy mô đấy.\n(B) Trên bảng tin công ty.\n(C) Vâng, tôi tự thiết kế logo đó.",
@@ -2316,7 +2322,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q27.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q27.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Ứng dụng theo dõi dự án mới chạy có mượt không?\n(A) Tôi vẫn chưa cài nó lên máy tính xách tay của mình.\n(B) Hạn chót là thứ Tư tuần tới.\n(C) Vâng, ở trên kệ cao nhất.",
@@ -2382,7 +2388,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q28.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q28.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Khi nào phòng tài chính sẽ phê duyệt ngân sách công tác quý của chúng ta?\n(A) Hạn chót xét duyệt của họ là thứ Sáu này.\n(B) Đến hội nghị khu vực ở Boston.\n(C) Không, chúng ta đã chi tiêu dưới mức ngân sách.",
@@ -2448,7 +2454,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q29.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q29.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Ai đã hủy buổi họp ngắn với khách hàng sáng nay vậy?\n(A) Thực ra nó được dời sang ngày mai rồi.\n(B) Trong phòng họp hội đồng tầng ba.\n(C) Vâng, tôi đã in chương trình họp.",
@@ -2514,7 +2520,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q30.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q30.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Bạn có thể chuyển gói cước di động của tôi sang máy mới được không?\n(A) Sẽ có một khoản phí kích hoạt hai mươi đô la đấy ạ.\n(B) Tàu chuyển tuyến tại Ga Trung tâm.\n(C) Hôm qua tôi làm thất lạc cục sạc rồi.",
@@ -2580,7 +2586,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p2_q31.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p2_q31.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Buổi hội thảo sản xuất sáng nay thế nào?\n(A) Chúng tôi bị lỡ mất nửa đầu vì kẹt xe.\n(B) Ở trung tâm hội nghị nội thành.\n(C) Vâng, chuyến tham quan nhà máy rất bổ ích.",
@@ -2672,7 +2678,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q32_34.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q32_34.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người phụ nữ có khả năng nhất là ai?\n(A) Thanh tra tòa nhà\n(B) Môi giới bất động sản thương mại\n(C) Kỹ thuật viên CNTT doanh nghiệp\n(D) Điều phối viên chuyển văn phòng",
@@ -2765,7 +2771,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q32_34.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q32_34.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người đàn ông đề cập đến vấn đề gì?\n(A) Thiếu một ít băng keo đóng thùng.\n(B) Một chiếc máy in vẫn còn chứa giấy.\n(C) Một xe tải chuyển đồ bị trễ.\n(D) Nhiều dây cáp màn hình chưa được dán nhãn.",
@@ -2858,7 +2864,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q32_34.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q32_34.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người phụ nữ nói cô ấy sẽ làm gì tiếp theo?\n(A) Đặt thêm tủ đựng văn phòng phẩm\n(B) Liên hệ công ty chuyển nhà\n(C) Lấy giấy ra khỏi máy\n(D) Kiểm tra tòa nhà phố Cedar",
@@ -2951,7 +2957,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q35_37.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q35_37.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Nghề nghiệp của người đàn ông có khả năng nhất là gì?\n(A) Thợ sửa thiết bị bếp\n(B) Thanh tra sở y tế\n(C) Người mua nông sản sỉ\n(D) Bếp trưởng nhà hàng",
@@ -3044,7 +3050,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q35_37.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q35_37.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Mặt hàng nào bị thiếu trong đợt giao hàng?\n(A) Cà chua gia truyền\n(B) Húng quế tươi\n(C) Nước dùng hải sản\n(D) Gạo hữu cơ",
@@ -3137,7 +3143,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q35_37.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q35_37.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người đàn ông quyết định giải quyết vấn đề bằng cách nào?\n(A) Bỏ một món khỏi thực đơn\n(B) Yêu cầu giao hàng hỏa tốc\n(C) Nhờ nhân viên ra mua tại địa phương\n(D) Mượn rau thơm từ quán cà phê bên cạnh",
@@ -3230,7 +3236,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q38_40.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q38_40.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Theo người đàn ông, Pelicon sản xuất gì?\n(A) Xe đạp điện đi làm\n(B) Sạc năng lượng mặt trời di động\n(C) Thiết bị theo dõi hành lý\n(D) Tai nghe chống ồn",
@@ -3323,7 +3329,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q38_40.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q38_40.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người phụ nữ nói Pelicon muốn công ty của họ làm gì?\n(A) Thiết kế lại khung xe đạp gấp\n(B) Chạy chiến dịch quảng cáo trực tuyến\n(C) Dịch thông cáo báo chí châu Âu\n(D) Tổ chức sự kiện ra mắt sản phẩm",
@@ -3416,7 +3422,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q38_40.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q38_40.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người đàn ông thứ hai sẽ làm gì trước khi cuộc họp bắt đầu?\n(A) Liên hệ ủy ban giải thưởng thiết kế\n(B) Mở một tài liệu tài chính\n(C) Kiểm tra loa phòng họp\n(D) Gửi e-mail tới ba thành phố",
@@ -3509,7 +3515,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q41_43.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q41_43.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người phụ nữ sẽ làm gì vào tháng tới?\n(A) Chủ trì buổi đào tạo phần mềm\n(B) Đào tạo kỹ thuật viên bảo trì mới\n(C) Giám sát kiểm tra nhà máy\n(D) Tham dự hội nghị về robot",
@@ -3602,7 +3608,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q41_43.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q41_43.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao người đàn ông lo ngại về dây chuyền lắp ráp?\n(A) Một nhà cung cấp ngừng bán linh kiện.\n(B) Một số cảm biến hiệu chuẩn chậm.\n(C) Chi phí bảo trì đã tăng gấp đôi.\n(D) Nhân viên bỏ lỡ buổi hướng dẫn an toàn.",
@@ -3695,7 +3701,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q41_43.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q41_43.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người phụ nữ yêu cầu người đàn ông gửi cho cô ấy thứ gì?\n(A) Biểu mẫu hoàn trả công tác phí\n(B) Danh sách khách sạn ở Frankfurt\n(C) Bản vẽ mặt bằng nhà máy\n(D) Mã số mẫu cảm biến",
@@ -3788,7 +3794,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q44_46.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q44_46.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao người phụ nữ gọi điện?\n(A) Để dời lịch họp hội đồng\n(B) Để xác nhận đặt tiệc\n(C) Để hỏi về một hóa đơn bị thiếu\n(D) Để cập nhật thẻ tín dụng doanh nghiệp",
@@ -3881,7 +3887,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q44_46.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q44_46.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Nguyên nhân gây ra vấn đề là gì?\n(A) Lô hàng bị giao nhầm tầng.\n(B) Tệp PDF không được đính kèm đúng cách.\n(C) Khoản thanh toán bị ngân hàng từ chối.\n(D) Có một địa chỉ e-mail cũ trong hồ sơ.",
@@ -3974,7 +3980,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q44_46.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q44_46.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người phụ nữ sẽ làm gì sau khi nhận được tệp PDF?\n(A) Chuyển tiếp cho phòng vật tư\n(B) Phê duyệt đơn đặt giấy mới\n(C) Gửi thanh toán trước thứ Sáu\n(D) Xác minh số lượng giao hàng",
@@ -4067,7 +4073,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q47_49.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q47_49.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Những người nói chủ yếu đang thảo luận về vấn đề gì?\n(A) Mở rộng bến phà\n(B) Lát lại đường cao tốc trung tâm\n(C) Giảm giá vé tàu điện ngầm\n(D) Thay thế các xe buýt đi làm đã cũ",
@@ -4160,7 +4166,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q47_49.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q47_49.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao người đàn ông thứ hai đề xuất Horizon Motors?\n(A) Họ đưa ra phí bảo trì thấp nhất.\n(B) Họ có thể giao xe sớm nhất.\n(C) Họ sản xuất động cơ diesel tại địa phương.\n(D) Họ cung cấp trạm sạc miễn phí.",
@@ -4253,7 +4259,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q47_49.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q47_49.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Điều gì cần được thực hiện tại trạm Northside?\n(A) Phải thay camera an ninh.\n(B) Phải tháo bỏ bồn nhiên liệu diesel.\n(C) Phải sơn lại làn đỗ xe.\n(D) Phải lên lịch nâng cấp hệ thống điện.",
@@ -4346,7 +4352,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q50_52.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q50_52.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người phụ nữ có khả năng nhất là ai?\n(A) Nhân viên tư vấn công ty du lịch\n(B) Nhân viên hỗ trợ khách sạn\n(C) Nhân viên cổng lên máy bay\n(D) Hướng dẫn viên bảo tàng",
@@ -4439,7 +4445,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q50_52.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q50_52.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người đàn ông yêu cầu thay đổi gì?\n(A) Nâng cấp lên ghế tàu hạng nhất\n(B) Hủy phần lịch trình ở Kyoto\n(C) Đặt xe đưa đón sân bay riêng\n(D) Ở thêm một đêm tại Osaka",
@@ -4532,7 +4538,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q50_52.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q50_52.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao người đàn ông sẽ tránh được phí phạt đổi chuyến bay?\n(A) Ông có thẻ hội viên bay thường xuyên.\n(B) Ông đã đặt hạng vé linh hoạt.\n(C) Hãng hàng không đã dời lịch bay của ông.\n(D) Công ty du lịch chi trả khoản phí này.",
@@ -4625,7 +4631,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q53_55.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q53_55.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người phụ nữ muốn người đàn ông xem lại thứ gì?\n(A) Bảng tổng kết lương quý\n(B) Thỏa thuận cấp phép phần mềm\n(C) Sơ đồ chỗ ngồi văn phòng đã sửa\n(D) Bản thảo đề xuất gửi khách hàng",
@@ -4718,7 +4724,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q53_55.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q53_55.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người đàn ông gợi ý làm gì?\n(A) Thêm một trang vào tài liệu\n(B) Giảm số giờ đào tạo\n(C) Gia hạn thời hạn dự án\n(D) Hạ đơn giá tư vấn theo giờ",
@@ -4811,7 +4817,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q53_55.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q53_55.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người đàn ông có khả năng nhất sẽ phê duyệt bản đề xuất cuối cùng khi nào?\n(A) Chiều nay\n(B) Vào cuối tuần\n(C) Sáng mai\n(D) Trước giờ ăn trưa",
@@ -4904,7 +4910,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q56_58.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q56_58.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Những người nói sở hữu loại hình doanh nghiệp nào?\n(A) Một khách sạn boutique\n(B) Một công ty du lịch có hướng dẫn viên\n(C) Một đại lý cho thuê xe\n(D) Một nhà hàng hải sản",
@@ -4997,7 +5003,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q56_58.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q56_58.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người đàn ông nêu lên mối lo ngại gì?\n(A) Giá vé quá thấp.\n(B) Thời tiết mùa thu có thể làm giảm lượng đặt tour.\n(C) Tàu du lịch đến trễ lịch.\n(D) Nhân sự hiện tại đang làm việc hết công suất.",
@@ -5090,7 +5096,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q56_58.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q56_58.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Những người nói dự định tuyển nhân viên mới bằng cách nào?\n(A) Hợp tác với một khách sạn địa phương\n(B) Liên hệ với một khoa của trường đại học\n(C) Thưởng tiền cho hướng dẫn viên hiện tại\n(D) Đăng quảng cáo trên tạp chí du lịch",
@@ -5183,7 +5189,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q59_61.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q59_61.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Công ty của những người nói sản xuất gì?\n(A) Đồ bếp bằng gốm\n(B) Khăn bông hữu cơ\n(C) Lều cắm trại\n(D) Bình nước giữ nhiệt",
@@ -5276,7 +5282,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q59_61.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q59_61.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao người phụ nữ lại nói \"Wait—before we seal the cartons, I should mention one thing\"?\n(A) Để cảnh báo lỗi ở lớp sơn xanh\n(B) Để chỉ ra một tờ hướng dẫn in bị thiếu\n(C) Để yêu cầu đơn vị vận chuyển khác\n(D) Để xin thêm thùng đóng gói",
@@ -5369,7 +5375,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q59_61.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q59_61.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Khi nào thẻ hướng dẫn bảo quản sẽ được giao?\n(A) Chiều nay\n(B) Trong hai tuần nữa\n(C) Thứ Hai tới\n(D) Sáng mai",
@@ -5459,10 +5465,10 @@
       "respId": "",
       "image_prompt": "",
       "image": "",
-      "graphic_prompt": "",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q62_64.webp",
+      "graphic_prompt": "Clean pure black-and-white monochrome ETS TOEIC test booklet graphic, crisp black ink on pure white background, flat 2D print style, high-contrast legibility, NO color, NO decorative border, NO 3D shading. 2D top-down architectural floor plan of CENTRAL RAIL TERMINAL - CONCOURSE LEVEL. Clean rectangular concourse layout with 'Entrance' at bottom center. Four clearly labeled areas in the four corners: top-left 'Ticket Office', top-right 'Luggage Lockers', bottom-right 'Waiting Lounge' (with bench rows), bottom-left 'Cafe Express'. Crisp sans-serif labels.",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p3_q62_64.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q62_64.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q62_64.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người đàn ông có khả năng nhất làm việc ở đâu?\n(A) Tại thư viện thành phố\n(B) Tại nhà ga tàu hỏa\n(C) Tại trung tâm du khách bảo tàng\n(D) Tại trung tâm hội nghị",
@@ -5501,7 +5507,8 @@
         "difficulty": "Easy",
         "topic": "Transit Terminal",
         "skill_tag": "P3_Location"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q62_64.webp"
     },
     {
       "part": 3,
@@ -5552,10 +5559,10 @@
       "respId": "",
       "image_prompt": "",
       "image": "",
-      "graphic_prompt": "",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q62_64.webp",
+      "graphic_prompt": "Clean pure black-and-white monochrome ETS TOEIC test booklet graphic, crisp black ink on pure white background, flat 2D print style, high-contrast legibility, NO color, NO decorative border, NO 3D shading. 2D top-down architectural floor plan of CENTRAL RAIL TERMINAL - CONCOURSE LEVEL. Clean rectangular concourse layout with 'Entrance' at bottom center. Four clearly labeled areas in the four corners: top-left 'Ticket Office', top-right 'Luggage Lockers', bottom-right 'Waiting Lounge' (with bench rows), bottom-left 'Cafe Express'. Crisp sans-serif labels.",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p3_q62_64.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q62_64.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q62_64.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Nhìn vào biểu đồ. Người phụ nữ sẽ đến khu vực nào để gửi vali?\n(A) Phòng bán vé\n(B) Quán cà phê Express\n(C) Phòng chờ\n(D) Tủ khóa hành lý",
@@ -5594,7 +5601,8 @@
         "difficulty": "Medium",
         "topic": "Transit Terminal",
         "skill_tag": "P3_Graphic_Synthesis"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q62_64.webp"
     },
     {
       "part": 3,
@@ -5645,10 +5653,10 @@
       "respId": "",
       "image_prompt": "",
       "image": "",
-      "graphic_prompt": "",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q62_64.webp",
+      "graphic_prompt": "Clean pure black-and-white monochrome ETS TOEIC test booklet graphic, crisp black ink on pure white background, flat 2D print style, high-contrast legibility, NO color, NO decorative border, NO 3D shading. 2D top-down architectural floor plan of CENTRAL RAIL TERMINAL - CONCOURSE LEVEL. Clean rectangular concourse layout with 'Entrance' at bottom center. Four clearly labeled areas in the four corners: top-left 'Ticket Office', top-right 'Luggage Lockers', bottom-right 'Waiting Lounge' (with bench rows), bottom-left 'Cafe Express'. Crisp sans-serif labels.",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p3_q62_64.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q62_64.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q62_64.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người đàn ông nói gì về Phòng chờ?\n(A) Phải có vé tàu mới được vào.\n(B) Có ổ cắm điện ở mỗi ghế ngồi.\n(C) Phục vụ cà phê miễn phí.\n(D) Đóng cửa lúc chín giờ.",
@@ -5687,7 +5695,8 @@
         "difficulty": "Easy",
         "topic": "Transit Terminal",
         "skill_tag": "P3_Detail"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q62_64.webp"
     },
     {
       "part": 3,
@@ -5738,10 +5747,10 @@
       "respId": "",
       "image_prompt": "",
       "image": "",
-      "graphic_prompt": "",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q65_67.webp",
+      "graphic_prompt": "Clean pure black-and-white monochrome ETS TOEIC test booklet graphic, crisp black ink on pure white background, flat 2D print style, high-contrast legibility, NO color, NO decorative border, NO 3D shading. 2x2 grid catalog of 4 rental vehicles in clean black-ink line illustration on white background, NO letters A/B/C/D. Top-left: compact sedan illustration labeled 'Compact Sedan — 5 people — $48 (Medium)'. Top-right: SUV illustration labeled 'Hybrid SUV — 5 people — $68 (Large)'. Bottom-left: cargo van illustration labeled 'Cargo Van — 2 people — $82 (Extra Large)'. Bottom-right: passenger van illustration labeled 'Passenger Van — 12 people — $110 (Large)'.",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p3_q65_67.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q65_67.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q65_67.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người đàn ông cảm ơn người phụ nữ vì đã làm gì?\n(A) Đặt mua bàn phím thay thế\n(B) Đặt phòng hội nghị khách sạn\n(C) Đặt xe van thuê\n(D) In tài liệu phát tay hội thảo",
@@ -5780,7 +5789,8 @@
         "difficulty": "Easy",
         "topic": "Business Travel",
         "skill_tag": "P3_Detail"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q65_67.webp"
     },
     {
       "part": 3,
@@ -5831,10 +5841,10 @@
       "respId": "",
       "image_prompt": "",
       "image": "",
-      "graphic_prompt": "",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q65_67.webp",
+      "graphic_prompt": "Clean pure black-and-white monochrome ETS TOEIC test booklet graphic, crisp black ink on pure white background, flat 2D print style, high-contrast legibility, NO color, NO decorative border, NO 3D shading. 2x2 grid catalog of 4 rental vehicles in clean black-ink line illustration on white background, NO letters A/B/C/D. Top-left: compact sedan illustration labeled 'Compact Sedan — 5 people — $48 (Medium)'. Top-right: SUV illustration labeled 'Hybrid SUV — 5 people — $68 (Large)'. Bottom-left: cargo van illustration labeled 'Cargo Van — 2 people — $82 (Extra Large)'. Bottom-right: passenger van illustration labeled 'Passenger Van — 12 people — $110 (Large)'.",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p3_q65_67.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q65_67.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q65_67.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao đơn đặt xe phải thay đổi?\n(A) Chuyến đi đã bị hoãn.\n(B) Số nhân viên tham gia nhiều hơn dự kiến.\n(C) Các băng rôn trưng bày quá nặng.\n(D) Chiếc xe ban đầu không còn sẵn.",
@@ -5873,7 +5883,8 @@
         "difficulty": "Medium",
         "topic": "Business Travel",
         "skill_tag": "P3_Cause"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q65_67.webp"
     },
     {
       "part": 3,
@@ -5924,10 +5935,10 @@
       "respId": "",
       "image_prompt": "",
       "image": "",
-      "graphic_prompt": "",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q65_67.webp",
+      "graphic_prompt": "Clean pure black-and-white monochrome ETS TOEIC test booklet graphic, crisp black ink on pure white background, flat 2D print style, high-contrast legibility, NO color, NO decorative border, NO 3D shading. 2x2 grid catalog of 4 rental vehicles in clean black-ink line illustration on white background, NO letters A/B/C/D. Top-left: compact sedan illustration labeled 'Compact Sedan — 5 people — $48 (Medium)'. Top-right: SUV illustration labeled 'Hybrid SUV — 5 people — $68 (Large)'. Bottom-left: cargo van illustration labeled 'Cargo Van — 2 people — $82 (Extra Large)'. Bottom-right: passenger van illustration labeled 'Passenger Van — 12 people — $110 (Large)'.",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p3_q65_67.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q65_67.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q65_67.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Nhìn vào biểu đồ. Giá thuê theo ngày cho chiếc xe Leo sẽ đặt là bao nhiêu?\n(A) 48 đô la\n(B) 68 đô la\n(C) 82 đô la\n(D) 110 đô la",
@@ -5966,7 +5977,8 @@
         "difficulty": "Medium",
         "topic": "Business Travel",
         "skill_tag": "P3_Graphic_Synthesis"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q65_67.webp"
     },
     {
       "part": 3,
@@ -6018,9 +6030,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "Clean pure black-and-white monochrome standardized English exam booklet graphic, flat 2D print style, crisp black ink on pure white background, no 3D shading, no color. Simple 2x2 product comparison grid showing four distinct garden planters in clean line-art: top-left labeled 'Model A - $35' showing a round ceramic bowl planter, top-right labeled 'Model B - $45' showing a tall square wooden planter, bottom-left labeled 'Model C - $55' showing a wide rectangular trough planter with trellis, and bottom-right labeled 'Model D - $65' showing a tiered three-level corner planter.",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q68_70.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p3_q68_70.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q68_70.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q68_70.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao người phụ nữ đến trung tâm làm vườn?\n(A) Để trả lại vòi tưới bị lỗi\n(B) Để mua chậu trồng cây ngoài ban công\n(C) Để nhận các bao đất\n(D) Để đặt lịch tư vấn sân cỏ",
@@ -6059,7 +6071,8 @@
         "difficulty": "Easy",
         "topic": "Retail & Gardening",
         "skill_tag": "P3_Main_Purpose"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q68_70.webp"
     },
     {
       "part": 3,
@@ -6111,9 +6124,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "Clean pure black-and-white monochrome standardized English exam booklet graphic, flat 2D print style, crisp black ink on pure white background, no 3D shading, no color. Simple 2x2 product comparison grid showing four distinct garden planters in clean line-art: top-left labeled 'Model A - $35' showing a round ceramic bowl planter, top-right labeled 'Model B - $45' showing a tall square wooden planter, bottom-left labeled 'Model C - $55' showing a wide rectangular trough planter with trellis, and bottom-right labeled 'Model D - $65' showing a tiered three-level corner planter.",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q68_70.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p3_q68_70.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q68_70.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q68_70.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Nhìn vào biểu đồ. Người phụ nữ có khả năng nhất sẽ mua mẫu nào?\n(A) Mẫu A\n(B) Mẫu B\n(C) Mẫu C\n(D) Mẫu D",
@@ -6152,7 +6165,8 @@
         "difficulty": "Medium",
         "topic": "Retail & Gardening",
         "skill_tag": "P3_Graphic_Synthesis"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q68_70.webp"
     },
     {
       "part": 3,
@@ -6204,9 +6218,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "Clean pure black-and-white monochrome standardized English exam booklet graphic, flat 2D print style, crisp black ink on pure white background, no 3D shading, no color. Simple 2x2 product comparison grid showing four distinct garden planters in clean line-art: top-left labeled 'Model A - $35' showing a round ceramic bowl planter, top-right labeled 'Model B - $45' showing a tall square wooden planter, bottom-left labeled 'Model C - $55' showing a wide rectangular trough planter with trellis, and bottom-right labeled 'Model D - $65' showing a tiered three-level corner planter.",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q68_70.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p3_q68_70.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p3_q68_70.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p3_q68_70.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người đàn ông nhấn mạnh đặc điểm nào của chậu cây?\n(A) Làm bằng nhựa chịu thời tiết.\n(B) Có lỗ thoát nước và khay hứng.\n(C) Kèm bảo hành năm năm.\n(D) Có bánh xe khóa được.",
@@ -6245,7 +6259,8 @@
         "difficulty": "Easy",
         "topic": "Retail & Gardening",
         "skill_tag": "P3_Detail"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p3_q68_70.webp"
     },
     {
       "part": 4,
@@ -6274,7 +6289,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q71_73.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q71_73.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người nói có khả năng nhất làm việc trong lĩnh vực nào?\n(A) Bất động sản thương mại\n(B) Sửa chữa ô tô\n(C) Hỗ trợ viễn thông\n(D) Hậu cần giao nhận bưu kiện",
@@ -6342,7 +6357,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q71_73.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q71_73.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người gọi có thể kiểm tra tình trạng gói hàng quốc tế bằng cách nào?\n(A) Nhập mã trên một trang web\n(B) Gửi tin nhắn cho đội điều phối\n(C) Đến quầy kho hàng\n(D) Nhấn phím một để nói chuyện với nhân viên",
@@ -6410,7 +6425,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q71_73.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q71_73.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Điều gì xảy ra lúc 6 giờ tối các ngày trong tuần?\n(A) Bắt đầu nhận hàng trong ngày.\n(B) Tin nhắn thoại bị xóa.\n(C) Quầy kho hàng đóng cửa.\n(D) Đường dây hỗ trợ khách hàng mở.",
@@ -6478,7 +6493,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q74_76.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q74_76.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Mục đích của cuộc họp nhân viên là gì?\n(A) Thông báo chuyển địa điểm cửa hàng\n(B) Giới thiệu hệ thống kiểm kê mới\n(C) Chuẩn bị cho đợt giảm giá xả hàng theo mùa\n(D) Xem lại quy định trang phục nhân viên mới",
@@ -6546,7 +6561,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q74_76.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q74_76.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Các mặt hàng giảm giá được đánh dấu bằng cách nào?\n(A) Bằng nhãn dán màu vàng\n(B) Bằng thẻ giá màu đỏ\n(C) Bằng biển viết tay\n(D) Bằng ruy băng trưng bày màu xanh",
@@ -6614,7 +6629,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q74_76.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q74_76.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Maya và Jordan được giao nhiệm vụ làm gì?\n(A) Bổ sung hàng lên kệ giày dép\n(B) Phát tờ rơi thẻ thành viên\n(C) Làm việc tại quầy thu ngân nhanh\n(D) Đón khách ở lối vào",
@@ -6682,7 +6697,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q77_79.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q77_79.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người nghe có khả năng nhất là ai?\n(A) Nhân viên dọn phòng khách sạn\n(B) Hành khách tàu du lịch\n(C) Nhân viên an ninh sân bay\n(D) Tiếp viên hàng không thương mại",
@@ -6750,7 +6765,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q77_79.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q77_79.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tính năng mới nào sẽ được đưa vào áp dụng từ thứ Hai tới?\n(A) Thẻ lên máy bay tự động\n(B) Phanh đạp chân trên xe phục vụ\n(C) Khoang hành lý phía trên lớn hơn\n(D) Phần mềm mô phỏng bay mới",
@@ -6818,7 +6833,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q77_79.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q77_79.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao người nghe nên ký vào danh sách điểm danh?\n(A) Để yêu cầu đổi cỡ đồng phục\n(B) Để đặt khung giờ dùng buồng mô phỏng\n(C) Để cập nhật hồ sơ chứng nhận hằng năm\n(D) Để nhận phiếu ăn cho ca làm việc",
@@ -6886,7 +6901,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q80_82.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q80_82.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Harborview Roasters bán sản phẩm gì?\n(A) Phô mai thủ công\n(B) Hạt cà phê đặc sản\n(C) Cốc gốm làm tay\n(D) Nước ép trái cây hữu cơ",
@@ -6954,7 +6969,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q80_82.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q80_82.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Theo người nói, công ty đảm bảo độ tươi ngon bằng cách nào?\n(A) Đóng gói hạt trong lọ thủy tinh\n(B) Trồng hạt trong nhà kính\n(C) Giao đơn hàng bằng đường hàng không\n(D) Rang từng mẻ nhỏ tại địa phương",
@@ -7022,7 +7037,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q80_82.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q80_82.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người nghe có thể nhận mức giảm giá 15% bằng cách nào?\n(A) Ghé quán cà phê ở Portland\n(B) Đặt ba túi cùng lúc\n(C) Dùng mã khuyến mãi trực tuyến\n(D) Giới thiệu bạn bè đến cửa hàng",
@@ -7090,7 +7105,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q83_85.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q83_85.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Loại hình doanh nghiệp nào đang được quảng cáo?\n(A) Trung tâm thể hình\n(B) Không gian văn phòng làm việc chung\n(C) Cửa hàng in ấn tài liệu\n(D) Dịch vụ chuyển nhà dân dụng",
@@ -7158,7 +7173,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q83_85.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q83_85.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Quyền lợi nào đi kèm với tất cả các gói thành viên hằng tháng?\n(A) Chỗ đỗ xe ngầm dành riêng\n(B) Sử dụng phòng họp miễn phí\n(C) Trợ lý hành chính riêng\n(D) Bữa trưa phục vụ hằng ngày",
@@ -7226,7 +7241,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q83_85.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q83_85.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Ưu đãi nào được dành cho những người đăng ký trước ngày 31 tháng 5?\n(A) Tặng ghế làm việc công thái học\n(B) Tặng thêm hai tháng thành viên\n(C) Miễn phí đăng ký\n(D) Nâng cấp băng thông internet",
@@ -7294,7 +7309,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q86_88.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q86_88.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người nói đang phát biểu trước ai?\n(A) Thực tập sinh kiến trúc\n(B) Thanh tra an toàn xây dựng\n(C) Đội ngũ bán bất động sản\n(D) Thành viên ủy ban quy hoạch thành phố",
@@ -7362,7 +7377,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q86_88.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q86_88.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người nói có ý gì khi nói \"This is an important opportunity\"?\n(A) Công ty đang trả mức hoa hồng cao hơn.\n(B) Giá bất động sản sẽ giảm sau thứ Bảy.\n(C) Tòa nhà đã giành giải thưởng thiết kế quốc gia.\n(D) Nhu cầu mua cao khiến việc bán nhanh rất khả thi.",
@@ -7430,7 +7445,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q86_88.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q86_88.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người nghe nên tải gì từ ổ đĩa chung?\n(A) Sơ đồ mặt bằng cập nhật\n(B) Danh sách liên hệ khách hàng\n(C) Bảng lãi suất vay mua nhà\n(D) Giấy phép kiểm định đã ký",
@@ -7498,7 +7513,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q89_91.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q89_91.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người nói cho biết điều gì mới ở lễ hội năm nay?\n(A) Lễ hội đã chuyển đến công viên trung tâm.\n(B) Có thêm sân khấu riêng cho trẻ em.\n(C) Vé vào cửa hoàn toàn miễn phí.\n(D) Lễ hội sẽ kéo dài bốn ngày thay vì hai ngày.",
@@ -7566,7 +7581,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q89_91.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q89_91.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Các tình nguyện viên được yêu cầu nhắc nhở khách tham quan điều gì?\n(A) Giờ khởi hành xe buýt trung chuyển\n(B) Lệnh cấm mang đồ đựng bằng thủy tinh\n(C) Phí đỗ xe gần Sân khấu B\n(D) Đặt chỗ ngồi cho buổi diễn tứ tấu",
@@ -7634,7 +7649,7 @@
       "graphic_prompt": "",
       "graphic_url": "",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q89_91.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q89_91.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tình nguyện viên có thể tìm đồ ăn nhẹ và nước uống ở đâu?\n(A) Tại quầy cổng chính\n(B) Tại xe bán đồ ăn gần bờ sông\n(C) Bên trong sảnh khán đài\n(D) Trong một chiếc lều phía sau Sân khấu B",
@@ -7700,9 +7715,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q92_94.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p4_q92_94.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q92_94.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q92_94.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người nói có khả năng nhất làm việc ở bộ phận nào?\n(A) Công nghệ thông tin\n(B) Nhân sự\n(C) Thanh toán khách hàng\n(D) An ninh cửa hàng",
@@ -7741,7 +7756,8 @@
         "difficulty": "Easy",
         "topic": "Human Resources",
         "skill_tag": "P4_Speaker_Identity"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q92_94.webp"
     },
     {
       "part": 4,
@@ -7768,9 +7784,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q92_94.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p4_q92_94.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q92_94.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q92_94.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Nhìn vào biểu đồ. Nhân viên mới sẽ dùng mã đổi thưởng nào sau chín mươi ngày?\n(A) COMMUTE25\n(B) WELLNESS50\n(C) GOLD100\n(D) PLAT200",
@@ -7809,7 +7825,8 @@
         "difficulty": "Medium",
         "topic": "Human Resources",
         "skill_tag": "P4_Graphic_Synthesis"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q92_94.webp"
     },
     {
       "part": 4,
@@ -7836,9 +7853,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q92_94.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p4_q92_94.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q92_94.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q92_94.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao người nghe nên ghé Phòng 210 trước thứ Sáu?\n(A) Để nhận thẻ nhân viên\n(B) Để hỏi về bảo hiểm y tế\n(C) Để nộp biểu mẫu chuyển khoản lương\n(D) Để nhận séc lương giấy",
@@ -7877,7 +7894,8 @@
         "difficulty": "Easy",
         "topic": "Human Resources",
         "skill_tag": "P4_Detail"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q92_94.webp"
     },
     {
       "part": 4,
@@ -7904,9 +7922,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q95_97.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p4_q95_97.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q95_97.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q95_97.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Người nghe đang ở đâu?\n(A) Tại vườn bách thảo\n(B) Tại bảo tàng khoa học\n(C) Tại thủy cung sinh vật biển\n(D) Tại tòa án lịch sử",
@@ -7945,7 +7963,8 @@
         "difficulty": "Easy",
         "topic": "Public Attractions",
         "skill_tag": "P4_Location"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q95_97.webp"
     },
     {
       "part": 4,
@@ -7972,9 +7991,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q95_97.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p4_q95_97.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q95_97.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q95_97.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Nhìn vào biểu đồ. Chương trình nào đã được dời lịch sang 3:15 chiều?\n(A) Sea Otter Feeding\n(B) Coral Reef Dive Talk\n(C) Penguin Enrichment\n(D) Deep-Sea Film",
@@ -8013,7 +8032,8 @@
         "difficulty": "Easy",
         "topic": "Public Attractions",
         "skill_tag": "P4_Graphic_Synthesis"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q95_97.webp"
     },
     {
       "part": 4,
@@ -8040,9 +8060,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q95_97.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p4_q95_97.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q95_97.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q95_97.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Mặt hàng nào đang được giảm giá tại cửa hàng quà tặng hôm nay?\n(A) Bình nước tái sử dụng\n(B) Vé vào cửa cho trẻ em\n(C) Sách về sinh vật biển\n(D) Áo lưu niệm thủy cung",
@@ -8081,7 +8101,8 @@
         "difficulty": "Easy",
         "topic": "Public Attractions",
         "skill_tag": "P4_Detail"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q95_97.webp"
     },
     {
       "part": 4,
@@ -8108,9 +8129,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q98_100.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p4_q98_100.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q98_100.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q98_100.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Loại sự kiện nào đang được tổ chức tối nay?\n(A) Lễ ra mắt sản phẩm doanh nghiệp\n(B) Tiệc tối từ thiện\n(C) Lễ tốt nghiệp đại học\n(D) Buổi hòa nhạc giao hưởng cổ điển",
@@ -8149,7 +8170,8 @@
         "difficulty": "Easy",
         "topic": "Community Events",
         "skill_tag": "P4_Main_Topic"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q98_100.webp"
     },
     {
       "part": 4,
@@ -8176,9 +8198,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q98_100.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p4_q98_100.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q98_100.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q98_100.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Nhìn vào biểu đồ. Sự kiện đang diễn ra ở đâu?\n(A) Oak Ballroom\n(B) Cedar Room\n(C) Maple Suite\n(D) Skyline Lounge",
@@ -8217,7 +8239,8 @@
         "difficulty": "Medium",
         "topic": "Community Events",
         "skill_tag": "P4_Graphic_Synthesis"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q98_100.webp"
     },
     {
       "part": 4,
@@ -8244,9 +8267,9 @@
       "image_prompt": "",
       "image": "",
       "graphic_prompt": "",
-      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q98_100.webp",
+      "graphic_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/images/p4_q98_100.webp",
       "passageHtml": "",
-      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/items/mo_phong_2026__2026_04__p4_q98_100.mp3",
+      "audio": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/full_toeic_2026_04/items/mo_phong_2026__2026_04__p4_q98_100.mp3",
       "vocabulary_vault": null,
       "free_tier": {
         "vietnamese_translation": "Tại sao một số khách được hướng dẫn đến bàn đăng ký trước 9 giờ tối?\n(A) Để lấy bảng số đấu giá\n(B) Để xác nhận vé đỗ xe\n(C) Để xác nhận chế độ ăn kiêng\n(D) Để nhận biên lai khấu trừ thuế",
@@ -8285,7 +8308,8 @@
         "difficulty": "Easy",
         "topic": "Community Events",
         "skill_tag": "P4_Detail"
-      }
+      },
+      "graphicUrl": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/mo_phong_2026/2026_04/images/p4_q98_100.webp"
     },
     {
       "part": 5,
