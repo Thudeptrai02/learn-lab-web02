@@ -13,19 +13,24 @@ export const prerender = true;
     <div class="max-w-5xl mx-auto space-y-8">
       <header class="bg-white border border-slate-200 border-t-[3px] border-t-[#0F766E] rounded-2xl p-6 sm:p-8 shadow-2xs space-y-3">
         <span class="inline-flex px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#0F766E] text-xs font-bold uppercase tracking-wider">
-          Thư viện kiến thức &amp; Chiến lược phòng thi
+          Tài liệu PDF &amp; Cẩm nang ôn thi
         </span>
         <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Cẩm nang Luyện thi Tiếng Anh Chuẩn Hóa
+          Kho Tài Liệu &amp; Blog Ôn Thi LearnLab
         </h1>
         <p class="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
-          Tổng hợp hướng dẫn tính điểm, phân tích bẫy đề thi thật và lộ trình tự học hiệu quả cho TOEIC, Cambridge A2 Key (KET) và THPT Quốc gia.
+          Nơi chia sẻ tài liệu PDF bản in chuẩn A4, bài viết phân tích bẫy đề thi thật và lộ trình tự học TOEIC, Cambridge A2 Key (KET), THPT Quốc gia.
         </p>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button type="button" data-filter="all" class="doc-filter-btn px-3.5 py-1.5 rounded-xl bg-[#0F766E] text-white text-xs font-bold cursor-pointer">Tất cả ({SEO_ARTICLES.length})</button>
+          <button type="button" data-filter="pdf" class="doc-filter-btn px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">Tài liệu PDF ({SEO_ARTICLES.filter((a) => Boolean(a.pdfUrl)).length})</button>
+          <button type="button" data-filter="guide" class="doc-filter-btn px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">Bài viết Blog ({SEO_ARTICLES.filter((a) => !a.pdfUrl).length})</button>
+        </div>
       </header>
 
       <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
         {SEO_ARTICLES.map((art) => (
-          <article class="bg-white border border-slate-200 hover:border-[#0D9488] rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-2xs transition-all">
+          <article data-kind={art.pdfUrl ? 'pdf' : 'guide'} class="doc-card bg-white border border-slate-200 hover:border-[#0D9488] rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-2xs transition-all">
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2 text-xs">
                 <span class="px-2.5 py-0.5 rounded-full bg-teal-50 text-[#0F766E] font-bold border border-teal-200/80">
@@ -62,4 +67,23 @@ export const prerender = true;
       </section>
     </div>
   </main>
+
+  <script>
+    document.querySelectorAll('.doc-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = btn.getAttribute('data-filter') || 'all';
+        document.querySelectorAll('.doc-filter-btn').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'doc-filter-btn px-3.5 py-1.5 rounded-xl bg-[#0F766E] text-white text-xs font-bold cursor-pointer'
+            : 'doc-filter-btn px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer';
+        });
+        document.querySelectorAll('.doc-card').forEach((card) => {
+          const kind = card.getAttribute('data-kind');
+          const show = f === 'all' || kind === f;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  </script>
 </Layout>

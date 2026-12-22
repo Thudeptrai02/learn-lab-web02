@@ -8,6 +8,7 @@ const isHome = pathname === '/';
 const isToeic = pathname.startsWith('/toeic');
 const isCambridge = pathname.startsWith('/cambridge');
 const isVnExam = pathname.startsWith('/thptqg');
+const isDocs = pathname.startsWith('/blog') || pathname.startsWith('/tai-lieu');
 ---
 <header id="site-header" class="sticky top-0 z-50 w-full bg-white border-b border-slate-100 transition-shadow duration-200">
   <div class="max-w-[1270px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -69,7 +70,14 @@ const isVnExam = pathname.startsWith('/thptqg');
           </div>
         </li>
 
-        <!-- 4. Hỗ trợ / Liên hệ -->
+        <!-- 4. Tài liệu & Blog -->
+        <li class="h-full flex items-center">
+          <a href="/blog" class={`ed-nav-link ${isDocs ? 'is-active' : ''}`}>
+            Tài liệu
+          </a>
+        </li>
+
+        <!-- 5. Hỗ trợ / Liên hệ -->
         <li class="h-full flex items-center">
           <a href={zaloUrl} target="_blank" rel="noopener noreferrer" class="ed-nav-link">
             Liên hệ
@@ -192,6 +200,10 @@ const isVnExam = pathname.startsWith('/thptqg');
           <a href="/#muc-tieu" class="block py-1.5 hover:text-[#0F766E]">Tiếng Anh Chuyển cấp</a>
         </div>
       </div>
+
+      <a href="/blog" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-[#0F766E]">
+        Tài liệu &amp; Blog
+      </a>
 
       <a href={zaloUrl} target="_blank" rel="noopener noreferrer" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-[#0F766E]">
         Liên hệ hỗ trợ (Zalo)
