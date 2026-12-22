@@ -3552,7 +3552,18 @@ const vercelAnalytics =
                         ((timedTurns.length >= 3) ||
                             (hasChatTitle && msgTurns.length >= 3))
                     ) {
-                        if (msgTurns.length <= 6) {
+                        const totalChatChars = msgTurns.reduce(
+                            (s, p) => s + (p.textContent || "").trim().length,
+                            0,
+                        );
+                        const isForum = /\bforum\b/i.test(
+                            docEl.textContent || "",
+                        );
+                        if (
+                            msgTurns.length <= 6 &&
+                            totalChatChars < 700 &&
+                            !isForum
+                        ) {
                             docEl.className = "doc doc-phone";
                             const bubbles = msgTurns
                                 .map(
