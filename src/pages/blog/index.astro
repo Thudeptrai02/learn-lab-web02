@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { SEO_ARTICLES } from '../../data/seo_articles.js';
+
+export const prerender = true;
+---
+
+<Layout
+  title="Cẩm nang Luyện thi TOEIC, Cambridge A2 & THPT Quốc gia | LearnLab"
+  description="Tổng hợp bí quyết luyện thi TOEIC chuẩn ETS, bảng quy đổi điểm, mẹo làm bài Cambridge A2 Key (KET) và chiến lược đạt điểm cao Tiếng Anh THPT Quốc gia."
+>
+  <main class="flex-1 bg-[#F8FAFC] py-8 sm:py-12 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto space-y-8">
+      <header class="bg-white border border-slate-200 border-t-[3px] border-t-[#0F766E] rounded-2xl p-6 sm:p-8 shadow-2xs space-y-3">
+        <span class="inline-flex px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#0F766E] text-xs font-bold uppercase tracking-wider">
+          Thư viện kiến thức &amp; Chiến lược phòng thi
+        </span>
+        <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Cẩm nang Luyện thi Tiếng Anh Chuẩn Hóa
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
+          Tổng hợp hướng dẫn tính điểm, phân tích bẫy đề thi thật và lộ trình tự học hiệu quả cho TOEIC, Cambridge A2 Key (KET) và THPT Quốc gia.
+        </p>
+      </header>
+
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {SEO_ARTICLES.map((art) => (
+          <article class="bg-white border border-slate-200 hover:border-[#0D9488] rounded-2xl p-6 flex flex-col justify-between gap-4 shadow-2xs transition-all">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-50 text-[#0F766E] font-bold border border-teal-200/80">
+                  {art.category}
+                </span>
+                <span class="text-slate-400 font-medium">{art.readTime}</span>
+              </div>
+              <h2 class="text-lg font-extrabold text-slate-900 leading-snug">
+                <a href={`/blog/${art.slug}`} class="hover:text-[#0F766E] transition-colors">
+                  {art.title}
+                </a>
+              </h2>
+              <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">
+                {art.description}
+              </p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
+              <a href={`/blog/${art.slug}`} class="text-[#0F766E] hover:underline">
+                Đọc bài viết &rarr;
+              </a>
+              <a href={art.ctaHref} class="text-slate-500 hover:text-slate-900">
+                {art.ctaLabel}
+              </a>
+            </div>
+          </article>
+        ))}
+      </section>
+    </div>
+  </main>
+</Layout>

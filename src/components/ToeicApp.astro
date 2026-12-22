@@ -988,8 +988,42 @@ const vercelAnalytics =
                         </div>
                     </section>
                 </div>
+
+                <!-- SEO Overview & FAQ -->
+                <section class="mt-8 bg-white/85 backdrop-blur-md border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+                            Thi thử TOEIC Online Chuẩn ETS 200 Câu — Có Transcript &amp; Phiếu Điểm Chi Tiết
+                        </h2>
+                        <a href="/blog/bang-quy-doi-diem-toeic-chuan-ets" class="text-xs font-bold text-[#0F766E] hover:underline">
+                            Xem bảng quy đổi điểm TOEIC &rarr;
+                        </a>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Kho đề mô phỏng TOEIC Listening &amp; Reading (ETS 2017–2019) trên LearnLab hỗ trợ luyện riêng từng Part 1–7 hoặc thi thật 120 phút, tự động quy đổi điểm thang 10–990 và xuất phiếu đánh giá 9 nhóm năng lực chuẩn ETS.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        <details class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+                            <summary class="font-bold text-slate-900 cursor-pointer">Tính điểm TOEIC 200 câu trên LearnLab theo chuẩn nào?</summary>
+                            <p class="mt-2 text-slate-600 leading-relaxed">Hệ thống áp dụng bảng quy đổi chuẩn ETS: Listening 5–495 điểm và Reading 5–495 điểm (tổng 10–990 điểm), không trừ điểm câu sai.</p>
+                        </details>
+                        <details class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+                            <summary class="font-bold text-slate-900 cursor-pointer">Có thể luyện nghe TOEIC Part 1–4 kèm Transcript không?</summary>
+                            <p class="mt-2 text-slate-600 leading-relaxed">Có. Chế độ Ôn luyện từng phần cho phép phát audio ngay từng câu, chỉnh tốc độ 0.85x–1.15x và mở transcript song ngữ kèm phân tích bẫy.</p>
+                        </details>
+                    </div>
+                </section>
             </main>
         </div>
+
+        <script type="application/ld+json" set:html={JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: [
+                { '@type': 'Question', name: 'Tính điểm TOEIC 200 câu trên LearnLab theo chuẩn nào?', acceptedAnswer: { '@type': 'Answer', text: 'Hệ thống áp dụng bảng quy đổi chuẩn ETS: Listening 5–495 điểm và Reading 5–495 điểm (tổng 10–990 điểm), không trừ điểm câu sai.' } },
+                { '@type': 'Question', name: 'Có thể luyện nghe TOEIC Part 1–4 kèm Transcript không?', acceptedAnswer: { '@type': 'Answer', text: 'Có. Chế độ Ôn luyện từng phần cho phép phát audio ngay từng câu, chỉnh tốc độ 0.85x–1.15x và mở transcript song ngữ kèm phân tích bẫy.' } }
+            ]
+        })} />
 
         <!-- ==================== GUEST PRE-EXAM PROMPT MODAL ==================== -->
         <div

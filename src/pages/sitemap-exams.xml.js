@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { SEO_ARTICLES } from '../data/seo_articles.js';
 
 export const prerender = false;
 
@@ -19,8 +20,17 @@ export const GET = async () => {
     { loc: `${SITE}/`, priority: '1.0', changefreq: 'daily' },
     { loc: `${SITE}/toeic`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${SITE}/thptqg`, priority: '0.9', changefreq: 'weekly' },
-    { loc: `${SITE}/cambridge-a2`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${SITE}/cambridge-a2`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${SITE}/blog`, priority: '0.85', changefreq: 'weekly' },
   ];
+
+  for (const art of SEO_ARTICLES) {
+    urls.push({
+      loc: `${SITE}/blog/${encodeURIComponent(art.slug)}`,
+      priority: '0.8',
+      changefreq: 'monthly',
+    });
+  }
 
   try {
     const thptCatalogPath = path.join(process.cwd(), 'src', 'data', 'thptqg_exams', 'catalog.json');
