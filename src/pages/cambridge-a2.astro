@@ -15,8 +15,8 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   <main id="cam-studio-root" class="flex-1 bg-[#F8FAFC] py-4 sm:py-7 px-3 sm:px-6">
     <div class="max-w-7xl mx-auto space-y-4 sm:space-y-5">
 
-      <!-- Top Studio Bar -->
-      <div class="bg-white border border-slate-200 border-t-[3px] border-t-[#0F766E] rounded-2xl p-3.5 sm:p-5 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+      <!-- Top Studio Bar (Crisp Glassmorphism) -->
+      <div class="bg-white/85 backdrop-blur-xl border border-slate-200/90 border-t-[3px] border-t-[#0F766E] rounded-2xl p-3.5 sm:p-5 shadow-[0_8px_28px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.95)] flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
         <div class="space-y-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[#0F766E] text-[11px] font-bold uppercase tracking-wider">
@@ -24,6 +24,9 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
             </span>
             <span id="cam-tier-pill" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-extrabold">
               FREE · Tự luyện 0đ
+            </span>
+            <span id="lr-timer-pill" class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700 text-[11px] font-mono-num font-bold shadow-2xs">
+              ⏱ <span id="lr-timer">00:00</span>
             </span>
           </div>
           <h1 id="cam-main-title" class="font-display text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight truncate">
@@ -63,43 +66,53 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
 
       <!-- ==================== LISTENING STUDIO (PART 1-5) ==================== -->
       <section id="panel-listening" class="hidden space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="max-w-full overflow-x-auto">
-            <div id="l-part-tabs" class="inline-flex p-1 rounded-xl bg-white border border-slate-200 whitespace-nowrap gap-0.5">
-              <button type="button" data-lp="1" class="l-ptab px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs font-bold cursor-pointer">Part 1 (Q1–5)</button>
-              <button type="button" data-lp="2" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 2 (Q6–10)</button>
-              <button type="button" data-lp="3" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 3 (Q11–15)</button>
-              <button type="button" data-lp="4" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 4 (Q16–20)</button>
-              <button type="button" data-lp="5" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 5 (Q21–25)</button>
+        <div class="bg-white/85 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-2xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="max-w-full overflow-x-auto">
+              <div id="l-part-tabs" class="inline-flex p-1 rounded-xl bg-slate-100/90 border border-slate-200/80 whitespace-nowrap gap-0.5">
+                <button type="button" data-lp="1" class="l-ptab px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs font-bold cursor-pointer">Part 1 (Q1–5)</button>
+                <button type="button" data-lp="2" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 2 (Q6–10)</button>
+                <button type="button" data-lp="3" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 3 (Q11–15)</button>
+                <button type="button" data-lp="4" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 4 (Q16–20)</button>
+                <button type="button" data-lp="5" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 5 (Q21–25)</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="l-progress-pill" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-mono-num font-bold">0/25</span>
+              <span id="l-score-badge" class="hidden px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-extrabold text-[#0F766E]"></span>
+              <button id="l-reset-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer">Làm lại</button>
+              <button id="l-submit-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_rgba(15,118,110,0.2)] cursor-pointer">Nộp &amp; Chấm Listening &rarr;</button>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="l-score-badge" class="hidden px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-extrabold text-[#0F766E]"></span>
-            <button id="l-reset-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer">Làm lại</button>
-            <button id="l-submit-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer">Nộp &amp; Chấm Listening &rarr;</button>
-          </div>
+          <div id="l-nav-strip" class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100"></div>
         </div>
+        <div id="l-result-banner" class="hidden"></div>
         <div id="l-content-area" class="space-y-4"></div>
       </section>
 
       <!-- ==================== READING STUDIO (PART 1-5) ==================== -->
       <section id="panel-reading" class="hidden space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="max-w-full overflow-x-auto">
-            <div id="r-part-tabs" class="inline-flex p-1 rounded-xl bg-white border border-slate-200 whitespace-nowrap gap-0.5">
-              <button type="button" data-rp="1" class="r-ptab px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs font-bold cursor-pointer">Part 1 (Q1–6)</button>
-              <button type="button" data-rp="2" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 2 (Q7–13)</button>
-              <button type="button" data-rp="3" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 3 (Q14–18)</button>
-              <button type="button" data-rp="4" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 4 (Q19–24)</button>
-              <button type="button" data-rp="5" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 5 (Q25–30)</button>
+        <div class="bg-white/85 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-2xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="max-w-full overflow-x-auto">
+              <div id="r-part-tabs" class="inline-flex p-1 rounded-xl bg-slate-100/90 border border-slate-200/80 whitespace-nowrap gap-0.5">
+                <button type="button" data-rp="1" class="r-ptab px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs font-bold cursor-pointer">Part 1 (Q1–6)</button>
+                <button type="button" data-rp="2" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 2 (Q7–13)</button>
+                <button type="button" data-rp="3" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 3 (Q14–18)</button>
+                <button type="button" data-rp="4" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 4 (Q19–24)</button>
+                <button type="button" data-rp="5" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 5 (Q25–30)</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="r-progress-pill" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-mono-num font-bold">0/30</span>
+              <span id="r-score-badge" class="hidden px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-extrabold text-[#0F766E]"></span>
+              <button id="r-reset-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer">Làm lại</button>
+              <button id="r-submit-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_rgba(15,118,110,0.2)] cursor-pointer">Nộp &amp; Chấm Reading &rarr;</button>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="r-score-badge" class="hidden px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-extrabold text-[#0F766E]"></span>
-            <button id="r-reset-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer">Làm lại</button>
-            <button id="r-submit-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold shadow-xs cursor-pointer">Nộp &amp; Chấm Reading &rarr;</button>
-          </div>
+          <div id="r-nav-strip" class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100"></div>
         </div>
+        <div id="r-result-banner" class="hidden"></div>
         <div id="r-content-area" class="space-y-4"></div>
       </section>
 
@@ -512,14 +525,172 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   }
 
   // ============ LISTENING & READING (PART 1-5) ============
+  let lrSeconds = 0;
+  let lrTimerInt: any = null;
+  function startLrTimer() {
+    if (lrTimerInt) return;
+    lrTimerInt = setInterval(() => {
+      lrSeconds++;
+      const m = Math.floor(lrSeconds / 60);
+      const s = lrSeconds % 60;
+      const tEl = el('lr-timer');
+      if (tEl) tEl.textContent = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    }, 1000);
+  }
+
+  let activeAudioEl: HTMLAudioElement | null = null;
+  function fmtAudioTime(sec: number) {
+    if (!isFinite(sec) || sec < 0) return '00:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+  }
+
   function renderAudioBar(url: string, label: string) {
     if (!url) return `<div class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">Audio đang được đồng bộ...</div>`;
     return `
-      <div class="flex flex-wrap items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-[#0F766E] shrink-0">${esc(label)}</span>
-        <audio controls preload="none" src="${esc(url)}" class="flex-1 min-w-[200px] h-9"></audio>
+      <div class="ll-audio-player flex flex-wrap items-center gap-2.5 sm:gap-3 bg-slate-50/90 border border-slate-200/90 rounded-xl px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]" data-src="${esc(url)}">
+        <button type="button" class="ll-play-btn w-9 h-9 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white flex items-center justify-center shrink-0 shadow-xs cursor-pointer transition-colors" aria-label="Phát / Tạm dừng">▶</button>
+        <div class="flex-1 min-w-[160px] space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-extrabold uppercase tracking-wider text-[#0F766E]">${esc(label)}</span>
+            <span class="ll-time font-mono-num font-bold text-slate-600">00:00 / 00:00</span>
+          </div>
+          <input type="range" min="0" max="100" value="0" step="0.1" class="ll-seek w-full h-1.5 accent-[#0F766E] cursor-pointer" />
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" data-skip="-5" class="ll-skip-btn px-2 py-1 rounded-lg bg-white border border-slate-200 hover:border-[#0F766E] text-[11px] font-bold text-slate-700 cursor-pointer">-5s</button>
+          <button type="button" data-skip="5" class="ll-skip-btn px-2 py-1 rounded-lg bg-white border border-slate-200 hover:border-[#0F766E] text-[11px] font-bold text-slate-700 cursor-pointer">+5s</button>
+          <button type="button" class="ll-speed-btn px-2 py-1 rounded-lg bg-white border border-slate-200 hover:border-[#0F766E] text-[11px] font-mono-num font-bold text-[#0F766E] cursor-pointer">1.0x</button>
+        </div>
+        <audio preload="metadata" src="${esc(url)}" class="hidden"></audio>
       </div>
     `;
+  }
+
+  function wireCustomAudioPlayers(container: HTMLElement) {
+    container.querySelectorAll('.ll-audio-player').forEach((box) => {
+      const audio = box.querySelector('audio') as HTMLAudioElement | null;
+      const playBtn = box.querySelector('.ll-play-btn') as HTMLButtonElement | null;
+      const seek = box.querySelector('.ll-seek') as HTMLInputElement | null;
+      const timeEl = box.querySelector('.ll-time') as HTMLElement | null;
+      const speedBtn = box.querySelector('.ll-speed-btn') as HTMLButtonElement | null;
+      if (!audio || !playBtn || !seek || !timeEl) return;
+
+      const speeds = [0.9, 1.0, 1.1];
+      let spIdx = 1;
+
+      const syncTime = () => {
+        const dur = audio.duration || 0;
+        const cur = audio.currentTime || 0;
+        timeEl.textContent = `${fmtAudioTime(cur)} / ${fmtAudioTime(dur)}`;
+        if (dur > 0) seek.value = String((cur / dur) * 100);
+      };
+
+      audio.addEventListener('loadedmetadata', syncTime);
+      audio.addEventListener('timeupdate', syncTime);
+      audio.addEventListener('ended', () => { playBtn.textContent = '▶'; });
+
+      playBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          if (activeAudioEl && activeAudioEl !== audio) {
+            activeAudioEl.pause();
+            document.querySelectorAll('.ll-play-btn').forEach((b) => (b.textContent = '▶'));
+          }
+          activeAudioEl = audio;
+          void audio.play();
+          playBtn.textContent = '❚❚';
+        } else {
+          audio.pause();
+          playBtn.textContent = '▶';
+        }
+      });
+
+      seek.addEventListener('input', () => {
+        if (audio.duration > 0) {
+          audio.currentTime = (Number(seek.value) / 100) * audio.duration;
+        }
+      });
+
+      box.querySelectorAll('.ll-skip-btn').forEach((sb) => {
+        sb.addEventListener('click', () => {
+          const d = Number(sb.getAttribute('data-skip') || 0);
+          audio.currentTime = Math.max(0, Math.min(audio.duration || 9999, audio.currentTime + d));
+        });
+      });
+
+      speedBtn?.addEventListener('click', () => {
+        spIdx = (spIdx + 1) % speeds.length;
+        audio.playbackRate = speeds[spIdx];
+        speedBtn.textContent = `${speeds[spIdx].toFixed(1)}x`;
+      });
+    });
+  }
+
+  function calcCambridgeScale(ok: number, total: number) {
+    const pct = total > 0 ? ok / total : 0;
+    const scale = Math.round(100 + pct * 50);
+    let grade = 'Chưa đạt chuẩn A2 (Level A1)';
+    let badgeCls = 'bg-slate-100 text-slate-700 border-slate-200';
+    if (scale >= 140) {
+      grade = 'Grade A · Distinction (Vượt mức B1)';
+      badgeCls = 'bg-emerald-50 text-emerald-800 border-emerald-300';
+    } else if (scale >= 133) {
+      grade = 'Grade B · Merit (A2 Xuất sắc)';
+      badgeCls = 'bg-teal-50 text-[#0F766E] border-teal-300';
+    } else if (scale >= 120) {
+      grade = 'Grade C · Pass (Đạt chuẩn A2 Key)';
+      badgeCls = 'bg-sky-50 text-sky-800 border-sky-300';
+    }
+    return { scale, pct: Math.round(pct * 100), grade, badgeCls };
+  }
+
+  function renderCambridgeBanner(elId: string, skillLabel: string, ok: number, total: number) {
+    const box = el(elId);
+    if (!box) return;
+    const { scale, pct, grade, badgeCls } = calcCambridgeScale(ok, total);
+    box.innerHTML = `
+      <div class="bg-white/90 backdrop-blur-md border border-slate-200 border-t-[3px] border-t-[#0F766E] rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">Kết quả Cambridge A2 Key · ${esc(skillLabel)}</div>
+          <div class="text-lg sm:text-xl font-extrabold text-slate-900">Đúng ${ok}/${total} câu (${pct}%) · Cambridge Scale: <span class="text-[#0F766E]">${scale}/150</span></div>
+          <span class="inline-flex px-2.5 py-0.5 rounded-full border text-xs font-extrabold ${badgeCls}">${grade}</span>
+        </div>
+        <div class="sm:w-56 space-y-1.5">
+          <div class="flex justify-between text-[11px] font-mono-num font-bold text-slate-600">
+            <span>100</span><span>120 (Pass)</span><span>150</span>
+          </div>
+          <div class="h-2.5 w-full rounded-full bg-slate-100 border border-slate-200 overflow-hidden">
+            <div class="h-full bg-[#0F766E] transition-all duration-500" style="width:${Math.max(4, Math.min(100, ((scale - 100) / 50) * 100))}%"></div>
+          </div>
+        </div>
+      </div>
+    `;
+    box.classList.remove('hidden');
+  }
+
+  function renderNavStrip(stripId: string, total: number, ansMap: Record<number, string>, submitted: boolean, partResolver: (q: number) => number, isCorrectFn: (q: number) => boolean, onJump: (part: number, q: number) => void) {
+    const strip = el(stripId);
+    if (!strip) return;
+    strip.innerHTML = Array.from({ length: total }, (_, idx) => {
+      const q = idx + 1;
+      const has = Boolean((ansMap[q] || '').trim());
+      let cls = 'bg-white text-slate-600 border-slate-200 hover:border-[#0F766E]';
+      if (submitted) {
+        cls = isCorrectFn(q)
+          ? 'bg-emerald-500 text-white border-emerald-600'
+          : 'bg-rose-500 text-white border-rose-600';
+      } else if (has) {
+        cls = 'bg-[#0F766E] text-white border-[#0F766E]';
+      }
+      return `<button type="button" data-jq="${q}" class="lr-nav-dot w-7 h-7 rounded-lg border text-[11px] font-mono-num font-bold cursor-pointer transition-all ${cls}">${q}</button>`;
+    }).join('');
+    strip.querySelectorAll('.lr-nav-dot').forEach((b) => {
+      b.addEventListener('click', () => {
+        const q = Number(b.getAttribute('data-jq'));
+        onJump(partResolver(q), q);
+      });
+    });
   }
 
   function normText(s: string) {
@@ -697,7 +868,24 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
       `;
     }
 
-    // Wire Listening input events
+    const lPartOf = (q: number) => (q <= 5 ? 1 : q <= 10 ? 2 : q <= 15 ? 3 : q <= 20 ? 4 : 5);
+    const lCorrectFn = (q: number) => {
+      if (q <= 5) return L.part1.find((x: any) => x.q === q)?.answer === lAnswers[q];
+      if (q <= 10) {
+        const f = L.part2.fields.find((x: any) => x.q === q);
+        return f ? isGapCorrect(lAnswers[q] || '', f.accepted_answers, f.answer) : false;
+      }
+      if (q <= 15) return L.part3.questions.find((x: any) => x.q === q)?.answer === lAnswers[q];
+      if (q <= 20) return L.part4.find((x: any) => x.q === q)?.answer === lAnswers[q];
+      return L.part5.items.find((x: any) => x.q === q)?.answer === lAnswers[q];
+    };
+    const lDone = Array.from({ length: 25 }, (_, i) => i + 1).filter((q) => Boolean((lAnswers[q] || '').trim())).length;
+    const lpPill = el('l-progress-pill');
+    if (lpPill) lpPill.textContent = `${lDone}/25`;
+    renderNavStrip('l-nav-strip', 25, lAnswers, lSubmitted, lPartOf, lCorrectFn, (p) => { lPart = p as any; renderListening(); });
+
+    // Wire custom audio players & Listening input events
+    wireCustomAudioPlayers(wrap);
     wrap.querySelectorAll('.l-opt-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const q = Number(btn.getAttribute('data-lq'));
@@ -872,6 +1060,20 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
       `;
     }
 
+    const rPartOf = (q: number) => (q <= 6 ? 1 : q <= 13 ? 2 : q <= 18 ? 3 : q <= 24 ? 4 : 5);
+    const rCorrectFn = (q: number) => {
+      if (q <= 6) return R.part1.find((x: any) => x.q === q)?.answer === rAnswers[q];
+      if (q <= 13) return R.part2.questions.find((x: any) => x.q === q)?.answer === rAnswers[q];
+      if (q <= 18) return R.part3.questions.find((x: any) => x.q === q)?.answer === rAnswers[q];
+      if (q <= 24) return R.part4.questions.find((x: any) => x.q === q)?.answer === rAnswers[q];
+      const f = R.part5.questions.find((x: any) => x.q === q);
+      return f ? isGapCorrect(rAnswers[q] || '', f.accepted_answers, f.answer) : false;
+    };
+    const rDone = Array.from({ length: 30 }, (_, i) => i + 1).filter((q) => Boolean((rAnswers[q] || '').trim())).length;
+    const rpPill = el('r-progress-pill');
+    if (rpPill) rpPill.textContent = `${rDone}/30`;
+    renderNavStrip('r-nav-strip', 30, rAnswers, rSubmitted, rPartOf, rCorrectFn, (p) => { rPart = p as any; renderReading(); });
+
     wrap.querySelectorAll('.r-opt-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const q = Number(btn.getAttribute('data-rq'));
@@ -899,9 +1101,10 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     L.part4.forEach((x: any) => { if (lAnswers[x.q] === x.answer) ok++; });
     L.part5.items.forEach((x: any) => { if (lAnswers[x.q] === x.answer) ok++; });
     lSubmitted = true;
+    renderCambridgeBanner('l-result-banner', 'Listening (25 câu)', ok, 25);
     const badge = el('l-score-badge');
     if (badge) {
-      badge.textContent = `Điểm Listening: ${ok} / 25 (${Math.round((ok / 25) * 100)}%)`;
+      badge.textContent = `Listening: ${ok}/25`;
       badge.classList.remove('hidden');
     }
     renderListening();
@@ -918,9 +1121,10 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     R.part4.questions.forEach((x: any) => { if (rAnswers[x.q] === x.answer) ok++; });
     R.part5.questions.forEach((x: any) => { if (isGapCorrect(rAnswers[x.q] || '', x.accepted_answers, x.answer)) ok++; });
     rSubmitted = true;
+    renderCambridgeBanner('r-result-banner', 'Reading (30 câu)', ok, 30);
     const badge = el('r-score-badge');
     if (badge) {
-      badge.textContent = `Điểm Reading: ${ok} / 30 (${Math.round((ok / 30) * 100)}%)`;
+      badge.textContent = `Reading: ${ok}/30`;
       badge.classList.remove('hidden');
     }
     renderReading();
@@ -2085,12 +2289,14 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     lAnswers = {};
     lSubmitted = false;
     el('l-score-badge')?.classList.add('hidden');
+    el('l-result-banner')?.classList.add('hidden');
     renderListening();
   });
   el('r-reset-btn')?.addEventListener('click', () => {
     rAnswers = {};
     rSubmitted = false;
     el('r-score-badge')?.classList.add('hidden');
+    el('r-result-banner')?.classList.add('hidden');
     renderReading();
   });
 
@@ -2124,5 +2330,6 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   el('s-tab-p2')?.addEventListener('click', () => { sPart = 2; resetRecording(); renderSpeaking(); });
 
   initAuthTier();
+  startLrTimer();
   switchSkill('listening');
 </script>
