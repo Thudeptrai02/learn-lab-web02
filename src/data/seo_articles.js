@@ -156,4 +156,30 @@ export const SEO_ARTICLES = [
       },
     ],
   },
+  {
+    slug: 'tong-hop-ngu-phap-toeic-part-5-hay-thi',
+    title: 'Tài liệu PDF: Tổng hợp 12 chủ điểm Ngữ pháp TOEIC Part 5 hay thi nhất',
+    description:
+      'Tài liệu ôn thi TOEIC Part 5 bản in PDF chuẩn A4: bảng nhận diện từ loại (N/Adj/Adv/V), 5 cấu trúc liên từ & giới từ dễ mất điểm kèm bài tập thực hành có đáp án.',
+    category: 'Tài liệu PDF · TOEIC',
+    readTime: 'Bản PDF A4',
+    publishedAt: '2026-12-22',
+    pdfUrl: '/docs/tong-hop-ngu-phap-toeic-part-5-hay-thi.pdf',
+    ctaHref: '/toeic',
+    ctaLabel: 'Luyện TOEIC Part 5 ngay',
+    sections: [
+      {
+        heading: '1. Nội dung chính trong file PDF đính kèm',
+        paragraphs: [
+          'Tài liệu gói gọn trong 1 trang A4 sắc nét để bạn dễ in ra hoặc lưu trên iPad: bảng đuôi từ loại thường gặp (Danh từ, Tính từ, Trạng từ, Động từ), nhóm liên từ đối lập/nguyên nhân (Although vs Despite, Because vs Because of) và 5 câu trắc nghiệm chuẩn ETS có đáp án giải thích.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Tài liệu PDF này có miễn phí tải về không?',
+        a: 'Có. Bạn có thể bấm nút Tải file PDF miễn phí ở đầu bài để lưu về máy hoặc in ra ôn tập.',
+      },
+    ],
+  },
 ];
