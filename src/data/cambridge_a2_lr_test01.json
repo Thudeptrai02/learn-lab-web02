@@ -208,9 +208,9 @@
             "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q5_A.webp?v=5"
           },
           "B": {
-            "desc": "A bicycle with a flat tyre outside a house",
-            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on white paper, tightly framed 4:3 composition filling the frame edge-to-edge with no empty top or bottom margins, slightly organic hand-inked lines (unpolished printed workbook look, NOT sleek digital vector, NOT anime, NOT cute cartoon), over 75 percent pure white unpainted paper areas with only sparse flat light-gray and medium-gray marker fills on hair, pants, and minor shadows, slender hand-drawn textbook figures with tiny minimal faces, zero crosshatching, zero gradients, wordless with blank unlabelled signs. Tight medium view of a commuter bicycle leaning against a garden wall outside a house, with its front tyre visibly flat on the ground.",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q5_B.webp?v=5"
+            "desc": "A classic commuter bicycle",
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on pure white paper, single large isolated object tightly centered filling 85 percent of the 4:3 frame, slightly organic hand-inked outlines with subtle light flat gray marker shading, pure crisp white background, zero crosshatching, zero gradients, wordless with no text or logos. Side profile of a normal intact classic commuter bicycle with two perfectly round inflated tyres, handlebars, pedals, and seat.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q5_B.webp?v=6"
           },
           "C": {
             "desc": "A man walking to work with an umbrella",
