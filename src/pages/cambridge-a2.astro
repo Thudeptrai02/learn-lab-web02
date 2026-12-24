@@ -51,12 +51,8 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
         </div>
       </div>
 
-      <!-- Right: Mode, Timer, Fullscreen -->
+      <!-- Right: Timer, Fullscreen -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <div class="inline-flex p-0.5 rounded-md bg-slate-100 border border-slate-200 text-xs">
-          <button id="lr-mode-practice" type="button" class="px-2 py-0.5 rounded bg-white text-[#0F766E] font-semibold shadow-2xs cursor-pointer">Ôn luyện</button>
-          <button id="lr-mode-exam" type="button" class="px-2 py-0.5 rounded text-slate-600 hover:text-slate-900 font-medium cursor-pointer">Thi thật</button>
-        </div>
         <div id="lr-timer-pill" class="flex items-center gap-1 px-2 py-1 rounded-md border border-teal-100 bg-teal-50/70 text-xs font-mono-num font-semibold text-[#0F766E]">
           <span class="text-[10px] text-teal-700/70 hidden sm:inline">TIME</span>
           <span id="lr-timer">00:00</span>
@@ -2655,8 +2651,6 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   });
   el('l-submit-btn')?.addEventListener('click', gradeListening);
   el('r-submit-btn')?.addEventListener('click', gradeReading);
-  el('lr-mode-practice')?.addEventListener('click', () => setLrMode('practice'));
-  el('lr-mode-exam')?.addEventListener('click', () => setLrMode('exam'));
 
   document.querySelectorAll('.l-nav-filt').forEach((b) => {
     b.addEventListener('click', () => {
