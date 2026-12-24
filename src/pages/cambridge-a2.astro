@@ -1199,13 +1199,13 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     return `
       <div class="${borderless ? '' : 'rounded-lg border border-slate-200 bg-slate-50/50 p-4'} space-y-3">
         <div class="flex items-start justify-between gap-2">
-          <div class="text-sm sm:text-[15px] font-semibold text-slate-900 leading-snug">Câu ${q.q}. ${esc(q.question || '')}</div>
+          <div class="text-[15.5px] sm:text-[17px] font-semibold text-slate-900 leading-snug">Câu ${q.q}. ${esc(q.question || '')}</div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" data-${isL ? 'lflag' : 'rflag'}="${q.q}" title="Đánh dấu xem lại" class="${isL ? 'l-flag-btn' : 'r-flag-btn'} px-2 py-0.5 rounded-md border text-[11px] font-semibold cursor-pointer transition-colors ${flagged ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-white border-slate-200 text-slate-400 hover:text-amber-600'}">⚑</button>
-            ${submitted ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${ok ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">${ok ? '✓' : q.answer}</span>` : ''}
+            <button type="button" data-${isL ? 'lflag' : 'rflag'}="${q.q}" title="Đánh dấu xem lại" class="${isL ? 'l-flag-btn' : 'r-flag-btn'} px-2 py-0.5 rounded-md border text-xs font-semibold cursor-pointer transition-colors ${flagged ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-white border-slate-200 text-slate-400 hover:text-amber-600'}">⚑</button>
+            ${submitted ? `<span class="px-2 py-0.5 rounded-md text-xs font-bold ${ok ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">${ok ? '✓' : q.answer}</span>` : ''}
           </div>
         </div>
-        <div class="space-y-2">
+        <div class="space-y-2.5">
           ${(['A', 'B', 'C'] as const).map((opt) => {
             const isSel = sel === opt;
             const isAns = submitted && q.answer === opt;
@@ -1216,9 +1216,9 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
               ? (isAns ? 'bg-emerald-600 text-white' : isSel ? 'bg-rose-500 text-white' : 'bg-slate-100 text-slate-500')
               : (isSel ? 'bg-[#0F766E] text-white' : 'bg-slate-100 text-slate-600');
             return `
-              <button type="button" data-${attrPrefix}="${q.q}" data-${attrPrefix === 'lq' ? 'lopt' : 'ropt'}="${opt}" class="${attrPrefix === 'lq' ? 'l-opt-btn' : 'r-opt-btn'} w-full text-left px-3.5 py-2.5 rounded-lg border text-sm sm:text-[15px] flex items-start gap-2.5 cursor-pointer transition-all ${cls}">
-                <span class="w-6 h-6 rounded text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeCls}">${opt}</span>
-                <span class="leading-snug">${esc(q.options[opt])}</span>
+              <button type="button" data-${attrPrefix}="${q.q}" data-${attrPrefix === 'lq' ? 'lopt' : 'ropt'}="${opt}" class="${attrPrefix === 'lq' ? 'l-opt-btn' : 'r-opt-btn'} w-full text-left px-4 py-3 rounded-lg border text-[15px] sm:text-base flex items-start gap-3 cursor-pointer transition-all ${cls}">
+                <span class="w-7 h-7 rounded text-xs sm:text-sm font-bold flex items-center justify-center shrink-0 ${badgeCls}">${opt}</span>
+                <span class="leading-snug pt-0.5">${esc(q.options[opt])}</span>
               </button>
             `;
           }).join('')}
@@ -1251,12 +1251,12 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
 
     if (type === 'email') {
       return `
-        <div class="max-w-md mx-auto rounded-md border border-slate-400 bg-white overflow-hidden">
-          <div class="bg-slate-50 border-b border-slate-300 px-4 py-2 text-xs space-y-1">
+        <div class="max-w-lg w-full mx-auto rounded-lg border border-slate-400 bg-white overflow-hidden">
+          <div class="bg-slate-50 border-b border-slate-300 px-5 py-3 text-sm space-y-1">
             <div><span class="text-slate-500 font-semibold">From:</span> <strong class="text-slate-900">${esc(titleTxt)}</strong></div>
             <div><span class="text-slate-500 font-semibold">Subject:</span> <span class="text-slate-800 font-medium">${esc(titleTxt)}</span></div>
           </div>
-          <div class="p-4 text-sm font-medium text-slate-900 leading-relaxed whitespace-pre-line">
+          <div class="p-5 sm:p-6 text-base sm:text-[17px] font-medium text-slate-900 leading-relaxed whitespace-pre-line">
             ${esc(bodyTxt)}
           </div>
         </div>
@@ -1265,11 +1265,11 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
 
     if (type === 'sign') {
       return `
-        <div class="max-w-md mx-auto border-2 border-slate-900 bg-white p-5 text-center space-y-2">
-          <div class="text-xs font-black uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1.5">
+        <div class="max-w-lg w-full mx-auto border-2 border-slate-900 bg-white p-6 sm:p-7 text-center space-y-3">
+          <div class="text-sm font-black uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-2">
             ${esc(titleTxt)}
           </div>
-          <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed whitespace-pre-line pt-1">
+          <p class="text-base sm:text-[18px] font-bold text-slate-900 leading-relaxed whitespace-pre-line pt-1">
             ${esc(bodyTxt)}
           </p>
         </div>
@@ -1277,11 +1277,11 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     }
 
     return `
-      <div class="max-w-md mx-auto border border-slate-400 bg-[#FCFBF7] p-5 text-center space-y-2">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-800 border-b border-slate-300 pb-1.5">
+      <div class="max-w-lg w-full mx-auto border border-slate-400 bg-[#FCFBF7] p-6 sm:p-7 text-center space-y-3">
+        <div class="text-sm font-extrabold uppercase tracking-wider text-slate-800 border-b border-slate-300 pb-2">
           ${esc(titleTxt)}
         </div>
-        <p class="text-sm font-medium text-slate-900 leading-relaxed whitespace-pre-line pt-1">
+        <p class="text-base sm:text-[17px] font-medium text-slate-900 leading-relaxed whitespace-pre-line pt-1">
           ${esc(bodyTxt)}
         </p>
       </div>
@@ -1341,30 +1341,30 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           <div class="lg:col-span-6">
             <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-2xs space-y-3.5">
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-100 pb-2.5">${esc(p2.topic_title)}</h3>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 border-b border-slate-100 pb-3">${esc(p2.topic_title)}</h3>
               ${(['A', 'B', 'C'] as const).map((k) => `
-                <div class="rounded-lg border border-slate-200 bg-slate-50/50 p-4 space-y-1.5">
-                  <div class="text-sm sm:text-[15px] font-bold text-[#0F766E]">${k}. ${esc(p2.texts[k].title)}</div>
-                  <p class="text-sm sm:text-[15.5px] text-slate-700 leading-relaxed">${esc(p2.texts[k].body)}</p>
+                <div class="rounded-lg border border-slate-200 bg-slate-50/50 p-4 sm:p-5 space-y-2">
+                  <div class="text-base sm:text-[17px] font-bold text-[#0F766E]">${k}. ${esc(p2.texts[k].title)}</div>
+                  <p class="text-[15.5px] sm:text-[17px] text-slate-700 leading-[1.8]">${esc(p2.texts[k].body)}</p>
                 </div>
               `).join('')}
             </div>
           </div>
-          <div class="lg:col-span-6 lg:sticky lg:top-16 lg:max-h-[calc(100dvh-84px)] lg:overflow-y-auto overscroll-contain bg-white border border-slate-200 rounded-lg p-5 shadow-2xs space-y-3">
+          <div class="lg:col-span-6 lg:sticky lg:top-16 lg:max-h-[calc(100dvh-84px)] lg:overflow-y-auto overscroll-contain bg-white border border-slate-200 rounded-lg p-5 sm:p-6 shadow-2xs space-y-3">
             ${p2.questions.map((q: any) => {
               const sel = rAnswers[q.q] || '';
               const ok = rSubmitted && sel === q.answer;
               return `
-                <div class="rounded-lg border ${rSubmitted ? (ok ? 'border-emerald-300 bg-emerald-50/30' : 'border-rose-300 bg-rose-50/30') : 'border-slate-200 bg-white'} p-3.5 space-y-2">
+                <div class="rounded-lg border ${rSubmitted ? (ok ? 'border-emerald-300 bg-emerald-50/30' : 'border-rose-300 bg-rose-50/30') : 'border-slate-200 bg-white'} p-4 space-y-2">
                   <div class="flex items-start justify-between gap-3">
-                    <span class="text-sm sm:text-[15px] font-medium text-slate-900 leading-snug"><strong class="font-bold">${q.q}.</strong> ${esc(q.question)}</span>
+                    <span class="text-[15px] sm:text-base font-medium text-slate-900 leading-snug pt-0.5"><strong class="font-bold">${q.q}.</strong> ${esc(q.question)}</span>
                     <div class="inline-flex gap-1.5 shrink-0">
                       ${(['A', 'B', 'C'] as const).map((opt) => `
-                        <button type="button" data-rq="${q.q}" data-ropt="${opt}" class="r-opt-btn w-8 h-8 rounded-md text-xs sm:text-sm font-bold border cursor-pointer transition-colors ${sel === opt ? 'bg-[#0F766E] text-white border-[#0F766E]' : 'bg-white text-slate-700 border-slate-200 hover:border-[#0F766E]'}">${opt}</button>
+                        <button type="button" data-rq="${q.q}" data-ropt="${opt}" class="r-opt-btn w-9 h-9 rounded-md text-sm font-bold border cursor-pointer transition-colors ${sel === opt ? 'bg-[#0F766E] text-white border-[#0F766E]' : 'bg-white text-slate-700 border-slate-200 hover:border-[#0F766E]'}">${opt}</button>
                       `).join('')}
                     </div>
                   </div>
-                  ${rSubmitted ? `<div class="text-xs font-medium ${ok ? 'text-emerald-700' : 'text-rose-700'}">${ok ? 'Đúng ✓' : `Đáp án: ${q.answer}`} · ${esc(q.explanation_vi)}</div>` : ''}
+                  ${rSubmitted ? `<div class="text-sm font-medium ${ok ? 'text-emerald-700' : 'text-rose-700'}">${ok ? 'Đúng ✓' : `Đáp án: ${q.answer}`} · ${esc(q.explanation_vi)}</div>` : ''}
                 </div>
               `;
             }).join('')}
@@ -1375,9 +1375,9 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
       const p3 = R.part3;
       wrap.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:h-[calc(100dvh-148px)] lg:overflow-hidden">
-          <div class="lg:col-span-6 lg:h-full lg:overflow-y-auto overscroll-contain bg-white border border-slate-200 rounded-lg p-5 sm:p-6 space-y-3.5 shadow-2xs">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-100 pb-2.5">${esc(p3.title)}</h3>
-            <div class="text-sm sm:text-[15.5px] text-slate-700 leading-[1.85] whitespace-pre-line">${esc(p3.article)}</div>
+          <div class="lg:col-span-6 lg:h-full lg:overflow-y-auto overscroll-contain bg-white border border-slate-200 rounded-lg p-5 sm:p-7 space-y-4 shadow-2xs">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 border-b border-slate-100 pb-3">${esc(p3.title)}</h3>
+            <div class="text-[15.5px] sm:text-[17px] text-slate-700 leading-[1.9] whitespace-pre-line">${esc(p3.article)}</div>
           </div>
           <div class="lg:col-span-6 lg:h-full lg:overflow-y-auto overscroll-contain lg:pr-1 space-y-3">
             ${p3.questions.map((q: any) => `<div class="bg-white border border-slate-200 rounded-lg p-4 shadow-2xs">${renderMcqCard(q, rAnswers, rSubmitted, 'rq', true)}</div>`).join('')}
@@ -1397,15 +1397,15 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
           ? (ok ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-rose-400 bg-rose-50 text-rose-900')
           : (sel ? 'border-[#0F766E] bg-teal-50/70 text-[#0F766E]' : 'border-slate-300 bg-white text-slate-700 hover:border-[#0F766E]');
         const optsHtml = qObj ? (['A', 'B', 'C'] as const).map((k) => `<option value="${k}" ${sel === k ? 'selected' : ''}>${esc(qObj.options[k])}</option>`).join('') : '';
-        return `<select data-r4sel="${qn}" aria-label="Câu ${qn}" class="r4-inline-sel inline-block align-baseline mx-1 px-2 py-0.5 pr-6 rounded-md border text-xs sm:text-sm font-semibold outline-none focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/15 cursor-pointer transition-colors ${borderCls}"><option value="">${qn}</option>${optsHtml}</select>`;
+        return `<select data-r4sel="${qn}" aria-label="Câu ${qn}" class="r4-inline-sel inline-block align-baseline mx-1 px-2.5 py-0.5 pr-7 rounded-md border text-[15px] sm:text-base font-semibold outline-none focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/15 cursor-pointer transition-colors ${borderCls}"><option value="">${qn}</option>${optsHtml}</select>`;
       });
       wrap.innerHTML = `
-        <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-7 space-y-5 shadow-2xs">
+        <div class="max-w-4xl mx-auto bg-white border border-slate-200 rounded-lg p-6 sm:p-8 space-y-5 shadow-2xs">
           <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900">${esc(p4.title)}</h3>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">${esc(p4.title)}</h3>
             <span class="text-xs font-semibold text-slate-500 shrink-0">Part 4</span>
           </div>
-          <div class="text-sm sm:text-[15.5px] text-slate-800 leading-[2.15] whitespace-pre-line">${inlineText}</div>
+          <div class="text-base sm:text-[17.5px] text-slate-800 leading-[2.3] whitespace-pre-line">${inlineText}</div>
           ${rSubmitted ? `
             <div class="pt-4 border-t border-slate-100 space-y-2">
               <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Đáp án &amp; Giải thích</div>
@@ -1430,15 +1430,15 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
           ? (ok ? 'border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-rose-400 bg-rose-50 text-rose-900')
           : (val.trim() ? 'border-[#0F766E] bg-teal-50/70 text-[#0F766E]' : 'border-slate-300 bg-white focus:border-[#0F766E] text-slate-900');
         const ansTag = rSubmitted && qObj && !ok ? `<span class="ml-1 text-xs font-bold text-rose-700">(${esc(qObj.answer)})</span>` : (rSubmitted && ok ? `<span class="ml-1 text-xs font-bold text-emerald-700">✓</span>` : '');
-        return `<span class="inline-flex items-baseline mx-1"><input type="text" data-rgap="${qn}" value="${esc(val)}" placeholder="${qn}" aria-label="Câu ${qn}" autocomplete="off" spellcheck="false" class="r-gap-inp w-24 px-2 py-0.5 rounded-md border text-xs sm:text-sm font-semibold text-center outline-none focus:ring-2 focus:ring-[#0F766E]/15 transition-colors ${cls}" />${ansTag}</span>`;
+        return `<span class="inline-flex items-baseline mx-1"><input type="text" data-rgap="${qn}" value="${esc(val)}" placeholder="${qn}" aria-label="Câu ${qn}" autocomplete="off" spellcheck="false" class="r-gap-inp w-28 px-2.5 py-0.5 rounded-md border text-[15px] sm:text-base font-semibold text-center outline-none focus:ring-2 focus:ring-[#0F766E]/15 transition-colors ${cls}" />${ansTag}</span>`;
       });
       wrap.innerHTML = `
-        <div class="bg-white border border-slate-200 rounded-lg p-5 sm:p-7 space-y-5 shadow-2xs">
+        <div class="max-w-4xl mx-auto bg-white border border-slate-200 rounded-lg p-6 sm:p-8 space-y-5 shadow-2xs">
           <div class="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900">${esc(p5.title)}</h3>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">${esc(p5.title)}</h3>
             <span class="text-xs font-semibold text-slate-500 shrink-0">Part 5</span>
           </div>
-          <div class="rounded-lg border border-slate-200 bg-slate-50/40 p-5 text-sm sm:text-[15.5px] text-slate-800 leading-[2.15] whitespace-pre-line">${inlineEmail}</div>
+          <div class="rounded-lg border border-slate-200 bg-slate-50/40 p-6 text-base sm:text-[17.5px] text-slate-800 leading-[2.3] whitespace-pre-line">${inlineEmail}</div>
           ${rSubmitted ? `
             <div class="pt-4 border-t border-slate-100 space-y-2">
               <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Đáp án &amp; Giải thích</div>
