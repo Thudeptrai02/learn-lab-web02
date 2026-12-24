@@ -161,32 +161,14 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <!-- Left Prompt + Free Learning Aids -->
+          <!-- Left Prompt -->
           <div class="lg:col-span-6 space-y-4">
-            <div id="w-prompt-card" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xs"></div>
-
-            <!-- Free Vocab Hints -->
-            <details class="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs">
-              <summary class="px-5 py-3.5 flex items-center justify-between cursor-pointer text-xs sm:text-sm font-bold text-[#0F766E] hover:bg-teal-50/50 transition-colors list-none">
-                <span>Gợi ý từ vựng &amp; cấu trúc ăn điểm (Miễn phí)</span>
-                <span class="transition-transform group-open:rotate-180">▾</span>
-              </summary>
-              <div id="w-vocab-box" class="px-5 pb-4 pt-1 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-            </details>
-
-            <!-- Free Model Answer -->
-            <details class="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs">
-              <summary class="px-5 py-3.5 flex items-center justify-between cursor-pointer text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors list-none">
-                <span>Xem bài mẫu chuẩn Distinction (Miễn phí)</span>
-                <span class="transition-transform group-open:rotate-180">▾</span>
-              </summary>
-              <div id="w-model-box" class="px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line font-medium bg-slate-50/50"></div>
-            </details>
+            <div id="w-prompt-card" class="bg-white border border-slate-200 rounded-md p-5 sm:p-6 space-y-4"></div>
           </div>
 
           <!-- Right Editor + AI Result -->
           <div class="lg:col-span-6 space-y-4">
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3.5 shadow-2xs">
+            <div class="bg-white border border-slate-200 rounded-md p-5 sm:p-6 space-y-3.5">
               <div class="flex items-center justify-between gap-2">
                 <label for="w-textarea" class="text-xs font-bold uppercase tracking-wider text-slate-600">
                   Bài làm của bạn
@@ -238,30 +220,12 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <!-- Left Examiner Prompt Card -->
           <div class="lg:col-span-6 space-y-4">
-            <div id="s-prompt-card" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xs"></div>
-
-            <!-- Free Phrases -->
-            <details class="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs">
-              <summary class="px-5 py-3.5 flex items-center justify-between cursor-pointer text-xs sm:text-sm font-bold text-[#0F766E] hover:bg-teal-50/50 transition-colors list-none">
-                <span>Cụm từ &amp; Gợi ý trả lời (Miễn phí)</span>
-                <span class="transition-transform group-open:rotate-180">▾</span>
-              </summary>
-              <div id="s-phrases-box" class="px-5 pb-4 pt-2 border-t border-slate-100 space-y-2 text-xs sm:text-sm text-slate-700"></div>
-            </details>
-
-            <!-- Free Model Speaking Answer (Open by default so user can read & test AI grading) -->
-            <details open class="group bg-white border border-teal-200 rounded-2xl overflow-hidden shadow-2xs">
-              <summary class="px-5 py-3.5 flex items-center justify-between cursor-pointer text-xs sm:text-sm font-bold text-[#0F766E] bg-teal-50/60 hover:bg-teal-50 transition-colors list-none">
-                <span>Bài nói mẫu chuẩn Distinction (Mở sẵn để đọc thử &amp; test chấm AI)</span>
-                <span class="transition-transform group-open:rotate-180">▾</span>
-              </summary>
-              <div id="s-model-box" class="px-5 pb-4 pt-3 border-t border-teal-100 text-xs sm:text-sm text-slate-800 leading-relaxed bg-white space-y-2.5"></div>
-            </details>
+            <div id="s-prompt-card" class="bg-white border border-slate-200 rounded-md p-5 sm:p-6 space-y-4"></div>
           </div>
 
           <!-- Right Recorder & AI Evaluation -->
           <div class="lg:col-span-6 space-y-4">
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xs">
+            <div class="bg-white border border-slate-200 rounded-md p-5 sm:p-6 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <div>
                   <h2 class="text-sm font-extrabold text-slate-900">Phòng thi Speaking tự động (Chuẩn Cambridge)</h2>
@@ -327,33 +291,8 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
               <div id="s-status" class="hidden text-xs font-semibold px-3.5 py-2 rounded-xl"></div>
             </div>
 
-            <div id="s-result-card" class="hidden bg-white border border-slate-200 border-t-[3px] border-t-[#0F766E] rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xs"></div>
+            <div id="s-result-card" class="hidden bg-white border border-slate-200 border-t-[3px] border-t-[#0F766E] rounded-md p-5 sm:p-6 space-y-4"></div>
           </div>
-        </div>
-      </section>
-
-      <!-- SEO Overview & FAQ -->
-      <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xs">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
-            Luyện thi Cambridge A2 Key (KET) Online — Đủ 4 Kỹ năng Chuẩn Khảo Thí
-          </h2>
-          <a href="/blog/lo-trinh-tu-hoc-cambridge-a2-key-ket" class="text-xs font-bold text-[#0F766E] hover:underline">
-            Xem mẹo đạt Grade A &rarr;
-          </a>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Phòng luyện Cambridge A2 Key trên LearnLab mô phỏng đầy đủ <strong>Listening (Part 1–5)</strong> có transcript &amp; giải thích, <strong>Reading (Part 1–5)</strong>, <strong>Writing (Part 6–7)</strong> và <strong>Speaking (Part 1–2)</strong> theo thang điểm chuẩn Cambridge English.
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          <details class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
-            <summary class="font-bold text-slate-900 cursor-pointer">Đề A2 Key (KET) gồm những phần nào?</summary>
-            <p class="mt-2 text-slate-600 leading-relaxed">Gồm 3 bài thi: Reading &amp; Writing (7 Part, 60 phút), Listening (5 Part — 25 câu, ~30 phút) và Speaking (2 Part tương tác trực tiếp).</p>
-          </details>
-          <details class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
-            <summary class="font-bold text-slate-900 cursor-pointer">Tôi có thể luyện nghe và xem đáp án miễn phí không?</summary>
-            <p class="mt-2 text-slate-600 leading-relaxed">Có. Toàn bộ Listening &amp; Reading Part 1–5, bấm giờ Writing và ghi âm Speaking đều mở miễn phí kèm đáp án và transcript.</p>
-          </details>
         </div>
       </section>
     </div>
@@ -944,13 +883,15 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
                 `;
               }).join('')}
             </div>
-            <details ${lSubmitted ? 'open' : ''} class="rounded-xl border border-slate-200 bg-slate-50/70 overflow-hidden">
-              <summary class="px-3.5 py-2 text-xs font-bold text-[#0F766E] cursor-pointer select-none">Xem Transcript &amp; Giải thích</summary>
-              <div class="px-3.5 pb-3 pt-1 space-y-1.5 text-xs text-slate-700 border-t border-slate-200/70">
-                ${(item.dialogue || []).map((d: any) => `<p><strong class="text-slate-900">${esc(d.speaker)}:</strong> ${esc(d.text)}</p>`).join('')}
-                <p class="pt-1 text-[#0F766E] font-semibold">💡 ${esc(item.explanation_vi)}</p>
-              </div>
-            </details>
+            ${lSubmitted ? `
+              <details open class="rounded-md border border-slate-200 bg-slate-50/70 overflow-hidden">
+                <summary class="px-3.5 py-2 text-xs font-bold text-[#0F766E] cursor-pointer select-none">Transcript &amp; Giải thích</summary>
+                <div class="px-3.5 pb-3 pt-1 space-y-1.5 text-xs text-slate-700 border-t border-slate-200/70">
+                  ${(item.dialogue || []).map((d: any) => `<p><strong class="text-slate-900">${esc(d.speaker)}:</strong> ${esc(d.text)}</p>`).join('')}
+                  <p class="pt-1 text-[#0F766E] font-semibold">${esc(item.explanation_vi)}</p>
+                </div>
+              </details>
+            ` : ''}
           </div>
         `;
       }).join('');
@@ -984,10 +925,12 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
               }).join('')}
             </div>
           </div>
-          <details ${lSubmitted ? 'open' : ''} class="rounded-xl border border-slate-200 bg-slate-50/70 overflow-hidden">
-            <summary class="px-3.5 py-2 text-xs font-bold text-[#0F766E] cursor-pointer select-none">Xem Audioscript Part 2</summary>
-            <p class="px-3.5 pb-3 pt-2 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-200/70">${esc(p2.monologue)}</p>
-          </details>
+          ${lSubmitted ? `
+            <details open class="rounded-md border border-slate-200 bg-slate-50/70 overflow-hidden">
+              <summary class="px-3.5 py-2 text-xs font-bold text-[#0F766E] cursor-pointer select-none">Audioscript Part 2</summary>
+              <p class="px-3.5 pb-3 pt-2 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-200/70">${esc(p2.monologue)}</p>
+            </details>
+          ` : ''}
         </div>
       `;
     } else if (lPart === 3) {
@@ -999,12 +942,14 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             ${p3.questions.map((q: any) => renderMcqCard(q, lAnswers, lSubmitted, 'lq')).join('')}
           </div>
-          <details ${lSubmitted ? 'open' : ''} class="rounded-xl border border-slate-200 bg-slate-50/70 overflow-hidden">
-            <summary class="px-3.5 py-2 text-xs font-bold text-[#0F766E] cursor-pointer select-none">Xem Transcript Part 3</summary>
-            <div class="px-3.5 pb-3 pt-2 space-y-1.5 text-xs text-slate-700 border-t border-slate-200/70">
-              ${(p3.dialogue || []).map((d: any) => `<p><strong>${esc(d.speaker)}:</strong> ${esc(d.text)}</p>`).join('')}
-            </div>
-          </details>
+          ${lSubmitted ? `
+            <details open class="rounded-md border border-slate-200 bg-slate-50/70 overflow-hidden">
+              <summary class="px-3.5 py-2 text-xs font-bold text-[#0F766E] cursor-pointer select-none">Transcript Part 3</summary>
+              <div class="px-3.5 pb-3 pt-2 space-y-1.5 text-xs text-slate-700 border-t border-slate-200/70">
+                ${(p3.dialogue || []).map((d: any) => `<p><strong>${esc(d.speaker)}:</strong> ${esc(d.text)}</p>`).join('')}
+              </div>
+            </details>
+          ` : ''}
         </div>
       `;
     } else if (lPart === 4) {
@@ -1012,10 +957,12 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
         <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3 shadow-2xs">
           ${renderAudioBar(q.audio_url, `Audio Câu ${q.q}`)}
           ${renderMcqCard(q, lAnswers, lSubmitted, 'lq', true)}
-          <details ${lSubmitted ? 'open' : ''} class="rounded-xl border border-slate-200 bg-slate-50/70 overflow-hidden">
-            <summary class="px-3.5 py-2 text-xs font-bold text-[#0F766E] cursor-pointer select-none">Xem Transcript Câu ${q.q}</summary>
-            <p class="px-3.5 pb-3 pt-2 text-xs text-slate-700 leading-relaxed border-t border-slate-200/70">${esc(q.monologue)}</p>
-          </details>
+          ${lSubmitted ? `
+            <details open class="rounded-md border border-slate-200 bg-slate-50/70 overflow-hidden">
+              <summary class="px-3.5 py-2 text-xs font-bold text-[#0F766E] cursor-pointer select-none">Transcript Câu ${q.q}</summary>
+              <p class="px-3.5 pb-3 pt-2 text-xs text-slate-700 leading-relaxed border-t border-slate-200/70">${esc(q.monologue)}</p>
+            </details>
+          ` : ''}
         </div>
       `).join('');
     } else if (lPart === 5) {
@@ -1051,12 +998,14 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
               </div>
             </div>
           </div>
-          <details ${lSubmitted ? 'open' : ''} class="rounded-xl border border-slate-200 bg-slate-50/70 overflow-hidden">
-            <summary class="px-3.5 py-2 text-xs font-bold text-[#0F766E] cursor-pointer select-none">Xem Transcript Part 5</summary>
-            <div class="px-3.5 pb-3 pt-2 space-y-1.5 text-xs text-slate-700 border-t border-slate-200/70">
-              ${(p5.dialogue || []).map((d: any) => `<p><strong>${esc(d.speaker)}:</strong> ${esc(d.text)}</p>`).join('')}
-            </div>
-          </details>
+          ${lSubmitted ? `
+            <details open class="rounded-md border border-slate-200 bg-slate-50/70 overflow-hidden">
+              <summary class="px-3.5 py-2 text-xs font-bold text-[#0F766E] cursor-pointer select-none">Transcript Part 5</summary>
+              <div class="px-3.5 pb-3 pt-2 space-y-1.5 text-xs text-slate-700 border-t border-slate-200/70">
+                ${(p5.dialogue || []).map((d: any) => `<p><strong>${esc(d.speaker)}:</strong> ${esc(d.text)}</p>`).join('')}
+              </div>
+            </details>
+          ` : ''}
         </div>
       `;
     }
