@@ -65,6 +65,45 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
           <span id="cam-fs-icon">⛶</span>
           <span class="hidden sm:inline" id="cam-fs-label">Toàn màn hình</span>
         </button>
+        <script is:inline>
+          (function () {
+            var btn = document.getElementById('cam-fullscreen-btn');
+            if (!btn || btn.dataset.fsBound) return;
+            btn.dataset.fsBound = '1';
+            function sync() {
+              var on = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+              var lbl = document.getElementById('cam-fs-label');
+              var icon = document.getElementById('cam-fs-icon');
+              if (lbl) lbl.textContent = on ? 'Thoát' : 'Toàn màn hình';
+              if (icon) icon.textContent = on ? '✕' : '⛶';
+              btn.title = on ? 'Thoát toàn màn hình' : 'Toàn màn hình';
+              btn.classList.toggle('bg-teal-50', on);
+              btn.classList.toggle('border-[#0F766E]', on);
+              btn.classList.toggle('text-[#0F766E]', on);
+            }
+            btn.addEventListener('click', function () {
+              try {
+                if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                  if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen().catch(function (e) { console.warn('[A2 Fullscreen]', e); });
+                  } else if (document.documentElement.webkitRequestFullscreen) {
+                    document.documentElement.webkitRequestFullscreen();
+                  }
+                } else {
+                  if (document.exitFullscreen) {
+                    document.exitFullscreen().catch(function () {});
+                  } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                  }
+                }
+              } catch (e) {
+                console.warn('[A2 Fullscreen]', e);
+              }
+            });
+            document.addEventListener('fullscreenchange', sync);
+            document.addEventListener('webkitfullscreenchange', sync);
+          })();
+        </script>
       </div>
     </header>
 
@@ -2671,46 +2710,6 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   el('r-close-nav-btn')?.addEventListener('click', () => el('r-nav-drawer')?.classList.add('hidden'));
   el('r-nav-backdrop')?.addEventListener('click', () => el('r-nav-drawer')?.classList.add('hidden'));
 
-  // Native Browser Fullscreen (exact TOEIC behavior — no sideways stretching)
-  function getFsEl() {
-    const d = document as any;
-    return d.fullscreenElement || d.webkitFullscreenElement || d.msFullscreenElement || null;
-  }
-  function syncFullscreenUi() {
-    const on = Boolean(getFsEl());
-    const lbl = el('cam-fs-label');
-    const icon = el('cam-fs-icon');
-    const btn = el('cam-fullscreen-btn');
-    if (lbl) lbl.textContent = on ? 'Thoát' : 'Toàn màn hình';
-    if (icon) icon.textContent = on ? '✕' : '⛶';
-    if (btn) {
-      btn.setAttribute('title', on ? 'Thoát toàn màn hình' : 'Toàn màn hình');
-      btn.classList.toggle('bg-teal-50', on);
-      btn.classList.toggle('border-[#0F766E]', on);
-      btn.classList.toggle('text-[#0F766E]', on);
-    }
-  }
-
-  el('cam-fullscreen-btn')?.addEventListener('click', () => {
-    try {
-      const fsEl = getFsEl();
-      const docEl = document.documentElement as any;
-      const doc = document as any;
-      if (!fsEl) {
-        const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
-        if (typeof req === 'function') {
-          Promise.resolve(req.call(docEl)).catch(() => {});
-        }
-      } else {
-        const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
-        if (typeof exit === 'function') {
-          Promise.resolve(exit.call(doc)).catch(() => {});
-        }
-      }
-    } catch {}
-  });
-  document.addEventListener('fullscreenchange', syncFullscreenUi);
-  document.addEventListener('webkitfullscreenchange', syncFullscreenUi);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       el('l-nav-drawer')?.classList.add('hidden');
