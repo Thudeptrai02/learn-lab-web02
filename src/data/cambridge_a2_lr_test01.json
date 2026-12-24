@@ -32,18 +32,18 @@
         "options": {
           "A": {
             "desc": "A young woman standing outside a public library holding a book",
-            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a young woman standing outside a public library building holding a book under her arm, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q1_A.webp"
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on white paper, tightly framed 4:3 composition filling the frame edge-to-edge with no empty top or bottom margins, slightly organic hand-inked lines (unpolished printed workbook look, NOT sleek digital vector, NOT anime, NOT cute cartoon), over 75 percent pure white unpainted paper areas with only sparse flat light-gray and medium-gray marker fills on hair, pants, and minor shadows, slender hand-drawn textbook figures with tiny minimal faces, zero crosshatching, zero gradients, wordless with blank unlabelled signs. Tight front view of a British town public library entrance with large glass windows showing neat bookshelves inside, a blank rectangular signboard above the doors, and a young woman standing outside holding a book.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q1_A.webp?v=5"
           },
           "B": {
             "desc": "Two friends meeting at a train station ticket office",
-            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing two friends greeting each other at a train station near the ticket office with a clock and platform behind them, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q1_B.webp"
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on white paper, tightly framed 4:3 composition filling the frame edge-to-edge with no empty top or bottom margins, slightly organic hand-inked lines (unpolished printed workbook look, NOT sleek digital vector, NOT anime, NOT cute cartoon), over 75 percent pure white unpainted paper areas with only sparse flat light-gray and medium-gray marker fills on hair, pants, and minor shadows, slender hand-drawn textbook figures with tiny minimal faces, zero crosshatching, zero gradients, wordless with blank unlabelled signs. Tight medium view of a railway station platform with a commuter train stopped beside the platform edge under a canopy, a plain round station clock with hands and no numbers, and two friends greeting each other near the platform.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q1_B.webp?v=5"
           },
           "C": {
             "desc": "A small café with a closed sign on the door",
-            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a small café with round tables outside and a closed wooden door, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q1_C.webp"
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on white paper, tightly framed 4:3 composition filling the frame edge-to-edge with no empty top or bottom margins, slightly organic hand-inked lines (unpolished printed workbook look, NOT sleek digital vector, NOT anime, NOT cute cartoon), over 75 percent pure white unpainted paper areas with only sparse flat light-gray and medium-gray marker fills on hair, pants, and minor shadows, slender hand-drawn textbook figures with tiny minimal faces, zero crosshatching, zero gradients, wordless with blank unlabelled signs. Tight front view of a cosy street café with a striped awning, two small round bistro tables with chairs outside on the pavement, large windows, a closed entrance door, and a blank sidewalk A-frame board.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q1_C.webp?v=5"
           }
         },
         "answer": "B",
@@ -74,18 +74,18 @@
         "options": {
           "A": {
             "desc": "A man swimming in an indoor swimming pool",
-            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a young man swimming in a swimming pool lane, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q2_A.webp"
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on white paper, tightly framed 4:3 composition filling the frame edge-to-edge with no empty top or bottom margins, slightly organic hand-inked lines (unpolished printed workbook look, NOT sleek digital vector, NOT anime, NOT cute cartoon), over 75 percent pure white unpainted paper areas with only sparse flat light-gray and medium-gray marker fills on hair, pants, and minor shadows, slender hand-drawn textbook figures with tiny minimal faces, zero crosshatching, zero gradients, wordless with blank unlabelled signs. Tight medium shot of a young man swimming freestyle in an indoor swimming pool lane with lane ropes and pool tiles visible.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q2_A.webp?v=5"
           },
           "B": {
             "desc": "A cinema with a big screen and rows of seats",
-            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing the inside of a cinema with a large blank screen and rows of empty seats, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q2_B.webp"
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on white paper, tightly framed 4:3 composition filling the frame edge-to-edge with no empty top or bottom margins, slightly organic hand-inked lines (unpolished printed workbook look, NOT sleek digital vector, NOT anime, NOT cute cartoon), over 75 percent pure white unpainted paper areas with only sparse flat light-gray and medium-gray marker fills on hair, pants, and minor shadows, slender hand-drawn textbook figures with tiny minimal faces, zero crosshatching, zero gradients, wordless with blank unlabelled signs. Tight interior view of a cinema theatre showing rows of seats with a few people seated facing a large blank white projection screen.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q2_B.webp?v=5"
           },
           "C": {
             "desc": "A student studying at a desk with books at home",
-            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a young man sitting at a desk at home studying with open books and a lamp, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q2_C.webp"
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on white paper, tightly framed 4:3 composition filling the frame edge-to-edge with no empty top or bottom margins, slightly organic hand-inked lines (unpolished printed workbook look, NOT sleek digital vector, NOT anime, NOT cute cartoon), over 75 percent pure white unpainted paper areas with only sparse flat light-gray and medium-gray marker fills on hair, pants, and minor shadows, slender hand-drawn textbook figures with tiny minimal faces, zero crosshatching, zero gradients, wordless with blank unlabelled signs. Tight medium shot of a young man sitting at a study desk in his bedroom, reading an open textbook with stacked books, a notebook, and a desk lamp switched on.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q2_C.webp?v=5"
           }
         },
         "answer": "C",
@@ -120,18 +120,18 @@
         "options": {
           "A": {
             "desc": "A mobile phone lying on a table",
-            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a mobile phone lying on a wooden table next to a handbag, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q3_A.webp"
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on pure white paper, single large isolated object tightly centered filling 85 percent of the 4:3 frame, slightly organic hand-inked outlines with subtle light flat gray marker shading, pure crisp white background, zero crosshatching, zero gradients, wordless with no text or logos. A modern rectangular smartphone lying slightly angled with a completely blank plain screen.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q3_A.webp?v=5"
           },
           "B": {
             "desc": "A woman's handbag on a chair",
-            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a woman's handbag resting on a chair, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q3_B.webp"
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on pure white paper, single large isolated object tightly centered filling 85 percent of the 4:3 frame, slightly organic hand-inked outlines with subtle light flat gray marker shading, pure crisp white background, zero crosshatching, zero gradients, wordless with no text or logos. A classic medium-sized woman's handbag with two top handles and a simple clasp.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q3_B.webp?v=5"
           },
           "C": {
             "desc": "A bunch of keys on a café table",
-            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a ring of house keys lying on a small café table, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q3_C.webp"
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on pure white paper, single large isolated object tightly centered filling 85 percent of the 4:3 frame, slightly organic hand-inked outlines with subtle light flat gray marker shading, pure crisp white background, zero crosshatching, zero gradients, wordless with no text or logos. A metal keyring holding three house keys of different shapes.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q3_C.webp?v=5"
           }
         },
         "answer": "A",
@@ -162,18 +162,18 @@
         "options": {
           "A": {
             "desc": "A wristwatch in a gift box",
-            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a wristwatch inside an open small gift box, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q4_A.webp"
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on pure white paper, single large isolated object tightly centered filling 85 percent of the 4:3 frame, slightly organic hand-inked outlines with subtle light flat gray marker shading, pure crisp white background, zero crosshatching, zero gradients, wordless with no text or logos. A classic round wristwatch resting on a small cushion inside an open square gift box.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q4_A.webp?v=5"
           },
           "B": {
             "desc": "A bunch of flowers for a birthday gift",
-            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a bouquet of flowers with a ribbon lying on a table, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q4_B.webp"
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on pure white paper, single large isolated object tightly centered filling 85 percent of the 4:3 frame, slightly organic hand-inked outlines with subtle light flat gray marker shading, pure crisp white background, zero crosshatching, zero gradients, wordless with no text or logos. A fresh bouquet of flowers wrapped in plain paper and tied with a simple ribbon bow.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q4_B.webp?v=5"
           },
           "C": {
             "desc": "A warm woollen scarf folded on a chair",
-            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a folded woollen scarf with fringed ends lying on a chair, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q4_C.webp"
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on pure white paper, single large isolated object tightly centered filling 85 percent of the 4:3 frame, slightly organic hand-inked outlines with subtle light flat gray marker shading, pure crisp white background, zero crosshatching, zero gradients, wordless with no text or logos. A warm woollen striped winter scarf neatly folded with fringed ends.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q4_C.webp?v=5"
           }
         },
         "answer": "C",
@@ -204,18 +204,18 @@
         "options": {
           "A": {
             "desc": "A city bus at a bus stop",
-            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a city bus stopped at a bus stop on a street, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q5_A.webp"
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on white paper, tightly framed 4:3 composition filling the frame edge-to-edge with no empty top or bottom margins, slightly organic hand-inked lines (unpolished printed workbook look, NOT sleek digital vector, NOT anime, NOT cute cartoon), over 75 percent pure white unpainted paper areas with only sparse flat light-gray and medium-gray marker fills on hair, pants, and minor shadows, slender hand-drawn textbook figures with tiny minimal faces, zero crosshatching, zero gradients, wordless with blank unlabelled signs. Tight street-level view of a British city bus stopped at a kerbside bus stop shelter with a blank route display.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q5_A.webp?v=5"
           },
           "B": {
             "desc": "A bicycle with a flat tyre outside a house",
-            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a bicycle with a flat front tyre leaning against a wall outside a house, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q5_B.webp"
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on white paper, tightly framed 4:3 composition filling the frame edge-to-edge with no empty top or bottom margins, slightly organic hand-inked lines (unpolished printed workbook look, NOT sleek digital vector, NOT anime, NOT cute cartoon), over 75 percent pure white unpainted paper areas with only sparse flat light-gray and medium-gray marker fills on hair, pants, and minor shadows, slender hand-drawn textbook figures with tiny minimal faces, zero crosshatching, zero gradients, wordless with blank unlabelled signs. Tight medium view of a commuter bicycle leaning against a garden wall outside a house, with its front tyre visibly flat on the ground.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q5_B.webp?v=5"
           },
           "C": {
             "desc": "A man walking to work with an umbrella",
-            "flux_prompt": "Clean black-and-white textbook line-art illustration on pure white background, simple clear outlines, single focused scene showing a man in a coat walking along a pavement holding an open umbrella, NO text, NO letters, NO numbers, NO border frame, Cambridge A2 Key style",
-            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q5_C.webp"
+            "flux_prompt": "Hand-drawn 1998 British Cambridge English exam booklet illustration drawn with a thin fine-liner ink pen on white paper, tightly framed 4:3 composition filling the frame edge-to-edge with no empty top or bottom margins, slightly organic hand-inked lines (unpolished printed workbook look, NOT sleek digital vector, NOT anime, NOT cute cartoon), over 75 percent pure white unpainted paper areas with only sparse flat light-gray and medium-gray marker fills on hair, pants, and minor shadows, slender hand-drawn textbook figures with tiny minimal faces, zero crosshatching, zero gradients, wordless with blank unlabelled signs. Tight medium shot of a man in a coat and boots walking along a street pavement holding an open umbrella over his head.",
+            "image_url": "https://pub-57bc69610624430e8c25a24e2893098e.r2.dev/exams/cambridge_a2/test_01/images/p1_q5_C.webp?v=5"
           }
         },
         "answer": "C",
