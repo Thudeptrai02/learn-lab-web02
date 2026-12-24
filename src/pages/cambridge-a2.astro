@@ -15,134 +15,124 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   <main id="cam-studio-root" class="flex-1 bg-[#F8FAFC] py-4 sm:py-7 px-3 sm:px-6">
     <div class="max-w-7xl mx-auto space-y-4 sm:space-y-5">
 
-      <!-- Top Studio Bar (Crisp Glassmorphism) -->
-      <div class="bg-white/85 backdrop-blur-xl border border-slate-200/90 border-t-[3px] border-t-[#0F766E] rounded-2xl p-3.5 sm:p-5 shadow-[0_8px_28px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.95)] flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-        <div class="space-y-1 min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[#0F766E] text-[11px] font-bold uppercase tracking-wider">
-              Cambridge English · A2 Key (KET)
-            </span>
-            <span id="cam-tier-pill" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-extrabold">
-              FREE · Tự luyện 0đ
-            </span>
-            <span id="lr-timer-pill" class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700 text-[11px] font-mono-num font-bold shadow-2xs">
-              ⏱ <span id="lr-timer">00:00</span>
-            </span>
-          </div>
-          <h1 id="cam-main-title" class="font-display text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight truncate">
-            Phòng luyện A2 Key · 4 Kỹ năng
+      <!-- Top CBT Bar (Synced with TOEIC Exam Room) -->
+      <div class="bg-white border border-slate-200 rounded-md px-3.5 py-2.5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <h1 id="cam-main-title" class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate">
+            Cambridge A2 Key (KET)
           </h1>
+          <span id="cam-tier-pill" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold uppercase tracking-wider shrink-0">
+            FREE
+          </span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <!-- 3-Skill Switcher: Reading & Writing -> Listening -> Speaking -->
-          <div class="max-w-full overflow-x-auto">
-            <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 whitespace-nowrap">
-              <button id="skill-btn-reading" type="button" class="px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs sm:text-sm font-bold cursor-pointer transition-all">
-                Reading &amp; Writing (P1–7)
-              </button>
-              <button id="skill-btn-listening" type="button" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs sm:text-sm font-semibold cursor-pointer transition-all">
-                Listening (P1–5)
-              </button>
-              <button id="skill-btn-speaking" type="button" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs sm:text-sm font-semibold cursor-pointer transition-all">
-                Speaking (P1–2)
-              </button>
-            </div>
-          </div>
-
-          <!-- Mode + Set Selector & Fullscreen Toggle -->
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex p-0.5 rounded-xl bg-slate-100 border border-slate-200 text-xs">
-              <button id="lr-mode-practice" type="button" class="px-2.5 py-1.5 rounded-lg bg-white text-[#0F766E] font-bold shadow-2xs cursor-pointer">Ôn luyện</button>
-              <button id="lr-mode-exam" type="button" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 font-semibold cursor-pointer">Thi bấm giờ</button>
-            </div>
-            <select id="cam-set-select" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-slate-800 outline-none focus:border-[#0F766E] cursor-pointer max-w-[180px] sm:max-w-none"></select>
-            <button id="cam-fullscreen-btn" type="button" title="Mở / Thoát toàn màn hình" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer shrink-0">
-              <span id="cam-fs-icon">⛶</span>
-              <span class="hidden sm:inline" id="cam-fs-label">Toàn màn hình</span>
+        <div class="max-w-full overflow-x-auto">
+          <div class="inline-flex p-0.5 rounded-md bg-slate-100 border border-slate-200 whitespace-nowrap">
+            <button id="skill-btn-reading" type="button" class="px-3 py-1 rounded text-xs font-bold bg-[#0F766E] text-white cursor-pointer transition-colors">
+              Reading &amp; Writing
+            </button>
+            <button id="skill-btn-listening" type="button" class="px-3 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer transition-colors">
+              Listening
+            </button>
+            <button id="skill-btn-speaking" type="button" class="px-3 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer transition-colors">
+              Speaking
             </button>
           </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex p-0.5 rounded-md bg-slate-100 border border-slate-200 text-xs">
+            <button id="lr-mode-practice" type="button" class="px-2.5 py-1 rounded bg-white text-[#0F766E] font-bold cursor-pointer">Ôn luyện</button>
+            <button id="lr-mode-exam" type="button" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-semibold cursor-pointer">Thi thật</button>
+          </div>
+          <select id="cam-set-select" class="px-2.5 py-1.5 rounded-md border border-slate-200 bg-white text-xs font-bold text-slate-800 outline-none focus:border-[#0F766E] cursor-pointer max-w-[160px] sm:max-w-none"></select>
+          <div id="lr-timer-pill" class="flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 text-xs font-mono-num font-bold text-slate-800">
+            <span class="text-[10px] text-slate-500 hidden sm:inline">TIME</span>
+            <span id="lr-timer">00:00</span>
+          </div>
+          <button id="cam-fullscreen-btn" type="button" title="Mở / Thoát toàn màn hình" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer shrink-0">
+            <span id="cam-fs-icon">⛶</span>
+            <span class="hidden sm:inline" id="cam-fs-label">Toàn màn hình</span>
+          </button>
         </div>
       </div>
 
       <!-- ==================== LISTENING STUDIO (TOEIC-SYNCED 2-COL CBT) ==================== -->
       <section id="panel-listening" class="hidden space-y-4">
-        <div class="bg-white/85 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-white border border-slate-200 rounded-md px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <div class="max-w-full overflow-x-auto">
-            <div id="l-part-tabs" class="inline-flex p-1 rounded-xl bg-slate-100/90 border border-slate-200/80 whitespace-nowrap gap-0.5">
-              <button type="button" data-lp="1" class="l-ptab px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs font-bold cursor-pointer">Part 1 (Q1–5)</button>
-              <button type="button" data-lp="2" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 2 (Q6–10)</button>
-              <button type="button" data-lp="3" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 3 (Q11–15)</button>
-              <button type="button" data-lp="4" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 4 (Q16–20)</button>
-              <button type="button" data-lp="5" class="l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 5 (Q21–25)</button>
+            <div id="l-part-tabs" class="inline-flex p-0.5 rounded-md bg-slate-100 border border-slate-200 whitespace-nowrap gap-0.5">
+              <button type="button" data-lp="1" class="l-ptab px-3 py-1 rounded text-xs font-bold bg-[#0F766E] text-white cursor-pointer">Part 1</button>
+              <button type="button" data-lp="2" class="l-ptab px-3 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Part 2</button>
+              <button type="button" data-lp="3" class="l-ptab px-3 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Part 3</button>
+              <button type="button" data-lp="4" class="l-ptab px-3 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Part 4</button>
+              <button type="button" data-lp="5" class="l-ptab px-3 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Part 5</button>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <span id="l-score-badge" class="hidden px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-extrabold text-[#0F766E]"></span>
-            <button id="l-reset-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer">Làm lại</button>
-            <button id="l-submit-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_rgba(15,118,110,0.2)] cursor-pointer">Nộp &amp; Chấm Listening &rarr;</button>
+            <span id="l-score-badge" class="hidden px-2.5 py-1 rounded bg-teal-50 border border-teal-200 text-xs font-bold text-[#0F766E]"></span>
+            <button id="l-reset-btn" type="button" class="px-3 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer">Làm lại</button>
+            <button id="l-submit-btn" type="button" class="px-4 py-1.5 rounded-md bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold cursor-pointer">Nộp bài</button>
           </div>
         </div>
 
         <div id="l-result-banner" class="hidden"></div>
 
-        <div class="flex flex-col lg:flex-row gap-5 items-start">
+        <div class="flex flex-col lg:flex-row gap-4 items-start">
           <div id="l-content-area" class="flex-1 min-w-0 w-full space-y-4"></div>
           <!-- Right Question Navigator (Synced with TOEIC) -->
-          <aside class="w-full lg:w-72 xl:w-80 shrink-0 lg:sticky lg:top-20 bg-white/90 backdrop-blur-md border border-slate-200/90 rounded-2xl p-4 shadow-2xs space-y-3">
-            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Bảng câu hỏi</span>
-              <span id="l-progress-pill" class="px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[#0F766E] text-xs font-mono-num font-bold">0/25</span>
+          <aside class="w-full lg:w-72 shrink-0 lg:sticky lg:top-20 bg-white border border-slate-200 rounded-md p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Bảng câu hỏi</span>
+              <span id="l-progress-pill" class="text-xs font-mono-num font-bold text-[#0F766E]">0/25</span>
             </div>
-            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
-              <button type="button" data-lfilt="all" class="l-nav-filt flex-1 py-1 rounded-lg bg-white text-[#0F766E] shadow-2xs cursor-pointer">Tất cả</button>
-              <button type="button" data-lfilt="unanswered" class="l-nav-filt flex-1 py-1 rounded-lg text-slate-600 cursor-pointer">Chưa làm</button>
-              <button type="button" data-lfilt="flagged" class="l-nav-filt flex-1 py-1 rounded-lg text-slate-600 cursor-pointer">⚑ Đánh dấu</button>
+            <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded text-[11px] font-bold">
+              <button type="button" data-lfilt="all" class="l-nav-filt flex-1 py-1 rounded bg-white text-[#0F766E] cursor-pointer">Tất cả</button>
+              <button type="button" data-lfilt="unanswered" class="l-nav-filt flex-1 py-1 rounded text-slate-600 cursor-pointer">Chưa làm</button>
+              <button type="button" data-lfilt="flagged" class="l-nav-filt flex-1 py-1 rounded text-slate-600 cursor-pointer">Đánh dấu</button>
             </div>
             <div id="l-nav-strip" class="grid grid-cols-5 gap-1.5"></div>
-            <p class="text-[11px] text-slate-400 leading-snug pt-1 border-t border-slate-100">Bấm số câu để chuyển Part · Bấm ⚑ trên câu hỏi để đánh dấu cần xem lại.</p>
           </aside>
         </div>
       </section>
 
       <!-- ==================== READING & WRITING STUDIO (PART 1-7) ==================== -->
       <section id="panel-reading" class="space-y-4">
-        <div class="bg-white/85 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-white border border-slate-200 rounded-md px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <div class="max-w-full overflow-x-auto">
-            <div id="r-part-tabs" class="inline-flex p-1 rounded-xl bg-slate-100/90 border border-slate-200/80 whitespace-nowrap gap-0.5">
-              <button type="button" data-rp="1" class="r-ptab px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs font-bold cursor-pointer">Part 1 (Q1–6)</button>
-              <button type="button" data-rp="2" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 2 (Q7–13)</button>
-              <button type="button" data-rp="3" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 3 (Q14–18)</button>
-              <button type="button" data-rp="4" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 4 (Q19–24)</button>
-              <button type="button" data-rp="5" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 5 (Q25–30)</button>
-              <button type="button" data-rp="6" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 6 (Email)</button>
-              <button type="button" data-rp="7" class="r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer">Part 7 (3 Tranh)</button>
+            <div id="r-part-tabs" class="inline-flex p-0.5 rounded-md bg-slate-100 border border-slate-200 whitespace-nowrap gap-0.5">
+              <button type="button" data-rp="1" class="r-ptab px-3 py-1 rounded text-xs font-bold bg-[#0F766E] text-white cursor-pointer">Part 1</button>
+              <button type="button" data-rp="2" class="r-ptab px-3 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Part 2</button>
+              <button type="button" data-rp="3" class="r-ptab px-3 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Part 3</button>
+              <button type="button" data-rp="4" class="r-ptab px-3 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Part 4</button>
+              <button type="button" data-rp="5" class="r-ptab px-3 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Part 5</button>
+              <button type="button" data-rp="6" class="r-ptab px-3 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Part 6</button>
+              <button type="button" data-rp="7" class="r-ptab px-3 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Part 7</button>
             </div>
           </div>
           <div id="r-actions-bar" class="flex flex-wrap items-center gap-2">
-            <span id="r-score-badge" class="hidden px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-extrabold text-[#0F766E]"></span>
-            <button id="r-reset-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer">Làm lại</button>
-            <button id="r-submit-btn" type="button" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs sm:text-sm font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_rgba(15,118,110,0.2)] cursor-pointer">Nộp &amp; Chấm Reading &rarr;</button>
+            <span id="r-score-badge" class="hidden px-2.5 py-1 rounded bg-teal-50 border border-teal-200 text-xs font-bold text-[#0F766E]"></span>
+            <button id="r-reset-btn" type="button" class="px-3 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 cursor-pointer">Làm lại</button>
+            <button id="r-submit-btn" type="button" class="px-4 py-1.5 rounded-md bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold cursor-pointer">Nộp bài</button>
           </div>
         </div>
 
         <div id="r-result-banner" class="hidden"></div>
 
-        <div id="r-cbt-grid" class="flex flex-col lg:flex-row gap-5 items-start">
+        <div id="r-cbt-grid" class="flex flex-col lg:flex-row gap-4 items-start">
           <div id="r-content-area" class="flex-1 min-w-0 w-full space-y-4"></div>
           <!-- Right Question Navigator (Synced with TOEIC) -->
-          <aside class="w-full lg:w-72 xl:w-80 shrink-0 lg:sticky lg:top-20 bg-white/90 backdrop-blur-md border border-slate-200/90 rounded-2xl p-4 shadow-2xs space-y-3">
-            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Bảng câu hỏi</span>
-              <span id="r-progress-pill" class="px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[#0F766E] text-xs font-mono-num font-bold">0/30</span>
+          <aside class="w-full lg:w-72 shrink-0 lg:sticky lg:top-20 bg-white border border-slate-200 rounded-md p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Bảng câu hỏi</span>
+              <span id="r-progress-pill" class="text-xs font-mono-num font-bold text-[#0F766E]">0/30</span>
             </div>
-            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
-              <button type="button" data-rfilt="all" class="r-nav-filt flex-1 py-1 rounded-lg bg-white text-[#0F766E] shadow-2xs cursor-pointer">Tất cả</button>
-              <button type="button" data-rfilt="unanswered" class="r-nav-filt flex-1 py-1 rounded-lg text-slate-600 cursor-pointer">Chưa làm</button>
-              <button type="button" data-rfilt="flagged" class="r-nav-filt flex-1 py-1 rounded-lg text-slate-600 cursor-pointer">⚑ Đánh dấu</button>
+            <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded text-[11px] font-bold">
+              <button type="button" data-rfilt="all" class="r-nav-filt flex-1 py-1 rounded bg-white text-[#0F766E] cursor-pointer">Tất cả</button>
+              <button type="button" data-rfilt="unanswered" class="r-nav-filt flex-1 py-1 rounded text-slate-600 cursor-pointer">Chưa làm</button>
+              <button type="button" data-rfilt="flagged" class="r-nav-filt flex-1 py-1 rounded text-slate-600 cursor-pointer">Đánh dấu</button>
             </div>
             <div id="r-nav-strip" class="grid grid-cols-6 gap-1.5"></div>
-            <p class="text-[11px] text-slate-400 leading-snug pt-1 border-t border-slate-100">Bấm số câu để chuyển Part · Bấm ⚑ trên câu hỏi để đánh dấu cần xem lại.</p>
           </aside>
         </div>
       </section>
@@ -588,11 +578,11 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     const eBtn = el('lr-mode-exam');
     if (pBtn && eBtn) {
       pBtn.className = mode === 'practice'
-        ? 'px-2.5 py-1.5 rounded-lg bg-white text-[#0F766E] font-bold shadow-2xs cursor-pointer'
-        : 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 font-semibold cursor-pointer';
+        ? 'px-2.5 py-1 rounded bg-white text-[#0F766E] font-bold cursor-pointer'
+        : 'px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-semibold cursor-pointer';
       eBtn.className = mode === 'exam'
-        ? 'px-2.5 py-1.5 rounded-lg bg-white text-[#0F766E] font-bold shadow-2xs cursor-pointer'
-        : 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 font-semibold cursor-pointer';
+        ? 'px-2.5 py-1 rounded bg-white text-[#0F766E] font-bold cursor-pointer'
+        : 'px-2.5 py-1 rounded text-slate-600 hover:text-slate-900 font-semibold cursor-pointer';
     }
     const m = Math.floor(lrSeconds / 60);
     const s = lrSeconds % 60;
@@ -916,8 +906,8 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
       const p = Number(b.getAttribute('data-lp'));
       const on = p === lPart;
       b.className = on
-        ? 'l-ptab px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs font-bold cursor-pointer'
-        : 'l-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer';
+        ? 'l-ptab px-3 py-1 rounded text-xs font-bold bg-[#0F766E] text-white cursor-pointer'
+        : 'l-ptab px-3 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
     });
 
     if (lPart === 1) {
@@ -1156,39 +1146,17 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     const type = String(item.card_type || 'notice').toLowerCase();
     const bodyTxt = String(item.body || '');
     const titleTxt = String(item.sender_or_title || '');
-    const initial = (titleTxt.trim()[0] || 'M').toUpperCase();
 
     if (type === 'message') {
       return `
-        <div class="max-w-[330px] mx-auto rounded-[28px] border-[5px] border-slate-800 bg-slate-900 p-1.5 shadow-lg">
-          <div class="rounded-[20px] bg-[#ECE5DD] overflow-hidden flex flex-col">
-            <!-- Phone Status Bar & Notch -->
-            <div class="bg-slate-800 text-white px-4 pt-1.5 pb-1 flex items-center justify-between text-[10px] font-mono-num">
-              <span>09:41</span>
-              <span class="w-14 h-2.5 rounded-full bg-slate-950/90 inline-block"></span>
-              <span>5G · 92%</span>
-            </div>
-            <!-- Chat App Header -->
-            <div class="bg-[#0F766E] text-white px-3.5 py-2.5 flex items-center gap-2.5 shadow-2xs">
-              <span class="text-sm font-bold opacity-85">&lsaquo;</span>
-              <span class="w-8 h-8 rounded-full bg-white/20 border border-white/30 flex items-center justify-center text-xs font-extrabold shrink-0">${esc(initial)}</span>
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-extrabold truncate">${esc(titleTxt)}</div>
-                <div class="text-[10px] text-teal-100 leading-none">Online</div>
-              </div>
-            </div>
-            <!-- Chat Bubble Area -->
-            <div class="p-3.5 space-y-2 min-h-[128px] flex flex-col justify-center">
-              <div class="self-center px-2 py-0.5 rounded-full bg-slate-900/10 text-[9px] font-bold text-slate-600 uppercase tracking-wider">Today</div>
-              <div class="relative max-w-[92%] rounded-2xl rounded-tl-xs bg-white border border-slate-200/80 px-3.5 py-2.5 shadow-2xs">
-                <p class="text-[13px] font-medium text-slate-900 leading-relaxed whitespace-pre-line">${esc(bodyTxt)}</p>
-                <div class="text-[9px] text-slate-400 text-right mt-1 font-mono-num">09:40 ✓✓</div>
-              </div>
-            </div>
-            <!-- Bottom Input Bar -->
-            <div class="bg-slate-100 border-t border-slate-200 px-3 py-2 flex items-center gap-2">
-              <div class="flex-1 rounded-full bg-white border border-slate-200 px-3 py-1 text-[11px] text-slate-400">Type a message...</div>
-              <span class="w-6 h-6 rounded-full bg-[#0F766E] text-white text-[10px] flex items-center justify-center font-bold">➤</span>
+        <div class="max-w-sm mx-auto rounded-md border border-slate-400 bg-white overflow-hidden">
+          <div class="bg-slate-100 border-b border-slate-300 px-3.5 py-2 flex items-center justify-between text-xs font-bold text-slate-800">
+            <span>${esc(titleTxt)}</span>
+            <span class="text-[10px] font-mono-num text-slate-500 uppercase">SMS</span>
+          </div>
+          <div class="p-4 bg-[#FAFAFA]">
+            <div class="rounded border border-slate-300 bg-white px-3.5 py-3 text-sm font-medium text-slate-900 leading-relaxed whitespace-pre-line">
+              ${esc(bodyTxt)}
             </div>
           </div>
         </div>
@@ -1197,85 +1165,39 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
 
     if (type === 'email') {
       return `
-        <div class="max-w-md mx-auto rounded-xl border border-slate-300 bg-white overflow-hidden shadow-md">
-          <!-- Mail Client Window Chrome -->
-          <div class="bg-slate-800 px-3.5 py-2 flex items-center justify-between text-white">
-            <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-              <span class="ml-2 text-[11px] font-bold tracking-wide text-slate-200">Inbox · Mail</span>
-            </div>
-            <span class="text-[10px] text-slate-400 font-mono-num">10:15 AM</span>
+        <div class="max-w-md mx-auto rounded-md border border-slate-400 bg-white overflow-hidden">
+          <div class="bg-slate-50 border-b border-slate-300 px-4 py-2 text-xs space-y-1">
+            <div><span class="text-slate-500 font-semibold">From:</span> <strong class="text-slate-900">${esc(titleTxt)}</strong></div>
+            <div><span class="text-slate-500 font-semibold">Subject:</span> <span class="text-slate-800 font-medium">${esc(titleTxt)}</span></div>
           </div>
-          <!-- Email Metadata Headers -->
-          <div class="bg-slate-50 border-b border-slate-200 px-4 py-2.5 text-xs space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="text-slate-400 font-semibold w-14 shrink-0">From:</span>
-              <span class="font-bold text-slate-900 truncate">${esc(titleTxt)}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-slate-400 font-semibold w-14 shrink-0">To:</span>
-              <span class="font-semibold text-slate-700">Students &lt;class@school.edu&gt;</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-slate-400 font-semibold w-14 shrink-0">Subject:</span>
-              <span class="font-bold text-[#0F766E] truncate">${esc(titleTxt)}</span>
-            </div>
-          </div>
-          <!-- Email Body -->
-          <div class="p-4 sm:p-5 bg-[#FFFDF9] text-[13.5px] font-medium text-slate-900 leading-relaxed whitespace-pre-line min-h-[120px]">
+          <div class="p-4 text-sm font-medium text-slate-900 leading-relaxed whitespace-pre-line">
             ${esc(bodyTxt)}
-          </div>
-          <div class="bg-slate-50 border-t border-slate-200 px-4 py-2 flex items-center gap-2 text-[11px] font-bold text-slate-500">
-            <span class="px-2.5 py-0.5 rounded border border-slate-300 bg-white">↩ Reply</span>
-            <span class="px-2.5 py-0.5 rounded border border-slate-300 bg-white">↪ Forward</span>
           </div>
         </div>
       `;
     }
 
     if (type === 'sign') {
-      const isWarning = /closed|staff only|no |stop|do not|danger/i.test(`${titleTxt} ${bodyTxt}`);
-      const iconSvg = isWarning
-        ? `<svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>`
-        : `<svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" /></svg>`;
       return `
-        <div class="max-w-md mx-auto rounded-xl border-[4px] ${isWarning ? 'border-slate-900 bg-amber-50' : 'border-slate-800 bg-white'} p-1.5 shadow-md">
-          <div class="relative rounded-lg border-2 ${isWarning ? 'border-amber-600/60 bg-amber-50/80' : 'border-slate-300 bg-slate-50'} p-5 sm:p-6 text-center space-y-3">
-            <!-- 4 Corner Mounting Screws -->
-            <span class="absolute top-2 left-2 w-2.5 h-2.5 rounded-full bg-slate-300 border border-slate-500"></span>
-            <span class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-slate-300 border border-slate-500"></span>
-            <span class="absolute bottom-2 left-2 w-2.5 h-2.5 rounded-full bg-slate-300 border border-slate-500"></span>
-            <span class="absolute bottom-2 right-2 w-2.5 h-2.5 rounded-full bg-slate-300 border border-slate-500"></span>
-
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded ${isWarning ? 'bg-amber-600 text-white' : 'bg-slate-900 text-white'} text-xs font-black uppercase tracking-widest">
-              ${iconSvg}
-              <span>${esc(titleTxt)}</span>
-            </div>
-            <p class="text-sm sm:text-base font-extrabold text-slate-900 leading-relaxed whitespace-pre-line pt-1">
-              ${esc(bodyTxt)}
-            </p>
+        <div class="max-w-md mx-auto border-2 border-slate-900 bg-white p-5 text-center space-y-2">
+          <div class="text-xs font-black uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1.5">
+            ${esc(titleTxt)}
           </div>
+          <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed whitespace-pre-line pt-1">
+            ${esc(bodyTxt)}
+          </p>
         </div>
       `;
     }
 
-    // Noticeboard Pinned Paper Note
     return `
-      <div class="max-w-md mx-auto pt-3">
-        <div class="relative rounded-md border border-amber-300 bg-[#FFFDF0] p-5 sm:p-6 shadow-[0_8px_20px_rgba(15,23,42,0.10)] space-y-3" style="background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(148,163,184,0.18) 28px);">
-          <!-- Red Pushpin -->
-          <div class="absolute -top-3 left-1/2 -translate-x-1/2 flex flex-col items-center">
-            <span class="w-5 h-5 rounded-full bg-rose-600 border-2 border-rose-800 shadow-sm inline-block"></span>
-          </div>
-          <div class="text-center border-b-2 border-slate-800 pb-2 pt-1">
-            <span class="text-xs font-black uppercase tracking-widest text-slate-900">${esc(titleTxt)}</span>
-          </div>
-          <p class="text-sm font-bold text-slate-900 leading-[28px] whitespace-pre-line text-center">
-            ${esc(bodyTxt)}
-          </p>
+      <div class="max-w-md mx-auto border border-slate-400 bg-[#FCFBF7] p-5 text-center space-y-2">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-800 border-b border-slate-300 pb-1.5">
+          ${esc(titleTxt)}
         </div>
+        <p class="text-sm font-medium text-slate-900 leading-relaxed whitespace-pre-line pt-1">
+          ${esc(bodyTxt)}
+        </p>
       </div>
     `;
   }
@@ -1290,8 +1212,8 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
       const p = Number(b.getAttribute('data-rp'));
       const on = p === rPart;
       b.className = on
-        ? 'r-ptab px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs font-bold cursor-pointer'
-        : 'r-ptab px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold cursor-pointer';
+        ? 'r-ptab px-3 py-1 rounded text-xs font-bold bg-[#0F766E] text-white cursor-pointer'
+        : 'r-ptab px-3 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
     });
 
     const isWritingPart = rPart === 6 || rPart === 7;
@@ -1309,18 +1231,15 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
       if (rP1Idx >= list.length) rP1Idx = 0;
       const item = list[rP1Idx];
       wrap.innerHTML = item ? `
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 space-y-5 shadow-2xs">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-[#0F766E] text-xs font-extrabold">Part 1 · Câu ${item.q} / ${list.length}</span>
-              <span class="text-xs text-slate-500 font-semibold">Đọc biển báo / tin nhắn và chọn ý đúng nhất</span>
-            </div>
+        <div class="bg-white border border-slate-200 rounded-md p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <span class="text-xs font-bold text-[#0F766E] uppercase tracking-wider">Câu ${item.q} / ${list.length}</span>
             <div class="flex items-center gap-1.5">
-              <button id="r-p1-prev" type="button" ${rP1Idx === 0 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-xs font-bold text-slate-700 cursor-pointer">&larr; Câu trước</button>
-              <button id="r-p1-next" type="button" ${rP1Idx >= list.length - 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg bg-[#0F766E] hover:bg-[#115E59] disabled:opacity-40 text-xs font-bold text-white cursor-pointer">Câu tiếp theo &rarr;</button>
+              <button id="r-p1-prev" type="button" ${rP1Idx === 0 ? 'disabled' : ''} class="px-3 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-xs font-semibold text-slate-700 cursor-pointer">&larr; Trước</button>
+              <button id="r-p1-next" type="button" ${rP1Idx >= list.length - 1 ? 'disabled' : ''} class="px-3 py-1 rounded bg-[#0F766E] hover:bg-[#115E59] disabled:opacity-40 text-xs font-bold text-white cursor-pointer">Tiếp &rarr;</button>
             </div>
           </div>
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-1">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div class="lg:col-span-6">${renderAuthenticCard(item)}</div>
             <div class="lg:col-span-6">${renderMcqCard(item, rAnswers, rSubmitted, 'rq', true)}</div>
           </div>
@@ -2663,8 +2582,8 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
       const b = el(id);
       if (!b) return;
       b.className = k === activeTab
-        ? 'px-3 py-1.5 rounded-lg bg-[#0F766E] text-white text-xs sm:text-sm font-bold cursor-pointer transition-all'
-        : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs sm:text-sm font-semibold cursor-pointer transition-all';
+        ? 'px-3 py-1 rounded text-xs font-bold bg-[#0F766E] text-white cursor-pointer transition-colors'
+        : 'px-3 py-1 rounded text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer transition-colors';
     });
     el('panel-reading')?.classList.toggle('hidden', activeTab !== 'reading');
     el('panel-listening')?.classList.toggle('hidden', activeTab !== 'listening');
