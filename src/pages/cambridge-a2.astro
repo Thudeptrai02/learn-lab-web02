@@ -425,6 +425,7 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   let setIdx = 0;
   let lPart: 1 | 2 | 3 | 4 | 5 = 1;
   let rPart: 1 | 2 | 3 | 4 | 5 | 6 | 7 = 1;
+  let lP1Idx = 0;
   let rP1Idx = 0;
   let lAnswers: Record<number, string> = {};
   let rAnswers: Record<number, string> = {};
@@ -923,32 +924,44 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     });
 
     if (lPart === 1) {
-      wrap.innerHTML = L.part1.map((item: any) => {
+      const list = L.part1 || [];
+      if (lP1Idx >= list.length) lP1Idx = 0;
+      const item = list[lP1Idx];
+      if (item) {
         const sel = lAnswers[item.q] || '';
         const ok = lSubmitted && sel === item.answer;
-        const bad = lSubmitted && sel !== item.answer;
-        return `
-          <div class="bg-white border ${lSubmitted ? (ok ? 'border-emerald-300' : 'border-rose-300') : 'border-slate-200'} rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xs">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Câu ${item.q}. ${esc(item.question)}</h3>
-              ${lSubmitted ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${ok ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${ok ? 'Đúng ✓' : `Đáp án: ${item.answer}`}</span>` : ''}
+        const flagged = lFlags.has(item.q);
+        const isLast = lP1Idx >= list.length - 1;
+        wrap.innerHTML = `
+          <div class="bg-white border ${lSubmitted ? (ok ? 'border-emerald-300' : 'border-rose-300') : 'border-slate-200'} rounded-lg p-5 sm:p-6 space-y-4 shadow-2xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-[#0F766E] uppercase tracking-wider">Câu ${item.q} / ${list.length}</span>
+                <button type="button" data-lflag="${item.q}" title="Đánh dấu xem lại" class="l-flag-btn px-2 py-0.5 rounded-md border text-[11px] font-semibold cursor-pointer transition-colors ${flagged ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-white border-slate-200 text-slate-400 hover:text-amber-600'}">⚑</button>
+                ${lSubmitted ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold ${ok ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">${ok ? 'Đúng ✓' : `Đáp án: ${item.answer}`}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="l-p1-prev" type="button" ${lP1Idx === 0 ? 'disabled' : ''} class="px-3 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-xs font-medium text-slate-700 cursor-pointer">&larr; Trước</button>
+                <button id="l-p1-next" type="button" class="px-3 py-1.5 rounded-md bg-[#0F766E] hover:bg-[#115E59] text-xs font-semibold text-white cursor-pointer">${isLast ? 'Sang Part 2 &rarr;' : 'Tiếp &rarr;'}</button>
+              </div>
             </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">${item.q}. ${esc(item.question)}</h3>
             ${renderAudioBar(item.audio_url, `Audio Câu ${item.q}`)}
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               ${(['A', 'B', 'C'] as const).map((opt) => {
                 const o = item.options[opt];
                 const isSel = sel === opt;
                 const isAns = lSubmitted && item.answer === opt;
                 const ring = lSubmitted
-                  ? (isAns ? 'border-emerald-500 ring-2 ring-emerald-500/25 bg-emerald-50/30' : isSel ? 'border-rose-400 ring-2 ring-rose-400/20 bg-rose-50/30' : 'border-slate-200 bg-white')
-                  : (isSel ? 'border-[#0F766E] ring-2 ring-[#0D9488]/25 bg-teal-50/30' : 'border-slate-200 bg-white hover:border-teal-300');
+                  ? (isAns ? 'border-emerald-500 ring-1 ring-emerald-500 bg-emerald-50/40' : isSel ? 'border-rose-400 ring-1 ring-rose-400 bg-rose-50/40' : 'border-slate-200 bg-white')
+                  : (isSel ? 'border-[#0F766E] ring-1 ring-[#0F766E] bg-teal-50/50' : 'border-slate-200 bg-white hover:border-slate-300');
                 return `
-                  <button type="button" data-lq="${item.q}" data-lopt="${opt}" class="l-opt-btn text-left rounded-xl border p-2.5 transition-all cursor-pointer space-y-2 ${ring}">
-                    <div class="aspect-[4/3] w-full rounded-lg bg-white border border-slate-100 overflow-hidden flex items-center justify-center">
+                  <button type="button" data-lq="${item.q}" data-lopt="${opt}" class="l-opt-btn text-left rounded-lg border p-2.5 transition-all cursor-pointer space-y-2 ${ring}">
+                    <div class="aspect-[4/3] w-full rounded-md bg-white border border-slate-100 overflow-hidden flex items-center justify-center">
                       ${o.image_url ? `<img src="${esc(o.image_url)}" alt="${esc(o.desc)}" loading="lazy" class="w-full h-full object-contain" />` : `<span class="text-xs text-slate-400 p-2 text-center">${esc(o.desc)}</span>`}
                     </div>
-                    <div class="flex items-center gap-2 px-1">
-                      <span class="w-6 h-6 rounded-full text-xs font-extrabold inline-flex items-center justify-center shrink-0 ${isSel ? 'bg-[#0F766E] text-white' : 'bg-slate-100 text-slate-700'}">${opt}</span>
+                    <div class="flex items-center gap-2 px-0.5">
+                      <span class="w-6 h-6 rounded text-xs font-bold inline-flex items-center justify-center shrink-0 ${isSel ? 'bg-[#0F766E] text-white' : 'bg-slate-100 text-slate-700'}">${opt}</span>
                       <span class="text-xs font-medium text-slate-600 line-clamp-1">${isSel ? 'Đã chọn' : `Chọn tranh ${opt}`}</span>
                     </div>
                   </button>
@@ -966,7 +979,21 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
             ` : ''}
           </div>
         `;
-      }).join('');
+        el('l-p1-prev')?.addEventListener('click', () => {
+          if (lP1Idx > 0) { lP1Idx--; renderListening(); }
+        });
+        el('l-p1-next')?.addEventListener('click', () => {
+          if (lP1Idx < list.length - 1) {
+            lP1Idx++;
+            renderListening();
+          } else {
+            lPart = 2;
+            renderListening();
+          }
+        });
+      } else {
+        wrap.innerHTML = '';
+      }
     } else if (lPart === 2) {
       const p2 = L.part2;
       wrap.innerHTML = `
@@ -1096,8 +1123,9 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     const lDone = Array.from({ length: 25 }, (_, i) => i + 1).filter((q) => Boolean((lAnswers[q] || '').trim())).length;
     const lpPill = el('l-progress-pill');
     if (lpPill) lpPill.textContent = `${lDone}/25`;
-    renderNavStrip('l-nav-strip', 25, lAnswers, lFlags, lNavFilter, lSubmitted, lPartOf, lCorrectFn, (p) => {
+    renderNavStrip('l-nav-strip', 25, lAnswers, lFlags, lNavFilter, lSubmitted, lPartOf, lCorrectFn, (p, q) => {
       lPart = p as any;
+      if (p === 1) lP1Idx = Math.max(0, q - 1);
       el('l-nav-drawer')?.classList.add('hidden');
       renderListening();
     });
@@ -2682,6 +2710,7 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     lAnswers = {};
     lFlags.clear();
     lSubmitted = false;
+    lP1Idx = 0;
     el('l-score-badge')?.classList.add('hidden');
     el('l-result-banner')?.classList.add('hidden');
     renderListening();
