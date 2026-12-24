@@ -61,14 +61,14 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
           <span class="text-[10px] text-teal-700/70 hidden sm:inline">TIME</span>
           <span id="lr-timer">00:00</span>
         </div>
-        <Button id="cam-fullscreen-btn" type="button" variant="outline" size="sm" title="Toàn màn hình" class="h-7 px-2.5 rounded-md border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shrink-0 gap-1">
+        <button id="cam-fullscreen-btn" type="button" title="Toàn màn hình" class="inline-flex items-center justify-center h-7 px-2.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shrink-0 gap-1 cursor-pointer transition-colors">
           <span id="cam-fs-icon">⛶</span>
           <span class="hidden sm:inline" id="cam-fs-label">Toàn màn hình</span>
-        </Button>
+        </button>
       </div>
     </header>
 
-    <div class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4">
+    <div id="cam-main-container" class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 transition-all">
 
       <!-- ==================== LISTENING STUDIO (STARWIND CBT) ==================== -->
       <section id="panel-listening" class="hidden space-y-4">
@@ -2671,26 +2671,31 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   el('r-close-nav-btn')?.addEventListener('click', () => el('r-nav-drawer')?.classList.add('hidden'));
   el('r-nav-backdrop')?.addEventListener('click', () => el('r-nav-drawer')?.classList.add('hidden'));
 
-  // True Full-Screen Exam-Only Focus Mode (cross-browser: Chrome, Edge, Firefox, Safari)
+  // True Full-Screen Mode (exact TOEIC pattern: invoke requestFullscreen FIRST synchronously)
   let isFocusFullscreen = false;
   function getFsEl() {
     const d = document as any;
     return d.fullscreenElement || d.webkitFullscreenElement || d.msFullscreenElement || null;
   }
-  function applyFocusFullscreen(on: boolean) {
+  function syncFullscreenUi(on: boolean) {
     isFocusFullscreen = on;
     const root = el('cam-studio-root');
+    const container = el('cam-main-container');
     const lbl = el('cam-fs-label');
     const icon = el('cam-fs-icon');
     const btn = el('cam-fullscreen-btn');
     if (root) {
-      if (on) {
-        root.classList.add('fixed', 'inset-0', 'z-[80]', 'h-[100dvh]', 'w-screen', 'overflow-y-auto');
-        document.body.style.overflow = 'hidden';
-      } else {
-        root.classList.remove('fixed', 'inset-0', 'z-[80]', 'h-[100dvh]', 'w-screen', 'overflow-y-auto');
-        document.body.style.overflow = '';
-      }
+      root.classList.toggle('fixed', on);
+      root.classList.toggle('inset-0', on);
+      root.classList.toggle('z-[80]', on);
+      root.classList.toggle('h-[100dvh]', on);
+      root.classList.toggle('w-screen', on);
+      root.classList.toggle('overflow-y-auto', on);
+      document.body.style.overflow = on ? 'hidden' : '';
+    }
+    if (container) {
+      container.classList.toggle('max-w-6xl', !on);
+      container.classList.toggle('max-w-none', on);
     }
     if (lbl) lbl.textContent = on ? 'Thoát' : 'Toàn màn hình';
     if (icon) icon.textContent = on ? '✕' : '⛶';
@@ -2704,24 +2709,40 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
 
   el('cam-fullscreen-btn')?.addEventListener('click', () => {
     const fsEl = getFsEl();
-    const next = !(isFocusFullscreen || Boolean(fsEl));
-    applyFocusFullscreen(next);
+    const docEl = document.documentElement as any;
+    const doc = document as any;
     try {
-      const docEl = document.documentElement as any;
-      const doc = document as any;
-      if (next && !fsEl) {
+      if (!fsEl && !isFocusFullscreen) {
         const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
-        if (typeof req === 'function') Promise.resolve(req.call(docEl)).catch(() => {});
-      } else if (!next && fsEl) {
+        if (typeof req === 'function') {
+          const p = req.call(docEl);
+          if (p && typeof p.then === 'function') {
+            p.then(() => syncFullscreenUi(true)).catch(() => syncFullscreenUi(true));
+          } else {
+            syncFullscreenUi(true);
+          }
+        } else {
+          syncFullscreenUi(true);
+        }
+      } else {
         const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
-        if (typeof exit === 'function') Promise.resolve(exit.call(doc)).catch(() => {});
+        if (fsEl && typeof exit === 'function') {
+          const p = exit.call(doc);
+          if (p && typeof p.then === 'function') {
+            p.then(() => syncFullscreenUi(false)).catch(() => syncFullscreenUi(false));
+          } else {
+            syncFullscreenUi(false);
+          }
+        } else {
+          syncFullscreenUi(false);
+        }
       }
-    } catch {}
+    } catch {
+      syncFullscreenUi(!isFocusFullscreen);
+    }
   });
   const onFsChange = () => {
-    const active = Boolean(getFsEl());
-    if (!active && isFocusFullscreen) applyFocusFullscreen(false);
-    else if (active && !isFocusFullscreen) applyFocusFullscreen(true);
+    syncFullscreenUi(Boolean(getFsEl()));
   };
   document.addEventListener('fullscreenchange', onFsChange);
   document.addEventListener('webkitfullscreenchange', onFsChange);
@@ -2730,7 +2751,7 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
       el('l-nav-drawer')?.classList.add('hidden');
       el('r-nav-drawer')?.classList.add('hidden');
       if (isFocusFullscreen && !getFsEl()) {
-        applyFocusFullscreen(false);
+        syncFullscreenUi(false);
       }
     }
   });
