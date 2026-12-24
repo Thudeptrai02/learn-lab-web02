@@ -73,6 +73,10 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <span id="l-score-badge" class="hidden px-2.5 py-1 rounded-md bg-teal-50 border border-teal-200 text-xs font-semibold text-[#0F766E]"></span>
+            <Button id="l-open-nav-btn" type="button" variant="outline" size="sm" class="h-8 px-3 rounded-lg border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 gap-1.5">
+              <span>Bảng câu</span>
+              <span id="l-progress-pill" class="font-mono-num font-bold text-[#0F766E]">0/25</span>
+            </Button>
             <Button id="l-reset-btn" type="button" variant="outline" size="sm" class="h-8 px-3 rounded-lg border-slate-200 text-xs font-medium text-slate-700">Làm lại</Button>
             <Button id="l-submit-btn" type="button" variant="primary" size="sm" class="h-8 px-4 rounded-lg text-xs font-semibold">Nộp bài</Button>
           </div>
@@ -80,20 +84,28 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
 
         <div id="l-result-banner" class="hidden"></div>
 
-        <div class="flex flex-col lg:flex-row gap-4 items-start">
-          <div id="l-content-area" class="flex-1 min-w-0 w-full space-y-4"></div>
-          <!-- Right Question Navigator -->
-          <aside class="w-full lg:w-72 shrink-0 lg:sticky lg:top-20 bg-white border border-slate-200 rounded-lg p-4 shadow-2xs space-y-3">
-            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-700">Bảng câu hỏi</span>
-              <span id="l-progress-pill" class="text-xs font-mono-num font-bold text-[#0F766E]">0/25</span>
+        <div class="w-full">
+          <div id="l-content-area" class="w-full min-w-0 space-y-4"></div>
+        </div>
+
+        <!-- Listening Question Navigator Drawer (TOEIC-style, click to open) -->
+        <div id="l-nav-drawer" class="hidden fixed inset-0 z-[95] flex justify-end">
+          <div id="l-nav-backdrop" class="fixed inset-0 bg-black/45 backdrop-blur-[1px]"></div>
+          <aside class="relative z-10 w-full max-w-sm h-full bg-white border-l border-slate-200 shadow-xl flex flex-col">
+            <div class="h-12 px-4 border-b border-slate-200 flex items-center justify-between shrink-0">
+              <span class="text-sm font-bold text-slate-900">Bảng câu hỏi Listening</span>
+              <button id="l-close-nav-btn" type="button" class="px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer">&times; Đóng</button>
             </div>
-            <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-md text-[11px] font-semibold">
-              <button type="button" data-lfilt="all" class="l-nav-filt flex-1 py-1 rounded bg-white text-[#0F766E] cursor-pointer">Tất cả</button>
-              <button type="button" data-lfilt="unanswered" class="l-nav-filt flex-1 py-1 rounded text-slate-600 cursor-pointer">Chưa làm</button>
-              <button type="button" data-lfilt="flagged" class="l-nav-filt flex-1 py-1 rounded text-slate-600 cursor-pointer">Đánh dấu</button>
+            <div class="px-4 py-2.5 border-b border-slate-100 shrink-0">
+              <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-md text-[11px] font-semibold">
+                <button type="button" data-lfilt="all" class="l-nav-filt flex-1 py-1 rounded bg-white text-[#0F766E] cursor-pointer">Tất cả</button>
+                <button type="button" data-lfilt="unanswered" class="l-nav-filt flex-1 py-1 rounded text-slate-600 cursor-pointer">Chưa làm</button>
+                <button type="button" data-lfilt="flagged" class="l-nav-filt flex-1 py-1 rounded text-slate-600 cursor-pointer">Đánh dấu</button>
+              </div>
             </div>
-            <div id="l-nav-strip" class="grid grid-cols-5 gap-1.5"></div>
+            <div class="flex-1 overflow-y-auto p-4">
+              <div id="l-nav-strip" class="grid grid-cols-5 gap-2"></div>
+            </div>
           </aside>
         </div>
       </section>
@@ -114,6 +126,10 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
           </div>
           <div id="r-actions-bar" class="flex flex-wrap items-center gap-2">
             <span id="r-score-badge" class="hidden px-2.5 py-1 rounded-md bg-teal-50 border border-teal-200 text-xs font-semibold text-[#0F766E]"></span>
+            <Button id="r-open-nav-btn" type="button" variant="outline" size="sm" class="h-8 px-3 rounded-lg border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 gap-1.5">
+              <span>Bảng câu</span>
+              <span id="r-progress-pill" class="font-mono-num font-bold text-[#0F766E]">0/30</span>
+            </Button>
             <Button id="r-reset-btn" type="button" variant="outline" size="sm" class="h-8 px-3 rounded-lg border-slate-200 text-xs font-medium text-slate-700">Làm lại</Button>
             <Button id="r-submit-btn" type="button" variant="primary" size="sm" class="h-8 px-4 rounded-lg text-xs font-semibold">Nộp bài</Button>
             <Button id="r-next-listening-btn" type="button" variant="outline" size="sm" class="h-8 px-3 rounded-lg border-[#0F766E] text-[#0F766E] hover:bg-teal-50 text-xs font-semibold">Sang Listening &rarr;</Button>
@@ -122,20 +138,28 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
 
         <div id="r-result-banner" class="hidden"></div>
 
-        <div id="r-cbt-grid" class="flex flex-col lg:flex-row gap-4 items-start">
-          <div id="r-content-area" class="flex-1 min-w-0 w-full space-y-4"></div>
-          <!-- Right Question Navigator -->
-          <aside class="w-full lg:w-72 shrink-0 lg:sticky lg:top-20 bg-white border border-slate-200 rounded-lg p-4 shadow-2xs space-y-3">
-            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-700">Bảng câu hỏi</span>
-              <span id="r-progress-pill" class="text-xs font-mono-num font-bold text-[#0F766E]">0/30</span>
+        <div id="r-cbt-grid" class="w-full">
+          <div id="r-content-area" class="w-full min-w-0 space-y-4"></div>
+        </div>
+
+        <!-- Reading Question Navigator Drawer (TOEIC-style, click to open) -->
+        <div id="r-nav-drawer" class="hidden fixed inset-0 z-[95] flex justify-end">
+          <div id="r-nav-backdrop" class="fixed inset-0 bg-black/45 backdrop-blur-[1px]"></div>
+          <aside class="relative z-10 w-full max-w-sm h-full bg-white border-l border-slate-200 shadow-xl flex flex-col">
+            <div class="h-12 px-4 border-b border-slate-200 flex items-center justify-between shrink-0">
+              <span class="text-sm font-bold text-slate-900">Bảng câu hỏi Reading</span>
+              <button id="r-close-nav-btn" type="button" class="px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer">&times; Đóng</button>
             </div>
-            <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-md text-[11px] font-semibold">
-              <button type="button" data-rfilt="all" class="r-nav-filt flex-1 py-1 rounded bg-white text-[#0F766E] cursor-pointer">Tất cả</button>
-              <button type="button" data-rfilt="unanswered" class="r-nav-filt flex-1 py-1 rounded text-slate-600 cursor-pointer">Chưa làm</button>
-              <button type="button" data-rfilt="flagged" class="r-nav-filt flex-1 py-1 rounded text-slate-600 cursor-pointer">Đánh dấu</button>
+            <div class="px-4 py-2.5 border-b border-slate-100 shrink-0">
+              <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-md text-[11px] font-semibold">
+                <button type="button" data-rfilt="all" class="r-nav-filt flex-1 py-1 rounded bg-white text-[#0F766E] cursor-pointer">Tất cả</button>
+                <button type="button" data-rfilt="unanswered" class="r-nav-filt flex-1 py-1 rounded text-slate-600 cursor-pointer">Chưa làm</button>
+                <button type="button" data-rfilt="flagged" class="r-nav-filt flex-1 py-1 rounded text-slate-600 cursor-pointer">Đánh dấu</button>
+              </div>
             </div>
-            <div id="r-nav-strip" class="grid grid-cols-6 gap-1.5"></div>
+            <div class="flex-1 overflow-y-auto p-4">
+              <div id="r-nav-strip" class="grid grid-cols-6 gap-2"></div>
+            </div>
           </aside>
         </div>
       </section>
@@ -1026,7 +1050,11 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     const lDone = Array.from({ length: 25 }, (_, i) => i + 1).filter((q) => Boolean((lAnswers[q] || '').trim())).length;
     const lpPill = el('l-progress-pill');
     if (lpPill) lpPill.textContent = `${lDone}/25`;
-    renderNavStrip('l-nav-strip', 25, lAnswers, lFlags, lNavFilter, lSubmitted, lPartOf, lCorrectFn, (p) => { lPart = p as any; renderListening(); });
+    renderNavStrip('l-nav-strip', 25, lAnswers, lFlags, lNavFilter, lSubmitted, lPartOf, lCorrectFn, (p) => {
+      lPart = p as any;
+      el('l-nav-drawer')?.classList.add('hidden');
+      renderListening();
+    });
 
     // Wire custom audio players & Listening input events
     wireCustomAudioPlayers(wrap);
@@ -1173,6 +1201,7 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
 
     const isWritingPart = rPart === 6 || rPart === 7;
     el('r-cbt-grid')?.classList.toggle('hidden', isWritingPart);
+    el('r-open-nav-btn')?.classList.toggle('hidden', isWritingPart);
     el('r-submit-btn')?.classList.toggle('hidden', isWritingPart);
     el('r-reset-btn')?.classList.toggle('hidden', isWritingPart);
     el('panel-writing')?.classList.toggle('hidden', !isWritingPart);
@@ -1335,6 +1364,7 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     renderNavStrip('r-nav-strip', 30, rAnswers, rFlags, rNavFilter, rSubmitted, rPartOf, rCorrectFn, (p, q) => {
       rPart = p as any;
       if (p === 1) rP1Idx = Math.max(0, q - 1);
+      el('r-nav-drawer')?.classList.add('hidden');
       renderReading();
     });
 
@@ -2621,18 +2651,57 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
     renderReading();
   });
 
-  el('cam-fullscreen-btn')?.addEventListener('click', async () => {
-    try {
-      if (!document.fullscreenElement) {
-        await (el('cam-studio-root') || document.documentElement).requestFullscreen();
+  // Question Navigator Drawers (TOEIC-style toggle)
+  el('l-open-nav-btn')?.addEventListener('click', () => el('l-nav-drawer')?.classList.remove('hidden'));
+  el('l-close-nav-btn')?.addEventListener('click', () => el('l-nav-drawer')?.classList.add('hidden'));
+  el('l-nav-backdrop')?.addEventListener('click', () => el('l-nav-drawer')?.classList.add('hidden'));
+
+  el('r-open-nav-btn')?.addEventListener('click', () => el('r-nav-drawer')?.classList.remove('hidden'));
+  el('r-close-nav-btn')?.addEventListener('click', () => el('r-nav-drawer')?.classList.add('hidden'));
+  el('r-nav-backdrop')?.addEventListener('click', () => el('r-nav-drawer')?.classList.add('hidden'));
+
+  // True Full-Screen Exam-Only Focus Mode (mirrors TOEIC workspace)
+  let isFocusFullscreen = false;
+  function applyFocusFullscreen(on: boolean) {
+    isFocusFullscreen = on;
+    const root = el('cam-studio-root');
+    const lbl = el('cam-fs-label');
+    if (root) {
+      if (on) {
+        root.classList.add('fixed', 'inset-0', 'z-[80]', 'h-[100dvh]', 'w-screen', 'overflow-y-auto');
+        document.body.style.overflow = 'hidden';
       } else {
+        root.classList.remove('fixed', 'inset-0', 'z-[80]', 'h-[100dvh]', 'w-screen', 'overflow-y-auto');
+        document.body.style.overflow = '';
+      }
+    }
+    if (lbl) lbl.textContent = on ? 'Thoát toàn màn hình' : 'Toàn màn hình';
+  }
+
+  el('cam-fullscreen-btn')?.addEventListener('click', async () => {
+    const next = !isFocusFullscreen;
+    applyFocusFullscreen(next);
+    try {
+      if (next && !document.fullscreenElement && document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
+      } else if (!next && document.fullscreenElement && document.exitFullscreen) {
         await document.exitFullscreen();
       }
     } catch {}
   });
   document.addEventListener('fullscreenchange', () => {
-    const lbl = el('cam-fs-label');
-    if (lbl) lbl.textContent = document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình';
+    if (!document.fullscreenElement && isFocusFullscreen) {
+      applyFocusFullscreen(false);
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      el('l-nav-drawer')?.classList.add('hidden');
+      el('r-nav-drawer')?.classList.add('hidden');
+      if (isFocusFullscreen && !document.fullscreenElement) {
+        applyFocusFullscreen(false);
+      }
+    }
   });
 
   el('cam-set-select')?.addEventListener('change', (e) => {
