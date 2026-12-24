@@ -2671,32 +2671,16 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   el('r-close-nav-btn')?.addEventListener('click', () => el('r-nav-drawer')?.classList.add('hidden'));
   el('r-nav-backdrop')?.addEventListener('click', () => el('r-nav-drawer')?.classList.add('hidden'));
 
-  // True Full-Screen Mode (exact TOEIC pattern: invoke requestFullscreen FIRST synchronously)
-  let isFocusFullscreen = false;
+  // Native Browser Fullscreen (exact TOEIC behavior — no sideways stretching)
   function getFsEl() {
     const d = document as any;
     return d.fullscreenElement || d.webkitFullscreenElement || d.msFullscreenElement || null;
   }
-  function syncFullscreenUi(on: boolean) {
-    isFocusFullscreen = on;
-    const root = el('cam-studio-root');
-    const container = el('cam-main-container');
+  function syncFullscreenUi() {
+    const on = Boolean(getFsEl());
     const lbl = el('cam-fs-label');
     const icon = el('cam-fs-icon');
     const btn = el('cam-fullscreen-btn');
-    if (root) {
-      root.classList.toggle('fixed', on);
-      root.classList.toggle('inset-0', on);
-      root.classList.toggle('z-[80]', on);
-      root.classList.toggle('h-[100dvh]', on);
-      root.classList.toggle('w-screen', on);
-      root.classList.toggle('overflow-y-auto', on);
-      document.body.style.overflow = on ? 'hidden' : '';
-    }
-    if (container) {
-      container.classList.toggle('max-w-6xl', !on);
-      container.classList.toggle('max-w-none', on);
-    }
     if (lbl) lbl.textContent = on ? 'Thoát' : 'Toàn màn hình';
     if (icon) icon.textContent = on ? '✕' : '⛶';
     if (btn) {
@@ -2708,51 +2692,29 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Zalo hỗ trợ: 0965 1
   }
 
   el('cam-fullscreen-btn')?.addEventListener('click', () => {
-    const fsEl = getFsEl();
-    const docEl = document.documentElement as any;
-    const doc = document as any;
     try {
-      if (!fsEl && !isFocusFullscreen) {
+      const fsEl = getFsEl();
+      const docEl = document.documentElement as any;
+      const doc = document as any;
+      if (!fsEl) {
         const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.msRequestFullscreen;
         if (typeof req === 'function') {
-          const p = req.call(docEl);
-          if (p && typeof p.then === 'function') {
-            p.then(() => syncFullscreenUi(true)).catch(() => syncFullscreenUi(true));
-          } else {
-            syncFullscreenUi(true);
-          }
-        } else {
-          syncFullscreenUi(true);
+          Promise.resolve(req.call(docEl)).catch(() => {});
         }
       } else {
         const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
-        if (fsEl && typeof exit === 'function') {
-          const p = exit.call(doc);
-          if (p && typeof p.then === 'function') {
-            p.then(() => syncFullscreenUi(false)).catch(() => syncFullscreenUi(false));
-          } else {
-            syncFullscreenUi(false);
-          }
-        } else {
-          syncFullscreenUi(false);
+        if (typeof exit === 'function') {
+          Promise.resolve(exit.call(doc)).catch(() => {});
         }
       }
-    } catch {
-      syncFullscreenUi(!isFocusFullscreen);
-    }
+    } catch {}
   });
-  const onFsChange = () => {
-    syncFullscreenUi(Boolean(getFsEl()));
-  };
-  document.addEventListener('fullscreenchange', onFsChange);
-  document.addEventListener('webkitfullscreenchange', onFsChange);
+  document.addEventListener('fullscreenchange', syncFullscreenUi);
+  document.addEventListener('webkitfullscreenchange', syncFullscreenUi);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       el('l-nav-drawer')?.classList.add('hidden');
       el('r-nav-drawer')?.classList.add('hidden');
-      if (isFocusFullscreen && !getFsEl()) {
-        syncFullscreenUi(false);
-      }
     }
   });
 
