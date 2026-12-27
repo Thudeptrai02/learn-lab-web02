@@ -15,7 +15,7 @@ const ACCESS_PASSWORD = (
 function getOwnerToken() {
   return crypto
     .createHmac('sha256', `learnlab-private-lock:${ACCESS_PASSWORD}`)
-    .update('owner-granted-v1')
+    .update('owner-granted-v2')
     .digest('hex');
 }
 
@@ -197,7 +197,7 @@ function renderUnlockPage(errorMsg = '') {
     <h1>LearnLab đang tạm đóng</h1>
     <p>Hệ thống đang trong giai đoạn hoàn thiện nội bộ và bảo vệ kho đề thi. Vui lòng nhập mật khẩu quản trị để truy cập.</p>
     ${errorMsg ? `<div class="err">${errorMsg}</div>` : ''}
-    <form method="POST" action="/__unlock">
+    <form method="POST" action="/unlock">
       <input type="password" name="password" placeholder="Nhập mật khẩu truy cập..." required autofocus />
       <button type="submit">Mở khóa truy cập</button>
     </form>
@@ -212,8 +212,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const secureFlag = import.meta.env.PROD ? '; Secure' : '';
 
   if (SITE_LOCK_ENABLED) {
-    // Dedicated hidden unlock page: GET /__unlock
-    if (pathname === '/__unlock' && request.method === 'GET') {
+    // Dedicated hidden unlock page: GET /unlock
+    if (pathname === '/unlock' && request.method === 'GET') {
       if (hasValidOwnerCookie(request)) {
         return new Response(null, { status: 302, headers: { Location: '/', 'Cache-Control': 'no-store' } });
       }
@@ -227,8 +227,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
       });
     }
 
-    // Handle unlock submission: POST /__unlock
-    if (pathname === '/__unlock' && request.method === 'POST') {
+    // Handle unlock submission: POST /unlock
+    if (pathname === '/unlock' && request.method === 'POST') {
       let submitted = '';
       try {
         const fd = await request.formData();
@@ -258,7 +258,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     }
 
     // Handle manual re-lock
-    if (pathname === '/__lock') {
+    if (pathname === '/lock') {
       return new Response(null, {
         status: 302,
         headers: {
