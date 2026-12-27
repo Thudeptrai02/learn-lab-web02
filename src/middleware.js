@@ -29,7 +29,76 @@ function hasValidOwnerCookie(request) {
   return crypto.timingSafeEqual(Buffer.from(provided), Buffer.from(expected));
 }
 
-function renderLockPage(errorMsg = '') {
+function renderClosedPage() {
+  return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>LearnLab — Đang bảo trì hệ thống</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0F172A;
+      color: #F8FAFC;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #1E293B;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(13, 148, 136, 0.16);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      color: #5EEAD4;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #94A3B8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">LearnLab</div>
+    <h1>Website đang tạm đóng</h1>
+    <p>Hệ thống đang trong giai đoạn hoàn thiện và nâng cấp nội dung. Vui lòng quay lại sau.</p>
+  </div>
+</body>
+</html>`;
+}
+
+function renderUnlockPage(errorMsg = '') {
   return `<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -143,7 +212,22 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const secureFlag = import.meta.env.PROD ? '; Secure' : '';
 
   if (SITE_LOCK_ENABLED) {
-    // Handle unlock submission
+    // Dedicated hidden unlock page: GET /__unlock
+    if (pathname === '/__unlock' && request.method === 'GET') {
+      if (hasValidOwnerCookie(request)) {
+        return new Response(null, { status: 302, headers: { Location: '/', 'Cache-Control': 'no-store' } });
+      }
+      return new Response(renderUnlockPage(), {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'X-Robots-Tag': 'noindex, nofollow',
+          'Cache-Control': 'no-store',
+        },
+      });
+    }
+
+    // Handle unlock submission: POST /__unlock
     if (pathname === '/__unlock' && request.method === 'POST') {
       let submitted = '';
       try {
@@ -163,7 +247,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
           },
         });
       }
-      return new Response(renderLockPage('Mật khẩu không đúng. Vui lòng thử lại.'), {
+      return new Response(renderUnlockPage('Mật khẩu không đúng. Vui lòng thử lại.'), {
         status: 401,
         headers: {
           'Content-Type': 'text/html; charset=utf-8',
@@ -203,7 +287,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
           },
         });
       }
-      return new Response(renderLockPage(), {
+      return new Response(renderClosedPage(), {
         status: 503,
         headers: {
           'Content-Type': 'text/html; charset=utf-8',
