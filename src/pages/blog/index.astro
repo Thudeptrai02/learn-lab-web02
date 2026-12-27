@@ -1,70 +1,85 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { SEO_ARTICLES } from '../../data/seo_articles.js';
+import { ArrowRight, FileText } from '@lucide/astro';
 
 export const prerender = true;
 ---
 
 <Layout
-  title="Cẩm nang Luyện thi TOEIC, Cambridge A2 & THPT Quốc gia | LearnLab"
-  description="Tổng hợp bí quyết luyện thi TOEIC chuẩn ETS, bảng quy đổi điểm, mẹo làm bài Cambridge A2 Key (KET) và chiến lược đạt điểm cao Tiếng Anh THPT Quốc gia."
+  title="Kho Tài Liệu PDF & Cẩm nang Luyện thi TOEIC, Cambridge A2 | LearnLab"
+  description="Tổng hợp tài liệu PDF bản in chuẩn A4, bí quyết luyện thi TOEIC chuẩn ETS, bảng quy đổi điểm, mẹo làm bài Cambridge A2 Key (KET) và THPT Quốc gia."
+  flushFooter={true}
 >
-  <main class="flex-1 bg-[#F8FAFC] py-8 sm:py-12 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto space-y-8">
-      <header class="bg-white border border-slate-200 border-t-[3px] border-t-[#0F766E] rounded-2xl p-6 sm:p-8 shadow-2xs space-y-3">
-        <span class="inline-flex px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#0F766E] text-xs font-bold uppercase tracking-wider">
-          Tài liệu PDF &amp; Cẩm nang ôn thi
+  <div class="flex-1 bg-[#F8FAFC]">
+    <!-- Dark Editorial Header Banner (Synced with LearnLab Pro Max Design System) -->
+    <section class="bg-[#0F172A] text-white border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-5">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-500/15 border border-teal-500/30 text-teal-300 text-xs font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+          <span>Tài liệu PDF &amp; Cẩm nang ôn thi</span>
         </span>
-        <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white max-w-3xl">
           Kho Tài Liệu &amp; Blog Ôn Thi LearnLab
         </h1>
-        <p class="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
-          Nơi chia sẻ tài liệu PDF bản in chuẩn A4, bài viết phân tích bẫy đề thi thật và lộ trình tự học TOEIC, Cambridge A2 Key (KET), THPT Quốc gia.
+        <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+          Tài liệu PDF bản in chuẩn A4, phân tích bẫy đề thi thật và lộ trình tự học TOEIC, Cambridge A2 Key (KET), THPT Quốc gia.
         </p>
-        <div class="flex flex-wrap items-center gap-2 pt-1">
-          <button type="button" data-filter="all" class="doc-filter-btn px-3.5 py-1.5 rounded-xl bg-[#0F766E] text-white text-xs font-bold cursor-pointer">Tất cả ({SEO_ARTICLES.length})</button>
-          <button type="button" data-filter="pdf" class="doc-filter-btn px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">Tài liệu PDF ({SEO_ARTICLES.filter((a) => Boolean(a.pdfUrl)).length})</button>
-          <button type="button" data-filter="guide" class="doc-filter-btn px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">Bài viết Blog ({SEO_ARTICLES.filter((a) => !a.pdfUrl).length})</button>
-        </div>
-      </header>
 
-      <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="flex flex-wrap items-center gap-2 pt-2">
+          <button type="button" data-filter="all" class="doc-filter-btn px-3.5 py-2 rounded-lg bg-[#0F766E] text-white text-xs font-semibold cursor-pointer transition-colors">
+            Tất cả ({SEO_ARTICLES.length})
+          </button>
+          <button type="button" data-filter="pdf" class="doc-filter-btn px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer transition-colors">
+            Tài liệu PDF ({SEO_ARTICLES.filter((a) => Boolean(a.pdfUrl)).length})
+          </button>
+          <button type="button" data-filter="guide" class="doc-filter-btn px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer transition-colors">
+            Bài viết Blog ({SEO_ARTICLES.filter((a) => !a.pdfUrl).length})
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {SEO_ARTICLES.map((art) => (
-          <article data-kind={art.pdfUrl ? 'pdf' : 'guide'} class="doc-card bg-white border border-slate-200 hover:border-[#0D9488] rounded-2xl overflow-hidden flex flex-col justify-between shadow-2xs transition-all">
+          <article data-kind={art.pdfUrl ? 'pdf' : 'guide'} class="doc-card group bg-white border border-slate-200 hover:border-[#0F766E] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs transition-all">
             {art.coverImage && (
               <a href={`/blog/${art.slug}`} class="block aspect-[16/9] w-full bg-slate-100 overflow-hidden border-b border-slate-100">
-                <img src={art.coverImage} alt={art.title} loading="lazy" class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300" />
+                <img src={art.coverImage} alt={art.title} loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
               </a>
             )}
-            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between gap-2 text-xs">
-                  <span class="px-2.5 py-0.5 rounded-full bg-teal-50 text-[#0F766E] font-bold border border-teal-200/80">
+                  <span class="px-2.5 py-0.5 rounded-md bg-teal-50 text-[#0F766E] font-semibold border border-teal-100">
                     {art.category}
                   </span>
                   <span class="text-slate-400 font-medium">{art.readTime}</span>
                 </div>
-                <h2 class="text-lg font-extrabold text-slate-900 leading-snug">
-                  <a href={`/blog/${art.slug}`} class="hover:text-[#0F766E] transition-colors">
+                <h2 class="text-base sm:text-lg font-bold text-slate-950 leading-snug group-hover:text-[#0F766E] transition-colors">
+                  <a href={`/blog/${art.slug}`}>
                     {art.title}
                   </a>
                 </h2>
-                <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">
+                <p class="text-sm text-slate-500 leading-relaxed line-clamp-3">
                   {art.description}
                 </p>
               </div>
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-bold">
-                <div class="flex items-center gap-3">
-                  <a href={`/blog/${art.slug}`} class="text-[#0F766E] hover:underline">
-                    Đọc &amp; Tải tài liệu &rarr;
+              <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-semibold">
+                <div class="flex items-center gap-2.5">
+                  <a href={`/blog/${art.slug}`} class="text-[#0F766E] inline-flex items-center gap-1 hover:underline">
+                    <span>Đọc &amp; Tải</span>
+                    <ArrowRight class="w-3.5 h-3.5" />
                   </a>
                   {art.pdfUrl && (
-                    <a href={art.pdfUrl} download class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 text-[11px] font-extrabold">
-                      PDF
+                    <a href={art.pdfUrl} download class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">
+                      <FileText class="w-3 h-3" />
+                      <span>PDF</span>
                     </a>
                   )}
                 </div>
-                <a href={art.ctaHref} class="text-slate-500 hover:text-slate-900 truncate">
+                <a href={art.ctaHref} class="text-slate-500 hover:text-slate-900 truncate max-w-[140px]">
                   {art.ctaLabel}
                 </a>
               </div>
@@ -72,8 +87,8 @@ export const prerender = true;
           </article>
         ))}
       </section>
-    </div>
-  </main>
+    </main>
+  </div>
 
   <script>
     document.querySelectorAll('.doc-filter-btn').forEach((btn) => {
@@ -82,8 +97,8 @@ export const prerender = true;
         document.querySelectorAll('.doc-filter-btn').forEach((b) => {
           const active = b === btn;
           b.className = active
-            ? 'doc-filter-btn px-3.5 py-1.5 rounded-xl bg-[#0F766E] text-white text-xs font-bold cursor-pointer'
-            : 'doc-filter-btn px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer';
+            ? 'doc-filter-btn px-3.5 py-2 rounded-lg bg-[#0F766E] text-white text-xs font-semibold cursor-pointer transition-colors'
+            : 'doc-filter-btn px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer transition-colors';
         });
         document.querySelectorAll('.doc-card').forEach((card) => {
           const kind = card.getAttribute('data-kind');

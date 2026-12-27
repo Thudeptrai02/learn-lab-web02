@@ -1,51 +1,66 @@
 ---
 // src/components/Footer.astro
 import BrandLogo from './BrandLogo.astro';
+import siteConfig from '../data/site_config.json';
 interface Props {
   flush?: boolean;
 }
 const { flush = false } = Astro.props;
+const zaloUrl = siteConfig?.support?.zaloUrl || 'https://zalo.me/0965124913';
 ---
-<footer class={`border-t border-slate-200/80 bg-white text-slate-600 ${flush ? '' : 'mt-12 sm:mt-20'}`}>
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-12 lg:px-8">
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10">
-      
-      <div class="sm:col-span-2">
-        <div class="mb-4">
-          <BrandLogo size="md" />
+<footer class={`bg-[#0F172A] text-slate-300 border-t border-slate-800 ${flush ? '' : 'mt-16 sm:mt-24'}`}>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
+
+      <div class="lg:col-span-5 space-y-4">
+        <div class="inline-flex items-center px-3 py-1.5 rounded-lg bg-white">
+          <BrandLogo size="sm" />
         </div>
-        <p class="max-w-md text-sm leading-relaxed text-slate-500">
-          Nền tảng công nghệ khảo thí ngôn ngữ và số hóa âm thanh đề thi chuẩn quốc tế. Tối ưu hóa việc luyện nghe và sản xuất bài thi cho học viên, giáo viên và các trung tâm đào tạo xuất khẩu lao động &amp; du học.
+        <p class="max-w-md text-sm leading-relaxed text-slate-400">
+          Nền tảng luyện thi chứng chỉ Tiếng Anh trực tuyến chuẩn phòng thi thật — hỗ trợ TOEIC ETS, Cambridge A2 Key (4 kỹ năng) và đề chính thức THPT Quốc gia.
         </p>
+        <div class="pt-1 flex flex-wrap items-center gap-2 text-xs">
+          <a
+            href="/toeic"
+            class="px-3 py-1.5 rounded-md bg-[#0F766E] hover:bg-[#0D9488] text-white font-semibold transition-colors"
+          >
+            Vào phòng thi TOEIC
+          </a>
+          <a
+            href={zaloUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-md border border-slate-700 hover:border-slate-500 text-slate-200 font-semibold transition-colors"
+          >
+            Hỗ trợ qua Zalo
+          </a>
+        </div>
       </div>
 
-      <div>
-        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4">Chứng chỉ tiếng Anh</h4>
-        <ul class="space-y-2.5 text-sm">
-          <li><a href="/toeic" class="hover:text-slate-950 transition-colors">TOEIC Listening &amp; Reading (ETS)</a></li>
-          <li><a href="/cambridge-a2" class="hover:text-slate-950 transition-colors">Cambridge A2 Key / KET (Schools)</a></li>
-          <li><a href="/thptqg" class="hover:text-slate-950 transition-colors">THPT Quốc gia (2018–2026)</a></li>
-          <li><a href="/cambridge-a2" class="hover:text-slate-950 transition-colors">Speaking Live 1-1 với giám khảo AI</a></li>
+      <div class="lg:col-span-3">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Phòng thi trực tuyến</h4>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><a href="/toeic" class="hover:text-teal-300 transition-colors">TOEIC Listening &amp; Reading (ETS)</a></li>
+          <li><a href="/cambridge-a2" class="hover:text-teal-300 transition-colors">Cambridge A2 Key (4 kỹ năng)</a></li>
+          <li><a href="/thptqg" class="hover:text-teal-300 transition-colors">THPT Quốc gia (2018–2026)</a></li>
         </ul>
       </div>
 
-      <div>
-        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-4">Công cụ học tập</h4>
-        <ul class="space-y-2.5 text-sm">
-          <li><a href="/blog" class="hover:text-slate-950 transition-colors font-semibold text-[#0F766E]">Cẩm nang &amp; Mẹo luyện thi</a></li>
-          <li><a href="/toeic-roadmap" class="hover:text-slate-950 transition-colors">Lộ trình TOEIC 3D (0 → 990)</a></li>
-          <li><a href="/toeic-grammar" class="hover:text-slate-950 transition-colors">Ngữ pháp TOEIC 14 Unit</a></li>
-          <li><a href="/zen-mode" class="hover:text-slate-950 transition-colors">Chế độ tập trung Zen Mode</a></li>
+      <div class="lg:col-span-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Lộ trình &amp; Tài liệu</h4>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><a href="/blog" class="text-teal-400 hover:text-teal-300 font-semibold transition-colors">Kho Tài liệu PDF &amp; Blog ôn thi</a></li>
+          <li><a href="/toeic-roadmap" class="hover:text-teal-300 transition-colors">Lộ trình TOEIC từ 0 → 990</a></li>
+          <li><a href="/toeic-grammar" class="hover:text-teal-300 transition-colors">Ngữ pháp TOEIC (14 Unit)</a></li>
+          <li><a href="/profile" class="hover:text-teal-300 transition-colors">Hồ sơ &amp; Lịch sử làm bài</a></li>
         </ul>
       </div>
 
     </div>
 
-    <div class="mt-10 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
-      <p>&copy; 2026 Learn Lab English Assessment. Bản quyền thuộc về Learn Lab.</p>
-      <div class="flex items-center gap-6">
-        <span>Tiêu chuẩn khảo thí quốc tế: ETS TOEIC &amp; Cambridge Assessment English</span>
-      </div>
+    <div class="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+      <p>&copy; 2026 LearnLab. Bản quyền thuộc về Learn Lab English Assessment.</p>
+      <span>Tiêu chuẩn khảo thí quốc tế: ETS TOEIC &amp; Cambridge Assessment English</span>
     </div>
   </div>
 </footer>

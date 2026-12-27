@@ -11,10 +11,40 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Liên hệ Zalo hỗ tr
   hideFooter={true}
   noindex={true}>
   <main class="min-h-[calc(100dvh-64px)] bg-[#F8FAFC] flex items-center justify-center px-4 py-10">
-    <div class="w-full max-w-[440px] bg-white rounded-2xl border border-slate-200/90 border-t-[3px] border-t-[#0F766E] shadow-sm p-7 sm:p-9">
+    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- Left Editorial Brand Panel -->
+      <div class="hidden lg:flex lg:col-span-5 bg-[#0F172A] text-white p-9 flex-col justify-between">
+        <div class="space-y-4">
+          <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-teal-500/15 border border-teal-500/30 text-teal-300 text-[11px] font-bold uppercase tracking-wider">
+            LearnLab Assessment
+          </span>
+          <h2 class="font-display text-2xl font-extrabold leading-snug tracking-tight">
+            Đồng bộ tiến độ &amp; lịch sử điểm thi của bạn
+          </h2>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Theo dõi sát từng bài luyện TOEIC ETS, Cambridge A2 Key và THPT Quốc gia trên mọi thiết bị.
+          </p>
+        </div>
+        <ul class="space-y-3 text-xs text-slate-300 pt-6 border-t border-slate-800">
+          <li class="flex items-center gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0"></span>
+            <span>Lưu lịch sử điểm &amp; phiếu điểm chuẩn ETS</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0"></span>
+            <span>Phòng thi toàn màn hình không xao nhãng</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0"></span>
+            <span>Tải tài liệu PDF &amp; lộ trình 0 → 990</span>
+          </li>
+        </ul>
+      </div>
 
+      <!-- Right Auth Form -->
+      <div class="lg:col-span-7 p-7 sm:p-10">
       <div class="mb-6">
-        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200/80 text-[11px] font-bold uppercase tracking-wider text-[#0F766E] mb-3">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-teal-50 border border-teal-100 text-[11px] font-bold uppercase tracking-wider text-[#0F766E] mb-3">
           Tài khoản học viên
         </div>
         <h1 class="font-display text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-[-0.012em]">
@@ -106,6 +136,7 @@ const zaloDisplay = siteConfig?.support?.zaloDisplay || 'Liên hệ Zalo hỗ tr
         <a href="/register" class="font-bold text-[#0F766E] hover:underline">
           Tạo tài khoản miễn phí &rarr;
         </a>
+      </div>
       </div>
     </div>
   </main>

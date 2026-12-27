@@ -4,15 +4,19 @@ import fs from "fs";
 import path from "path";
 import Layout from "../layouts/Layout.astro";
 import { supabaseAdmin } from "../lib/supabase-admin.js";
+import { SEO_ARTICLES } from "../data/seo_articles.js";
 import {
     ArrowRight,
     Award,
     BookOpen,
     CheckCircle2,
+    Clock,
     FileCheck2,
+    FileText,
     Globe,
     GraduationCap,
     Headphones,
+    Maximize2,
     MonitorPlay,
     School,
     Sparkles,
@@ -21,7 +25,7 @@ import {
 export const prerender = false;
 
 const defaultConfig = {
-    sectionTitle: "Bạn muốn học gì?",
+    sectionTitle: "Kho phòng thi trực tuyến",
     examCards: [],
     announcement: {
         enabled: false,
@@ -54,12 +58,7 @@ if (!import.meta.env.DEV && supabaseAdmin) {
 }
 if (!parsedCfg) {
     try {
-        const cfgPath = path.join(
-            process.cwd(),
-            "src",
-            "data",
-            "site_config.json",
-        );
+        const cfgPath = path.join(process.cwd(), "src", "data", "site_config.json");
         if (fs.existsSync(cfgPath)) {
             parsedCfg = JSON.parse(fs.readFileSync(cfgPath, "utf8"));
         }
@@ -72,14 +71,8 @@ const siteConfig = parsedCfg
     ? {
           ...defaultConfig,
           ...parsedCfg,
-          announcement: {
-              ...defaultConfig.announcement,
-              ...(parsedCfg.announcement || {}),
-          },
-          examSettings: {
-              ...defaultConfig.examSettings,
-              ...(parsedCfg.examSettings || {}),
-          },
+          announcement: { ...defaultConfig.announcement, ...(parsedCfg.announcement || {}) },
+          examSettings: { ...defaultConfig.examSettings, ...(parsedCfg.examSettings || {}) },
       }
     : defaultConfig;
 
@@ -87,9 +80,7 @@ let toeicTests = 0;
 let thptTests = 0;
 try {
     const toeicDir = path.join(process.cwd(), "src", "data", "toeic_exams");
-    toeicTests = fs
-        .readdirSync(toeicDir)
-        .filter((f) => f.endsWith(".json") && f !== "catalog.json").length;
+    toeicTests = fs.readdirSync(toeicDir).filter((f) => f.endsWith(".json") && f !== "catalog.json").length;
 } catch {
     toeicTests = 40;
 }
@@ -97,12 +88,7 @@ try {
     const thptDir = path.join(process.cwd(), "src", "data", "thptqg_exams");
     thptTests = fs
         .readdirSync(thptDir)
-        .filter(
-            (f) =>
-                f.endsWith(".json") &&
-                f !== "catalog.json" &&
-                f !== "patterns_matrix.json",
-        ).length;
+        .filter((f) => f.endsWith(".json") && f !== "catalog.json" && f !== "patterns_matrix.json").length;
 } catch {
     thptTests = 11;
 }
@@ -117,71 +103,17 @@ const iconMap = {
 };
 
 const fallbackCards = [
-    {
-        id: "toeic",
-        code: "TOEIC",
-        title: "TOEIC",
-        desc: "Listening & Reading chuẩn ETS.",
-        href: "/toeic",
-        badge: `${toeicTests} đề`,
-        status: "live",
-    },
-    {
-        id: "ielts",
-        code: "IELTS",
-        title: "IELTS",
-        desc: "Academic & General Training.",
-        href: "/ielts",
-        badge: "Sắp mở",
-        status: "coming_soon",
-        comingSoonMessage: "Kho đề IELTS đang được biên soạn và sẽ sớm ra mắt.",
-    },
-    {
-        id: "cambridge",
-        code: "CAMBRIDGE",
-        title: "Cambridge English",
-        desc: "A2 Key (KET) · Writing & Speaking.",
-        href: "/cambridge-a2",
-        badge: "Đang mở A2",
-        status: "live",
-    },
-    {
-        id: "thptqg",
-        code: "THPTQG",
-        title: "THPT Quốc gia",
-        desc: "Đề chính thức tiếng Anh 2018–2026.",
-        href: "/thptqg",
-        badge: `${thptTests} đề`,
-        status: "live",
-    },
-    {
-        id: "vstep",
-        code: "VSTEP",
-        title: "VSTEP",
-        desc: "Khung năng lực ngoại ngữ 6 bậc.",
-        href: "/vstep",
-        badge: "Sắp mở",
-        status: "coming_soon",
-        comingSoonMessage: "Kho đề VSTEP đang được hoàn thiện và sẽ sớm ra mắt.",
-    },
-    {
-        id: "chuyencap",
-        code: "CHUYỂN CẤP",
-        title: "Chuyển cấp",
-        desc: "Tiếng Anh vào lớp 6 & lớp 10.",
-        href: "/chuyen-cap",
-        badge: "Sắp mở",
-        status: "coming_soon",
-        comingSoonMessage: "Kho đề Tiếng Anh Chuyển cấp sẽ sớm ra mắt.",
-    },
+    { id: "toeic", title: "TOEIC Listening & Reading", desc: "Bộ đề mô phỏng chuẩn ETS 2017–2026 kèm phiếu điểm quy đổi & giải thích từng câu.", href: "/toeic", badge: `${toeicTests} đề`, status: "live" },
+    { id: "cambridge", title: "Cambridge A2 Key (KET)", desc: "Phòng thi chuẩn 4 kỹ năng: Reading & Writing, Listening có tranh chuẩn khảo thí & Speaking AI.", href: "/cambridge-a2", badge: "4 kỹ năng", status: "live" },
+    { id: "thptqg", title: "THPT Quốc gia", desc: "Kho đề chính thức tiếng Anh 2018–2026 chuẩn cấu trúc Bộ GD&ĐT.", href: "/thptqg", badge: `${thptTests} đề`, status: "live" },
+    { id: "ielts", title: "IELTS", desc: "Academic & General Training.", href: "/ielts", badge: "Sắp mở", status: "coming_soon", comingSoonMessage: "Kho đề IELTS đang được biên soạn và sẽ sớm ra mắt." },
+    { id: "vstep", title: "VSTEP", desc: "Khung năng lực ngoại ngữ 6 bậc.", href: "/vstep", badge: "Sắp mở", status: "coming_soon", comingSoonMessage: "Kho đề VSTEP đang được hoàn thiện và sẽ sớm ra mắt." },
+    { id: "chuyencap", title: "Chuyển cấp", desc: "Tiếng Anh vào lớp 6 & lớp 10.", href: "/chuyen-cap", badge: "Sắp mở", status: "coming_soon", comingSoonMessage: "Kho đề Tiếng Anh Chuyển cấp sẽ sớm ra mắt." },
 ];
 
-const rawCards =
-    Array.isArray(siteConfig.examCards) && siteConfig.examCards.length > 0
-        ? siteConfig.examCards
-        : fallbackCards;
+const rawCards = Array.isArray(siteConfig.examCards) && siteConfig.examCards.length > 0 ? siteConfig.examCards : fallbackCards;
 
-const examCards = rawCards
+const allCards = rawCards
     .filter((c) => c && c.status !== "hidden")
     .map((c) => {
         const isLive = c.status === "live";
@@ -195,32 +127,25 @@ const examCards = rawCards
             badge,
             isLive,
             href: isLive ? c.href || "/" : "#",
-            comingSoon: isLive
-                ? ""
-                : c.comingSoonMessage ||
-                  `Kho đề ${c.title} đang được hoàn thiện và sẽ sớm ra mắt.`,
+            comingSoon: isLive ? "" : c.comingSoonMessage || `Kho đề ${c.title} đang được hoàn thiện và sẽ sớm ra mắt.`,
             Icon: iconMap[c.id] || BookOpen,
         };
     });
+
+const liveCards = allCards.filter((c) => c.isLive);
+const upcomingCards = allCards.filter((c) => !c.isLive);
+const featuredArticles = (SEO_ARTICLES || []).slice(0, 3);
 ---
 
 <Layout
-    title="Learn Lab | Chọn kỳ thi bạn muốn học"
-    description="Luyện thi TOEIC, IELTS, Cambridge English, THPT Quốc gia và VSTEP."
+    title="LearnLab | Nền tảng Luyện thi TOEIC, Cambridge A2 & THPT Quốc gia Chuẩn Phòng Thi"
+    description="Luyện thi trực tuyến TOEIC chuẩn ETS, Cambridge A2 Key 4 kỹ năng và THPT Quốc gia với phòng thi toàn màn hình, chấm điểm tự động và kho tài liệu PDF miễn phí."
     flushFooter={true}
 >
-    <div class="relative isolate bg-[#FAFAFA] text-zinc-900 min-h-[calc(100dvh-64px)] flex flex-col">
-        <!-- Subtle architectural grid -->
-        <div
-            class="pointer-events-none absolute inset-0 -z-10 opacity-50"
-            style="background-image: linear-gradient(to right, #e4e4e7 1px, transparent 1px), linear-gradient(to bottom, #e4e4e7 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, #000 30%, transparent 100%);"
-            aria-hidden="true"
-        ></div>
-
+    <div class="relative isolate bg-[#F8FAFC] text-slate-900 flex flex-col">
         {siteConfig.examSettings?.maintenanceMode && (
-            <div class="bg-zinc-900 text-zinc-100 px-4 py-2 text-center text-xs sm:text-sm font-medium">
-                {siteConfig.examSettings.maintenanceMessage ||
-                    "Hệ thống đang bảo trì nâng cấp."}
+            <div class="bg-slate-900 text-slate-100 px-4 py-2 text-center text-xs sm:text-sm font-medium">
+                {siteConfig.examSettings.maintenanceMessage || "Hệ thống đang bảo trì nâng cấp."}
             </div>
         )}
 
@@ -233,203 +158,330 @@ const examCards = rawCards
                 )}
                 <span>{siteConfig.announcement.text}</span>
                 {siteConfig.announcement.linkText && (
-                    <a
-                        href={siteConfig.announcement.linkHref || "/thptqg"}
-                        class="font-semibold underline underline-offset-2 hover:opacity-90"
-                    >
+                    <a href={siteConfig.announcement.linkHref || "/thptqg"} class="font-semibold underline underline-offset-2 hover:opacity-90">
                         {siteConfig.announcement.linkText}
                     </a>
                 )}
             </div>
         )}
 
-        <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14 sm:space-y-16">
-            <!-- Hero Section (Swiss Minimalism + EdTech Clarity) -->
-            <section class="max-w-3xl mx-auto text-center space-y-5">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs text-xs font-semibold text-slate-700">
-                    <span class="w-2 h-2 rounded-full bg-[#0D9488]"></span>
-                    <span>Phòng thi trực tuyến chuẩn khảo thí · Miễn phí luyện tập</span>
-                </div>
+        <!-- ==================== 1. ASYMMETRIC SPLIT HERO ==================== -->
+        <section class="relative bg-white border-b border-slate-200/80 overflow-hidden">
+            <div
+                class="pointer-events-none absolute inset-0 opacity-45"
+                style="background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px), linear-gradient(to bottom, #e2e8f0 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse 85% 75% at 60% 35%, #000 15%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 75% at 60% 35%, #000 15%, transparent 100%);"
+                aria-hidden="true"
+            ></div>
 
-                <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-slate-950 leading-[1.15]">
-                    Luyện thi Tiếng Anh <span class="text-[#0F766E]">chuẩn phòng thi thật</span>
-                </h1>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Left Copy (7 cols) -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-teal-50 border border-teal-200/80 text-xs font-semibold text-[#0F766E]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#0D9488]"></span>
+                            <span>Phòng thi CBT trực tuyến · Miễn phí luyện tập</span>
+                        </div>
 
-                <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
-                    Trải nghiệm phòng thi toàn màn hình cho TOEIC, Cambridge A2 Key và THPT Quốc gia — kèm chấm điểm tự động, giải thích chi tiết và phiếu điểm chuẩn.
-                </p>
+                        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-slate-950 leading-[1.12]">
+                            Luyện thi chứng chỉ Tiếng Anh <span class="text-[#0F766E]">chuẩn phòng thi thật</span>
+                        </h1>
 
-                <div class="pt-1 flex flex-wrap items-center justify-center gap-3">
-                    <a
-                        href="/toeic"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-semibold shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
-                    >
-                        <span>Vào phòng thi TOEIC</span>
-                        <ArrowRight class="w-4 h-4" stroke-width={2} />
-                    </a>
-                    <a
-                        href="/cambridge-a2"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 hover:border-slate-300 text-sm font-semibold shadow-2xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
-                    >
-                        <span>Luyện Cambridge A2</span>
-                    </a>
-                </div>
-
-                <!-- Clean Metric Strip -->
-                <div class="pt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-[13px] font-medium text-slate-500">
-                    <span class="inline-flex items-center gap-1.5">
-                        <CheckCircle2 class="w-4 h-4 text-[#0D9488]" stroke-width={2} />
-                        <span><strong class="text-slate-800 font-semibold">{toeicTests} đề TOEIC</strong> chuẩn ETS</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <CheckCircle2 class="w-4 h-4 text-[#0D9488]" stroke-width={2} />
-                        <span><strong class="text-slate-800 font-semibold">4 kỹ năng</strong> Cambridge A2 Key</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <CheckCircle2 class="w-4 h-4 text-[#0D9488]" stroke-width={2} />
-                        <span><strong class="text-slate-800 font-semibold">{thptTests} đề</strong> THPT Quốc gia</span>
-                    </span>
-                </div>
-            </section>
-
-            <!-- Exam Selection Grid -->
-            <section id="kho-de" class="space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200/80 pb-3.5">
-                    <div>
-                        <h2 class="text-lg sm:text-xl font-bold tracking-[-0.02em] text-slate-950">
-                            {siteConfig.sectionTitle || "Chọn kỳ thi bạn muốn luyện"}
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                            Bấm vào kỳ thi để mở ngay phòng luyện tập chuẩn thời gian thật.
+                        <p class="text-base sm:text-[17px] text-slate-600 leading-relaxed max-w-xl">
+                            Trải nghiệm giao diện thi toàn màn hình cho <strong>TOEIC ETS</strong>, <strong>Cambridge A2 Key</strong> và <strong>THPT Quốc gia</strong> — có phiếu điểm quy đổi chuẩn, transcript song ngữ và giải thích chi tiết từng câu.
                         </p>
-                    </div>
-                    <a href="/blog" class="text-xs sm:text-sm font-semibold text-[#0F766E] hover:text-[#115E59] inline-flex items-center gap-1 transition-colors shrink-0">
-                        <span>Xem kho tài liệu PDF</span>
-                        <ArrowRight class="w-3.5 h-3.5" stroke-width={2} />
-                    </a>
-                </div>
 
-                <div
-                    class={`grid grid-cols-1 gap-4 mx-auto w-full ${
-                        examCards.length === 1
-                            ? "max-w-md"
-                            : examCards.length === 2
-                              ? "sm:grid-cols-2 max-w-3xl"
-                              : "sm:grid-cols-2 lg:grid-cols-3"
-                    }`}
-                >
-                    {examCards.map((card, idx) => {
-                        const Icon = card.Icon;
-                        return (
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
                             <a
-                                href={card.href}
-                                data-coming-soon={card.comingSoon}
-                                style={`--delay: ${idx * 40}ms;`}
-                                class={`ll-exam-card group rounded-xl border p-5 sm:p-6 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40 ${
-                                    card.isLive
-                                        ? "bg-white border-slate-200 hover:border-[#0F766E]"
-                                        : "bg-white/60 border-slate-200/75 hover:border-slate-300"
-                                }`}
+                                href="/toeic"
+                                class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-semibold shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
                             >
-                                <div>
-                                    <div class="flex items-start justify-between gap-3 mb-4">
-                                        <span
-                                            class={`inline-flex h-11 w-11 items-center justify-center rounded-lg border transition-colors ${
-                                                card.isLive
-                                                    ? "bg-teal-50/80 border-teal-100 text-[#0F766E] group-hover:bg-[#0F766E] group-hover:text-white group-hover:border-[#0F766E]"
-                                                    : "bg-slate-100/80 border-slate-200/80 text-slate-400"
-                                            }`}
-                                        >
-                                            <Icon class="w-5 h-5" stroke-width={1.85} />
-                                        </span>
+                                <span>Vào phòng thi TOEIC</span>
+                                <ArrowRight class="w-4 h-4" stroke-width={2} />
+                            </a>
+                            <a
+                                href="/cambridge-a2"
+                                class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 hover:border-slate-400 text-sm font-semibold shadow-2xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40"
+                            >
+                                <span>Luyện Cambridge A2</span>
+                            </a>
+                        </div>
 
-                                        <span
-                                            class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold tabular-nums ${
-                                                card.isLive
-                                                    ? "bg-teal-50 text-[#0F766E] border border-teal-100"
-                                                    : "bg-slate-100 text-slate-500"
-                                            }`}
-                                        >
-                                            {card.isLive && <span class="w-1.5 h-1.5 rounded-full bg-[#0D9488]"></span>}
-                                            <span>{card.badge}</span>
-                                        </span>
+                        <!-- Live Verified Stats -->
+                        <div class="pt-4 border-t border-slate-100 grid grid-cols-3 gap-4 max-w-lg">
+                            <div>
+                                <div class="text-xl sm:text-2xl font-extrabold text-slate-950 tabular-nums">{toeicTests}+</div>
+                                <div class="text-xs text-slate-500 mt-0.5">Đề TOEIC ETS</div>
+                            </div>
+                            <div>
+                                <div class="text-xl sm:text-2xl font-extrabold text-slate-950 tabular-nums">4 kỹ năng</div>
+                                <div class="text-xs text-slate-500 mt-0.5">Cambridge A2 Key</div>
+                            </div>
+                            <div>
+                                <div class="text-xl sm:text-2xl font-extrabold text-slate-950 tabular-nums">{thptTests} đề</div>
+                                <div class="text-xs text-slate-500 mt-0.5">THPT Quốc gia</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Live Product Preview Card (5 cols) -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-xl border border-slate-200 bg-white shadow-[0_20px_50px_-24px_rgba(15,23,42,0.22)] overflow-hidden">
+                            <!-- Mini Exam Bar -->
+                            <div class="bg-[#0F172A] px-4 py-2.5 flex items-center justify-between text-xs text-slate-300">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+                                    <span class="font-semibold text-white">LearnLab CBT Room</span>
+                                </div>
+                                <div class="flex items-center gap-2 font-mono text-[11px]">
+                                    <span class="px-2 py-0.5 rounded bg-slate-800 text-teal-300">118:24</span>
+                                    <Maximize2 class="w-3.5 h-3.5 text-slate-400" />
+                                </div>
+                            </div>
+
+                            <!-- Mini Score Certificate Preview -->
+                            <div class="p-5 space-y-4">
+                                <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">Phiếu điểm mô phỏng ETS</span>
+                                        <div class="text-sm font-bold text-slate-900 mt-0.5">TOEIC Listening &amp; Reading</div>
                                     </div>
+                                    <div class="text-right">
+                                        <div class="text-2xl font-extrabold text-slate-950 tabular-nums leading-none">855</div>
+                                        <div class="text-[11px] text-slate-400 font-medium mt-0.5">/ 990 điểm</div>
+                                    </div>
+                                </div>
 
-                                    <h3
-                                        class={`text-[17px] font-bold tracking-[-0.015em] ${
-                                            card.isLive
-                                                ? "text-slate-950 group-hover:text-[#0F766E] transition-colors"
-                                                : "text-slate-600"
-                                        }`}
-                                    >
+                                <div class="space-y-3">
+                                    <div class="space-y-1">
+                                        <div class="flex items-center justify-between text-xs">
+                                            <span class="font-semibold text-slate-700">Listening (P1–P4)</span>
+                                            <span class="font-bold text-[#0F766E] tabular-nums">460 / 495</span>
+                                        </div>
+                                        <div class="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+                                            <div class="h-full rounded-full bg-[#0F766E]" style="width: 92%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <div class="flex items-center justify-between text-xs">
+                                            <span class="font-semibold text-slate-700">Reading (P5–P7)</span>
+                                            <span class="font-bold text-slate-900 tabular-nums">395 / 495</span>
+                                        </div>
+                                        <div class="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+                                            <div class="h-full rounded-full bg-slate-800" style="width: 80%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pt-2 grid grid-cols-2 gap-2 text-xs">
+                                    <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 flex items-center gap-2 text-slate-700 font-medium">
+                                        <CheckCircle2 class="w-4 h-4 text-[#0D9488] shrink-0" />
+                                        <span>Giải thích từng câu</span>
+                                    </div>
+                                    <div class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 flex items-center gap-2 text-slate-700 font-medium">
+                                        <Clock class="w-4 h-4 text-[#0D9488] shrink-0" />
+                                        <span>Bấm giờ như thi thật</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. BENTO EXAM HUB ==================== -->
+        <section id="kho-de" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Phòng thi đang mở</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-slate-950 mt-1">
+                        {siteConfig.sectionTitle || "Chọn kỳ thi bạn muốn luyện"}
+                    </h2>
+                </div>
+                <a href="/toeic-roadmap" class="text-sm font-semibold text-[#0F766E] hover:text-[#115E59] inline-flex items-center gap-1.5 transition-colors shrink-0">
+                    <span>Xem lộ trình học 0 → 990</span>
+                    <ArrowRight class="w-4 h-4" stroke-width={2} />
+                </a>
+            </div>
+
+            <!-- Live Featured Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {liveCards.map((card, idx) => {
+                    const Icon = card.Icon;
+                    const isPrimary = card.id === "toeic" || card.id === "cambridge";
+                    return (
+                        <a
+                            href={card.href}
+                            style={`--delay: ${idx * 45}ms;`}
+                            class={`ll-exam-card group rounded-xl border p-6 flex flex-col justify-between bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]/40 ${
+                                isPrimary
+                                    ? "border-slate-200 hover:border-[#0F766E]"
+                                    : "border-slate-200 hover:border-slate-400"
+                            }`}
+                        >
+                            <div class="space-y-4">
+                                <div class="flex items-start justify-between gap-3">
+                                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-lg border bg-teal-50 border-teal-100 text-[#0F766E] group-hover:bg-[#0F766E] group-hover:text-white group-hover:border-[#0F766E] transition-colors">
+                                        <Icon class="w-5 h-5" stroke-width={1.9} />
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-teal-50 text-[#0F766E] border border-teal-100 tabular-nums">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#0D9488]"></span>
+                                        <span>{card.badge}</span>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-lg font-bold tracking-[-0.015em] text-slate-950 group-hover:text-[#0F766E] transition-colors">
                                         {card.title}
                                     </h3>
-                                    {card.desc && (
-                                        <p class="mt-1.5 text-sm leading-relaxed text-slate-500">
-                                            {card.desc}
-                                        </p>
-                                    )}
+                                    <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                                        {card.desc}
+                                    </p>
                                 </div>
+                            </div>
 
-                                <div
-                                    class={`mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs sm:text-[13px] font-semibold ${
-                                        card.isLive
-                                            ? "text-slate-900 group-hover:text-[#0F766E]"
-                                            : "text-slate-400"
-                                    }`}
+                            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-slate-900 group-hover:text-[#0F766E]">
+                                <span>Mở phòng thi ngay</span>
+                                <ArrowRight class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" stroke-width={2} />
+                            </div>
+                        </a>
+                    );
+                })}
+            </div>
+
+            <!-- Compact Strip for Upcoming Exams -->
+            {upcomingCards.length > 0 && (
+                <div class="pt-2">
+                    <div class="rounded-xl border border-slate-200/80 bg-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 shrink-0">Sắp ra mắt trên LearnLab</span>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            {upcomingCards.map((card) => (
+                                <a
+                                    href="#"
+                                    data-coming-soon={card.comingSoon}
+                                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-colors cursor-pointer"
                                 >
-                                    <span>{card.isLive ? "Vào phòng luyện tập" : "Đang cập nhật"}</span>
-                                    {card.isLive && (
-                                        <ArrowRight
-                                            class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                                            stroke-width={2}
-                                        />
+                                    <span>{card.title}</span>
+                                    <span class="text-[10px] font-bold uppercase text-slate-400">Sắp mở</span>
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            )}
+        </section>
+
+        <!-- ==================== 3. DARK EDITORIAL CONTRAST BAND ==================== -->
+        <section class="bg-[#0F172A] text-white border-y border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-10">
+                <div class="max-w-2xl space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Thiết kế đặt người học làm trung tâm</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-white">
+                        Mọi chi tiết đều tối ưu cho trải nghiệm thi thật
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-6 space-y-3">
+                        <div class="w-10 h-10 rounded-lg bg-teal-500/15 border border-teal-500/30 text-teal-400 flex items-center justify-center">
+                            <MonitorPlay class="w-5 h-5" stroke-width={1.9} />
+                        </div>
+                        <h3 class="text-base font-bold text-white">Phòng thi toàn màn hình</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Loại bỏ menu và quảng cáo khi làm bài. Bảng câu dạng ngăn kéo mở khi cần giúp bạn tập trung 100% vào đề thi.
+                        </p>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-6 space-y-3">
+                        <div class="w-10 h-10 rounded-lg bg-teal-500/15 border border-teal-500/30 text-teal-400 flex items-center justify-center">
+                            <FileCheck2 class="w-5 h-5" stroke-width={1.9} />
+                        </div>
+                        <h3 class="text-base font-bold text-white">Phiếu điểm &amp; Giải thích chi tiết</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Chấm điểm tức thì, xuất phiếu điểm quy đổi chuẩn ETS, xem đầy đủ audioscript và phân tích bẫy từng câu.
+                        </p>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-6 space-y-3">
+                        <div class="w-10 h-10 rounded-lg bg-teal-500/15 border border-teal-500/30 text-teal-400 flex items-center justify-center">
+                            <Sparkles class="w-5 h-5" stroke-width={1.9} />
+                        </div>
+                        <h3 class="text-base font-bold text-white">Lộ trình &amp; Ngữ pháp bài bản</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Tích hợp sẵn 14 Unit ngữ pháp TOEIC cốt lõi, lộ trình 0 → 990 và kho tài liệu PDF tải về miễn phí.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. FEATURED TÀI LIỆU PDF & BLOG ==================== -->
+        {featuredArticles.length > 0 && (
+            <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#0F766E]">Tài liệu PDF &amp; Cẩm nang</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-slate-950 mt-1">
+                            Bài viết &amp; Tài liệu ôn thi mới nhất
+                        </h2>
+                    </div>
+                    <a href="/blog" class="text-sm font-semibold text-[#0F766E] hover:text-[#115E59] inline-flex items-center gap-1.5 transition-colors shrink-0">
+                        <span>Xem toàn bộ tài liệu</span>
+                        <ArrowRight class="w-4 h-4" stroke-width={2} />
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    {featuredArticles.map((art) => (
+                        <article class="group bg-white border border-slate-200 hover:border-[#0F766E] rounded-xl overflow-hidden flex flex-col justify-between shadow-2xs transition-all">
+                            {art.coverImage && (
+                                <a href={`/blog/${art.slug}`} class="block aspect-[16/9] w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                                    <img
+                                        src={art.coverImage}
+                                        alt={art.title}
+                                        loading="lazy"
+                                        class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                                    />
+                                </a>
+                            )}
+                            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between gap-2 text-xs">
+                                        <span class="px-2 py-0.5 rounded-md bg-teal-50 text-[#0F766E] font-semibold border border-teal-100">
+                                            {art.category}
+                                        </span>
+                                        <span class="text-slate-400">{art.readTime}</span>
+                                    </div>
+                                    <h3 class="text-base font-bold text-slate-950 leading-snug group-hover:text-[#0F766E] transition-colors">
+                                        <a href={`/blog/${art.slug}`}>{art.title}</a>
+                                    </h3>
+                                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed line-clamp-2">
+                                        {art.description}
+                                    </p>
+                                </div>
+                                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+                                    <a href={`/blog/${art.slug}`} class="text-[#0F766E] inline-flex items-center gap-1 hover:underline">
+                                        <span>Đọc bài viết</span>
+                                        <ArrowRight class="w-3.5 h-3.5" />
+                                    </a>
+                                    {art.pdfUrl && (
+                                        <a href={art.pdfUrl} download class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">
+                                            <FileText class="w-3 h-3" />
+                                            <span>PDF</span>
+                                        </a>
                                     )}
                                 </div>
-                            </a>
-                        );
-                    })}
+                            </div>
+                        </article>
+                    ))}
                 </div>
             </section>
-
-            <!-- Value Propositions (3-Column Swiss Grid) -->
-            <section class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-                <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-2.5 shadow-2xs">
-                    <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center">
-                        <MonitorPlay class="w-4 h-4" stroke-width={2} />
-                    </div>
-                    <h3 class="text-sm sm:text-[15px] font-bold text-slate-900">Phòng thi toàn màn hình</h3>
-                    <p class="text-xs sm:text-[13.5px] text-slate-500 leading-relaxed">
-                        Không quảng cáo, không menu gây xao nhãng — bảng câu dạng ngăn kéo giúp tập trung 100% vào bài làm.
-                    </p>
-                </div>
-
-                <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-2.5 shadow-2xs">
-                    <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center">
-                        <FileCheck2 class="w-4 h-4" stroke-width={2} />
-                    </div>
-                    <h3 class="text-sm sm:text-[15px] font-bold text-slate-900">Phiếu điểm &amp; Giải thích chi tiết</h3>
-                    <p class="text-xs sm:text-[13.5px] text-slate-500 leading-relaxed">
-                        Quy đổi điểm TOEIC chuẩn ETS, xem đầy đủ transcript và phân tích từng câu đúng sai ngay sau khi nộp.
-                    </p>
-                </div>
-
-                <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-2.5 shadow-2xs">
-                    <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center">
-                        <Sparkles class="w-4 h-4" stroke-width={2} />
-                    </div>
-                    <h3 class="text-sm sm:text-[15px] font-bold text-slate-900">Lộ trình &amp; Tài liệu miễn phí</h3>
-                    <p class="text-xs sm:text-[13.5px] text-slate-500 leading-relaxed">
-                        Tổng hợp 14 Unit ngữ pháp TOEIC, lộ trình học 0 → 990 và kho tài liệu PDF tải trực tiếp.
-                    </p>
-                </div>
-            </section>
-        </main>
+        )}
     </div>
 
     <div
         id="exam-toast"
-        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-lg bg-zinc-900 text-white text-xs sm:text-sm font-medium shadow-md"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-md"
     ></div>
 </Layout>
 
@@ -443,23 +495,17 @@ const examCards = rawCards
             transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
             border-color 0.18s ease,
             box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-        box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
-
     .ll-exam-card:hover {
         transform: translate3d(0, -3px, 0);
         box-shadow:
-            0 2px 4px rgba(9, 9, 11, 0.04),
-            0 12px 28px -12px rgba(9, 9, 11, 0.14);
+            0 2px 4px rgba(15, 23, 42, 0.04),
+            0 14px 30px -14px rgba(15, 23, 42, 0.14);
     }
-
     @keyframes llCardIn {
-        to {
-            opacity: 1;
-            transform: translate3d(0, 0, 0);
-        }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
-
     @media (prefers-reduced-motion: reduce) {
         .ll-exam-card {
             animation: none !important;
